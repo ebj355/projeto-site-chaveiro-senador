@@ -62,6 +62,19 @@ echo Nenhuma alteracao nova para gravar.
 echo Enviando o que ja estiver commitado e ainda nao estiver no GitHub.
 
 :enviar
+git fetch origin
+if errorlevel 1 goto falha_envio
+
+git rev-parse --verify origin/%RAMO% >nul 2>&1
+if errorlevel 1 goto publicar
+
+git merge-base HEAD origin/%RAMO% >nul 2>&1
+if errorlevel 1 goto historias_diferentes
+
+git merge-base --is-ancestor origin/%RAMO% HEAD
+if errorlevel 1 goto github_na_frente
+
+:publicar
 git push -u origin %RAMO%
 if errorlevel 1 goto falha_envio
 
@@ -85,10 +98,29 @@ echo O commit nao foi criado. Confira se o Git tem nome e e-mail configurados ne
 pause
 exit /b 1
 
+:historias_diferentes
+echo.
+echo O GitHub nao e uma continuacao desta pasta. Sao dois historicos separados.
+echo Um git pull misturaria os dois sites. Nada foi enviado e nada foi apagado.
+echo No GitHub ha commits que esta pasta nao tem, entre eles o banco SQL
+echo do estacionamento e os testes e2e em servidor\ e testes\.
+echo Para o GitHub passar a ser esta pasta, e preciso substituir o master de la.
+echo Isso apaga aqueles commits no GitHub. So faca se tiver certeza.
+pause
+exit /b 1
+
+:github_na_frente
+echo.
+echo O GitHub tem commits desta mesma linha que esta pasta ainda nao baixou.
+echo Rode: git pull origin %RAMO%
+echo Resolva o que conflitar e execute este arquivo de novo.
+echo Nada foi forcado por cima do que ja esta no GitHub.
+pause
+exit /b 1
+
 :falha_envio
 echo.
 echo O envio falhou. Entre no GitHub neste computador, se ainda nao entrou.
-echo Se o GitHub estiver a frente desta pasta, rode git pull e tente de novo.
 echo Nada foi forcado por cima do que ja esta no GitHub.
 pause
 exit /b 1
