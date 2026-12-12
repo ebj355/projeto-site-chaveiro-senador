@@ -324,7 +324,7 @@
             var usuarioTexto = usuario && typeof usuario === 'object'
                 ? (usuario.login || usuario.usuario || '')
                 : (usuario || '');
-            return registrar(acao, textoDetalhes, usuarioTexto);
+            return registrar(acao, textoDetalhes, usuarioTexto || null); // sem nome explícito, vale quem está logado
         },
         verificar: verificar,
         listar: function () {

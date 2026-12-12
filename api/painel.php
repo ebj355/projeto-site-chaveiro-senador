@@ -34,6 +34,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+// mesma lista em admin/js/nucleo/seguranca.js
+const SENHAS_COMUNS = ['senha', 'senhas', 'minhasenha', 'password', 'passw', 'admin', 'administrador', 'chaveiro', 'senador', 'chaveirosenador', 'santoandre', 'qwerty', 'qwertyuiop', 'asdfghjkl', 'abc', 'abcd', 'abcdef', 'abcdefgh', 'brasil', 'corinthians', 'palmeiras', 'saopaulo', 'santos', 'flamengo', 'iloveyou', 'mudar', 'trocar', 'teste', 'welcome', 'letmein'];
 const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
 function responder(int $status, array $corpo): void
@@ -201,9 +203,23 @@ function totp_confere(array $t, string $codigo): bool
     return sql('UPDATE totp SET reserva = ? WHERE id = ? AND reserva = ?', [json_encode($reserva), $t['id'], $t['reserva']])->rowCount() === 1;
 }
 
+/** Hash fixo (gerado uma vez) usado quando o usuário não existe: mesmo custo de um real. */
+function hash_falso(): string
+{
+    $h = (string) sql("SELECT valor FROM config WHERE chave = 'hash_falso'")->fetchColumn();
+    if ($h === '') {
+        $h = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
+        sql("INSERT OR IGNORE INTO config VALUES ('hash_falso', ?)", [$h]);
+    }
+    return $h;
+}
+
 function senha_fraca(string $s, string $login): string
 {
-    if (strlen($s) < 8 || strlen($s) > 128) return 'A senha precisa ter de 8 a 128 caracteres.';
+    if (strlen($s) < 12 || strlen($s) > 128) return 'A senha precisa ter de 12 a 128 caracteres.';
+    // sobra só as letras: "Chaveiro@2026" vira "chaveiro"
+    $nucleo = preg_replace('/[^a-z]/', '', strtolower($s));
+    if (in_array($nucleo, SENHAS_COMUNS, true) || count(array_unique(str_split($s))) < 6) return 'Essa senha é muito comum. Escolha outra.';
     if (!preg_match('/[A-Za-z]/', $s) || !preg_match('/\d/', $s)) return 'Use letras e números na senha.';
     if (stripos($s, $login) !== false) return 'A senha não pode conter o nome de usuário.';
     return '';
@@ -384,7 +400,7 @@ try {
         }
         $u = sql('SELECT * FROM usuarios WHERE login = ?', [$login])->fetch();
         // confere um hash mesmo sem usuário, para o tempo de resposta não revelar se o login existe
-        $hash = $u ? $u['senha'] : password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
+        $hash = $u ? $u['senha'] : hash_falso();
         if (!password_verify($senha, $hash) || !$u || !$u['ativo']) {
             registrar($login, 'LOGIN_FALHA');
             if ((int) sql('SELECT COUNT(*) FROM falhas WHERE ip = ?', [ip()])->fetchColumn() >= MAX_FALHAS_IP) {

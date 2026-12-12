@@ -175,8 +175,8 @@
             var usuario = Dados().usuarios().find(function (u) { return u.login === loginNorm; });
             if (usuario && usuario.primeiroAcesso) {
                 var s = String(senha || '');
-                if (s.length < 8 || !/[A-Za-z]/.test(s) || !/\d/.test(s)) {
-                    return Promise.resolve({ ok: false, msg: 'Primeiro acesso: crie uma senha com 8 ou mais caracteres, com letras e números.' });
+                if (Seg().validarSenhaForte(s, 'admin') !== '') {
+                    return Promise.resolve({ ok: false, msg: 'Primeiro acesso: ' + Seg().validarSenhaForte(s, 'admin') });
                 }
                 var self = this;
                 return Seg().hashSenha(s).then(function (h) {

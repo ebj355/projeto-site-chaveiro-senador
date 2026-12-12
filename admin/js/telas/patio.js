@@ -348,7 +348,7 @@
         var patio = A.Dados.patio();
         patio.push(veiculo);
         if (!A.Dados.salvar(A.Dados.CHAVES.patio, patio)) return;
-        A.Auditoria.registrar('VEICULO_ENTRADA', { placa: placa, motorista: nome, entrada: veiculo.entrada });
+        A.Auditoria.registrar('VEICULO_ENTRADA', { registro: veiculo.id, entrada: veiculo.entrada });
 
         e.target.reset();
         $('ent-placa-info').textContent = '';
@@ -499,7 +499,7 @@
         if (!A.Dados.salvar(A.Dados.CHAVES.historico, hist)) return;
         patio.splice(idx, 1);
         A.Dados.salvar(A.Dados.CHAVES.patio, patio);
-        A.Auditoria.registrar('VEICULO_SAIDA', { placa: registro.placa, valor: registro.valor, minutos: registro.minutos, pagamento: registro.pagamento });
+        A.Auditoria.registrar('VEICULO_SAIDA', { registro: registro.id, valor: registro.valor, minutos: registro.minutos, pagamento: registro.pagamento });
 
         saidaPendente = null;
         $('modal-saida').classList.add('hidden');
@@ -536,7 +536,7 @@
         UI.confirmar('Excluir lançamento?', 'O veículo ' + R.formatarPlaca(v.placa) + ' será removido do pátio sem cobrança. Use apenas para lançamentos feitos por engano. A exclusão fica na auditoria.', function () {
             if (!A.Sessao.exigir('patio.excluir')) return;
             A.Dados.salvar(A.Dados.CHAVES.patio, A.Dados.patio().filter(function (x) { return x.id !== id; }));
-            A.Auditoria.registrar('VEICULO_EXCLUIDO', { placa: v.placa, motorista: v.nome, entrada: v.entrada });
+            A.Auditoria.registrar('VEICULO_EXCLUIDO', { registro: v.id, entrada: v.entrada });
             UI.toast('Lançamento excluído.', 'info');
             A.App.renderizar();
         }, { rotulo: 'Excluir' });

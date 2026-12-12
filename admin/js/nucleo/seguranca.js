@@ -188,10 +188,13 @@
      */
     function validarSenhaForte(senha, login) {
         senha = String(senha || '');
-        if (senha.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
+        if (senha.length < 12) return 'A senha precisa ter pelo menos 12 caracteres.';
         if (!/[A-Za-z]/.test(senha) || !/[0-9]/.test(senha)) return 'Use letras e números na senha.';
         if (login && senha.toLowerCase().indexOf(String(login).toLowerCase()) !== -1) return 'A senha não pode conter o nome de usuário.';
-        if (/^(12345678|password|senha123|admin123)/i.test(senha)) return 'Essa senha é muito comum. Escolha outra.';
+        // mesma lista em api/painel.php
+        var comuns = ' senha senhas minhasenha password passw admin administrador chaveiro senador chaveirosenador santoandre qwerty qwertyuiop asdfghjkl abc abcd abcdef abcdefgh brasil corinthians palmeiras saopaulo santos flamengo iloveyou mudar trocar teste welcome letmein ';
+        var nucleo = senha.toLowerCase().replace(/[^a-z]/g, '');
+        if ((nucleo && comuns.indexOf(' ' + nucleo + ' ') !== -1) || new Set(senha).size < 6) return 'Essa senha é muito comum. Escolha outra.';
         return '';
     }
 

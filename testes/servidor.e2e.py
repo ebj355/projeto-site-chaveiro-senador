@@ -100,6 +100,8 @@ try:
         o.evaluate("() => { const v = JSON.parse(localStorage.getItem('est_patio')).find(x => x.placa === 'UIX1A23'); document.querySelector(`[data-saida=\"${v.id}\"]`).click(); }"); o.wait_for_timeout(500)
         o.evaluate("() => document.getElementById('btn-confirmar-saida').click()"); o.wait_for_timeout(2500)
         o.reload(); o.wait_for_timeout(2000)
+        checar('auditoria não guarda a placa', o.evaluate("() => (localStorage.getItem('chaveiro.auditoria.v2') || '').includes('veiculo_saida') && !localStorage.getItem('chaveiro.auditoria.v2').includes('UIX1A23')"))
+        checar('auditoria registra quem fez', o.evaluate("() => JSON.parse(localStorage.getItem('chaveiro.auditoria.v2')).every(r => r.usuario === 'func')"))
         checar('saída feita pela tela do operador é aceita pelo servidor', o.evaluate("() => localStorage.getItem('est_historico').includes('UIX1A23') && !localStorage.getItem('est_patio').includes('UIX1A23')"))
         checar('dono pode excluir do histórico', gravar(a, 'est_historico', []) == 200)
 
