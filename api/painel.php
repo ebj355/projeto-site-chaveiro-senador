@@ -24,8 +24,8 @@ const CHAVES = [
     'chaveiro_clientes_v1' => ['operador', 'operador'],
     'chaveiro_orcamentos_v2' => ['operador', 'operador'],
     'chaveiro_favoritos_v1' => ['operador', 'operador'],
-    'adm_auditoria' => ['operador', 'operador'],
-    'adm_auditoria_ancora' => ['operador', 'operador'],
+    'adm_auditoria' => ['admin', 'admin'],
+    'adm_auditoria_ancora' => ['admin', 'admin'],
     'adm_senha_faturamento' => ['admin', 'admin'],
     'catalogo' => ['operador', 'admin'],
 ];

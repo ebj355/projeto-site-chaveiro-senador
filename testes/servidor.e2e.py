@@ -57,6 +57,9 @@ try:
         checar('funcionário criado consegue entrar', o.is_visible('#btn-sair'))
         checar('funcionário não altera usuários', api(o, 'usuarios', {'usuarios': []})['status'] == 403)
         checar('funcionário não altera preços', api(o, 'dados', {'chave': 'est_config', 'valor': '{}', 'versao': 0})['status'] == 403)
+        for chave in ['adm_auditoria', 'adm_auditoria_ancora']:
+            checar('funcionário não reescreve ' + chave, api(o, 'dados', {'chave': chave, 'valor': '[]', 'versao': 0})['status'] == 403)
+        checar('funcionário não recebe a auditoria', 'adm_auditoria' not in api(o, 'dados')['dados'])
         r = api(o, 'usuarios'); checar('nenhuma senha é enviada ao navegador', 'senha' not in json.dumps(r).lower().replace('trocarsenha', ''), r)
         checar('pedido de outro site é recusado', api(o, 'sair', {}, cabecalho=False)['status'] == 403)
         cliente(o, 'Cliente do Funcionario')
