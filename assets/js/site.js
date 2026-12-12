@@ -785,5 +785,18 @@
         Catalogo.iniciar();
         BuscaModelos.iniciar();
         FaqBusca.iniciar();
+
+        // Mapa: o Google só é carregado quando a pessoa pede (a página abre rápido)
+        document.querySelectorAll('.mapa-capa').forEach(function (capa) {
+            capa.querySelector('button').addEventListener('click', function () {
+                var f = document.createElement('iframe');
+                f.src = capa.getAttribute('data-src');
+                f.title = capa.getAttribute('data-titulo');
+                f.className = 'mapa-quadro';
+                f.referrerPolicy = 'no-referrer-when-downgrade';
+                f.allowFullscreen = true;
+                capa.replaceWith(f);
+            });
+        });
     });
 })();

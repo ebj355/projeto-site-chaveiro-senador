@@ -269,6 +269,44 @@ try {
         responder(200, ['usuario' => publico($u)]);
     }
 
+    // Esqueci a senha: o código vai para um arquivo que só o dono da hospedagem consegue abrir.
+    $arqRec = pasta_dados() . '/codigo-recuperacao.txt';
+    $codigoValido = static fn (): bool => is_file($arqRec) && time() - filemtime($arqRec) < 1800;
+    if ($acao === 'esqueci' && $metodo === 'POST') {
+        clearstatcache();
+        if (!sem_usuarios() && !$codigoValido()) {
+            file_put_contents($arqRec, bin2hex(random_bytes(6)) . "\n", LOCK_EX);
+            @chmod($arqRec, 0600);
+            registrar('-', 'RECUPERACAO_PEDIDA');
+        }
+        responder(200, ['ok' => true]);
+    }
+
+    if ($acao === 'redefinir' && $metodo === 'POST') {
+        $login = strtolower(trim((string) ($corpo['login'] ?? '')));
+        $nova = (string) ($corpo['nova'] ?? '');
+        $codigo = preg_replace('/[^0-9a-f]/', '', strtolower((string) ($corpo['codigo'] ?? '')));
+        if ($login === '' || strlen($login) > 30) responder(400, ['erro' => 'Informe o usuário.']);
+        sql('DELETE FROM falhas WHERE quando < ?', [time() - BLOQUEIO_S]);
+        if ((int) sql("SELECT COUNT(*) FROM falhas WHERE ip = ? AND login LIKE 'rec:%'", [ip()])->fetchColumn() >= MAX_FALHAS) {
+            responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
+        }
+        if ($erro = senha_fraca($nova, $login)) responder(422, ['erro' => $erro]);
+        clearstatcache();
+        $u = sql("SELECT * FROM usuarios WHERE login = ? AND perfil = 'admin' AND ativo = 1", [$login])->fetch();
+        if (!$u || !$codigoValido() || !hash_equals(trim((string) file_get_contents($arqRec)), (string) $codigo)) {
+            sql('INSERT INTO falhas VALUES (?, ?, ?)', ['rec:' . $login, ip(), time()]);
+            registrar($login, 'RECUPERACAO_FALHA');
+            responder(401, ['erro' => 'Usuário ou código inválido.']);
+        }
+        @unlink($arqRec);
+        // sobe a versão: encerra sessões abertas
+        sql('UPDATE usuarios SET senha = ?, trocar = 0, sessao = sessao + 1 WHERE id = ?', [password_hash($nova, PASSWORD_DEFAULT), $u['id']]);
+        sql('DELETE FROM falhas WHERE login = ?', [$login]);
+        registrar($login, 'SENHA_ALTERADA', 'esqueci a senha');
+        responder(200, ['ok' => true]);
+    }
+
     if ($acao === 'sair' && $metodo === 'POST') {
         if (isset($_SESSION['id'])) registrar((string) sql('SELECT login FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn(), 'SAIU');
         $_SESSION = [];

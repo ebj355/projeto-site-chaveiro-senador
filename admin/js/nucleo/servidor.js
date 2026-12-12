@@ -140,6 +140,11 @@
             sessionStorage.setItem('adm_sessao', JSON.stringify({ token: Seg.gerarToken(24), userId: r.usuario.id, inicio: Date.now(), ultimoUso: Date.now() }));
             return { ok: true, usuario: r.usuario, trocarSenha: r.usuario.trocarSenha };
         };
+        S.pedirCodigo = () => chamar('esqueci', {});
+        S.redefinirSenha = async (login, codigo, nova) => {
+            const r = await chamar('redefinir', { login: String(login).trim().toLowerCase(), codigo, nova });
+            return r.status === 200 ? { ok: true } : { ok: false, msg: r.erro };
+        };
         S.sair = (motivo) => {
             original.sair(motivo);
             enfileirar(() => chamar('sair', {})).then(limpar);

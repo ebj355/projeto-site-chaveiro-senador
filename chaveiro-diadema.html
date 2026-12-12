@@ -61,8 +61,8 @@
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212" />
-        <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212" />
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212e" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212e" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/fonte.css" />
 </head>
@@ -230,122 +230,40 @@
                             </p>
                         </div>
 
-                        <div class="max-w-4xl mx-auto space-y-6">
-                            <!-- Dica Item 1 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Como prevenir perda de chaves?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                        <div class="urgente"><h2>Precisa de ajuda agora?</h2><div class="urgente-lista"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fiquei trancado fora</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20chave%20do%20meu%20carro." target="_blank" rel="noopener"><i class="ri-car-line" aria-hidden="true"></i><span>Chave do carro</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20A%20chave%20quebrou%20dentro%20da%20fechadura." target="_blank" rel="noopener"><i class="ri-key-2-line" aria-hidden="true"></i><span>Chave quebrou na fechadura</span><small>Chamar no WhatsApp</small></a></div></div>
+<div class="faq-busca" role="search"><i class="ri-search-line" aria-hidden="true"></i><label for="faq-busca" class="sr-only">Buscar nas dicas</label><input id="faq-busca" type="search" placeholder="Buscar dica (ex.: chave, carro, arrombamento)" autocomplete="off" maxlength="80"></div><div class="faq-filtros" aria-label="Filtrar por assunto"><button type="button" class="faq-filtro ativo" data-faq-filtro="todas" aria-pressed="true">Todas</button><button type="button" class="faq-filtro" data-faq-filtro="carro" aria-pressed="false"><i class="ri-car-line" aria-hidden="true"></i> Carro</button><button type="button" class="faq-filtro" data-faq-filtro="chaves" aria-pressed="false"><i class="ri-key-2-line" aria-hidden="true"></i> Chaves</button><button type="button" class="faq-filtro" data-faq-filtro="fechaduras" aria-pressed="false"><i class="ri-door-lock-line" aria-hidden="true"></i> Fechaduras</button><button type="button" class="faq-filtro" data-faq-filtro="seguranca" aria-pressed="false"><i class="ri-shield-check-line" aria-hidden="true"></i> Segurança</button></div><p id="faq-contagem" class="faq-contagem" aria-live="polite"></p>
+<div class="dicas-grade">
+<article class="dica" data-faq-item data-categoria="chaves"><div class="dica-topo"><i class="ri-key-2-line" aria-hidden="true"></i><span>Chaves</span></div><h3>Como prevenir perda de chaves?</h3><p class="dica-resumo">Deixe uma cópia com alguém de confiança.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         Sempre tenha uma chave reserva em local seguro, de preferência com alguém de confiança. Evite deixar
                                         chaves em locais visíveis ou óbvios. Considere fazer uma cópia adicional e mantenha uma lista de
                                         contatos de chaveiros de confiança, como o Chaveiro Senador, para emergências.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 3 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Como manter chaves automotivas em bom estado?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="carro"><div class="dica-topo"><i class="ri-car-line" aria-hidden="true"></i><span>Carro</span></div><h3>Como manter chaves automotivas em bom estado?</h3><p class="dica-resumo">Evite queda e umidade. Se falhar, não force.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         Evite quedas, umidade excessiva e temperaturas extremas. Troque a bateria regularmente. Se a chave
                                         parar de funcionar, não force - procure um profissional especializado como o Chaveiro Senador para
                                         verificação e reparo adequado.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 4 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">O que fazer se travar o carro com a chave dentro?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="carro"><div class="dica-topo"><i class="ri-car-line" aria-hidden="true"></i><span>Carro</span></div><h3>O que fazer se travar o carro com a chave dentro?</h3><p class="dica-resumo">Não force o carro. Chame um chaveiro de veículos.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         Mantenha a calma e não tente abrir por conta própria - você pode danificar o veículo. Ligue
                                         imediatamente para um chaveiro especializado em abertura de veículos, como o Chaveiro Senador. Temos
                                         técnicos prontos para atendimento emergencial em Santo André e região do ABC.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 5 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Como identificar fechadura com problema?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="fechaduras"><div class="dica-topo"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fechaduras</span></div><h3>Como identificar fechadura com problema?</h3><p class="dica-resumo">Chave dura ou fechadura emperrando: peça revisão.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         Sinais de problema incluem: chave muito difícil de girar, fechadura emperrando, barulhos estranhos,
                                         porta não fechando completamente, ou chave saindo com facilidade. Nestes casos, procure um
                                         profissional antes que o problema se agrave.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 6 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Vale a pena investir em fechadura digital?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="fechaduras"><div class="dica-topo"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fechaduras</span></div><h3>Vale a pena investir em fechadura digital?</h3><p class="dica-resumo">Dá controle de acesso por senha, biometria ou aplicativo.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         Sim! Fechaduras digitais oferecem maior segurança, conveniência e controle de acesso. Você pode
                                         programar senhas, usar biometria ou aplicativos. O Chaveiro Senador oferece instalação profissional
                                         de fechaduras digitais em Santo André com garantia de qualidade.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 7 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Qual a importância da manutenção preventiva?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <p class="text-gray-700 leading-relaxed">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>Qual a importância da manutenção preventiva?</h3><p class="dica-resumo">Limpe e lubrifique as fechaduras a cada 6 meses.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><p class="text-gray-700 leading-relaxed">
                                         A manutenção preventiva evita emergências e custos maiores. Recomendamos limpeza e lubrificação das
                                         fechaduras a cada 6 meses, verificação de alinhamento das portas e substituição de fechaduras
                                         antigas. Isso garante segurança e funcionamento adequado por mais tempo.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 8 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">
-                                        Quais as vantagens de contratar um chaveiro profissional para abrir uma porta ao invés de tentar
-                                        abrir sozinho?
-                                    </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </p></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>Quais as vantagens de contratar um chaveiro profissional para abrir uma porta ao invés de tentar abrir sozinho?</h3><p class="dica-resumo">Improvisar pode estragar a fechadura e quebrar a chave.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             Quando surge um problema com a fechadura, muitas pessoas tentam resolver por conta própria.
                                             Porém, essa prática pode gerar prejuízos, estresse e até riscos físicos. Contar com um chaveiro
@@ -442,20 +360,8 @@
                                                 modernos para garantir um serviço rápido e seguro.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 9 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Quando é o momento certo para modernizar sua segurança?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>Quando é o momento certo para modernizar sua segurança?</h3><p class="dica-resumo">Troque se a chave gira mal, sumiu ou houve tentativa de invasão.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             A segurança de casas e comércios é uma prioridade constante, especialmente em cidades
                                             movimentadas como Santo André e toda a região do ABC. Com o passar dos anos, fechaduras podem
@@ -616,20 +522,8 @@
                                             residenciais e comerciais em toda a região. Atuamos de segunda a sexta, das 8h às 22h, e aos
                                             sábados das 8h às 16h, oferecendo atendimento rápido, seguro e especializado.
                                         </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 10 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">O que fazer quando a chave quebra dentro da fechadura?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="chaves"><div class="dica-topo"><i class="ri-key-2-line" aria-hidden="true"></i><span>Chaves</span></div><h3>O que fazer quando a chave quebra dentro da fechadura?</h3><p class="dica-resumo">Não force. A força empurra o pedaço para dentro.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             Quebrar a chave dentro da fechadura é uma situação frustrante que pode acontecer com qualquer
                                             pessoa. Seja ao tentar abrir a porta de casa, do carro ou do escritório, esse problema pode
@@ -732,22 +626,8 @@
                                                 resolva o problema sem complicações!
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 11 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">
-                                        O que fazer em caso de arrombamento no seu estabelecimento?
-                                    </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>O que fazer em caso de arrombamento no seu estabelecimento?</h3><p class="dica-resumo">Não entre sozinho, ligue 190 e não mexa em nada.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             Infelizmente, casos de invasão e arrombamento em comércios fazem parte da realidade de quem
                                             empreende em cidades movimentadas como Santo André e região do ABC. Além das perdas financeiras,
@@ -890,22 +770,8 @@
                                                 atender necessidades emergenciais e preventivas em Santo André e região do ABC.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 12 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">
-                                        5 sinais de que sua fechadura precisa ser trocada com urgência
-                                    </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>5 sinais de que sua fechadura precisa ser trocada com urgência</h3><p class="dica-resumo">Gira mal, está frouxa, é antiga ou a chave sumiu? Troque.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             A segurança do seu imóvel depende de cuidados simples, porém fundamentais — como verificar o
                                             estado das fechaduras. Muitas pessoas ignoram sinais de desgaste sem perceber que sua fechadura
@@ -1043,20 +909,8 @@
                                                 ABC.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 13 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">Qual a vida útil de uma fechadura e quando trocar?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="fechaduras"><div class="dica-topo"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fechaduras</span></div><h3>Qual a vida útil de uma fechadura e quando trocar?</h3><p class="dica-resumo">Depende da qualidade, do uso, do ambiente e da manutenção.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             A segurança de um imóvel depende diretamente da qualidade das fechaduras instaladas. Mesmo sendo
                                             um item essencial, muita gente não sabe ao certo qual é a vida útil de uma fechadura e quando é
@@ -1222,20 +1076,8 @@
                                                 residenciais ou comerciais em Santo André e região do ABC.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 14 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">5 dicas de segurança que você deve aplicar</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="seguranca"><div class="dica-topo"><i class="ri-shield-check-line" aria-hidden="true"></i><span>Segurança</span></div><h3>5 dicas de segurança que você deve aplicar</h3><p class="dica-resumo">Boas fechaduras, manutenção, cuidado com cópias e reforço nas portas.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             Manter a segurança residencial é essencial, especialmente em regiões movimentadas como o ABC
                                             Paulista. Pequenas medidas preventivas podem evitar invasões, furtos e problemas com fechaduras.
@@ -1381,22 +1223,8 @@
                                                 <strong>Chaveiro Senador</strong> é a melhor opção no ABC e em toda a região de Santo André.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Dica Item 15 -->
-                            <div class="bg-white rounded-2xl shadow-lg border-2 border-gray-100 overflow-hidden">
-                                <button
-                                    class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
-                                >
-                                    <h4 class="text-xl font-bold text-gray-900">
-                                        As melhores fechaduras para reforçar a segurança da sua casa
-                                    </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
-                                </button>
-                                <div class="faq-answer hidden px-8 pb-6">
-                                    <div class="text-gray-700 leading-relaxed space-y-4">
+                                    </div></div></details></article>
+<article class="dica" data-faq-item data-categoria="fechaduras"><div class="dica-topo"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fechaduras</span></div><h3>As melhores fechaduras para reforçar a segurança da sua casa</h3><p class="dica-resumo">Multiponto, tetra ou digital, conforme a porta.</p><details><summary>Ver a dica completa</summary><div class="dica-texto"><div class="text-gray-700 leading-relaxed space-y-4">
                                         <p>
                                             A segurança residencial é uma prioridade para quem deseja proteger sua família e seu patrimônio.
                                             Entre as medidas mais importantes está a escolha da fechadura ideal. Com tantos modelos
@@ -1565,12 +1393,10 @@
                                                 <strong>Chaveiro Senador</strong> é a escolha certa.
                                             </p>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                                    </div></div></details></article>
+</div><p id="faq-vazio" class="faq-contagem" hidden>Nenhuma dica encontrada. Fale com a gente no WhatsApp.</p>
+</div>
+</section>
 
             </main>
 
@@ -1682,7 +1508,7 @@
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.min.js" defer></script>
+        <script src="assets/js/site.min.js?v=20261212e" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
             <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp</a>

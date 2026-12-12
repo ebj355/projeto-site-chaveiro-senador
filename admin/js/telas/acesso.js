@@ -17,11 +17,11 @@
 
     /** Qual formulário mostrar na tela de acesso. */
     function mostrarFormulario(qual) {
-        ['login', 'troca'].forEach(function (f) {
+        ['login', 'troca', 'esqueci'].forEach(function (f) {
             $('form-' + f).classList.toggle('hidden', f !== qual);
         });
-        $('acesso-titulo').textContent = { login: 'Área Restrita', troca: 'Nova senha' }[qual];
-        var foco = { login: 'login-usuario', troca: 'troca-senha' }[qual];
+        $('acesso-titulo').textContent = { login: 'Área Restrita', troca: 'Nova senha', esqueci: 'Esqueci a senha' }[qual];
+        var foco = { login: 'login-usuario', troca: 'troca-senha', esqueci: 'esq-usuario' }[qual];
         setTimeout(function () { $(foco).focus(); }, 50);
     }
 
@@ -46,6 +46,16 @@
         });
     }
 
+    /** No computador: admin sem código recebe um, mostrado uma vez no topo do painel. */
+    function mostrarCodigo(forcar) {
+        var u = A.Sessao.usuarioAtual();
+        if (A.Servidor.ativo || !u || u.perfil !== 'admin' || (u.recuperacao && !forcar)) return;
+        A.Sessao.gerarCodigo().then(function (codigo) {
+            $('codigo-valor').textContent = codigo;
+            $('aviso-codigo').classList.remove('hidden');
+        });
+    }
+
     var Acesso = {
         /** Chamado pelo app quando não há sessão. */
         exibir: function () {
@@ -55,6 +65,8 @@
             var dica = $('login-primeiro-acesso');
             var primeiro = !A.Servidor.ativo && A.Dados.usuarios().some(function (x) { return x.primeiroAcesso; });
             if (dica) dica.classList.toggle('hidden', !primeiro);
+            $('aviso-codigo').classList.add('hidden');
+            $('codigo-valor').textContent = '';
         },
 
         /** Liga os eventos dos formulários de login, troca de senha e "minha conta". */
@@ -76,6 +88,39 @@
                     if (r.trocarSenha) { mostrarFormulario('troca'); return; }
                     UI.toast('Bem-vindo(a), ' + r.usuario.nome.split(' ')[0] + '!');
                     A.App.atualizarEstado('painel');
+                    mostrarCodigo();
+                });
+            });
+
+            /* ---- Esqueci a senha ---- */
+            $('btn-esqueci').addEventListener('click', function () {
+                UI.erroForm('esq-erro', '');
+                $('esq-onde').textContent = A.Servidor.ativo
+                    ? 'Criamos o arquivo dados/codigo-recuperacao.txt na hospedagem. Abra-o e copie o código. Vale por 30 minutos.'
+                    : 'Digite o código de recuperação que você anotou.';
+                if (A.Servidor.ativo) A.Sessao.pedirCodigo();
+                mostrarFormulario('esqueci');
+            });
+            $('btn-voltar').addEventListener('click', function () { $('form-esqueci').reset(); mostrarFormulario('login'); });
+            $('btn-codigo-ok').addEventListener('click', function () {
+                $('codigo-valor').textContent = '';
+                $('aviso-codigo').classList.add('hidden');
+            });
+            $('btn-novo-codigo').classList.toggle('hidden', A.Servidor.ativo);
+            $('btn-novo-codigo').addEventListener('click', function () { UI.fecharModais(); mostrarCodigo(true); });
+            $('form-esqueci').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var form = e.target;
+                var nova = $('esq-senha').value;
+                if (nova !== $('esq-senha2').value) { UI.erroForm('esq-erro', 'As senhas não conferem.'); return; }
+                ocupado(form, true);
+                A.Sessao.redefinirSenha($('esq-usuario').value, $('esq-codigo').value, nova).then(function (r) {
+                    ocupado(form, false);
+                    UI.erroForm('esq-erro', r.ok ? '' : r.msg);
+                    if (!r.ok) return;
+                    form.reset();
+                    mostrarFormulario('login');
+                    UI.toast('Senha redefinida. Entre com a nova senha.');
                 });
             });
 
@@ -96,6 +141,7 @@
                     form.reset();
                     UI.toast('Senha alterada. Bem-vindo(a)!');
                     A.App.atualizarEstado('painel');
+                    mostrarCodigo();
                 });
             });
 

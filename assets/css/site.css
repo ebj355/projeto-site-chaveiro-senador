@@ -1223,3 +1223,80 @@ a, button, summary, input, select, textarea { touch-action: manipulation; }
 
 .botao-contato-ligar, .botao-contato-whatsapp { background: #15803d; }
 .botao-contato-ligar { background: #14532d; }
+
+/* =====================================================================
+   BOTÕES E ÍCONES: um único padrão no site inteiro
+   ===================================================================== */
+body .btn-s, body .hero-botao, body .rodape-botao, body .botao-contato, body .faq-cta, body .barra-contato a, body form button[type="submit"] {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 10px 24px; border-radius: 12px; border: 0;
+    font-size: 1rem; font-weight: 700; line-height: 1.2; text-transform: none; text-decoration: none; cursor: pointer;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22); transition: background-color 0.15s, transform 0.1s;
+}
+body .btn-s:active, body .hero-botao:active, body .rodape-botao:active, body .botao-contato:active, body .barra-contato a:active { transform: translateY(2px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22); }
+body .btn-cheio { display: flex; width: 100%; }
+body .btn-verde, body .hero-botao-whats, body .rodape-botao-whatsapp, body .botao-contato-whatsapp, body .barra-contato .barra-whats, body form button[type="submit"] { background: #15803d; color: #fff; }
+body .btn-verde:hover, body .hero-botao-whats:hover, body .rodape-botao-whatsapp:hover, body .botao-contato-whatsapp:hover, body form button[type="submit"]:hover { background: #166534; }
+body .btn-amarelo, body .rodape-botao-ligar, body .botao-contato-ligar, body .barra-contato .barra-ligar { background: #facc15; color: #12351f; }
+body .btn-amarelo:hover, body .rodape-botao-ligar:hover, body .botao-contato-ligar:hover { background: #eab308; }
+body .hero-botao-ligar { background: rgba(0, 0, 0, 0.35); color: #fff; box-shadow: inset 0 0 0 2px #facc15; }
+body .botao-contato { justify-content: flex-start; padding: 10px 14px; }
+body .botao-contato-texto small { opacity: 1; }
+body .botao-contato-seta { display: none; }
+body .botao-contato-icone, body .rodape-botao i { background: none; width: auto; height: auto; font-size: 1.35rem; }
+
+body .servico-link { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 40px; padding: 0 16px; border: 2px solid #15803d; border-radius: 10px; color: #14532d; font-weight: 700; text-decoration: none; }
+body .servico-link:hover { background: #15803d; color: #fff; text-decoration: none; }
+body .cartao-servico-todos .servico-link { border-color: #facc15; background: #facc15; color: #12351f; }
+
+/* ícones: sempre no mesmo bloco de cantos arredondados */
+body .icone-caixa, body .cartao-servico-icone, body .faq-grupo-icone, body .dica-icone { border-radius: 14px; }
+body .cartao-servico-icone { background: #facc15; color: #12351f; }
+body .faq-grupo-icone, body .dica-icone { background: #dcfce7; color: #14532d; }
+body .icone-caixa.bg-yellow-400, body .icone-caixa.bg-yellow-400 i { color: #12351f; }
+
+body .carrossel-seta, body button.rounded-full.absolute { border-radius: 12px; background: #12351f; color: #facc15; }
+body .carrossel-seta:hover, body button.rounded-full.absolute:hover { background: #15803d; color: #fff; }
+body .whatsapp-flutuante::before { display: none; }
+
+body .rodape-botao { white-space: nowrap; padding: 10px 16px; }
+
+/* ---------- Mapa sob demanda ---------- */
+.mapa-capa, .mapa-quadro { flex: 1; width: 100%; min-height: 320px; border: 0; }
+.mapa-capa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-weight: 700; color: #12351f; background: #e8f0ea; }
+.mapa-capa > i { font-size: 3rem; color: #15803d; }
+@media (min-width: 1024px) { .mapa-capa, .mapa-quadro { min-height: 420px; } }
+
+/* ---------- FAQ e Dicas ---------- */
+.urgente { margin: 0 0 32px; padding: 20px; border-radius: 18px; background: #12351f; }
+.urgente h2 { margin: 0 0 12px; color: #fff; font-size: 1.25rem; font-weight: 800; }
+.urgente-lista { display: grid; gap: 10px; }
+.urgente a { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; color: #12351f; text-decoration: none; }
+.urgente a i { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #facc15; font-size: 1.4rem; }
+.urgente a span { font-weight: 800; line-height: 1.25; }
+.urgente a small { color: #15803d; font-weight: 700; }
+.urgente a:hover { background: #fef9c3; }
+@media (min-width: 768px) { .urgente-lista { grid-template-columns: repeat(3, 1fr); } }
+.dicas-grade { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
+@media (min-width: 700px) { .dicas-grade { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .dicas-grade { grid-template-columns: repeat(3, 1fr); } }
+.dica { padding: 20px; border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; }
+.dica[hidden] { display: none; }
+.dica-topo { display: flex; align-items: center; gap: 10px; color: #15803d; font-weight: 700; font-size: 0.9rem; }
+.dica-topo i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #dcfce7; font-size: 1.4rem; }
+.dica h3 { margin: 14px 0 8px; color: #111827; font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+.dica-resumo { color: #374151; line-height: 1.55; }
+.dica summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: #15803d; font-weight: 700; cursor: pointer; list-style: none; }
+.dica summary::after { content: "+"; margin-left: 8px; font-size: 1.3rem; }
+.dica details[open] summary::after { content: "−"; }
+.dica-texto { padding-top: 12px; border-top: 1px solid #e5e7eb; color: #374151; line-height: 1.65; }
+.dica-texto h5, .dica-texto h6 { margin: 14px 0 6px; font-weight: 800; color: #111827; }
+.faq-texto { display: block; min-width: 0; }
+.faq-previa { display: block; margin-top: 4px; color: #4b5563; font-size: 0.95rem; line-height: 1.45; }
+.faq-question[aria-expanded="true"] .faq-previa { display: none; }
+@media (min-width: 1024px) {
+    .faq-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+    .faq-lado { position: sticky; top: 96px; }
+    .faq-lado .faq-filtros { display: grid; gap: 8px; }
+    .faq-lado .faq-filtro { justify-content: flex-start; min-height: 48px; border-radius: 12px; }
+}

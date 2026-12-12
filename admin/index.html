@@ -59,7 +59,7 @@
 
         <!-- Ícones (cópia local), fonte Inter e Tailwind gerado: os mesmos do site -->
         <link href="../assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
-        <link rel="stylesheet" href="css/admin.css?v=20261121-7" />
+        <link rel="stylesheet" href="css/admin.css?v=20261212e" />
         <!-- Utilitários do Tailwind gerados uma vez (antes vinham da internet a cada acesso) -->
         <link rel="stylesheet" href="../assets/css/tailwind.min.css" />
 
@@ -100,7 +100,7 @@
 
                     <!-- Login -->
                     <form id="form-login" class="space-y-5" novalidate autocomplete="on">
-                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden">Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (8 ou mais caracteres, letras e números).</p>
+                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden"><span>Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (8 ou mais caracteres, letras e números).</span></p>
                         <div>
                             <label for="login-usuario" class="rotulo">Usuário</label>
                             <div class="campo-icone">
@@ -118,6 +118,30 @@
                         </div>
                         <p id="login-erro" class="erro-form hidden" role="alert"></p>
                         <button type="submit" class="btn btn-primario w-full btn-grande"><i class="ri-login-box-line"></i> Entrar</button>
+                        <button type="button" id="btn-esqueci" class="link-voltar w-full justify-center">Esqueceu a senha?</button>
+                    </form>
+
+                    <form id="form-esqueci" class="space-y-4 hidden" novalidate>
+                        <p id="esq-onde" class="aviso aviso-azul"></p>
+                        <div>
+                            <label for="esq-usuario" class="rotulo">Usuário</label>
+                            <input id="esq-usuario" class="campo" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" />
+                        </div>
+                        <div>
+                            <label for="esq-codigo" class="rotulo">Código de recuperação</label>
+                            <input id="esq-codigo" class="campo" type="text" autocomplete="off" spellcheck="false" maxlength="20" />
+                        </div>
+                        <div>
+                            <label for="esq-senha" class="rotulo">Nova senha</label>
+                            <input id="esq-senha" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                        </div>
+                        <div>
+                            <label for="esq-senha2" class="rotulo">Confirmar nova senha</label>
+                            <input id="esq-senha2" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                        </div>
+                        <p id="esq-erro" class="erro-form hidden" role="alert"></p>
+                        <button type="submit" class="btn btn-primario w-full btn-grande">Redefinir senha</button>
+                        <button type="button" id="btn-voltar" class="link-voltar w-full justify-center">Voltar ao login</button>
                     </form>
 
                     <!-- Troca obrigatória de senha (após redefinição pelo admin) -->
@@ -216,6 +240,11 @@
                         <i class="ri-error-warning-fill"></i>
                         <div class="flex-1"><strong>Você está usando a senha padrão (admin).</strong> Qualquer pessoa que conheça o sistema consegue entrar. Troque a senha agora.</div>
                         <button id="btn-trocar-padrao" class="btn btn-primario btn-pequeno">Trocar senha</button>
+                    </div>
+                    <div id="aviso-codigo" class="aviso aviso-amarelo hidden" role="status">
+                        <i class="ri-key-2-line"></i>
+                        <div class="flex-1">Anote seu <strong>código de recuperação</strong> e guarde fora deste computador: <strong id="codigo-valor" style="font-size:1.15rem;letter-spacing:.05em"></strong><br>Ele é a única forma de redefinir a senha se você esquecer.</div>
+                        <button id="btn-codigo-ok" class="btn btn-primario btn-pequeno">Já anotei</button>
                     </div>
                     <div id="aviso-sessao" class="aviso aviso-azul hidden" role="status">
                         <i class="ri-time-line"></i>
@@ -972,6 +1001,7 @@
                     </div>
                     <p id="conta-erro" class="erro-form hidden" role="alert"></p>
                     <p id="conta-ultimo" class="dica-campo"></p>
+                    <button type="button" id="btn-novo-codigo" class="btn btn-secundario w-full">Gerar novo código de recuperação</button>
                     <div class="modal-acoes">
                         <button type="button" class="fechar-modal btn btn-secundario">Cancelar</button>
                         <button type="submit" class="btn btn-primario"><i class="ri-save-3-line"></i> Salvar</button>
@@ -1000,29 +1030,29 @@
 
         <!-- Scripts (a ordem importa: núcleo → interface → telas → app) -->
         <script src="js/nucleo/regras-estacionamento.js"></script>
-        <script src="js/nucleo/ocr-placa.js?v=20261121-7"></script>
+        <script src="js/nucleo/ocr-placa.js?v=20261212e"></script>
         <script src="js/nucleo/armazenamento.js"></script>
         <script src="js/nucleo/auditoria.js"></script>
         <script src="js/nucleo/limitador.js"></script>
-        <script src="js/nucleo/sessao.js?v=20261212d"></script>
-        <script src="js/ui.js?v=20261121"></script>
-        <script src="js/telas/acesso.js?v=20261212d"></script>
+        <script src="js/nucleo/sessao.js?v=20261212e"></script>
+        <script src="js/ui.js?v=20261212e"></script>
+        <script src="js/telas/acesso.js?v=20261212e"></script>
         <script src="js/telas/painel.js"></script>
-        <script src="assets/ocr/tesseract.min.js?v=20261121-7"></script>
-        <script src="js/telas/patio.js?v=20261212c"></script>
+        <script src="assets/ocr/tesseract.min.js?v=20261212e"></script>
+        <script src="js/telas/patio.js?v=20261212e"></script>
         <script src="js/telas/historico.js"></script>
         <script src="js/telas/relatorios.js"></script>
-        <script src="js/telas/faturamento.js?v=20261121-4"></script>
+        <script src="js/telas/faturamento.js?v=20261212e"></script>
         <script src="js/telas/auditoria.js"></script>
         <script src="js/telas/usuarios.js"></script>
-        <script src="js/telas/configuracoes.js?v=20261212b"></script>
+        <script src="js/telas/configuracoes.js?v=20261212e"></script>
         <!-- Scripts das telas Catálogo e Orçamentos (externos para respeitar a CSP) -->
-        <script src="js/telas/catalogo.js?v=20261212c"></script>
-        <script src="js/telas/orcamentos.js?v=20261212c"></script>
+        <script src="js/telas/catalogo.js?v=20261212e"></script>
+        <script src="js/telas/orcamentos.js?v=20261212e"></script>
         <script src="js/vendor/qrcode.js"></script>
-        <script src="js/nucleo/qr.js?v=20261212"></script>
-        <script src="js/nucleo/servidor.js?v=20261212"></script>
-        <script src="js/telas/acessos-servidor.js?v=20261212"></script>
-        <script src="js/app.js?v=20261212"></script>
+        <script src="js/nucleo/qr.js?v=20261212e"></script>
+        <script src="js/nucleo/servidor.js?v=20261212e"></script>
+        <script src="js/telas/acessos-servidor.js?v=20261212e"></script>
+        <script src="js/app.js?v=20261212e"></script>
     </body>
 </html>

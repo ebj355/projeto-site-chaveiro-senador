@@ -1,7 +1,7 @@
 /*
 * Remix Icon v3.5.0 - versão reduzida para o site Chaveiro Senador
 * https://remixicon.com - Licença Apache 2.0 (Copyright RemixIcon.com)
-* Contém só os 108 ícones usados. Gerado por ferramentas/icones.py:
+* Contém só os 120 ícones usados. Gerado por ferramentas/icones.py:
 * não edite à mão; a versão completa continua em remixicon.css.
 */
 @font-face{font-family:"remixicon";src:url("remixicon-site.woff2") format("woff2");font-display:swap}
@@ -15,7 +15,6 @@
 .ri-arrow-left-s-line:before { content: "\ea64"; }
 .ri-arrow-right-line:before { content: "\ea6c"; }
 .ri-arrow-right-s-line:before { content: "\ea6e"; }
-.ri-arrow-right-up-line:before { content: "\ea70"; }
 .ri-award-fill:before { content: "\ea89"; }
 .ri-bank-card-line:before { content: "\ea92"; }
 .ri-bar-chart-2-fill:before { content: "\ea95"; }
@@ -23,9 +22,12 @@
 .ri-bar-chart-box-line:before { content: "\ea98"; }
 .ri-battery-charge-fill:before { content: "\eaad"; }
 .ri-bill-line:before { content: "\eac2"; }
+.ri-book-open-line:before { content: "\eadb"; }
 .ri-building-2-fill:before { content: "\eb08"; }
 .ri-building-fill:before { content: "\eb0e"; }
 .ri-calendar-check-fill:before { content: "\eb22"; }
+.ri-calendar-check-line:before { content: "\eb23"; }
+.ri-camera-line:before { content: "\eb31"; }
 .ri-car-fill:before { content: "\eb38"; }
 .ri-car-line:before { content: "\eb39"; }
 .ri-car-washing-fill:before { content: "\eb3a"; }
@@ -38,23 +40,29 @@
 .ri-dashboard-3-line:before { content: "\ec12"; }
 .ri-database-2-line:before { content: "\ec16"; }
 .ri-delete-bin-6-line:before { content: "\ec26"; }
+.ri-delete-bin-line:before { content: "\ec2a"; }
 .ri-door-lock-fill:before { content: "\ec49"; }
+.ri-door-lock-line:before { content: "\ec4a"; }
 .ri-door-open-fill:before { content: "\ec4b"; }
 .ri-download-2-line:before { content: "\ec54"; }
 .ri-drop-fill:before { content: "\ec69"; }
 .ri-error-warning-fill:before { content: "\eca0"; }
+.ri-error-warning-line:before { content: "\eca1"; }
 .ri-eye-fill:before { content: "\ecb4"; }
 .ri-eye-line:before { content: "\ecb5"; }
 .ri-eye-off-line:before { content: "\ecb7"; }
+.ri-file-add-line:before { content: "\ecc9"; }
 .ri-file-excel-2-line:before { content: "\ecdd"; }
 .ri-file-list-3-line:before { content: "\ecef"; }
 .ri-file-shield-2-line:before { content: "\ed09"; }
 .ri-fingerprint-fill:before { content: "\ed30"; }
+.ri-folder-open-line:before { content: "\ed70"; }
 .ri-forbid-line:before { content: "\ed95"; }
 .ri-global-line:before { content: "\edcf"; }
 .ri-history-line:before { content: "\ee17"; }
 .ri-home-4-fill:before { content: "\ee1c"; }
 .ri-home-gear-fill:before { content: "\ee27"; }
+.ri-image-line:before { content: "\ee4b"; }
 .ri-information-fill:before { content: "\ee58"; }
 .ri-key-2-fill:before { content: "\ee6e"; }
 .ri-key-2-line:before { content: "\ee6f"; }
@@ -62,8 +70,10 @@
 .ri-links-line:before { content: "\eeb8"; }
 .ri-lock-2-fill:before { content: "\eecb"; }
 .ri-lock-2-line:before { content: "\eecc"; }
+.ri-lock-line:before { content: "\eece"; }
 .ri-lock-password-line:before { content: "\eed0"; }
 .ri-lock-unlock-fill:before { content: "\eed1"; }
+.ri-lock-unlock-line:before { content: "\eed2"; }
 .ri-login-box-line:before { content: "\eed4"; }
 .ri-login-circle-line:before { content: "\eed6"; }
 .ri-logout-box-r-line:before { content: "\eeda"; }
@@ -74,6 +84,7 @@
 .ri-menu-line:before { content: "\ef3e"; }
 .ri-money-dollar-box-line:before { content: "\ef63"; }
 .ri-money-dollar-circle-fill:before { content: "\ef64"; }
+.ri-money-dollar-circle-line:before { content: "\ef65"; }
 .ri-motorbike-fill:before { content: "\ef7a"; }
 .ri-parking-box-line:before { content: "\efce"; }
 .ri-parking-line:before { content: "\efd0"; }
@@ -110,6 +121,7 @@
 .ri-upload-2-line:before { content: "\f24a"; }
 .ri-user-3-line:before { content: "\f256"; }
 .ri-user-add-line:before { content: "\f25e"; }
+.ri-user-star-line:before { content: "\f276"; }
 .ri-wallet-3-line:before { content: "\f2ac"; }
 .ri-whatsapp-fill:before { content: "\f2bb"; }
 .ri-whatsapp-line:before { content: "\f2bc"; }

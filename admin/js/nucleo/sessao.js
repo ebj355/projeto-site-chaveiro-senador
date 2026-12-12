@@ -233,6 +233,52 @@
             });
         },
 
+        /** Gera um código de recuperação para o usuário logado. Guarda só o hash. Promise<codigo> */
+        gerarCodigo: function () {
+            var eu = this.usuarioAtual();
+            var codigo = Seg().gerarToken(6).toUpperCase().match(/.{4}/g).join('-');
+            return Seg().hashSenha(codigo.replace(/-/g, '')).then(function (h) {
+                var lista = Dados().usuarios();
+                lista.find(function (u) { return u.id === eu.id; }).recuperacao = h;
+                Dados().salvar(Dados().CHAVES.usuarios, lista);
+                return codigo;
+            });
+        },
+
+        /** Esqueci a senha: confere o código e grava a nova. Promise<{ok, msg}> */
+        redefinirSenha: function (login, codigo, nova) {
+            var nome = String(login || '').trim().toLowerCase();
+            var chave = 'recuperar:' + nome;
+            var bloq = situacaoBloqueio(chave);
+            var negar = function (msg) { return Promise.resolve({ ok: false, msg: msg }); };
+            if (bloq.ate > Date.now()) return negar('Muitas tentativas. Aguarde ' + Math.ceil((bloq.ate - Date.now()) / 60000) + ' min.');
+            var erro = Seg().validarSenhaForte(nova, nome);
+            if (erro) return negar(erro);
+            var alvo = Dados().usuarios().find(function (u) { return u.login === nome && u.ativo !== false && u.recuperacao; });
+            var limpo = String(codigo || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+            var conferir = alvo ? Seg().verificarSenha(limpo, { senha: alvo.recuperacao }) : Promise.resolve(false);
+            return conferir.then(function (ok) {
+                if (!ok) {
+                    bloq.erros = (bloq.erros || 0) + 1;
+                    if (bloq.erros >= MAX_TENTATIVAS) { bloq.erros = 0; bloq.ate = Date.now() + BLOQUEIOS_MIN[1] * 60000; }
+                    gravarBloqueio(chave, bloq);
+                    Aud().registrar('LOGIN_FALHA', { login: nome, motivo: 'código de recuperação' }, { login: nome || '(vazio)', nome: '', perfil: '' });
+                    return { ok: false, msg: 'Usuário ou código inválido.' };
+                }
+                return Seg().hashSenha(nova).then(function (h) {
+                    var lista = Dados().usuarios();
+                    var u = lista.find(function (x) { return x.id === alvo.id; });
+                    u.senha = h; delete u.hash; delete u.sal; delete u.recuperacao; delete u.primeiroAcesso;
+                    u.trocarSenha = false; u.senhaPadrao = false;
+                    Dados().salvar(Dados().CHAVES.usuarios, lista);
+                    gravarBloqueio(chave, null); gravarBloqueio(nome, null);
+                    if (raiz.Limitador) raiz.Limitador.registrarSucesso(nome);
+                    Aud().registrar('SENHA_ALTERADA', { alvo: u.login, motivo: 'esqueci a senha' }, u);
+                    return { ok: true };
+                });
+            });
+        },
+
         /** Sai do painel. motivo: 'LOGOUT' (clique) ou 'SESSAO_EXPIRADA'. */
         sair: function (motivo) {
             var s = lerSessao();

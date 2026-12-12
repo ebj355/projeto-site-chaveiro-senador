@@ -61,8 +61,8 @@
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212" />
-        <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212" />
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212e" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212e" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/fonte.css" />
 </head>
@@ -219,7 +219,7 @@
                      O módulo Perguntas de site.js abre um item e fecha os outros.
                      ============================================ -->
                 <section id="faq" class="py-12 md:py-20 bg-white">
-                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-8 md:mb-10">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3">Como podemos ajudar?</h2>
                             <p class="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto">
@@ -228,7 +228,9 @@
                         </div>
 
                         <!-- Busca: filtra perguntas e respostas enquanto a pessoa digita (módulo FaqBusca em site.js) -->
-                        <div class="faq-busca" role="search">
+                        <div class="urgente"><h2>Precisa de ajuda agora?</h2><div class="urgente-lista"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fiquei trancado fora</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20chave%20do%20meu%20carro." target="_blank" rel="noopener"><i class="ri-car-line" aria-hidden="true"></i><span>Chave do carro</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20A%20chave%20quebrou%20dentro%20da%20fechadura." target="_blank" rel="noopener"><i class="ri-key-2-line" aria-hidden="true"></i><span>Chave quebrou na fechadura</span><small>Chamar no WhatsApp</small></a></div></div>
+<div class="faq-layout"><aside class="faq-lado">
+<div class="faq-busca" role="search">
                             <i class="ri-search-line" aria-hidden="true"></i>
                             <label for="faq-busca" class="sr-only">Buscar nas perguntas frequentes</label>
                             <input id="faq-busca" type="search" placeholder="Digite sua dúvida (ex.: porta trancada, chave do carro)" autocomplete="off" maxlength="60" />
@@ -245,7 +247,8 @@
                         <p id="faq-contagem" class="faq-contagem" aria-live="polite"></p>
 
                         <!-- Grupo: Emergências e aberturas -->
-                        <div class="faq-grupo" data-faq-grupo data-categoria="emergencia">
+                        </aside><div class="faq-principal">
+<div class="faq-grupo" data-faq-grupo data-categoria="emergencia">
                             <div class="faq-grupo-titulo">
                                 <span class="faq-grupo-icone"><i class="ri-alarm-warning-fill" aria-hidden="true"></i></span>
                                 <div>
@@ -259,7 +262,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada?</h4><span class="faq-previa">Sim. Abrimos com ferramentas próprias, sem quebrar a fechadura nem marcar a porta.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -274,7 +277,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto tempo o chaveiro leva para abrir a minha porta?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto tempo o chaveiro leva para abrir a minha porta?</h4><span class="faq-previa">Uma fechadura comum costuma abrir em 5 a 10 minutos.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -413,7 +416,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Vocês atendem 24 horas para emergências?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Vocês atendem 24 horas para emergências?</h4><span class="faq-previa">A loja funciona de segunda a sexta, das 8h às 22h, e aos sábados, das 8h às 16h.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -440,7 +443,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Perdi a chave do carro, e agora? Vocês fazem a cópia codificada?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Perdi a chave do carro, e agora? Vocês fazem a cópia codificada?</h4><span class="faq-previa">Fazemos. Chave codificada, canivete, presencial (keyless) e programação do imobilizador para a maioria dos carros vendidos no Brasil.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -603,7 +606,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Mudei de casa: preciso trocar a fechadura?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Mudei de casa: preciso trocar a fechadura?</h4><span class="faq-previa">Vale muito a pena. Você não sabe com quem ficaram as cópias das chaves antigas.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -769,7 +772,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta?</h4><span class="faq-previa">Para quem esquece ou perde chave, para casas com muita gente entrando e saindo e para empresas, costuma valer.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -964,7 +967,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Qual a melhor fechadura para porta de madeira, aço ou vidro?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Qual a melhor fechadura para porta de madeira, aço ou vidro?</h4><span class="faq-previa">Cada porta pede um tipo: madeira aceita bem tetra e multiponto, aço pede modelos próprios para chapa metálica e vidro precisa de fechadura específica, sem furar o vidro de qualquer jeito.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -1140,7 +1143,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Chaveiro para casa ou para empresa: o que muda?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Chaveiro para casa ou para empresa: o que muda?</h4><span class="faq-previa">Em casa o foco é proteger a família: troca de segredo, abertura e fechaduras mais fortes.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -1376,7 +1379,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto custa chamar um chaveiro no ABC?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto custa chamar um chaveiro no ABC?</h4><span class="faq-previa">Depende do serviço, da fechadura e da urgência.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -1599,7 +1602,7 @@
                                     <button
                                         class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                                     >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Por que chamar um chaveiro profissional em vez de improvisar?</h4>
+                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Por que chamar um chaveiro profissional em vez de improvisar?</h4><span class="faq-previa">Forçar a porta ou a fechadura por conta própria costuma sair mais caro: estraga o miolo, a porta ou o batente.</span></span>
                                         <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
                                     </button>
                                     <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
@@ -1656,7 +1659,8 @@
                              Pílulas curtas com cuidados que evitam
                              golpes e perrengues no dia a dia.
                              ============================================ -->
-                        <div class="dicas-rapidas">
+                        </div></div>
+<div class="dicas-rapidas">
                             <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Dicas de ouro do chaveiro</h2>
                             <p class="text-gray-600 mb-6">Cuidados simples que evitam dor de cabeça (e gasto) depois.</p>
                             <div class="dicas-grade">
@@ -1803,7 +1807,7 @@
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.min.js" defer></script>
+        <script src="assets/js/site.min.js?v=20261212e" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
             <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp</a>
