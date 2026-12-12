@@ -65,5 +65,36 @@ def tempo():
     finally:
         s.srv.kill()
 
-senhas(); tempo()
+def limite():
+    s = Servidor()
+    try:
+        codigos = [s.api('estado')[0] for _ in range(700)]
+        checar('M4 todas as rotas têm limite por minuto', codigos[:500] == [200] * 500 and 429 in codigos, (codigos.count(200), codigos.count(429)))
+    finally:
+        s.srv.kill()
+
+def ip_real():
+    def ip(remoto, cabecalho):
+        return subprocess.run(['php', '-r', f'require "api/ip.php"; echo ip_real("{remoto}", "{cabecalho}");'], cwd=RAIZ, capture_output=True, text=True).stdout
+    checar('M5 usa o IP do visitante quando o pedido vem do Cloudflare', ip('173.245.48.10', '189.10.20.30') == '189.10.20.30')
+    checar('M5 faixa IPv6 do Cloudflare', ip('2606:4700::1', '2001:db8::5') == '2001:db8::5')
+    checar('M5 ignora o cabeçalho de quem não é o Cloudflare', ip('200.1.2.3', '189.10.20.30') == '200.1.2.3')
+    checar('M5 ignora cabeçalho que não é IP', ip('173.245.48.10', 'abc') == '173.245.48.10')
+
+def alertas():
+    caixa = pathlib.Path(tempfile.mkdtemp()) / 'emails.txt'
+    s = Servidor(['-d', f'sendmail_path=tee -a {caixa}'])
+    try:
+        s.api('estado')
+        (s.dados / 'email-alerta.txt').write_text('dono@exemplo.com\n')
+        for _ in range(8): s.api('entrar', {'login': 'admin', 'senha': 'errada-123456'}, s.novo())
+        time.sleep(1)
+        texto = caixa.read_text() if caixa.exists() else ''
+        checar('M6 avisa o dono por e-mail no bloqueio', 'dono@exemplo.com' in texto, texto[:200])
+        checar('M6 não repete o mesmo aviso a cada tentativa', texto.count('dono@exemplo.com') == 1, texto.count('dono@exemplo.com'))
+        checar('M6 aviso sem senha nem usuário', 'errada-123456' not in texto)
+    finally:
+        s.srv.kill()
+
+senhas(); tempo(); limite(); ip_real(); alertas()
 sys.exit(1 if falhas else 0)

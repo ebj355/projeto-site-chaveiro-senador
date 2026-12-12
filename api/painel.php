@@ -6,9 +6,11 @@
  * Não há senha nem chave neste arquivo.
  */
 declare(strict_types=1);
+require __DIR__ . '/ip.php';
 
 const INATIVIDADE_S = 1800;
 const DURACAO_S = 28800;
+const MAX_PEDIDOS_MIN = 600; // por IP, em qualquer rota (o painel usa poucas por minuto)
 const MAX_FALHAS = 5;        // por usuário + IP
 const MAX_FALHAS_IP = 20;    // por IP: atingiu, o IP é barrado
 const MAX_FALHAS_LOGIN = 30; // por usuário, somando todos os IPs
@@ -63,6 +65,7 @@ function banco(): PDO
     $pdo->exec('CREATE TABLE IF NOT EXISTS usuarios (id TEXT PRIMARY KEY, login TEXT UNIQUE NOT NULL, nome TEXT NOT NULL, perfil TEXT NOT NULL, senha TEXT NOT NULL, ativo INTEGER NOT NULL, trocar INTEGER NOT NULL, sessao INTEGER NOT NULL DEFAULT 1, criado TEXT, ultimo TEXT)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS dados (chave TEXT PRIMARY KEY, valor TEXT NOT NULL, versao INTEGER NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS totp (id TEXT PRIMARY KEY, segredo TEXT NOT NULL, ativo INTEGER NOT NULL, ultimo INTEGER NOT NULL DEFAULT 0, reserva TEXT NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS pedidos (ip TEXT, minuto INTEGER, n INTEGER NOT NULL, PRIMARY KEY (ip, minuto))');
     $pdo->exec('CREATE TABLE IF NOT EXISTS falhas (login TEXT, ip TEXT, quando INTEGER)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS registro (quando TEXT, usuario TEXT, ip TEXT, navegador TEXT, acao TEXT, detalhe TEXT, hash TEXT)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS ips_barrados (ip TEXT PRIMARY KEY, ate INTEGER NOT NULL, motivo TEXT)');
@@ -78,7 +81,7 @@ function sql(string $q, array $p = []): PDOStatement
     return $s;
 }
 
-function ip(): string { return substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45); }
+function ip(): string { return ip_real((string) ($_SERVER['REMOTE_ADDR'] ?? ''), (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '')); }
 
 function segredo(): string
 {
@@ -102,6 +105,27 @@ function registrar(string $usuario, string $acao, string $detalhe = ''): void
     $anterior = (string) sql('SELECT hash FROM registro ORDER BY rowid DESC LIMIT 1')->fetchColumn();
     sql('INSERT INTO registro VALUES (?, ?, ?, ?, ?, ?, ?)', [...array_values($l), elo($anterior, $l)]);
     $pdo->exec('COMMIT');
+    if (isset(AVISOS[$acao])) alertar($acao);
+}
+
+// o que vale um e-mail para o dono (no máximo um de cada por hora, sem dado pessoal)
+const AVISOS = [
+    'LOGIN_BLOQUEADO' => 'Login bloqueado por senhas erradas',
+    'IP_BARRADO_AUTOMATICO' => 'Um endereço foi barrado por senhas erradas',
+    'RECUPERACAO_PEDIDA' => 'Alguém pediu o código de recuperação de senha',
+    'DUAS_ETAPAS_DESLIGADA' => 'A verificação em duas etapas foi desligada',
+];
+
+/** Destino: variável CHAVEIRO_ALERTA_EMAIL ou o arquivo email-alerta.txt na pasta de dados. */
+function alertar(string $acao): void
+{
+    $arq = pasta_dados() . '/email-alerta.txt';
+    $para = trim((string) (getenv('CHAVEIRO_ALERTA_EMAIL') ?: (is_file($arq) ? file_get_contents($arq) : '')));
+    if (!filter_var($para, FILTER_VALIDATE_EMAIL)) return;
+    $chave = 'aviso_' . $acao;
+    if (time() - (int) sql('SELECT valor FROM config WHERE chave = ?', [$chave])->fetchColumn() < 3600) return;
+    sql('INSERT OR REPLACE INTO config VALUES (?, ?)', [$chave, (string) time()]);
+    @mail($para, 'Chaveiro Senador: aviso de segurança', AVISOS[$acao] . ' em ' . gmdate('d/m/Y H:i') . " (UTC).\nConfira a tela Auditoria do painel.", 'Content-Type: text/plain; charset=utf-8');
 }
 
 function cadeia_integra(): bool
@@ -346,6 +370,17 @@ function registro_invalido(string $chave, array $r): string
     return '';
 }
 
+function limitar_pedidos(): void
+{
+    $minuto = intdiv(time(), 60);
+    $n = sql('INSERT INTO pedidos VALUES (?, ?, 1) ON CONFLICT(ip, minuto) DO UPDATE SET n = n + 1 RETURNING n', [ip(), $minuto])->fetchColumn();
+    if ((int) $n === 1) sql('DELETE FROM pedidos WHERE minuto < ?', [$minuto - 1]);
+    if ($n > MAX_PEDIDOS_MIN) {
+        header('Retry-After: 60');
+        responder(429, ['erro' => 'Muitos pedidos. Aguarde um minuto.']);
+    }
+}
+
 $acao = (string) ($_GET['acao'] ?? '');
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $corpo = [];
@@ -364,6 +399,7 @@ iniciar_sessao();
 
 try {
     barrar_ip();
+    limitar_pedidos();
 
     if ($acao === 'orcamento-publico' && $metodo === 'GET') {
         $codigo = (string) ($_GET['c'] ?? '');
