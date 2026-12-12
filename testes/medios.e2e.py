@@ -96,5 +96,21 @@ def alertas():
     finally:
         s.srv.kill()
 
-senhas(); tempo(); limite(); ip_real(); alertas()
+def copia():
+    s = Servidor()
+    try:
+        s.dono()
+        s.api('entrar', {'login': 'admin', 'senha': 'Senha#Dono2026'}, s.novo())
+        arqs = list((s.dados / 'backups').glob('painel-*.cifrado'))
+        checar('M7 cópia do banco é feita no dia', len(arqs) == 1, arqs)
+        if not arqs: return
+        checar('M7 cópia é cifrada', b'SQLite format' not in arqs[0].read_bytes() and b'Administrador' not in arqs[0].read_bytes())
+        saida = s.dados / 'restaurado.sqlite'
+        subprocess.run(['php', 'ferramentas/restaurar-backup.php', str(arqs[0]), str(s.dados / 'chave-backup.bin'), str(saida)], cwd=RAIZ, capture_output=True)
+        logins = [l for (l,) in sqlite3.connect(saida).execute('SELECT login FROM usuarios')] if saida.exists() else []
+        checar('M7 restauração devolve os dados', logins == ['admin'], logins)
+    finally:
+        s.srv.kill()
+
+senhas(); tempo(); limite(); ip_real(); alertas(); copia()
 sys.exit(1 if falhas else 0)

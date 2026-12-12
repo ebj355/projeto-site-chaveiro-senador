@@ -1,4 +1,2 @@
 User-agent: *
-Disallow: /admin/
-Disallow: /backend/
 Sitemap: https://chaveirosenador.com.br/sitemap.xml

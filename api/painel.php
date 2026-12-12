@@ -370,6 +370,28 @@ function registro_invalido(string $chave, array $r): string
     return '';
 }
 
+/** Uma cópia cifrada do banco por dia (guarda 14). A chave é chave-backup.bin: leve uma cópia dela para fora da hospedagem. */
+function copia_diaria(): void
+{
+    $pasta = pasta_dados() . '/backups';
+    $destino = $pasta . '/painel-' . gmdate('Y-m-d') . '.cifrado';
+    if (is_file($destino)) return;
+    try {
+        if (!is_dir($pasta)) mkdir($pasta, 0700, true);
+        $arqChave = pasta_dados() . '/chave-backup.bin';
+        if (!is_file($arqChave)) { file_put_contents($arqChave, random_bytes(32), LOCK_EX); chmod($arqChave, 0600); }
+        $tmp = $pasta . '/tmp-' . bin2hex(random_bytes(6));
+        sql('VACUUM INTO ?', [$tmp]);
+        $iv = random_bytes(12);
+        $cifrado = openssl_encrypt((string) file_get_contents($tmp), 'aes-256-gcm', (string) file_get_contents($arqChave), OPENSSL_RAW_DATA, $iv, $marca);
+        unlink($tmp);
+        file_put_contents($destino, $iv . $marca . $cifrado, LOCK_EX);
+        foreach (array_slice(array_reverse(glob($pasta . '/painel-*.cifrado')), 14) as $velho) unlink($velho);
+    } catch (Throwable $e) {
+        error_log('cópia do banco falhou: ' . get_class($e)); // o login não pode parar por isso
+    }
+}
+
 function limitar_pedidos(): void
 {
     $minuto = intdiv(time(), 60);
@@ -458,6 +480,7 @@ try {
         sql('UPDATE usuarios SET ultimo = ? WHERE id = ?', [gmdate('c'), $u['id']]);
         abrir_sessao($u);
         registrar($login, 'LOGIN_OK');
+        copia_diaria();
         responder(200, ['usuario' => publico($u)]);
     }
 

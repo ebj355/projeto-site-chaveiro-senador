@@ -46,12 +46,15 @@
         });
     }
 
-    /** No computador: admin sem código recebe um, mostrado uma vez no topo do painel. */
+    /** No computador: admin sem código recebe um, salvo num arquivo (nunca aparece na tela). */
     function mostrarCodigo(forcar) {
         var u = A.Sessao.usuarioAtual();
         if (A.Servidor.ativo || !u || u.perfil !== 'admin' || (u.recuperacao && !forcar)) return;
         A.Sessao.gerarCodigo().then(function (codigo) {
-            $('codigo-valor').textContent = codigo;
+            var url = URL.createObjectURL(new Blob(['Código de recuperação do painel Chaveiro Senador: ' + codigo + '\r\nGuarde fora deste computador.\r\n'], { type: 'text/plain' }));
+            var link = Object.assign(document.createElement('a'), { href: url, download: 'codigo-recuperacao-chaveiro.txt' });
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
             $('aviso-codigo').classList.remove('hidden');
         });
     }
@@ -66,7 +69,6 @@
             var primeiro = !A.Servidor.ativo && A.Dados.usuarios().some(function (x) { return x.primeiroAcesso; });
             if (dica) dica.classList.toggle('hidden', !primeiro);
             $('aviso-codigo').classList.add('hidden');
-            $('codigo-valor').textContent = '';
         },
 
         /** Liga os eventos dos formulários de login, troca de senha e "minha conta". */
@@ -109,7 +111,6 @@
             });
             $('btn-voltar').addEventListener('click', function () { $('form-esqueci').reset(); mostrarFormulario('login'); });
             $('btn-codigo-ok').addEventListener('click', function () {
-                $('codigo-valor').textContent = '';
                 $('aviso-codigo').classList.add('hidden');
             });
             $('btn-novo-codigo').classList.toggle('hidden', A.Servidor.ativo);
