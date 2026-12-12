@@ -1,150 +1,165 @@
 @echo off
-setlocal
+setlocal EnableExtensions
 cd /d "%~dp0"
-set "LOG=%TEMP%\envio_git.log"
-set "RAMO=master"
+if errorlevel 1 goto ERRO_PASTA
+
+set "REPO=https://github.com/ebj355/projeto-site-chaveiro-senador.git"
+set "LOG=%TEMP%\enviar_pro_github.log"
 
 echo ===== Enviar projeto para o GitHub =====
 echo.
 
 where git >nul 2>nul
-if errorlevel 1 goto SEMGIT
+if errorlevel 1 goto SEM_GIT
 
-rem --- Primeira vez: cria o repositorio local ---
-if not exist ".git" git init
-if not exist ".git" goto ERRO
-if not exist ".git\HEAD" git symbolic-ref HEAD refs/heads/%RAMO% >nul 2>nul
+git rev-parse --show-toplevel >nul 2>nul
+if errorlevel 1 goto NAO_E_REPOSITORIO
 
-rem --- Se sobrou um rebase travado de antes, cancela ---
-if exist ".git\rebase-merge" git rebase --abort
-if exist ".git\rebase-apply" git rebase --abort
+for /f "delims=" %%A in ('git rev-parse --show-prefix') do set "PREFIXO=%%A"
+if defined PREFIXO goto PASTA_INCORRETA
 
-rem --- Nome (so pergunta se ainda nao estiver configurado) ---
-:NOME
-set "GNOME="
-for /f "delims=" %%A in ('git config user.name') do set "GNOME=%%A"
-if defined GNOME goto EMAIL
-set /p GNOME=Seu nome para aparecer nos commits: 
-if not defined GNOME goto NOME
-git config user.name "%GNOME%"
+for /f "delims=" %%A in ('git ls-files -u') do set "CONFLITO=1"
+if defined CONFLITO goto CONFLITOS
 
-rem --- E-mail (so pergunta se ainda nao estiver configurado) ---
-:EMAIL
-set "GEMAIL="
-for /f "delims=" %%A in ('git config user.email') do set "GEMAIL=%%A"
-if defined GEMAIL goto REMOTO
-set /p GEMAIL=Seu e-mail do GitHub: 
-if not defined GEMAIL goto EMAIL
-git config user.email "%GEMAIL%"
+for /f "delims=" %%A in ('git branch --show-current') do set "BRANCH=%%A"
+if not defined BRANCH goto SEM_BRANCH
 
-rem --- Endereco do repositorio (so pergunta na primeira vez) ---
-:REMOTO
-set "URL="
-for /f "delims=" %%A in ('git remote get-url origin 2^>nul') do set "URL=%%A"
-if defined URL goto COMMIT
+set "URL_ATUAL="
+for /f "delims=" %%A in ('git remote get-url origin 2^>nul') do set "URL_ATUAL=%%A"
+if not defined URL_ATUAL goto CONFIGURAR_ORIGIN
+if /I not "%URL_ATUAL%"=="%REPO%" goto ORIGIN_INCORRETO
+goto MOSTRAR_STATUS
+
+:CONFIGURAR_ORIGIN
+echo Configurando o remote origin deste repositorio...
+git remote add origin "%REPO%"
+if errorlevel 1 goto ERRO_GIT
+
+:MOSTRAR_STATUS
+echo Repositorio: %REPO%
+echo Branch local: %BRANCH%
 echo.
-echo Primeira vez neste projeto. Crie um repositorio vazio no GitHub e cole o endereco dele.
-echo Exemplo: https://github.com/seu-usuario/seu-projeto.git
-set /p URL=Endereco do repositorio: 
-if not defined URL goto REMOTO
-git remote add origin "%URL%"
-if errorlevel 1 goto ERRO
-
-rem --- Mensagem e commit ---
-:COMMIT
+git status --short
 echo.
-set "MSG="
-set /p MSG=Descreva a mudanca (ou aperte Enter para usar data e hora): 
-if "%MSG%"=="" set "MSG=Atualizacao %date% %time:~0,5%"
+choice /C SN /N /M "Preparar as alteracoes para revisao? [S/N] "
+if errorlevel 2 goto CANCELADO
 
-rem --- 1o add: TODO arquivo que o Git ja conhece (alteracoes e arquivos apagados na pasta somem do GitHub tambem).
-rem     2o add: arquivos novos do site. Ficam FORA de proposito: CLAUDE.md
-rem     (configuracao pessoal do assistente) e tudo que o .gitignore barra
-rem     (chaveiro-dados, .env, bancos, backups, graft e Claude outputs).
-git -c core.safecrlf=false add -u -- . > "%LOG%" 2>&1
+rem Ignora saidas locais comuns; segredos e bancos tambem devem estar no .gitignore.
+git add -A -- . ":(exclude)**/node_modules/**" ":(exclude)**/.env" ":(exclude)**/.env.*" ":(exclude)**/*.db" ":(exclude)**/*.sqlite" ":(exclude)**/*.bak" ":(exclude)backup-*.zip" ":(exclude)Claude outputs/**" ":(exclude)graft/**" ":(exclude)_backup-*/**" > "%LOG%" 2>&1
 if errorlevel 1 goto ERRO_ADD
-git -c core.safecrlf=false add -- .gitignore .githooks .github .htaccess .ignore README.md SEGURANCA.md sitemap.xml robots.txt package.json package-lock.json index.html orcamento.html politica-de-privacidade.html chaveiro-abc.html chaveiro-diadema.html chaveiro-em-santo-andre.html chaveiro-maua.html chaveiro-santo-andre.html chaveiro-sao-bernardo-do-campo.html abrir-site-local.bat "4 - ATUALIZAR MAPA DO CODIGO - trail.bat" "ENVIAR PRO GITHUB.bat" assets admin catalogo api imagens ferramentas testes >> "%LOG%" 2>&1
-if errorlevel 1 goto ERRO_ADD
+
+git diff --cached --check
+if errorlevel 1 goto ERRO_CHECK
+
 git diff --cached --quiet
-if errorlevel 1 goto CRIAR_COMMIT
-goto DEPOIS_COMMIT
+if not errorlevel 1 goto ENVIAR_PENDENTES
 
-:CRIAR_COMMIT
-set "ARQUIVO_MSG=%TEMP%\chaveiro_commit_%RANDOM%.txt"
->"%ARQUIVO_MSG%" echo %MSG%
-git commit -F "%ARQUIVO_MSG%" > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-del /q "%ARQUIVO_MSG%" >nul 2>nul
+echo.
+echo Confira os arquivos preparados antes de confirmar:
+git diff --cached --stat
+echo.
+choice /C SN /N /M "Criar commit com essas alteracoes? [S/N] "
+if errorlevel 2 goto CANCELADO_PREPARADO
+
+set "MSG="
+set /p MSG=Mensagem do commit (Enter usa uma mensagem automatica):
+if not defined MSG set "MSG=Atualizacao do site - %DATE% %TIME:~0,5%"
+
+git commit -m "%MSG%"
+if errorlevel 1 goto ERRO_COMMIT
+
+:ENVIAR_PENDENTES
+git ls-remote --exit-code --heads origin "%BRANCH%" > "%LOG%" 2>&1
+set "RC=%ERRORLEVEL%"
+if "%RC%"=="0" goto SINCRONIZAR
+if "%RC%"=="2" goto PUSH
 type "%LOG%"
-if not "%RC%"=="0" goto ERRO_COMMIT
+goto ERRO_GIT
 
-:DEPOIS_COMMIT
-git branch -M %RAMO% >nul 2>nul
-if errorlevel 1 goto ERRO
-
-rem --- Diferencia GitHub vazio de falha de rede/autenticacao ---
-git ls-remote --exit-code --heads origin %RAMO% > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-if "%RC%"=="0" goto PUXAR
-if "%RC%"=="2" goto ENVIAR
-type "%LOG%"
-goto ERRO
-
-:PUXAR
+:SINCRONIZAR
 echo.
 echo Sincronizando com o GitHub...
-git pull --rebase --autostash origin %RAMO% > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-type "%LOG%"
-if "%RC%"=="0" goto ENVIAR
-if exist ".git\rebase-merge" goto CONFLITO
-if exist ".git\rebase-apply" goto CONFLITO
-findstr /C:"unrelated histories" "%LOG%" >nul 2>&1
-if not errorlevel 1 goto HISTORICO
-goto ERRO
+git pull --rebase --autostash origin "%BRANCH%"
+if errorlevel 1 goto ERRO_SINCRONIZAR
 
-:CONFLITO
+:PUSH
 echo.
-echo Conflito encontrado. Nenhuma versao sera sobrescrita automaticamente.
-git rebase --abort
-goto ERRO
-
-:HISTORICO
-echo.
-echo O GitHub nao compartilha o historico desta pasta. Nenhuma versao sera sobrescrita automaticamente.
-goto ERRO
-
-:ENVIAR
-echo.
-git push -u origin %RAMO% > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-type "%LOG%"
-if not "%RC%"=="0" goto ERRO
+echo Enviando para o GitHub...
+git push -u origin "%BRANCH%"
+if errorlevel 1 goto ERRO_PUSH
 
 echo.
-echo ===== Terminado com sucesso! =====
+echo ===== Envio concluido com sucesso! =====
 goto FIM
 
-:SEMGIT
-echo O Git nao esta instalado. Baixe em https://git-scm.com/download/win e rode de novo.
+:SEM_GIT
+echo Git nao encontrado. Instale o Git para Windows e tente novamente.
+goto ERRO
+
+:NAO_E_REPOSITORIO
+echo Esta pasta nao esta dentro de um repositorio Git.
+goto ERRO
+
+:PASTA_INCORRETA
+echo Execute este arquivo na pasta raiz do repositorio.
+goto ERRO
+
+:CONFLITOS
+echo Existem conflitos Git pendentes. Resolva-os antes de enviar.
+git status --short
+goto ERRO
+
+:SEM_BRANCH
+echo O repositorio esta sem uma branch selecionada (detached HEAD).
+echo Mude para uma branch antes de enviar.
+goto ERRO
+
+:ORIGIN_INCORRETO
+echo O remote origin aponta para outro repositorio:
+echo %URL_ATUAL%
+echo Esperado: %REPO%
+echo Corrija o remote manualmente antes de enviar.
+goto ERRO
+
+:ERRO_PASTA
+echo Nao foi possivel acessar a pasta deste arquivo.
+goto ERRO
+
+:ERRO_ADD
+echo Erro ao preparar arquivos. Detalhes:
+type "%LOG%"
+goto ERRO
+
+:ERRO_CHECK
+echo Ha erros de whitespace nos arquivos preparados. Revise antes de enviar.
+goto ERRO
+
+:ERRO_COMMIT
+echo Nao foi possivel criar o commit.
+goto ERRO
+
+:ERRO_SINCRONIZAR
+echo Falha ao sincronizar. O push foi cancelado; confira conflitos ou conexao.
+goto ERRO
+
+:ERRO_PUSH
+echo Falha no push. Confira a autenticacao e a mensagem do Git.
+goto ERRO
+
+:CANCELADO
+echo Operacao cancelada. Nenhum arquivo foi preparado.
+goto FIM
+
+:CANCELADO_PREPARADO
+echo Commit cancelado. Os arquivos continuam preparados para revisao.
 goto FIM
 
 :ERRO
 echo.
-echo ===== DEU ERRO. Leia a mensagem acima. =====
+echo ===== Envio nao concluido =====
 goto FIM
-
-:ERRO_ADD
-echo.
-echo ===== O Git nao conseguiu preparar os arquivos permitidos =====
-type "%LOG%"
-goto ERRO
-
-:ERRO_COMMIT
-echo.
-echo ===== O Git nao conseguiu criar o commit =====
-goto ERRO
 
 :FIM
 echo.
 pause
+endlocal
