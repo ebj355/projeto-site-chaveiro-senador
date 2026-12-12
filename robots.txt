@@ -1,9 +1,4 @@
-# Chaveiro Senador - instruções para buscadores (Google, Bing...)
-# A Área Restrita (painel interno) e os arquivos técnicos não devem aparecer nas buscas.
 User-agent: *
 Disallow: /admin/
-Disallow: /servidor/
-Disallow: /testes/
-Disallow: /docs/
-
+Disallow: /backend/
 Sitemap: https://chaveirosenador.com.br/sitemap.xml

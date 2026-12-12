@@ -1,179 +1,401 @@
-/**
- * =====================================================================
- * AUDITORIA.JS - REGISTRO DE AUDITORIA DO PAINEL
- * =====================================================================
- * Toda ação relevante gera um registro: quem fez, quando, o quê e os
- * detalhes (ex.: placa e valor de uma saída). Só o Administrador vê.
- *
- * À PROVA DE ADULTERAÇÃO (cadeia de hashes):
- *   Cada registro guarda o hash do registro anterior e o seu próprio
- *   hash, calculado sobre todo o conteúdo:
- *
- *       hash(n) = SHA-256( seq, data, usuário, ação, descrição, detalhes, hash(n-1) )
- *
- *   Se alguém editar ou apagar um registro antigo direto no navegador,
- *   a cadeia quebra e o botão "Verificar integridade" mostra onde.
- *
- * LIMITE: guarda os últimos 5.000 registros. Quando passa disso, os mais
- *   antigos são descartados e o hash do último descartado vira a
- *   "âncora" (ponto de partida da verificação). Exporte o CSV
- *   periodicamente para guardar o histórico completo.
- *
- * Nenhuma tela permite apagar ou editar registros de auditoria.
- *
- * MODO SERVIDOR: os registros ficam na tabela "auditoria" do banco, que
- *   tem gatilhos impedindo UPDATE e DELETE, e o próprio servidor registra
- *   cada ação (o navegador não consegue forjar registros). listar() mostra
- *   os últimos 5.000 recebidos do servidor; registrar() só repassa as
- *   poucas ações que nascem no navegador (exportações, acesso negado).
- *
- * Exposto em: window.Admin.Auditoria (navegador) ou module.exports (Node)
- * =====================================================================
- */
-(function (raiz) {
+/* =====================================================================
+   AUDITORIA ENCADEADA — Chaveiro Senador
+   ---------------------------------------------------------------------
+   Cada registro guarda o hash do anterior (SHA-256). Editar ou apagar um
+   registro no meio da lista quebra a cadeia e Auditoria.verificar() acusa.
+
+   PRONTO PARA O BANCO: o módulo não sabe onde os dados ficam. Ele fala
+   com um "repositório":
+     - criarRepositorioLocal()  -> localStorage (hoje)
+     - criarRepositorioApi(...) -> servidor/MySQL (futuro)
+   Para migrar, basta trocar uma linha:
+       Auditoria.configurar({ repositorio: Auditoria.criarRepositorioApi({ url: '/api/auditoria.php' }) });
+   No modo servidor quem calcula hash, data e IP é o PHP (o navegador
+   manda só ação e detalhes) — o formato é o mesmo de
+   backend/includes/seguranca-servidor.php.
+
+   LIMITES HONESTOS (modo local):
+     - quem controla o computador consegue refazer a cadeia inteira;
+     - apagar os ÚLTIMOS registros não é detectável só pela cadeia;
+     - não há IP (o navegador não sabe o próprio IP).
+   Para fechar isso: modo servidor + HMAC com chave fora do banco.
+   ===================================================================== */
+(function (global) {
     'use strict';
 
-    var LIMITE = 5000;
-    var GENESE = '0'.repeat(64); // "hash anterior" do primeiro registro
+    var GENESIS = new Array(65).join('0'); // 64 zeros
+    var SEP = '\u001f'; // separador do conteúdo que entra no hash
+    var CHAVE_LOCAL = 'chaveiro.auditoria.v2';
+    var POR_PAGINA = 40;
 
-    /**
-     * Catálogo de ações: código → rótulo e gravidade.
-     * gravidade: info (rotina) · alerta (merece atenção) · critico (segurança)
-     */
-    var ACOES = {
-        SISTEMA_INSTALADO:   { rotulo: 'Sistema instalado',          gravidade: 'info' },
-        LOGIN_OK:            { rotulo: 'Login realizado',            gravidade: 'info' },
-        LOGIN_FALHA:         { rotulo: 'Tentativa de login falhou',  gravidade: 'alerta' },
-        LOGIN_BLOQUEADO:     { rotulo: 'Login bloqueado',            gravidade: 'critico' },
-        LOGOUT:              { rotulo: 'Saiu do painel',             gravidade: 'info' },
-        SESSAO_EXPIRADA:     { rotulo: 'Sessão expirada',            gravidade: 'info' },
-        ACESSO_NEGADO:       { rotulo: 'Acesso negado',              gravidade: 'critico' },
-        SENHA_ALTERADA:      { rotulo: 'Senha alterada',             gravidade: 'alerta' },
-        SENHA_REDEFINIDA:    { rotulo: 'Senha redefinida pelo admin', gravidade: 'alerta' },
-        USUARIO_CRIADO:      { rotulo: 'Usuário criado',             gravidade: 'alerta' },
-        USUARIO_REMOVIDO:    { rotulo: 'Usuário removido',           gravidade: 'critico' },
-        USUARIO_ATIVADO:     { rotulo: 'Usuário reativado',          gravidade: 'alerta' },
-        USUARIO_DESATIVADO:  { rotulo: 'Usuário desativado',         gravidade: 'alerta' },
-        VEICULO_ENTRADA:     { rotulo: 'Entrada de veículo',         gravidade: 'info' },
-        VEICULO_SAIDA:       { rotulo: 'Saída e pagamento',          gravidade: 'info' },
-        VEICULO_EXCLUIDO:    { rotulo: 'Veículo excluído do pátio',  gravidade: 'critico' },
-        HISTORICO_EXCLUIDO:  { rotulo: 'Saída excluída do histórico', gravidade: 'critico' },
-        CONFIG_ALTERADA:     { rotulo: 'Configurações alteradas',    gravidade: 'alerta' },
-        BACKUP_EXPORTADO:    { rotulo: 'Backup exportado',           gravidade: 'alerta' },
-        BACKUP_RESTAURADO:   { rotulo: 'Backup restaurado',          gravidade: 'critico' },
-        EXPORTACAO:          { rotulo: 'Dados exportados',           gravidade: 'alerta' },
-        AUDITORIA_VERIFICADA:{ rotulo: 'Integridade verificada',     gravidade: 'info' }
+    var ROTULOS = {
+        login_sucesso: 'Login',
+        login_falha: 'Login inválido',
+        login_bloqueado: 'Login bloqueado (força bruta)',
+        logout: 'Logout',
+        auditoria_exportada: 'Log de auditoria exportado (CSV)',
     };
 
-    /** Texto canônico usado no cálculo do hash (ordem fixa dos campos). */
-    function conteudoParaHash(r) {
-        return JSON.stringify([r.seq, r.data, r.usuario, r.acao, r.descricao, r.detalhes || {}, r.anterior]);
+    var ORDENACOES = {
+        data_desc: ['criado_em', -1],
+        data_asc: ['criado_em', 1],
+        acao_asc: ['acao', 1],
+        acao_desc: ['acao', -1],
+        usuario_asc: ['usuario', 1],
+        usuario_desc: ['usuario', -1],
+    };
+
+    var repo = null;
+    var fonteUsuario = function () {
+        return '';
+    };
+
+    /* ----------------------------------------------------- utilitários */
+    function limpar(v, max) {
+        // tira caracteres de controle (inclui o separador) e limita o tamanho
+        return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max);
     }
 
-    /** Cria um registro novo ligado ao anterior. Função pura (testável). */
-    function montarRegistro(anterior, dados, sha256) {
-        var r = {
-            seq: anterior ? anterior.seq + 1 : 1,
-            data: dados.data || new Date().toISOString(),
-            usuario: dados.usuario || 'sistema',
-            nome: dados.nome || '',
-            perfil: dados.perfil || '',
-            acao: dados.acao,
-            descricao: dados.descricao || (ACOES[dados.acao] ? ACOES[dados.acao].rotulo : dados.acao),
-            detalhes: dados.detalhes || {},
-            anterior: anterior ? anterior.hash : (dados.ancora || GENESE)
+    function agoraUtc() {
+        return new Date().toISOString().slice(0, 19).replace('T', ' '); // AAAA-MM-DD HH:MM:SS
+    }
+
+    function conteudo(r) {
+        // ordem FIXA — o PHP monta exatamente a mesma string
+        return [r.criado_em, r.acao, r.usuario, r.detalhes, r.ip, r.hash_anterior].join(SEP);
+    }
+
+    function sha256Hex(texto) {
+        return global.crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto)).then(function (buf) {
+            return Array.prototype.map
+                .call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); })
+                .join('');
+        });
+    }
+
+    /* ------------------------------------------- repositório: local */
+    function criarRepositorioLocal(chave) {
+        chave = chave || CHAVE_LOCAL;
+
+        function ler() {
+            var bruto = global.localStorage.getItem(chave);
+            if (!bruto) return [];
+            var a = JSON.parse(bruto); // se estiver corrompido, lança — e o registrar() avisa
+            if (!Array.isArray(a)) throw new Error('log de auditoria corrompido');
+            return a;
+        }
+
+        function filtrar(f) {
+            f = f || {};
+            var de = /^\d{4}-\d{2}-\d{2}$/.test(f.de || '') ? f.de + ' 00:00:00' : '';
+            var ate = /^\d{4}-\d{2}-\d{2}$/.test(f.ate || '') ? f.ate + ' 23:59:59' : '';
+            return ler().filter(function (r) {
+                if (de && r.criado_em < de) return false;
+                if (ate && r.criado_em > ate) return false;
+                if (f.acao && r.acao !== f.acao) return false;
+                if (f.usuario && r.usuario !== f.usuario) return false;
+                return true;
+            });
+        }
+
+        function ordenar(lista, ordem) {
+            var o = ORDENACOES[ordem] || ORDENACOES.data_desc;
+            return lista.slice().sort(function (a, b) {
+                var x = a[o[0]], y = b[o[0]];
+                if (x < y) return -o[1];
+                if (x > y) return o[1];
+                return (a.id - b.id) * o[1];
+            });
+        }
+
+        return {
+            servidor: false,
+            ultimo: function () {
+                var a = ler();
+                return a.length ? a[a.length - 1] : null;
+            },
+            // grava só se o último hash ainda for o esperado (evita corrida entre abas)
+            adicionar: function (reg) {
+                var a = ler();
+                var ult = a.length ? a[a.length - 1] : null;
+                if ((ult ? ult.hash : GENESIS) !== reg.hash_anterior) return null;
+                reg.id = ult ? ult.id + 1 : 1;
+                a.push(reg);
+                global.localStorage.setItem(chave, JSON.stringify(a));
+                return reg;
+            },
+            todos: ler,
+            usuarios: function () {
+                var set = {};
+                ler().forEach(function (r) { if (r.usuario) set[r.usuario] = 1; });
+                return Object.keys(set).sort();
+            },
+            consultar: function (f) {
+                f = f || {};
+                var lista = ordenar(filtrar(f), f.ordenar);
+                var porPagina = f.porPagina || POR_PAGINA;
+                var total = lista.length;
+                var paginas = Math.max(1, Math.ceil(total / porPagina));
+                var pagina = Math.min(Math.max(1, parseInt(f.pagina, 10) || 1), paginas);
+                return {
+                    linhas: lista.slice((pagina - 1) * porPagina, pagina * porPagina),
+                    total: total,
+                    pagina: pagina,
+                    paginas: paginas,
+                };
+            },
+            todosFiltrados: function (f) {
+                return ordenar(filtrar(f), (f || {}).ordenar);
+            },
         };
-        r.hash = sha256(conteudoParaHash(r));
-        return r;
     }
 
-    /**
-     * Confere a cadeia inteira. Função pura (testável).
-     * @returns {{ok: boolean, total: number, quebraEm: number|null, motivo: string}}
-     */
-    function verificarCadeia(registros, ancora, sha256) {
-        var esperadoAnterior = ancora || GENESE;
-        for (var i = 0; i < registros.length; i++) {
-            var r = registros[i];
-            if (r.anterior !== esperadoAnterior) {
-                return { ok: false, total: registros.length, quebraEm: r.seq, motivo: 'Registro anterior ao nº ' + r.seq + ' foi removido ou alterado.' };
-            }
-            if (sha256(conteudoParaHash(r)) !== r.hash) {
-                return { ok: false, total: registros.length, quebraEm: r.seq, motivo: 'O conteúdo do registro nº ' + r.seq + ' foi alterado.' };
-            }
-            if (i > 0 && r.seq !== registros[i - 1].seq + 1) {
-                return { ok: false, total: registros.length, quebraEm: r.seq, motivo: 'Numeração interrompida antes do registro nº ' + r.seq + '.' };
-            }
-            esperadoAnterior = r.hash;
+    /* -------------------------------------------- repositório: API */
+    // Contrato esperado do endpoint (a ser criado em PHP):
+    //   POST url            {acao, detalhes}          -> {ok:true}
+    //   GET  url?...filtros                            -> {linhas,total,pagina,paginas}
+    //   GET  url?verificar=1                           -> {ok,total,erro_em_id,motivo}
+    function criarRepositorioApi(opcoes) {
+        var url = opcoes.url;
+        var csrf = opcoes.csrf || function () { return ''; };
+
+        function chamar(metodo, caminho, corpo) {
+            return global
+                .fetch(url + (caminho || ''), {
+                    method: metodo,
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf() },
+                    body: corpo ? JSON.stringify(corpo) : undefined,
+                })
+                .then(function (r) {
+                    if (!r.ok) throw new Error('Falha na API de auditoria (' + r.status + ')');
+                    return r.json();
+                });
         }
-        return { ok: true, total: registros.length, quebraEm: null, motivo: '' };
+
+        function qs(f) {
+            var p = new URLSearchParams();
+            Object.keys(f || {}).forEach(function (k) { if (f[k]) p.set(k, f[k]); });
+            var s = p.toString();
+            return s ? '?' + s : '';
+        }
+
+        return {
+            servidor: true,
+            registrar: function (reg) { return chamar('POST', '', reg); },
+            consultar: function (f) { return chamar('GET', qs(f)); },
+            verificar: function () { return chamar('GET', '?verificar=1'); },
+            exportarUrl: function (f) { return url + qs(Object.assign({ exportar: 'csv' }, f)); },
+        };
     }
 
-    /* -----------------------------------------------------------------
-       Parte que usa o navegador (localStorage + usuário logado)
-       ----------------------------------------------------------------- */
-    var Auditoria = {
-        ACOES: ACOES,
-        LIMITE: LIMITE,
-        montarRegistro: montarRegistro,
-        verificarCadeia: verificarCadeia,
+    /* ------------------------------------------------------ registrar */
+    var fila = Promise.resolve(); // grava um por vez dentro da mesma aba
 
-        /** Todos os registros guardados (mais antigo primeiro). */
+    function registrar(acao, detalhes, usuario) {
+        if (!repo) configurar({});
+        if (repo.servidor) {
+            return repo.registrar({ acao: limpar(acao, 64), detalhes: limpar(detalhes, 500) });
+        }
+        var tarefa = fila.then(function () { return gravarLocal(acao, detalhes, usuario, 0); });
+        fila = tarefa.catch(function () {}); // um erro não trava a fila
+        return tarefa;
+    }
+
+    function gravarLocal(acao, detalhes, usuario, tentativa) {
+        var ult = repo.ultimo();
+        var reg = {
+            criado_em: agoraUtc(),
+            acao: limpar(acao, 64),
+            usuario: limpar(usuario != null ? usuario : fonteUsuario(), 60),
+            detalhes: limpar(detalhes, 500),
+            ip: '',
+            hash_anterior: ult ? ult.hash : GENESIS,
+        };
+        return sha256Hex(conteudo(reg)).then(function (h) {
+            reg.hash = h;
+            var gravado = repo.adicionar(reg);
+            if (gravado) return gravado;
+            if (tentativa >= 5) throw new Error('Não foi possível gravar na auditoria (conflito)');
+            return gravarLocal(acao, detalhes, usuario, tentativa + 1); // outra aba gravou no meio
+        });
+    }
+
+    /* ----------------------------------------------------- verificar */
+    // Devolve {ok, total, erro_em_id, motivo}. No modo servidor, o PHP confere.
+    function verificar() {
+        if (!repo) configurar({});
+        if (repo.servidor) return repo.verificar();
+        var lista;
+        try {
+            lista = repo.todos();
+        } catch (e) {
+            return Promise.resolve({ ok: false, total: 0, erro_em_id: null, motivo: 'log ilegível ou corrompido' });
+        }
+        var esperado = GENESIS;
+        var i = 0;
+        function proximo() {
+            if (i >= lista.length) return Promise.resolve({ ok: true, total: lista.length, erro_em_id: null, motivo: '' });
+            var r = lista[i];
+            if (r.hash_anterior !== esperado) {
+                return Promise.resolve({ ok: false, total: lista.length, erro_em_id: r.id, motivo: 'cadeia quebrada (registro removido ou reordenado)' });
+            }
+            return sha256Hex(conteudo(r)).then(function (h) {
+                if (h !== r.hash) return { ok: false, total: lista.length, erro_em_id: r.id, motivo: 'conteúdo alterado' };
+                esperado = r.hash;
+                i += 1;
+                return proximo();
+            });
+        }
+        return proximo();
+    }
+
+    /* ----------------------------------------------------------- CSV */
+    function celulaCsv(v) {
+        var s = String(v == null ? '' : v);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // evita fórmula maliciosa no Excel
+        return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function formatarData(criadoEm) {
+        var d = new Date(String(criadoEm).replace(' ', 'T') + 'Z');
+        return isNaN(d) ? criadoEm : d.toLocaleString('pt-BR');
+    }
+
+    // Respeita os filtros atuais, limita abuso e registra a própria exportação.
+    function exportarCsv(filtros) {
+        if (!repo) configurar({});
+        if (repo.servidor) return Promise.resolve({ url: repo.exportarUrl(filtros) }); // o PHP limita e registra
+        if (global.Limitador && !global.Limitador.acaoSensivelPermitida('auditoria_export', 10, 600, 600)) {
+            return Promise.reject(new Error('Muitas exportações em pouco tempo. Aguarde alguns minutos e tente de novo.'));
+        }
+        var linhas = repo.todosFiltrados(filtros);
+        var saida = ['Data/Hora', 'Ação', 'Usuário', 'Detalhes', 'IP'].map(celulaCsv).join(';') + '\r\n';
+        linhas.forEach(function (r) {
+            saida +=
+                [formatarData(r.criado_em), ROTULOS[r.acao] || r.acao, r.usuario, r.detalhes, r.ip].map(celulaCsv).join(';') + '\r\n';
+        });
+        return registrar('auditoria_exportada', linhas.length + ' linha(s)').then(function () {
+            return {
+                nome: 'auditoria-' + agoraUtc().replace(/[: ]/g, '-') + '.csv',
+                conteudo: '\uFEFF' + saida, // BOM: o Excel abre os acentos certo
+                linhas: linhas.length,
+            };
+        });
+    }
+
+    /* ------------------------------------------------------ configurar */
+    function configurar(opcoes) {
+        repo = opcoes.repositorio || repo || criarRepositorioLocal();
+        if (typeof opcoes.usuarioAtual === 'function') fonteUsuario = opcoes.usuarioAtual;
+    }
+
+    global.Auditoria = {
+        configurar: configurar,
+        registrar: function (acao, detalhes, usuario) {
+            var mapaAcoes = {
+                SISTEMA_INSTALADO: 'sistema_instalado',
+                LOGIN_OK: 'login_sucesso',
+                LOGIN_FALHA: 'login_falha',
+                LOGIN_BLOQUEADO: 'login_bloqueado',
+                LOGOUT: 'logout',
+                SESSAO_EXPIRADA: 'sessao_expirada',
+                ACESSO_NEGADO: 'acesso_negado',
+                SENHA_ALTERADA: 'senha_alterada',
+                SENHA_REDEFINIDA: 'senha_redefinida',
+                USUARIO_CRIADO: 'usuario_criado',
+                USUARIO_REMOVIDO: 'usuario_removido',
+                USUARIO_ATIVADO: 'usuario_ativado',
+                USUARIO_DESATIVADO: 'usuario_desativado',
+                VEICULO_ENTRADA: 'veiculo_entrada',
+                VEICULO_SAIDA: 'veiculo_saida',
+                VEICULO_EXCLUIDO: 'veiculo_excluido',
+                HISTORICO_EXCLUIDO: 'historico_excluido',
+                CONFIG_ALTERADA: 'config_alterada',
+                BACKUP_EXPORTADO: 'backup_exportado',
+                BACKUP_RESTAURADO: 'backup_restaurado',
+                EXPORTACAO: 'auditoria_exportada',
+                AUDITORIA_VERIFICADA: 'auditoria_verificada'
+            };
+            acao = mapaAcoes[acao] || acao;
+            var textoDetalhes = typeof detalhes === 'object' && detalhes !== null
+                ? JSON.stringify(detalhes)
+                : String(detalhes == null ? '' : detalhes);
+            var usuarioTexto = usuario && typeof usuario === 'object'
+                ? (usuario.login || usuario.usuario || '')
+                : (usuario || '');
+            return registrar(acao, textoDetalhes, usuarioTexto);
+        },
+        verificar: verificar,
         listar: function () {
-            if (raiz.Admin.Dados.emServidor()) return (raiz.Admin.RepoServidor.cache.auditoria || []).slice();
-            return raiz.Admin.Dados.ler(raiz.Admin.Dados.CHAVES.auditoria, []);
+            if (!repo) configurar({});
+            if (repo.servidor) return [];
+            try {
+                var linhas = repo.todos ? repo.todos() : [];
+                var mapAcoes = {
+                    login_sucesso: 'LOGIN_OK',
+                    login_falha: 'LOGIN_FALHA',
+                    login_bloqueado: 'LOGIN_BLOQUEADO',
+                    logout: 'LOGOUT',
+                    auditoria_exportada: 'EXPORTACAO',
+                    auditoria_verificada: 'AUDITORIA_VERIFICADA'
+                };
+                return linhas.map(function (r) {
+                    var detalhes = r.detalhes;
+                    try {
+                        if (typeof detalhes === 'string' && /^\s*\{/.test(detalhes)) detalhes = JSON.parse(detalhes);
+                    } catch (e) { /* mantém texto */ }
+                    return {
+                        seq: r.id,
+                        data: r.criado_em ? r.criado_em.replace(' ', 'T') + 'Z' : new Date().toISOString(),
+                        usuario: r.usuario,
+                        nome: '',
+                        perfil: '',
+                        acao: mapAcoes[r.acao] || r.acao.toUpperCase(),
+                        descricao: ROTULOS[r.acao] || r.acao,
+                        detalhes: detalhes || {},
+                        anterior: r.hash_anterior,
+                        hash: r.hash
+                    };
+                });
+            } catch (e) { return []; }
         },
-
-        /** Hash do último registro descartado (ponto de partida da verificação), ou null. */
-        ancora: function () {
-            if (raiz.Admin.Dados.emServidor()) return raiz.Admin.RepoServidor.cache.ancora || null;
-            return raiz.Admin.Dados.ler(raiz.Admin.Dados.CHAVES.ancora, null);
+        ancora: function () { return null; },
+        LIMITE: 5000,
+        ACOES: {
+            SISTEMA_INSTALADO: { rotulo: 'Sistema instalado', gravidade: 'info' },
+            LOGIN_OK: { rotulo: 'Login realizado', gravidade: 'info' },
+            LOGIN_FALHA: { rotulo: 'Tentativa de login falhou', gravidade: 'alerta' },
+            LOGIN_BLOQUEADO: { rotulo: 'Login bloqueado', gravidade: 'critico' },
+            LOGOUT: { rotulo: 'Logout', gravidade: 'info' },
+            SESSAO_EXPIRADA: { rotulo: 'Sessão expirada', gravidade: 'info' },
+            ACESSO_NEGADO: { rotulo: 'Acesso negado', gravidade: 'critico' },
+            SENHA_ALTERADA: { rotulo: 'Senha alterada', gravidade: 'alerta' },
+            SENHA_REDEFINIDA: { rotulo: 'Senha redefinida', gravidade: 'alerta' },
+            USUARIO_CRIADO: { rotulo: 'Usuário criado', gravidade: 'alerta' },
+            USUARIO_REMOVIDO: { rotulo: 'Usuário removido', gravidade: 'critico' },
+            VEICULO_ENTRADA: { rotulo: 'Entrada de veículo', gravidade: 'info' },
+            VEICULO_SAIDA: { rotulo: 'Saída e pagamento', gravidade: 'info' },
+            VEICULO_EXCLUIDO: { rotulo: 'Veículo excluído', gravidade: 'critico' },
+            HISTORICO_EXCLUIDO: { rotulo: 'Saída excluída', gravidade: 'critico' },
+            CONFIG_ALTERADA: { rotulo: 'Configurações alteradas', gravidade: 'alerta' },
+            BACKUP_EXPORTADO: { rotulo: 'Backup exportado', gravidade: 'alerta' },
+            BACKUP_RESTAURADO: { rotulo: 'Backup restaurado', gravidade: 'critico' },
+            EXPORTACAO: { rotulo: 'Dados exportados', gravidade: 'alerta' },
+            AUDITORIA_VERIFICADA: { rotulo: 'Integridade verificada', gravidade: 'info' }
         },
-
-        /**
-         * Registra uma ação.
-         * @param {string} acao código do catálogo ACOES
-         * @param {object} [detalhes] dados extras (placa, valor, alvo...)
-         * @param {object} [quem] usuário responsável (padrão: usuário logado)
-         */
-        registrar: function (acao, detalhes, quem) {
-            var Dados = raiz.Admin.Dados;
-            if (Dados.emServidor()) {
-                // O servidor registra sozinho entradas, saídas, logins etc.; daqui só vão estas
-                if (acao === 'EXPORTACAO' || acao === 'ACESSO_NEGADO') raiz.Admin.RepoServidor.registrarEvento(acao, detalhes);
-                return null;
-            }
-            var u = quem || (raiz.Admin.Sessao ? raiz.Admin.Sessao.usuarioAtual() : null);
-            var lista = this.listar();
-            var reg = montarRegistro(lista[lista.length - 1] || null, {
-                acao: acao,
-                usuario: u ? u.login : 'sistema',
-                nome: u ? u.nome : '',
-                perfil: u ? u.perfil : '',
-                detalhes: detalhes || {},
-                ancora: this.ancora()
-            }, raiz.Admin.Seguranca.sha256);
-            lista.push(reg);
-
-            // Mantém só os últimos LIMITE registros; o hash do último descartado vira âncora
-            if (lista.length > LIMITE) {
-                var descartados = lista.splice(0, lista.length - LIMITE);
-                Dados.salvar(Dados.CHAVES.ancora, descartados[descartados.length - 1].hash);
-            }
-            Dados.salvar(Dados.CHAVES.auditoria, lista);
-            return reg;
-        },
-
-        /** Verifica a integridade dos registros guardados. */
-        verificar: function () {
-            return verificarCadeia(this.listar(), this.ancora(), raiz.Admin.Seguranca.sha256);
-        }
+        consultar: function (f) { if (!repo) configurar({}); return Promise.resolve(repo.consultar(f)); },
+        usuarios: function () { if (!repo) configurar({}); return repo.usuarios ? repo.usuarios() : []; },
+        exportarCsv: exportarCsv,
+        rotulo: function (acao) { return ROTULOS[acao] || acao; },
+        registrarRotulos: function (extra) { Object.assign(ROTULOS, extra); },
+        formatarData: formatarData,
+        criarRepositorioLocal: criarRepositorioLocal,
+        criarRepositorioApi: criarRepositorioApi,
+        GENESIS: GENESIS,
+        _conteudo: conteudo,
+        _sha256Hex: sha256Hex,
     };
-
-    if (typeof module !== 'undefined' && module.exports) {
-        module.exports = Auditoria;
-    } else {
-        raiz.Admin = raiz.Admin || {};
-        raiz.Admin.Auditoria = Auditoria;
-    }
-})(typeof window !== 'undefined' ? window : this);
+    global.Admin = global.Admin || {};
+    global.Admin.Auditoria = global.Auditoria;
+})(typeof window !== 'undefined' ? window : globalThis);

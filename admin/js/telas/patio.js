@@ -5,7 +5,7 @@
  *   ENTRADA
  *     - Começa pela placa (padrão antigo ou Mercosul). Se o carro já
  *       veio antes, mostra quantas vezes e preenche o nome e o modelo.
- *     - Nome do motorista com sugestões (clientes anteriores).
+ *     - Leitura opcional da placa pela câmera, com OCR local e leituras estáveis.
  *     - Hora de entrada preenchida com a hora atual.
  *     - Não aceita placa que já está no pátio nem hora no futuro.
  *   LISTA
@@ -19,8 +19,6 @@
  *   EXCLUSÃO (só Administrador) para lançamentos feitos por engano.
  *
  * Toda entrada, saída e exclusão vai para a auditoria.
- * A gravação passa por Admin.Repo: banco de dados (modo servidor) ou
- * este navegador (modo local). Ver nucleo/armazenamento.js.
  *
  * Exposto em: window.Admin.Telas.patio
  * =====================================================================
@@ -32,6 +30,15 @@
     var UI = A.UI, R = A.Regras, $ = UI.$, esc = UI.esc, D = UI.Datas;
 
     var saidaPendente = null; // dados calculados ao abrir o modal de saída
+    var capturaOCR = {
+        stream: null,
+        worker: null,
+        timer: null,
+        ativo: false,
+        lendo: false,
+        estabilidade: null,
+        id: 0
+    };
 
     /* ---------------- utilidades ---------------- */
 
@@ -59,12 +66,191 @@
         nome: function (a, b) { return a.nome.localeCompare(b.nome, 'pt-BR'); }
     };
 
+    /** Últimas visitas de uma placa no histórico (mais recente primeiro). */
+    function visitasDaPlaca(placa) {
+        return A.Dados.historico().filter(function (h) { return h.placa === placa; })
+            .sort(function (a, b) { return new Date(b.saida) - new Date(a.saida); });
+    }
+
     /** Sugestões de nomes para o campo do motorista (clientes anteriores). */
     function atualizarSugestoesNomes() {
+        var lista = $('lista-motoristas');
+        if (!lista) return;
         var nomes = {};
-        A.Dados.clientes().forEach(function (c) { if (c.nome) nomes[c.nome] = true; });
-        $('lista-motoristas').innerHTML = Object.keys(nomes).sort().slice(0, 300)
+        A.Dados.historico().forEach(function (h) { nomes[h.nome] = true; });
+        lista.innerHTML = Object.keys(nomes).sort().slice(0, 300)
             .map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+    }
+
+    function statusOCR(texto, erro) {
+        var status = $('ocr-camera-status');
+        if (!status) return;
+        status.textContent = texto;
+        status.classList.toggle('ocr-camera-erro', !!erro);
+    }
+
+    function pararCapturaOCR() {
+        capturaOCR.id++;
+        capturaOCR.ativo = false;
+        capturaOCR.lendo = false;
+        if (capturaOCR.timer) clearTimeout(capturaOCR.timer);
+        capturaOCR.timer = null;
+        if (capturaOCR.stream) {
+            capturaOCR.stream.getTracks().forEach(function (trilha) { trilha.stop(); });
+            capturaOCR.stream = null;
+        }
+        var video = $('ocr-camera-video');
+        if (video) video.srcObject = null;
+        if ($('ocr-camera-preview')) $('ocr-camera-preview').classList.add('hidden');
+        if ($('btn-ocr-iniciar')) $('btn-ocr-iniciar').disabled = false;
+        if (capturaOCR.worker) {
+            var worker = capturaOCR.worker;
+            capturaOCR.worker = null;
+            worker.terminate().catch(function (erro) { console.error('Falha ao encerrar o OCR local:', erro); });
+        }
+    }
+
+    function erroCameraOCR(erro) {
+        console.error('Falha na captura/OCR da placa:', erro);
+        if (erro && erro.name === 'NotAllowedError') return 'Permissão da câmera negada. Autorize o acesso à câmera no navegador e tente novamente.';
+        if (erro && erro.name === 'NotFoundError') return 'Nenhuma câmera foi encontrada neste dispositivo.';
+        if (erro && erro.name === 'NotReadableError') return 'A câmera está em uso por outro aplicativo.';
+        return 'Não foi possível iniciar a câmera ou o OCR local. Verifique a conexão e tente novamente.';
+    }
+
+    function registrarPlacaCapturada(placa) {
+        $('ent-placa').value = R.formatarPlaca(placa);
+        aoDigitarPlaca();
+        if (!R.placaValida(placa) || A.Dados.patio().some(function (v) { return v.placa === placa; })) {
+            pararCapturaOCR();
+            statusOCR('Esta placa não pode ser registrada automaticamente. Confira o aviso e corrija a placa manualmente.', true);
+            return;
+        }
+        $('ent-hora').value = D.paraInputDataHora(new Date());
+        statusOCR('Placa ' + R.formatarPlaca(placa) + ' confirmada. Registrando a entrada...');
+        $('form-entrada').requestSubmit();
+        if (!$('ent-placa').value) {
+            pararCapturaOCR();
+            statusOCR('Entrada registrada automaticamente às ' + D.hora(new Date()) + '.', false);
+        } else {
+            pararCapturaOCR();
+            statusOCR('Leitura confirmada, mas a entrada não foi registrada. Verifique os campos e tente novamente.', true);
+        }
+    }
+
+    function analisarQuadroOCR() {
+        if (!capturaOCR.ativo || capturaOCR.lendo) return;
+        var video = $('ocr-camera-video');
+        if (!video || video.readyState < 2 || !capturaOCR.worker) {
+            capturaOCR.timer = setTimeout(analisarQuadroOCR, 500);
+            return;
+        }
+        var largura = video.videoWidth, altura = video.videoHeight;
+        if (!largura || !altura) {
+            capturaOCR.timer = setTimeout(analisarQuadroOCR, 500);
+            return;
+        }
+        var corteLargura = Math.round(largura * 0.86);
+        var corteAltura = Math.round(altura * 0.38);
+        var escala = Math.min(1.7, 1200 / corteLargura);
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(corteLargura * escala));
+        canvas.height = Math.max(1, Math.round(corteAltura * escala));
+        var contexto = canvas.getContext('2d', { willReadFrequently: true });
+        contexto.filter = 'grayscale(1) contrast(1.6)';
+        contexto.drawImage(video,
+            Math.round((largura - corteLargura) / 2),
+            Math.round((altura - corteAltura) / 2),
+            corteLargura, corteAltura, 0, 0, canvas.width, canvas.height);
+        contexto.filter = 'none';
+        capturaOCR.lendo = true;
+        capturaOCR.worker.recognize(canvas).then(function (resposta) {
+            if (!capturaOCR.ativo) return;
+            var leitura = capturaOCR.estabilidade.adicionar(resposta.data.text, Number(resposta.data.confidence) || 0);
+            if (leitura.estavel) {
+                registrarPlacaCapturada(leitura.placa);
+                return;
+            }
+            if (leitura.placa) {
+                statusOCR('Placa candidata ' + R.formatarPlaca(leitura.placa) + ' · leitura ' + leitura.leituras + '/3 (' + Math.round(resposta.data.confidence) + '%). Mantenha a placa na moldura.');
+            } else {
+                statusOCR('Aguardando uma leitura válida e nítida da placa...');
+            }
+        }).catch(function (erro) {
+            if (!capturaOCR.ativo) return;
+            pararCapturaOCR();
+            statusOCR(erroCameraOCR(erro), true);
+        }).then(function () {
+            capturaOCR.lendo = false;
+            if (capturaOCR.ativo) capturaOCR.timer = setTimeout(analisarQuadroOCR, 900);
+        });
+    }
+
+    function iniciarCapturaOCR() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            statusOCR('Este navegador não oferece acesso à câmera. Abra o painel em HTTPS ou localhost.', true);
+            return;
+        }
+        if (!raiz.Tesseract || !raiz.Tesseract.createWorker || !A.OCRPlaca) {
+            statusOCR('O módulo OCR local não foi carregado. Atualize os arquivos do painel e tente novamente.', true);
+            return;
+        }
+        var id = ++capturaOCR.id;
+        $('btn-ocr-iniciar').disabled = true;
+        $('ocr-camera-preview').classList.remove('hidden');
+        statusOCR('Solicitando acesso à câmera...');
+        navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                facingMode: { ideal: 'environment' },
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            }
+        }).then(function (stream) {
+            if (id !== capturaOCR.id) {
+                stream.getTracks().forEach(function (trilha) { trilha.stop(); });
+                return null;
+            }
+            capturaOCR.stream = stream;
+            $('ocr-camera-video').srcObject = stream;
+            return $('ocr-camera-video').play();
+        }).then(function () {
+            if (id !== capturaOCR.id) return null;
+            statusOCR('Carregando o reconhecedor e o modelo de idioma locais...');
+            var base = new URL('assets/ocr/', document.baseURI).href;
+            return raiz.Tesseract.createWorker('eng', 1, {
+                workerPath: base + 'worker.min.js',
+                corePath: base + 'core/',
+                langPath: base + 'lang',
+                gzip: true,
+                logger: function (info) {
+                    if (info.status === 'loading language traineddata') statusOCR('Carregando o modelo OCR local...');
+                    if (info.status === 'loading tesseract core') statusOCR('Preparando o OCR neste dispositivo...');
+                }
+            });
+        }).then(function (worker) {
+            if (id !== capturaOCR.id) {
+                if (worker) worker.terminate().catch(function (erro) { console.error('Falha ao encerrar o OCR local:', erro); });
+                return null;
+            }
+            if (!worker) return null;
+            capturaOCR.worker = worker;
+            return worker.setParameters({
+                tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
+                tessedit_pageseg_mode: '7',
+                user_defined_dpi: '300'
+            });
+        }).then(function () {
+            if (id !== capturaOCR.id) return;
+            capturaOCR.estabilidade = new A.OCRPlaca.LeitorEstavel(70, 3);
+            capturaOCR.ativo = true;
+            statusOCR('Enquadre somente a placa dentro da moldura e mantenha o celular firme.');
+            analisarQuadroOCR();
+        }).catch(function (erro) {
+            if (id !== capturaOCR.id) return;
+            pararCapturaOCR();
+            statusOCR(erroCameraOCR(erro), true);
+        });
     }
 
     /* ---------------- entrada ---------------- */
@@ -86,11 +272,13 @@
             UI.erroCampo('ent-placa', 'Este veículo já está no pátio.');
             return;
         }
-        var cliente = A.Dados.cliente(placa);
-        if (cliente) {
-            info.innerHTML = '<i class="ri-repeat-line"></i> Cliente conhecido: ' + cliente.visitas + ' visita(s), a última em ' + esc(D.dataHora(cliente.ultimaSaida)) + '.';
-            if (!$('ent-nome').value.trim()) $('ent-nome').value = cliente.nome;
-            if (!$('ent-modelo').value.trim() && cliente.modelo) $('ent-modelo').value = cliente.modelo;
+        var visitas = visitasDaPlaca(placa);
+        if (visitas.length) {
+            var ultima = visitas[0];
+            info.innerHTML = '<i class="ri-repeat-line"></i> Cliente conhecido: ' + visitas.length + ' visita(s), a última em ' + esc(D.dataHora(ultima.saida)) + '.';
+            var campoNome = $('ent-nome');
+            if (campoNome && !campoNome.value.trim()) campoNome.value = ultima.nome;
+            if (!$('ent-modelo').value.trim() && ultima.modelo) $('ent-modelo').value = ultima.modelo;
         }
     }
 
@@ -99,18 +287,18 @@
         e.preventDefault();
         if (!A.Sessao.exigir('patio.entrada')) return;
 
-        var nome = $('ent-nome').value.trim().replace(/\s+/g, ' ');
+        var nomeCampo = $('ent-nome');
+        var nome = nomeCampo ? nomeCampo.value.trim().replace(/\s+/g, ' ') : '';
         var placa = R.normalizarPlaca($('ent-placa').value);
         var horaStr = $('ent-hora').value;
         var ok = true;
-        ['ent-nome', 'ent-placa', 'ent-hora'].forEach(function (id) { UI.erroCampo(id, ''); });
+        ['ent-nome', 'ent-placa', 'ent-hora'].forEach(function (id) { if ($(id)) UI.erroCampo(id, ''); });
 
         if (!placa) { UI.erroCampo('ent-placa', 'Informe a placa.'); ok = false; }
         else if (!R.placaValida(placa)) { UI.erroCampo('ent-placa', 'Placa inválida. Use ABC-1234 ou ABC1D23.'); ok = false; }
         else if (A.Dados.patio().some(function (v) { return v.placa === placa; })) { UI.erroCampo('ent-placa', 'Este veículo já está no pátio.'); ok = false; }
 
-        if (!nome) { UI.erroCampo('ent-nome', 'Informe o nome do motorista.'); ok = false; }
-        else if (nome.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3) { UI.erroCampo('ent-nome', 'O nome deve ter pelo menos 3 letras.'); ok = false; }
+        if (nome && nome.replace(/[^A-Za-zÀ-ÿ]/g, '').length < 3) { if ($('ent-nome')) UI.erroCampo('ent-nome', 'O nome deve ter pelo menos 3 letras.'); ok = false; }
 
         var entrada = horaStr ? new Date(horaStr) : null;
         if (!entrada || isNaN(entrada.getTime())) { UI.erroCampo('ent-hora', 'Informe a hora de entrada.'); ok = false; }
@@ -122,26 +310,27 @@
             return;
         }
 
-        var form = e.target;
-        var botao = form.querySelector('button[type=submit]');
-        botao.disabled = true; // evita entrada dupla com dois cliques
-        A.Repo.registrarEntrada({
-            nome: nome,
+        var u = A.Sessao.usuarioAtual();
+        var veiculo = {
+            id: A.Dados.novoId(),
+            nome: nome || 'Não informado',
             placa: placa,
             entrada: entrada.toISOString(),
             modelo: $('ent-modelo').value.trim(),
-            chave: $('ent-chave').value.trim()
-        }).then(function () {
-            form.reset();
-            $('ent-placa-info').textContent = '';
-            $('ent-hora').value = D.paraInputDataHora(new Date());
-            UI.toast('Entrada registrada: ' + R.formatarPlaca(placa));
-            A.App.renderizar();
-            $('ent-placa').focus(); // pronto para o próximo carro
-        }).catch(function (erro) {
-            if (/pátio/.test(erro.message)) UI.erroCampo('ent-placa', erro.message);
-            UI.erroOperacao(erro);
-        }).then(function () { botao.disabled = false; });
+            chave: $('ent-chave').value.trim(),
+            registradoPor: u.nome
+        };
+        var patio = A.Dados.patio();
+        patio.push(veiculo);
+        if (!A.Dados.salvar(A.Dados.CHAVES.patio, patio)) return;
+        A.Auditoria.registrar('VEICULO_ENTRADA', { placa: placa, motorista: nome, entrada: veiculo.entrada });
+
+        e.target.reset();
+        $('ent-placa-info').textContent = '';
+        $('ent-hora').value = D.paraInputDataHora(new Date());
+        UI.toast('Entrada registrada: ' + R.formatarPlaca(placa));
+        A.App.renderizar();
+        $('ent-placa').focus(); // pronto para o próximo carro
     }
 
     /* ---------------- lista ---------------- */
@@ -253,6 +442,7 @@
     /** Grava a saída paga no histórico, tira do pátio e abre o comprovante. */
     function confirmarSaida() {
         if (!saidaPendente || !A.Sessao.exigir('patio.saida')) return;
+        var u = A.Sessao.usuarioAtual();
         var p = saidaPendente;
         var pagamento = formaPagamento();
         var recebido = parseFloat($('saida-recebido').value);
@@ -262,25 +452,36 @@
             return;
         }
 
-        var botao = $('btn-confirmar-saida');
-        botao.disabled = true; // evita cobrar duas vezes
-        // A hora de saída é a mostrada ao cliente no modal; no modo servidor o
-        // valor é recalculado pelo banco com a tabela de preços oficial.
-        A.Repo.registrarSaida(p.veiculo.id, {
+        var patio = A.Dados.patio();
+        var idx = patio.findIndex(function (x) { return x.id === p.veiculo.id; });
+        if (idx < 0) { UI.toast('Este veículo já saiu do pátio.', 'erro'); UI.fecharModais(); A.App.renderizar(); return; }
+
+        var registro = Object.assign({}, p.veiculo, {
             saida: p.saida,
+            minutos: p.minutos,
+            valor: p.valor,
             pagamento: pagamento,
-            valorRecebido: pagamento === 'Dinheiro' && !isNaN(recebido) ? recebido : null
-        }).then(function (registro) {
-            saidaPendente = null;
-            $('modal-saida').classList.add('hidden');
-            UI.toast('Saída registrada: ' + R.formatarMoeda(registro.valor) + ' (' + registro.pagamento + ')');
-            A.App.renderizar();
-            atualizarSugestoesNomes();
-            mostrarComprovante(registro);
-        }).catch(function (erro) {
-            UI.erroOperacao(erro);
-            if (/saiu do pátio/.test(erro.message)) { saidaPendente = null; UI.fecharModais(); A.App.renderizar(); }
-        }).then(function () { botao.disabled = false; });
+            tabela: { valorMinimo: p.config.valorMinimo, valorHoraAdicional: p.config.valorHoraAdicional, toleranciaMin: p.config.toleranciaMin },
+            recebidoPor: u.nome
+        });
+        if (pagamento === 'Dinheiro' && !isNaN(recebido)) {
+            registro.valorRecebido = recebido;
+            registro.troco = Math.round((recebido - p.valor) * 100) / 100;
+        }
+
+        var hist = A.Dados.historico();
+        hist.push(registro);
+        if (!A.Dados.salvar(A.Dados.CHAVES.historico, hist)) return;
+        patio.splice(idx, 1);
+        A.Dados.salvar(A.Dados.CHAVES.patio, patio);
+        A.Auditoria.registrar('VEICULO_SAIDA', { placa: registro.placa, valor: registro.valor, minutos: registro.minutos, pagamento: registro.pagamento });
+
+        saidaPendente = null;
+        $('modal-saida').classList.add('hidden');
+        UI.toast('Saída registrada: ' + R.formatarMoeda(registro.valor) + ' (' + registro.pagamento + ')');
+        A.App.renderizar();
+        atualizarSugestoesNomes();
+        mostrarComprovante(registro);
     }
 
     /** Monta o comprovante (único conteúdo impresso) e abre o modal. */
@@ -309,10 +510,10 @@
         if (!v) return;
         UI.confirmar('Excluir lançamento?', 'O veículo ' + R.formatarPlaca(v.placa) + ' será removido do pátio sem cobrança. Use apenas para lançamentos feitos por engano. A exclusão fica na auditoria.', function () {
             if (!A.Sessao.exigir('patio.excluir')) return;
-            A.Repo.excluirVeiculo(id).then(function () {
-                UI.toast('Lançamento excluído.', 'info');
-                A.App.renderizar();
-            }).catch(UI.erroOperacao);
+            A.Dados.salvar(A.Dados.CHAVES.patio, A.Dados.patio().filter(function (x) { return x.id !== id; }));
+            A.Auditoria.registrar('VEICULO_EXCLUIDO', { placa: v.placa, motorista: v.nome, entrada: v.entrada });
+            UI.toast('Lançamento excluído.', 'info');
+            A.App.renderizar();
         }, { rotulo: 'Excluir' });
     }
 
@@ -337,14 +538,28 @@
         focarNovaEntrada: focarNovaEntrada,
         /** Descarta a saída em andamento (ao fechar o modal). */
         cancelarSaida: function () { saidaPendente = null; },
-        atualizarSugestoesNomes: atualizarSugestoesNomes,
 
         iniciar: function () {
             $('ent-hora').value = D.paraInputDataHora(new Date());
             $('btn-agora').addEventListener('click', function () { $('ent-hora').value = D.paraInputDataHora(new Date()); UI.erroCampo('ent-hora', ''); });
             $('form-entrada').addEventListener('submit', registrarEntrada);
             $('ent-placa').addEventListener('input', aoDigitarPlaca);
-            $('ent-nome').addEventListener('input', function () { UI.erroCampo('ent-nome', ''); });
+            $('btn-ocr-iniciar').addEventListener('click', iniciarCapturaOCR);
+            $('btn-ocr-parar').addEventListener('click', function () {
+                pararCapturaOCR();
+                statusOCR('Captura parada. Você pode digitar a placa ou iniciar a câmera novamente.');
+            });
+            if (raiz.MutationObserver) {
+                var telaPatio = $('tela-patio');
+                new raiz.MutationObserver(function () {
+                    if (telaPatio.classList.contains('hidden') && $('btn-ocr-iniciar').disabled) {
+                        pararCapturaOCR();
+                        statusOCR('Câmera desligada ao sair do Pátio.');
+                    }
+                }).observe(telaPatio, { attributes: true, attributeFilter: ['class'] });
+            }
+            raiz.addEventListener('pagehide', pararCapturaOCR);
+            if ($('ent-nome')) $('ent-nome').addEventListener('input', function () { UI.erroCampo('ent-nome', ''); });
             $('busca-patio').addEventListener('input', renderizar);
             $('ordem-patio').addEventListener('change', renderizar);
             $('btn-confirmar-saida').addEventListener('click', confirmarSaida);

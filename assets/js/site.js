@@ -21,7 +21,7 @@
  *   7. Catalogo        - abre o serviço do endereço (#servico) na grade
  *   8. BuscaModelos    - busca de marca/modelo nas chaves codificadas;
  *                        no celular as marcas ficam recolhidas (toque abre)
- *   9. AnoAtual        - ano do copyright do rodapé
+ *   9. FaqBusca        - busca e filtros por assunto da página de FAQ
  *
  * Limpeza (out/2026): o arquivo antigo tinha ~1.800 linhas com sliders,
  * formulários e efeitos que não existem mais nas páginas. Foi reescrito
@@ -118,9 +118,14 @@
             });
 
             // Ao voltar para a largura de desktop (>= 1024px) o menu mobile some
+            var redimensionamentoMenu = null;
             window.addEventListener('resize', function () {
-                if (window.innerWidth >= 1024 && self.estaAberto()) self.fechar();
-            });
+                if (redimensionamentoMenu) cancelAnimationFrame(redimensionamentoMenu);
+                redimensionamentoMenu = requestAnimationFrame(function () {
+                    redimensionamentoMenu = null;
+                    if (window.innerWidth >= 1024 && self.estaAberto()) self.fechar();
+                });
+            }, { passive: true });
         },
 
         /** O painel do menu mobile está aberto? */
@@ -153,7 +158,9 @@
        Elementos: #brands-carousel-wrapper (moldura), #brands-carousel
        (faixa com 3 páginas), #brands-carousel-prev / -next (setas) e
        .brand-indicator (bolinhas). Avança sozinho a cada 6 segundos e
-       pausa quando o mouse está em cima.
+       pausa com o mouse em cima, com o foco do teclado, ao tocar e com a
+       aba do navegador escondida. Quem pediu "menos movimento" no sistema
+       não tem avanço automático (só as setas e as bolinhas).
        ================================================================= */
     var CarrosselMarcas = {
         INTERVALO_MS: 6000,
@@ -182,9 +189,29 @@
                 bolinha.addEventListener('click', function () { self.irPara(i); self.reiniciarTimer(); });
             });
 
-            // Pausa o avanço automático com o mouse sobre o carrossel
-            this.moldura.addEventListener('mouseenter', function () { self.pararTimer(); });
-            this.moldura.addEventListener('mouseleave', function () { self.reiniciarTimer(); });
+            // Avanço automático desligado para quem pediu menos movimento
+            this.reduzirMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            this.visivel = true;
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entradas) {
+                    self.visivel = entradas[0].isIntersecting;
+                    self.visivel && !document.hidden ? self.reiniciarTimer() : self.pararTimer();
+                }, { rootMargin: '100px 0px' });
+                observer.observe(this.moldura);
+            }
+
+            // Pausa com o mouse em cima, com o foco do teclado ou ao tocar
+            ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
+                self.moldura.addEventListener(ev, function () { self.pararTimer(); }, { passive: true });
+            });
+            ['mouseleave', 'focusout'].forEach(function (ev) {
+                self.moldura.addEventListener(ev, function () { self.reiniciarTimer(); });
+            });
+            // Não gira enquanto a aba está escondida
+            document.addEventListener('visibilitychange', function () {
+                document.hidden ? self.pararTimer() : self.reiniciarTimer();
+            });
 
             this.irPara(0);
             this.reiniciarTimer();
@@ -213,12 +240,11 @@
             this.timer = null;
         },
 
-        /** Recomeça a contagem do avanço automático (6 s). */
+        /** Recomeça a contagem do avanço automático (6 s), se permitido. */
         reiniciarTimer: function () {
             var self = this;
             this.pararTimer();
-            // Quem pediu "reduzir movimento" no aparelho troca as marcas só pelas setas (roteiro ACE-07)
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (this.reduzirMovimento || !this.visivel || document.hidden) return;
             this.timer = setInterval(function () { self.irPara(self.atual + 1); }, this.INTERVALO_MS);
         }
     };
@@ -262,15 +288,13 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var dados = new FormData(form);
-                // No e-mail vai o nome do serviço como aparece na lista ("Manutenção"), não o código ("manutencao")
-                var lista = document.getElementById('cta-service');
-                var opcao = lista && lista.selectedIndex > 0 ? lista.options[lista.selectedIndex].text : '';
+                // Nunca confiar no que foi digitado: limpa e limita cada campo
                 var campos = {
-                    nome: String(dados.get('name') || '').trim(),
-                    telefone: String(dados.get('phone') || '').trim(),
-                    email: String(dados.get('email') || '').trim(),
-                    servico: String(opcao || dados.get('service') || '').trim(),
-                    mensagem: String(dados.get('message') || '').trim().slice(0, self.LIMITE_MENSAGEM)
+                    nome: self.limpar(dados.get('name'), 80, false),
+                    telefone: self.limpar(dados.get('phone'), 20, false),
+                    email: self.limpar(dados.get('email'), 120, false),
+                    servico: self.limpar(dados.get('service'), 80, false),
+                    mensagem: self.limpar(dados.get('message'), self.LIMITE_MENSAGEM, true)
                 };
 
                 var erro = self.validar(campos);
@@ -280,12 +304,24 @@
                 }
 
                 self.enviarPorEmail(campos);
-                // O site não tem servidor de e-mail: ele abre o programa de e-mail do visitante com a
-                // mensagem pronta. O aviso diz isso, para ninguém achar que já enviou (roteiro FRM-14).
-                Notificacao.mostrar('Abrimos o seu e-mail com a mensagem pronta: é só tocar em Enviar. Se preferir, chame no WhatsApp.', 'success');
+                // O site não envia sozinho: abre o programa de e-mail com a mensagem pronta
+                Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
                 form.reset();
                 if (contador) self.atualizarContador({ value: '' }, contador);
             });
+        },
+
+        /**
+         * Higieniza um campo do formulário: remove caracteres de controle
+         * (que poderiam quebrar o e-mail montado), espaços nas pontas e
+         * corta no tamanho máximo. Só a mensagem pode ter quebra de linha.
+         */
+        limpar: function (valor, max, aceitaLinhas) {
+            var texto = String(valor == null ? '' : valor);
+            texto = aceitaLinhas
+                ? texto.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '')
+                : texto.replace(/[\u0000-\u001F\u007F]/g, ' ');
+            return texto.trim().slice(0, max);
         },
 
         /** Formata apenas os dígitos digitados no padrão de telefone brasileiro. */
@@ -306,15 +342,22 @@
 
         /** Retorna a mensagem de erro do primeiro campo inválido, ou '' se tudo ok. */
         validar: function (c) {
-            if (c.nome.length < 3) return 'Informe seu nome completo.';
+            if (c.nome.length < 3 || !/[A-Za-zÀ-ÿ]/.test(c.nome)) return 'Informe seu nome completo.';
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Informe um e-mail válido.';
             if (c.telefone.replace(/\D/g, '').length < 10) return 'Informe um telefone com DDD.';
-            if (!c.servico) return 'Selecione o serviço desejado.';
+            if (!c.servico || !this.servicoValido(c.servico)) return 'Selecione o serviço desejado.';
             if (c.mensagem.length < 5) return 'Escreva uma mensagem.';
             return '';
         },
 
-        /** Monta o e-mail e abre o programa de e-mail do visitante. */
+        /** O serviço precisa ser uma das opções da lista (não um valor inventado). */
+        servicoValido: function (valor) {
+            var opcoes = document.querySelectorAll('#cta-service option');
+            for (var i = 0; i < opcoes.length; i++) if (opcoes[i].value && opcoes[i].value === valor) return true;
+            return false;
+        },
+
+        /** Monta o e-mail e abre o programa de e-mail do visitante (tudo codificado com encodeURIComponent). */
         enviarPorEmail: function (c) {
             var corpo = 'Olá,\n\nRecebemos um novo contato através do site:\n\n' +
                 'Nome: ' + c.nome + '\n' +
@@ -340,8 +383,15 @@
             var perguntas = document.querySelectorAll('.faq-question');
             if (!perguntas.length) return;
 
-            perguntas.forEach(function (pergunta) {
+            perguntas.forEach(function (pergunta, i) {
+                pergunta.setAttribute('type', 'button'); // não envia formulário por engano
                 pergunta.setAttribute('aria-expanded', 'false');
+                // Liga a pergunta à resposta para leitores de tela
+                var resp = pergunta.nextElementSibling;
+                if (resp && resp.classList.contains('faq-answer')) {
+                    if (!resp.id) resp.id = 'resposta-' + (i + 1);
+                    pergunta.setAttribute('aria-controls', resp.id);
+                }
 
                 pergunta.addEventListener('click', function () {
                     var resposta = pergunta.nextElementSibling;
@@ -359,6 +409,68 @@
                         if (icone) icone.classList.add('rotate-180');
                         pergunta.setAttribute('aria-expanded', 'true');
                     }
+                });
+            });
+        }
+    };
+
+    /* =================================================================
+       9. FAQ: BUSCA E FILTROS POR ASSUNTO (chaveiro-maua.html)
+       -----------------------------------------------------------------
+       Filtra as perguntas enquanto a pessoa digita (procura na pergunta
+       e na resposta, sem diferenciar acentos) e pelos botões de assunto.
+       Esconde os blocos que ficam vazios e mostra um convite para o
+       WhatsApp quando nada é encontrado. O texto digitado só é comparado,
+       nunca inserido na página como HTML.
+       ================================================================= */
+    var FaqBusca = {
+        iniciar: function () {
+            var campo = document.getElementById('faq-busca');
+            var itens = Array.prototype.slice.call(document.querySelectorAll('[data-faq-item]'));
+            if (!campo || !itens.length) return;
+            var grupos = Array.prototype.slice.call(document.querySelectorAll('[data-faq-grupo]'));
+            var filtros = Array.prototype.slice.call(document.querySelectorAll('[data-faq-filtro]'));
+            var vazio = document.getElementById('faq-vazio');
+            var contagem = document.getElementById('faq-contagem');
+            var assunto = 'todas';
+
+            /** Minúsculas e sem acentos, para "fechadura" achar "Fechadúra". */
+            var normalizar = function (t) {
+                return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            };
+            // Texto de cada item calculado uma vez só
+            var textos = itens.map(function (item) { return normalizar(item.textContent); });
+
+            var aplicar = function () {
+                var palavras = normalizar(campo.value).trim().split(/\s+/).filter(Boolean);
+                var visiveis = 0;
+                itens.forEach(function (item, i) {
+                    var okAssunto = assunto === 'todas' || item.getAttribute('data-categoria') === assunto;
+                    var okBusca = palavras.every(function (p) { return textos[i].indexOf(p) !== -1; });
+                    item.hidden = !(okAssunto && okBusca);
+                    if (!item.hidden) visiveis++;
+                });
+                grupos.forEach(function (g) {
+                    g.hidden = !g.querySelector('[data-faq-item]:not([hidden])');
+                });
+                if (vazio) vazio.hidden = visiveis > 0;
+                if (contagem) {
+                    contagem.textContent = (palavras.length || assunto !== 'todas')
+                        ? (visiveis === 1 ? '1 pergunta encontrada' : visiveis + ' perguntas encontradas')
+                        : '';
+                }
+            };
+
+            campo.addEventListener('input', aplicar);
+            filtros.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    assunto = b.getAttribute('data-faq-filtro');
+                    filtros.forEach(function (x) {
+                        var ativo = x === b;
+                        x.classList.toggle('ativo', ativo);
+                        x.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+                    });
+                    aplicar();
                 });
             });
         }
@@ -396,33 +508,30 @@
                 var c = cartoes()[0];
                 return c ? Math.max(1, Math.round(trilho.clientWidth / c.getBoundingClientRect().width)) : 1;
             };
-            /** Quantas "páginas" de cartões existem para a largura atual. */
-            var totalPaginas = function () { return Math.max(1, Math.ceil(cartoes().length / porPagina())); };
             /** Distância entre o início de um cartão e o do seguinte (largura + espaço). */
             var passo = function () {
                 var c = cartoes();
-                return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : (c[0] ? c[0].getBoundingClientRect().width : 1);
+                return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : trilho.clientWidth;
             };
-            /**
-             * Página visível agora. Correção (out/2026, roteiro de testes SRV-09):
-             * antes a conta usava a proporção da rolagem e, com 7 cartões em
-             * páginas de 3, a seta "próximo" pulava a última página e a seta
-             * "anterior" travava. Agora a página sai da posição dos cartões e,
-             * encostado no fim, é sempre a última.
-             */
+            /** Rolagem máxima da faixa. */
+            var maximo = function () { return Math.max(0, trilho.scrollWidth - trilho.clientWidth); };
+            /** Quantas "páginas" existem: a última página sempre encosta no fim da faixa. */
+            var totalPaginas = function () {
+                var n = cartoes().length, pp = porPagina();
+                return n <= pp ? 1 : Math.ceil((n - pp) / pp) + 1;
+            };
+            /** Página atual, calculada pela posição real da rolagem. */
             var paginaAtual = function () {
-                var max = trilho.scrollWidth - trilho.clientWidth;
-                if (max <= 0) return 0;
-                if (trilho.scrollLeft >= max - 2) return totalPaginas() - 1;
-                return Math.min(totalPaginas() - 1, Math.round(trilho.scrollLeft / (passo() * porPagina())));
+                var total = totalPaginas();
+                if (trilho.scrollLeft >= maximo() - 4) return total - 1;
+                var p = Math.round(trilho.scrollLeft / (porPagina() * passo()));
+                return Math.min(Math.max(p, 0), total - 1);
             };
             /** Rola suavemente até a página n (dá a volta no início/fim). */
             var irParaPagina = function (n) {
                 var total = totalPaginas();
                 n = (n + total) % total; // dá a volta no fim
-                var alvo = cartoes()[Math.min(n * porPagina(), cartoes().length - 1)];
-                var max = trilho.scrollWidth - trilho.clientWidth;
-                var esquerda = Math.max(0, Math.min(max, alvo.offsetLeft - trilho.offsetLeft - 4));
+                var esquerda = n === total - 1 ? maximo() : n * porPagina() * passo();
                 trilho.scrollTo({ left: esquerda, behavior: 'smooth' });
             };
 
@@ -469,7 +578,15 @@
                 if (agendado) return;
                 agendado = requestAnimationFrame(function () { agendado = null; desenharPontos(); atualizarSetas(); });
             }, { passive: true });
-            window.addEventListener('resize', function () { desenharPontos(); atualizarSetas(); });
+            var redimensionamento = null;
+            window.addEventListener('resize', function () {
+                if (redimensionamento) cancelAnimationFrame(redimensionamento);
+                redimensionamento = requestAnimationFrame(function () {
+                    redimensionamento = null;
+                    desenharPontos();
+                    atualizarSetas();
+                });
+            }, { passive: true });
 
             // Avanço automático (só se pedido e se o usuário não preferir menos movimento)
             var intervalo = parseInt(raiz.getAttribute('data-autoplay'), 10);
@@ -650,16 +767,16 @@
     /* =================================================================
        INICIALIZAÇÃO
        ================================================================= */
-    /** Ano do copyright do rodapé sempre atualizado (<span data-ano-atual>). */
-    var AnoAtual = {
-        iniciar: function () {
-            var ano = String(new Date().getFullYear());
-            document.querySelectorAll('[data-ano-atual]').forEach(function (el) { el.textContent = ano; });
-        }
-    };
-
     document.addEventListener('DOMContentLoaded', function () {
-        AnoAtual.iniciar();
+        // Garante lazy-loading nas páginas que ainda não tenham o atributo.
+        // Imagens críticas com fetchpriority="high" permanecem prioritárias.
+        document.querySelectorAll('img').forEach(function (imagem) {
+            imagem.decoding = 'async';
+            if (!imagem.hasAttribute('loading') && !imagem.hasAttribute('fetchpriority')) {
+                imagem.loading = 'lazy';
+            }
+        });
+
         MenuMobile.iniciar();
         CarrosselMarcas.iniciar();
         Formulario.iniciar();
@@ -667,5 +784,6 @@
         Carrosseis.iniciar();
         Catalogo.iniciar();
         BuscaModelos.iniciar();
+        FaqBusca.iniciar();
     });
 })();

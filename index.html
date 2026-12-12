@@ -1,14 +1,12 @@
 <!doctype html>
 <!--
-    =====================================================================
-    INDEX.HTML - ENTRADA DO SITE
-    =====================================================================
-    A página inicial do site é chaveiro-em-santo-andre.html (nome com
-    palavra-chave para SEO). Este arquivo existe porque as hospedagens
-    abrem "index.html" quando alguém digita só o domínio
-    (chaveirosenador.com.br): ele redireciona na hora para a página
-    inicial e informa ao Google qual é o endereço oficial (canonical).
-    =====================================================================
+    ============================================
+    INDEX.HTML - ENTRADA DO DOMÍNIO
+    ============================================
+    Quem abre o endereço do site (chaveirosenador.com.br) cai aqui e é
+    levado para a página inicial de verdade, chaveiro-em-santo-andre.html.
+    O link canônico avisa o Google que a página oficial é a de destino.
+    ============================================
 -->
 <html lang="pt-BR">
     <head>
@@ -16,9 +14,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Chaveiro em Santo André | Chaveiro Senador</title>
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-em-santo-andre.html" />
+        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
+        <!-- Redireciona na hora; o link abaixo é a alternativa se o navegador não redirecionar -->
         <meta http-equiv="refresh" content="0; url=chaveiro-em-santo-andre.html" />
+        <style>
+            body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; background: #f2f4f7; color: #1f2937; }
+            a { color: #1d4ed8; font-weight: 700; }
+        </style>
     </head>
     <body>
-        <p><a href="chaveiro-em-santo-andre.html">Chaveiro Senador - Chaveiro em Santo André</a></p>
+        <p>Abrindo o site… <a href="chaveiro-em-santo-andre.html">Clique aqui se a página não abrir</a>.</p>
     </body>
 </html>

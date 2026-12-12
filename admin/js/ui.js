@@ -46,11 +46,6 @@
         setTimeout(function () { el.remove(); }, 4200);
     }
 
-    /** Mostra o erro de uma operação que falhou (ex.: servidor recusou, sem conexão). */
-    function erroOperacao(erro) {
-        toast((erro && erro.message) || 'Não foi possível concluir a operação.', 'erro');
-    }
-
     /* ---------------- erros de formulário ---------------- */
 
     function erroCampo(id, msg) {
@@ -128,6 +123,10 @@
         /** Date → "2026-10-24" (input date) */
         paraInputData: function (d) {
             return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+        },
+        /** "2026-10-24" → "24/10/2026" */
+        dataBR: function (dia) {
+            return dia ? dia.split('-').reverse().join('/') : '—';
         },
         /** ISO → "24/10/2026 14:05" */
         dataHora: function (iso) {
@@ -271,7 +270,6 @@
         $: $,
         esc: esc,
         toast: toast,
-        erroOperacao: erroOperacao,
         erroCampo: erroCampo,
         erroForm: erroForm,
         abrirModal: abrirModal,

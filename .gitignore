@@ -1,32 +1,20 @@
+# Dependências instaladas pelo npm (recriadas com "npm install")
+node_modules/
+
+# Segredos e configurações locais: nunca vão para o GitHub
+.env
+.env.*
+*.pem
+*.key
+
+# Bancos de dados e cópias de segurança locais
+*.db
+*.sqlite
+*.bak
+_backup*/
+
 # Arquivos do sistema
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Arquivos de editor
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Arquivos temporários
-*.tmp
-*.log
-*.cache
-
-# Node modules (se houver)
-node_modules/
-package-lock.json
-
-# Arquivos de build
-dist/
-build/
-
-testes/capturas/
-
-# Banco de dados do servidor (dados de clientes e hashes de senha: nunca vai para o Git)
-servidor/dados/
-*.db
-*.db-wal
-*.db-shm
+_*.tgz

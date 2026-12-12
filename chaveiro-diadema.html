@@ -1,61 +1,75 @@
 <!doctype html>
-<!--
-    ============================================
-    PÁGINA DICAS - SEGURANÇA E MANUTENÇÃO
-    ============================================
-    Dicas sobre segurança, chaves e manutenção de fechaduras.
-
-    Estrutura:
-    - Header fixo (o mesmo de todas as páginas)
-    - Banner "Dicas"
-    - Lista de dicas em sanfona: cada uma abre/fecha ao clicar
-      (mesmo módulo Perguntas de site.js usado no FAQ)
-    - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-      "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
-    - Botão flutuante de WhatsApp (acompanha a rolagem)
-    - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
-
-    Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
-    ============================================
--->
 <html lang="pt-BR">
     <head>
-        <!-- Meta Tags Básicas -->
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" />
+        <!--
+            ============================================
+            PÁGINA DICAS - SEGURANÇA E MANUTENÇÃO
+            ============================================
+            Dicas sobre segurança, chaves e manutenção de fechaduras.
+        
+            Estrutura:
+            - Header fixo (o mesmo de todas as páginas)
+            - Banner "Dicas"
+            - Lista de dicas em sanfona: cada uma abre/fecha ao clicar
+              (mesmo módulo Perguntas de site.js usado no FAQ)
+            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Botão flutuante de WhatsApp (acompanha a rolagem)
+            - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
+        
+            Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
+            ============================================
+        -->
+
+        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
+        <meta name="theme-color" content="#2c3e50" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-diadema.html" />
+        <meta property="og:title" content="Dicas | Chaveiro Senador - Chaveiro em Santo André" />
+        <meta property="og:description" content="Dicas úteis sobre chaveiro, manutenção de fechaduras, segurança residencial e automotiva. Confira as melhores práticas do Chaveiro Senador em Santo André." />
+        <meta property="og:image" content="https://chaveirosenador.com.br/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:locale" content="pt_BR" />
         <title>Dicas | Chaveiro Senador - Chaveiro em Santo André</title>
         <meta
             name="description"
             content="Dicas úteis sobre chaveiro, manutenção de fechaduras, segurança residencial e automotiva. Confira as melhores práticas do Chaveiro Senador em Santo André."
         />
+        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
+        <meta name="geo.position" content="-23.6628;-46.5324" />
+        <meta name="geo.region" content="BR-SP" />
+        <meta name="geo.placename" content="Santo André" />
+        <meta name="ICBM" content="-23.6628, -46.5324" />
         <meta name="keywords" content="dicas chaveiro, dicas segurança, dicas fechadura, manutenção chaveiro santo andré" />
         <meta name="author" content="Chaveiro Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-diadema.html" />
-        <!-- Cartão de compartilhamento (WhatsApp, Facebook...) -->
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-diadema.html" />
-        <meta property="og:title" content="Dicas | Chaveiro Senador - Chaveiro em Santo André" />
-        <meta property="og:description" content="Dicas úteis sobre chaveiro, manutenção de fechaduras, segurança residencial e automotiva. Confira as melhores práticas do Chaveiro Senador em Santo André." />
-        <meta property="og:image" content="https://chaveirosenador.com.br/imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" />
-        <meta property="og:locale" content="pt_BR" />
+
+        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
+        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
 
         <!-- Remix Icon -->
-        <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+        <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-        <link rel="stylesheet" href="assets/css/site.css" />
-        <!-- Tailwind CSS gerado (npm run build:css). Vem depois do site.css, na mesma ordem em que a
-             antiga CDN injetava os estilos, para as classes do Tailwind continuarem valendo por cima. -->
-        <link rel="stylesheet" href="assets/css/tailwind.css" />
+        <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
+             ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
+        <link rel="stylesheet" href="assets/css/site.min.css" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css" />
     </head>
     <body>
+        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
+        <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
             <!-- =========================================================
              HEADER FIXO (igual em todas as páginas)
@@ -86,11 +100,10 @@
                         >
                             <a href="chaveiro-em-santo-andre.html" aria-label="Chaveiro Senador - página inicial">
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp"
+                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
-                                    style="display: block; margin: 0; padding: 0"
-                                />
+                                    style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
                             </a>
                             <span
                                 class="font-bold text-xl sm:text-2xl whitespace-nowrap"
@@ -124,17 +137,6 @@
                                 class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
                                 >Contato</a
                             >
-                            <a
-                                href="chaveiro-maua.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >FAQ</a
-                            >
-                            <a
-                                href="chaveiro-diadema.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                aria-current="page"
-                                >Dicas</a
-                            >
                         </nav>
                         <!-- Ações à direita -->
                         <div
@@ -145,7 +147,7 @@
                             <button
                                 id="mobile-menu-button"
                                 type="button"
-                                class="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:text-yellow-300 transition-colors"
+                                class="lg:hidden flex items-center justify-center w-11 h-11 text-white hover:text-yellow-300 transition-colors"
                                 aria-label="Abrir menu"
                                 style="margin: 0; padding: 0"
                             >
@@ -164,38 +166,29 @@
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         >Contato</a
-                    >
-                    <a
-                        href="chaveiro-maua.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
-                        >FAQ</a
-                    >
-                    <a
-                        href="chaveiro-diadema.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
-                        aria-current="page"
-                        >Dicas</a
                     >
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
+                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
+                <main id="conteudo" tabindex="-1">
                 <!-- ============================================
                      BANNER "DICAS"
                      ============================================
@@ -229,7 +222,7 @@
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Dicas de Segurança e Manutenção</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-600 mb-4">
+                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-700 mb-4">
                                 Orientações profissionais para sua segurança
                             </h3>
                             <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
@@ -245,7 +238,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Como prevenir perda de chaves?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -262,7 +255,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Como manter chaves automotivas em bom estado?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -279,7 +272,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">O que fazer se travar o carro com a chave dentro?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -296,7 +289,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Como identificar fechadura com problema?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -313,7 +306,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Vale a pena investir em fechadura digital?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -330,7 +323,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Qual a importância da manutenção preventiva?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <p class="text-gray-700 leading-relaxed">
@@ -350,7 +343,7 @@
                                         Quais as vantagens de contratar um chaveiro profissional para abrir uma porta ao invés de tentar
                                         abrir sozinho?
                                     </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -460,7 +453,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Quando é o momento certo para modernizar sua segurança?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -634,7 +627,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">O que fazer quando a chave quebra dentro da fechadura?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -752,7 +745,7 @@
                                     <h4 class="text-xl font-bold text-gray-900">
                                         O que fazer em caso de arrombamento no seu estabelecimento?
                                     </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -910,7 +903,7 @@
                                     <h4 class="text-xl font-bold text-gray-900">
                                         5 sinais de que sua fechadura precisa ser trocada com urgência
                                     </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -1061,7 +1054,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">Qual a vida útil de uma fechadura e quando trocar?</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -1240,7 +1233,7 @@
                                     class="faq-question w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
                                 >
                                     <h4 class="text-xl font-bold text-gray-900">5 dicas de segurança que você deve aplicar</h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -1401,7 +1394,7 @@
                                     <h4 class="text-xl font-bold text-gray-900">
                                         As melhores fechaduras para reforçar a segurança da sua casa
                                     </h4>
-                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform"></i>
+                                    <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform" aria-hidden="true"></i>
                                 </button>
                                 <div class="faq-answer hidden px-8 pb-6">
                                     <div class="text-gray-700 leading-relaxed space-y-4">
@@ -1580,6 +1573,8 @@
                     </div>
                 </section>
 
+            </main>
+
                 <!-- ============================================
                      RODAPÉ
                      ============================================
@@ -1597,7 +1592,7 @@
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
                                 <div class="flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1"></i>
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
                                     <span class="text-gray-400 text-sm"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
@@ -1657,10 +1652,10 @@
                                 <h3 class="text-xl font-bold mb-3">Contato</h3>
                                 <!-- Botões de contato: Ligar (azul) e WhatsApp (verde), sem expor os números na tela -->
                                 <div class="flex flex-wrap justify-center gap-3">
-                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar agora para o Chaveiro Senador">
                                         <i class="ri-phone-fill" aria-hidden="true"></i>Ligar agora
                                     </a>
-                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="Conversar pelo WhatsApp">
+                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="WhatsApp do Chaveiro Senador (abre em nova aba)">
                                         <i class="ri-whatsapp-fill" aria-hidden="true"></i>WhatsApp
                                     </a>
                                 </div>
@@ -1669,7 +1664,7 @@
                         <div class="border-t border-gray-800 pt-6">
                             <div class="text-center">
                                 <p class="text-gray-400 text-sm">
-                                    Copyright © <span data-ano-atual>2026</span> Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
+                                    Copyright © 2026 Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
                                     direitos reservados.
                                 </p>
                             </div>
@@ -1680,12 +1675,14 @@
         </div>
 
         <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
-        <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
-            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
-        </a>
+        <aside aria-label="Atendimento pelo WhatsApp">
+            <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
+                <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
+            </a>
+        </aside>
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.js"></script>
+        <script src="assets/js/site.min.js" defer></script>
     </body>
 </html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor do Catálogo — Chaveiro Senador</title>
+<style>
+:root{--bg:#101215;--pn:#1a1d22;--ln:#33373d;--g:#c08a28;--t:#e4e6ea;--d:#8a8d93}
+*{box-sizing:border-box}body{margin:0;font:14px Inter,Arial,sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+h1{font-size:16px;margin:0 auto 0 0;color:var(--g)}
+button,.btn{background:#29465b;color:#fff;border:1px solid #4a6a82;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+button.p{background:var(--g);color:#17130d;border-color:var(--g);font-weight:700}button.x{background:#5b2929;border-color:#8a3a3a}button.s{padding:3px 7px;font-size:12px}
+input,textarea{background:#0e1013;color:var(--t);border:1px solid var(--ln);border-radius:6px;padding:7px;font:inherit;width:100%}
+main{display:grid;grid-template-columns:250px 1fr;gap:12px;padding:12px}@media(max-width:760px){main{grid-template-columns:1fr}}@media(min-width:761px){aside{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}}#dot{color:#e4bd70;font-size:12px}
+aside,section{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px}
+.cat{display:flex;gap:4px;align-items:center;padding:6px;border-radius:6px;cursor:pointer}.cat.on{background:#2a2410;outline:1px solid var(--g)}.cat span{flex:1}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;background:#14171b;border:1px solid var(--ln);border-radius:8px;padding:8px;margin:8px 0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:6px}.w{grid-column:1/3}
+.ph{width:90px;height:90px;background:#0e1013;border:1px dashed var(--ln);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px;margin-bottom:4px}.ph img{width:100%;height:100%;object-fit:cover}
+.ac{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.gt{margin:14px 0 4px;color:var(--g);font-weight:700}.gh{display:grid;grid-template-columns:96px 1fr;gap:10px;margin-top:18px;padding:8px;border-left:3px solid var(--g);background:#1d1a10}
+label{font-size:11px;color:var(--d);display:block;margin-top:4px}
+#pv{position:fixed;inset:0;background:#000d;display:none;z-index:9;flex-direction:column}#pv.on{display:flex}#pv iframe{flex:1;border:0;background:#fff}
+#msg{color:var(--d);font-size:12px;width:100%}
+</style></head><body>
+<header><h1>🔑 Editor do Catálogo</h1>
+<label class="btn" style="margin:0;color:#fff;font-size:14px">Abrir catálogo (.html)<input id="fh" type="file" accept=".html,text/html" hidden></label>
+<label class="btn" style="margin:0;color:#fff;font-size:14px">Importar ZIP<input id="fz" type="file" accept=".zip" hidden></label>
+<button id="bp">Prévia</button><button id="bh" class="p">Baixar HTML</button><button id="bz">Baixar ZIP</button>
+<b id="dot" hidden>● alterações não salvas — use Baixar HTML</b><span id="msg">Abra o arquivo do catálogo (.html) para começar.</span></header>
+<main><aside id="side"></aside><section id="ed"></section></main>
+<div id="pv"><button id="pc" style="margin:8px;align-self:flex-start">Fechar prévia</button><iframe id="pf"></iframe></div>
+<script>
+let T='',D=null,sel=0,_d=false;
+Object.defineProperty(window,'dirty',{get:()=>_d,set(v){_d=v;document.title=(v?'● ':'')+'Editor do Catálogo — Chaveiro Senador';const e=document.getElementById('dot');if(e)e.hidden=!v}});
+const $=id=>document.getElementById(id),say=m=>$('msg').textContent=m;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'item';
+const MAPAS=['IMAGENS_CHAVEIRINHO','IMAGENS_CHAVE','IMAGENS_CONTROLE','IMAGENS_FECHADURA','IMAGENS_CADEADO','IMAGENS_MIOLO','IMAGENS_GAVETA','IMAGENS_MIOLO_GRANDE','IMAGENS_MIOLO_TETRA','IMAGENS_BATERIA','IMAGENS_CODIFICADAS','IMAGENS_ABERTURAS'];
+const DADOS=['CONFIG','CATEGORIAS','IMAGENS_CUSTOM','IMAGENS_OCULTAS','TAMANHOS_CUSTOM'];
+/* localiza "const NOME = {...}" ou [...] dentro do HTML, respeitando textos entre aspas */
+function find(n){const k='const '+n+' = ',i=T.indexOf(k);if(i<0)return null;const s=i+k.length,o=T[s],c=o=='{'?'}':']';let d=0,j=s;
+ for(;j<T.length;j++){const ch=T[j];if(ch=='"'){j++;while(T[j]!='"'){if(T[j]=='\\')j++;j++}}else if(ch==o)d++;else if(ch==c&&--d==0)break}
+ return[s,j+1]}
+function load(txt){const bak=T;T=txt;const d={N:{}};
+ try{for(const n of DADOS){const b=find(n);if(!b)throw Error('não achei '+n);d[n]=JSON.parse(T.slice(b[0],b[1]))}
+  for(const n of MAPAS){const b=find(n);d.N[n]=b?JSON.parse(T.slice(b[0],b[1])):{}}}
+ catch(e){T=bak;return alert('Este arquivo não parece o catálogo do Chaveiro Senador: '+e.message)}
+ D=d;sel=0;dirty=false;render();say(D.CATEGORIAS.length+' categorias e '+D.CATEGORIAS.reduce((a,c)=>a+c.produtos.length,0)+' itens carregados.')}
+function nat(c,p){const N=D.N;if(p.tipo&&c.id=='copia-chaves')return N.IMAGENS_CHAVE[p.tipo]||N.IMAGENS_CHAVE.yale;
+ const m={chaveirinho:['IMAGENS_CHAVEIRINHO'],'controle-portao':['IMAGENS_CONTROLE'],bateria:['IMAGENS_BATERIA'],cadeados:['IMAGENS_CADEADO'],miolos:['IMAGENS_MIOLO','IMAGENS_GAVETA','IMAGENS_MIOLO_GRANDE','IMAGENS_MIOLO_TETRA'],aberturas:['IMAGENS_ABERTURAS'],'chaves-codificadas':['IMAGENS_CODIFICADAS']}[c.id]||[];
+ for(const k of m)if(p.foto&&N[k][p.foto])return N[k][p.foto];return null}
+function foto(c,p){if(p.semFoto)return null;const U=D.IMAGENS_CUSTOM,O=D.IMAGENS_OCULTAS;
+ if(c.id=='fechaduras')return p.fotoModo=='individual'&&p.foto&&!O[p.foto]&&U[p.foto]||null;
+ if(p.fotoModo=='grupo'&&p.grupo&&!O['group:'+p.grupo]&&U[p.grupo])return U[p.grupo];
+ if(p.foto&&!O[p.foto]&&U[p.foto])return U[p.foto];return nat(c,p)}
+const fotoG=g=>D.IMAGENS_OCULTAS['group:'+g]?null:(D.IMAGENS_CUSTOM[g]||D.N.IMAGENS_FECHADURA[g]||null);
+/* reduz a foto (máx. 900px, JPEG) para o catálogo não ficar pesado */
+function reduz(file){return new Promise(r=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.82))};i.onerror=()=>r(null);i.src=u})}
+function pick(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{if(!i.files[0])return;const d=await reduz(i.files[0]);if(!d)return alert('Não consegui ler essa imagem.');cb(d);dirty=true;render()};i.click()}
+const C=()=>D.CATEGORIAS[sel];
+const cfg=(k,v)=>{D.CONFIG[k]=v;dirty=true};
+function setP(i,k,v){const p=C().produtos[i];if(v===''&&k!='nome'&&k!='preco')delete p[k];else p[k]=v;dirty=true}
+function setC(k,v){C()[k]=v;dirty=true;if(k=='nome'||k=='icone')renderSide()}
+const kOf=(c,p)=>p.foto||slug(c.id+'_'+p.nome);
+const isNat=k=>MAPAS.some(m=>D.N[m]&&D.N[m][k]);
+/* chave de foto que nenhum outro item usa (evita que duas cópias dividam a mesma foto) */
+function uniq(base,self){let k=base,n=2;const used=x=>D.IMAGENS_CUSTOM[x]||D.CATEGORIAS.some(c=>c.produtos.some(q=>q!==self&&kOf(c,q)===x));while(used(k))k=base+'_'+n++;return k}
+function ph(i,op){const c=C(),p=c.produtos[i],U=D.IMAGENS_CUSTOM,O=D.IMAGENS_OCULTAS,k=p.foto||slug(c.id+'_'+p.nome);
+ if(op=='set')return pick(d=>{const k0=kOf(c,p);let k=k0;const dividida=D.CATEGORIAS.some(cc=>cc.produtos.some(q=>q!==p&&(kOf(cc,q)===k0||q.fotoNat===k0)));
+  if(dividida){if(p.foto&&isNat(p.foto)&&!p.fotoNat)p.fotoNat=p.foto;k=uniq(slug(c.id+'_'+p.nome),p)}
+  p.foto=k;p.fotoModo='individual';delete p.semFoto;U[k]=d;delete O[k]});
+ if(op=='off')p.semFoto=true;
+ if(op=='orig'){delete p.semFoto;delete U[k];delete O[k];if(p.fotoModo=='individual')delete p.fotoModo;if(p.fotoNat){p.foto=p.fotoNat;delete p.fotoNat}}
+ dirty=true;render()}
+function gp(a,op){const g=C().produtos[a].grupo,U=D.IMAGENS_CUSTOM,O=D.IMAGENS_OCULTAS;
+ if(op=='set')return pick(d=>{U[g]=d;delete O['group:'+g]});
+ if(op=='off')O['group:'+g]=true;if(op=='orig'){delete U[g];delete O['group:'+g]}dirty=true;render()}
+function gs(g,v){const n=Math.round(+v);if(v&&n>0)D.TAMANHOS_CUSTOM[g]=Math.min(250,Math.max(60,n));else delete D.TAMANHOS_CUSTOM[g];dirty=true}
+function renG(a,n,v){const ps=C().produtos,old=ps[a].grupo;if(!v||v==old)return render();
+ const U=D.IMAGENS_CUSTOM,O=D.IMAGENS_OCULTAS,T2=D.TAMANHOS_CUSTOM;
+ for(let i=a;i<a+n;i++)ps[i].grupo=v;
+ if(U[old]){U[v]=U[old];delete U[old]}if(O['group:'+old]){O['group:'+v]=true;delete O['group:'+old]}if(T2[old]){T2[v]=T2[old];delete T2[old]}
+ if(C().id=='fechaduras'&&D.N.IMAGENS_FECHADURA[old]&&!U[v]&&!D.N.IMAGENS_FECHADURA[v])U[v]=D.N.IMAGENS_FECHADURA[old];
+ dirty=true;render()}
+function mvP(i,d){const a=C().produtos,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];dirty=true;render()}
+function dupP(i){const a=C().produtos,n=JSON.parse(JSON.stringify(a[i])),U=D.IMAGENS_CUSTOM,O=D.IMAGENS_OCULTAS;
+ if(n.foto&&n.fotoModo!='grupo'&&U[n.foto]){const o=n.foto,k=uniq(slug(C().id+'_'+n.nome));U[k]=U[o];if(O[o])O[k]=true;if(isNat(o)&&!n.fotoNat)n.fotoNat=o;n.foto=k}
+ a.splice(i+1,0,n);dirty=true;render()}
+function delP(i){const p=C().produtos[i];if(confirm('Remover "'+p.nome+'"?')){C().produtos.splice(i,1);dirty=true;render()}}
+function addP(i){const a=C().produtos,b=i>=0?a[i]:a[a.length-1],n={nome:'Novo item',desc:'',preco:'R$ 0,00'};if(b&&b.grupo)n.grupo=b.grupo;if(C().id=='fechaduras')delete n.desc;a.splice(i>=0?i+1:a.length,0,n);dirty=true;render()}
+function mvC(i,d){const a=D.CATEGORIAS,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];if(sel==i)sel=j;else if(sel==j)sel=i;dirty=true;render()}
+function addC(){const n=prompt('Nome da nova categoria:');if(!n)return;let id=slug(n);while(D.CATEGORIAS.some(c=>c.id==id))id+='_2';D.CATEGORIAS.push({id,nome:n,icone:'📦',descricao:'',produtos:[]});sel=D.CATEGORIAS.length-1;dirty=true;render()}
+function delC(){if(D.CATEGORIAS.length<2)return alert('O catálogo precisa ter pelo menos uma categoria.');if(confirm('Remover a categoria "'+C().nome+'" e todos os '+C().produtos.length+' itens dela?')){D.CATEGORIAS.splice(sel,1);sel=0;dirty=true;render()}}
+function row(c,p,i){const f=foto(c,p),lk=c.id=='fechaduras';
+ return `<div class="row"><div><div class="ph" title="${lk?'Foto individual do item (opcional)':''}">${f?`<img src="${f}">`:esc(c.icone)}</div>
+ <div class="ac"><button class="s" onclick="ph(${i},'set')">Trocar foto</button><button class="s" onclick="ph(${i},'off')">Sem foto</button><button class="s" onclick="ph(${i},'orig')">Original</button></div></div>
+ <div><div class="f"><div class="w"><label>Nome</label><input value="${esc(p.nome)}" oninput="setP(${i},'nome',this.value)"></div>
+ ${lk?'':`<div class="w"><label>Descrição</label><textarea rows="2" oninput="setP(${i},'desc',this.value)">${esc(p.desc)}</textarea></div>`}
+ <div><label>Preço</label><input value="${esc(p.preco)}" oninput="setP(${i},'preco',this.value)"></div>
+ <div><label>Condição (ex.: Balcão)</label><input value="${esc(p.condicao)}" oninput="setP(${i},'condicao',this.value)"></div>
+ <div class="w"><label>Grupo / título do bloco (itens seguidos com o mesmo grupo ficam juntos)</label><input value="${esc(p.grupo)}" onchange="setP(${i},'grupo',this.value);render()"></div></div>
+ <div class="ac"><button class="s" onclick="mvP(${i},-1)">↑</button><button class="s" onclick="mvP(${i},1)">↓</button><button class="s" onclick="dupP(${i})">Duplicar</button><button class="s" onclick="addP(${i})">+ abaixo</button><button class="s x" onclick="delP(${i})">Remover</button></div></div></div>`}
+function renderSide(){const cf=D.CONFIG;
+ $('side').innerHTML=`<label>Nome da loja</label><input value="${esc(cf.nomeLoja)}" oninput="cfg('nomeLoja',this.value)"><label>Subtítulo</label><input value="${esc(cf.subtitulo)}" oninput="cfg('subtitulo',this.value)"><label>WhatsApp (DDD + número)</label><input value="${esc(cf.whatsapp)}" placeholder="11912345678" oninput="cfg('whatsapp',this.value)"><div class="gt">Categorias</div>`+
+ D.CATEGORIAS.map((c,i)=>`<div class="cat ${i==sel?'on':''}" onclick="sel=${i};render()"><b>${esc(c.icone)}</b><span>${esc(c.nome)} (${c.produtos.length})</span><button class="s" onclick="event.stopPropagation();mvC(${i},-1)">↑</button><button class="s" onclick="event.stopPropagation();mvC(${i},1)">↓</button></div>`).join('')+'<button class="p" style="width:100%;margin-top:8px" onclick="addC()">+ Categoria</button>'}
+function render(){if(!D)return;renderSide();const c=C(),ps=c.produtos;let h=`<div class="f"><div><label>Ícone (emoji)</label><input value="${esc(c.icone)}" oninput="setC('icone',this.value)"></div><div><label>Nome da categoria</label><input value="${esc(c.nome)}" oninput="setC('nome',this.value)"></div><div class="w"><label>Descrição da página</label><input value="${esc(c.descricao)}" oninput="setC('descricao',this.value)"></div></div><div class="ac"><button class="p" onclick="addP(-1)">+ Item</button><button class="s x" onclick="delC()">Remover categoria</button></div>`;
+ let prev=null;ps.forEach((p,i)=>{
+  if(c.id=='fechaduras'&&(i==0||p.grupo!==prev)){let n=0;while(ps[i+n]&&ps[i+n].grupo===p.grupo)n++;const g=p.grupo||'',fg=fotoG(g);
+   h+=`<div class="gh"><div><div class="ph">${fg?`<img src="${fg}">`:esc(c.icone)}</div></div><div><label>Modelo (nome do grupo — renomeia todos os itens dele)</label><input value="${esc(g)}" onchange="renG(${i},${n},this.value)"><div class="f"><div><label>Largura da foto (px, de 60 a 250; vazio = padrão)</label><input type="number" min="60" max="250" value="${D.TAMANHOS_CUSTOM[g]||''}" oninput="gs(${JSON.stringify(g).replace(/"/g,'&quot;')},this.value)" onchange="render()"></div></div><div class="ac"><button class="s" onclick="gp(${i},'set')">Trocar foto do grupo</button><button class="s" onclick="gp(${i},'off')">Remover foto</button><button class="s" onclick="gp(${i},'orig')">Restaurar original</button><button class="s" onclick="addP(${i+n-1})">+ item no grupo</button></div></div></div>`}
+  prev=p.grupo;h+=row(c,p,i)});
+ $('ed').innerHTML=h}
+/* gera o HTML final trocando só os blocos de dados; código, estilo e fotos originais ficam intactos */
+function buildHtml(){const bak=T;for(const n of DADOS){const b=find(n);T=T.slice(0,b[0])+JSON.stringify(D[n],null,2)+T.slice(b[1])}const o=T;T=bak;return o}
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const E=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const[n,d]of files){const nb=E.encode(n),u=typeof d=='string'?E.encode(d):d,c=crc(u);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,c,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,nb.length,true);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x800,true);e.setUint32(16,c,true);e.setUint32(20,u.length,true);e.setUint32(24,u.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+  parts.push(new Uint8Array(h.buffer),nb,u);cd.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+u.length}
+ const cs=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf),out={};let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw Error('arquivo não é um zip');
+ const n=v.getUint16(e+10,true),X=new TextDecoder();let p=v.getUint32(e+16,true);
+ for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),name=X.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(name.endsWith('/'))continue;const s=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);let d=u.subarray(s,s+cs);
+  if(m==8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());out[name]=d}return out}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+function applyZip(z){const X=new TextDecoder();let n=0;
+ for(const[name,d]of Object.entries(z)){const b=name.split('/').pop(),J=()=>JSON.parse(X.decode(d));
+  if(b=='config.json')D.CONFIG=Object.assign(D.CONFIG,J());
+  else if(b=='categorias.json')D.CATEGORIAS=J();
+  else if(b=='fotos-ocultas.json'){const o=J();D.IMAGENS_OCULTAS=Array.isArray(o)?Object.fromEntries(o.map(k=>[k,true])):o}
+  else if(b=='tamanhos-grupos.json')D.TAMANHOS_CUSTOM=J();
+  else if(/\/custom\/[^/]+\.(jpe?g|png|webp|gif)$/i.test(name)){const ext=b.split('.').pop().toLowerCase().replace('jpg','jpeg');D.IMAGENS_CUSTOM[b.replace(/\.[^.]+$/,'')]='data:image/'+ext+';base64,'+b64(d);n++}}
+ sel=0;dirty=true;render();say('ZIP importado ('+n+' fotos novas). Confira e baixe o HTML.')}
+$('fh').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)load(await f.text())};
+$('fz').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!D)return alert('Abra primeiro o catálogo (.html) e depois importe o ZIP.');
+ try{applyZip(await unzip(await f.arrayBuffer()))}catch(x){alert('Não consegui ler o ZIP: '+x.message)}};
+$('bh').onclick=()=>{if(!D)return alert('Abra o catálogo primeiro.');dl(new Blob([buildHtml()],{type:'text/html'}),'catalogo-chaveiro-senador.html');dirty=false;say('HTML baixado.')};
+$('bz').onclick=()=>{if(!D)return alert('Abra o catálogo primeiro.');
+ const f=[['src/dados/config.json',JSON.stringify(D.CONFIG,null,2)],['src/dados/categorias.json',JSON.stringify(D.CATEGORIAS,null,2)],['src/dados/fotos-ocultas.json',JSON.stringify(D.IMAGENS_OCULTAS,null,2)],['src/dados/tamanhos-grupos.json',JSON.stringify(D.TAMANHOS_CUSTOM,null,2)]];
+ for(const[k,v]of Object.entries(D.IMAGENS_CUSTOM)){const m=/^data:image\/(\w+);base64,(.*)$/.exec(v);if(!m)continue;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);f.push(['src/imagens/custom/'+k.replace(/[\/\\]/g,'_')+'.'+(m[1]=='jpeg'?'jpg':m[1]),u])}
+ f.push(['dist/catalogo-chaveiro-senador.html',buildHtml()]);dl(zip(f),'catalogo-chaveiro-senador.zip');dirty=false;say('ZIP baixado.')};
+$('bp').onclick=()=>{if(!D)return alert('Abra o catálogo primeiro.');$('pf').srcdoc=buildHtml();$('pv').classList.add('on')};
+$('pc').onclick=()=>{$('pv').classList.remove('on');$('pf').srcdoc=''};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+</script></body></html>

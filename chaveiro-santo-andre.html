@@ -1,64 +1,78 @@
 <!doctype html>
-<!--
-    ============================================
-    PÁGINA QUEM SOMOS - SOBRE A EMPRESA
-    ============================================
-    História, visão e valores do Chaveiro Senador.
-
-    Estrutura:
-    - Header fixo (o mesmo de todas as páginas)
-    - Banner "Sobre Nós"
-    - Apresentação da empresa com caixas de Visão e Valores
-    - Linha do tempo de serviços (Chaveiro, Afiação, Carimbos)
-    - Faixa "Entre em contato"
-    - "O que fazemos": lista dos principais serviços
-    - "Por que somos os melhores": quatro diferenciais com ícones
-    - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-      "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
-    - Botão flutuante de WhatsApp (acompanha a rolagem)
-    - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
-
-    Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
-    ============================================
--->
 <html lang="pt-BR">
     <head>
-        <!-- Meta Tags Básicas -->
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" />
+        <!--
+            ============================================
+            PÁGINA QUEM SOMOS - SOBRE A EMPRESA
+            ============================================
+            História, visão e valores do Chaveiro Senador.
+        
+            Estrutura:
+            - Header fixo (o mesmo de todas as páginas)
+            - Banner "Sobre Nós"
+            - Apresentação da empresa com caixas de Visão e Valores
+            - Linha do tempo de serviços (Chaveiro, Afiação, Carimbos)
+            - Faixa "Entre em contato"
+            - "O que fazemos": lista dos principais serviços
+            - "Por que somos os melhores": quatro diferenciais com ícones
+            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Botão flutuante de WhatsApp (acompanha a rolagem)
+            - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
+        
+            Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
+            ============================================
+        -->
+
+        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
-        <title>Quem Somos | Chaveiro Senador - 46 Anos em Santo André</title>
+        <meta name="theme-color" content="#2c3e50" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-santo-andre.html" />
+        <meta property="og:title" content="Quem Somos | Chaveiro Senador - Chaveiro em Santo André com 46 Anos de Experiência" />
+        <meta property="og:description" content="Conheça o Chaveiro Senador em Santo André. 46 anos de experiência em serviços de chaveiro residencial, automotivo e comercial. Profissionais qualificados e equipamentos de última geração." />
+        <meta property="og:image" content="https://chaveirosenador.com.br/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:locale" content="pt_BR" />
+        <title>Quem Somos | Chaveiro Senador - Chaveiro em Santo André com 46 Anos de Experiência</title>
         <meta
             name="description"
-            content="Conheça o Chaveiro Senador: 46 anos de chaveiro residencial, automotivo e comercial em Santo André, com profissionais qualificados em todo o ABC."
+            content="Conheça o Chaveiro Senador em Santo André. 46 anos de experiência em serviços de chaveiro residencial, automotivo e comercial. Profissionais qualificados e equipamentos de última geração."
         />
+        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
+        <meta name="geo.position" content="-23.6628;-46.5324" />
+        <meta name="geo.region" content="BR-SP" />
+        <meta name="geo.placename" content="Santo André" />
+        <meta name="ICBM" content="-23.6628, -46.5324" />
         <meta name="keywords" content="chaveiro em santo andré, chaveiro senador, sobre nós, história chaveiro, experiência chaveiro" />
         <meta name="author" content="Chaveiro Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-santo-andre.html" />
-        <!-- Cartão de compartilhamento (WhatsApp, Facebook...) -->
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-santo-andre.html" />
-        <meta property="og:title" content="Quem Somos | Chaveiro Senador - 46 Anos em Santo André" />
-        <meta property="og:description" content="Conheça o Chaveiro Senador: 46 anos de chaveiro residencial, automotivo e comercial em Santo André, com profissionais qualificados em todo o ABC." />
-        <meta property="og:image" content="https://chaveirosenador.com.br/imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" />
-        <meta property="og:locale" content="pt_BR" />
+
+        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
+        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
 
         <!-- Remix Icon -->
-        <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+        <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-        <link rel="stylesheet" href="assets/css/site.css" />
-        <!-- Tailwind CSS gerado (npm run build:css). Vem depois do site.css, na mesma ordem em que a
-             antiga CDN injetava os estilos, para as classes do Tailwind continuarem valendo por cima. -->
-        <link rel="stylesheet" href="assets/css/tailwind.css" />
+        <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
+             ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
+        <link rel="stylesheet" href="assets/css/site.min.css" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css" />
     </head>
     <body>
+        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
+        <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
             <!-- =========================================================
              HEADER FIXO (igual em todas as páginas)
@@ -89,11 +103,10 @@
                         >
                             <a href="chaveiro-em-santo-andre.html" aria-label="Chaveiro Senador - página inicial">
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp"
+                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
-                                    style="display: block; margin: 0; padding: 0"
-                                />
+                                    style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
                             </a>
                             <span
                                 class="font-bold text-xl sm:text-2xl whitespace-nowrap"
@@ -128,16 +141,6 @@
                                 class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
                                 >Contato</a
                             >
-                            <a
-                                href="chaveiro-maua.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >FAQ</a
-                            >
-                            <a
-                                href="chaveiro-diadema.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >Dicas</a
-                            >
                         </nav>
                         <!-- Ações à direita -->
                         <div
@@ -148,7 +151,7 @@
                             <button
                                 id="mobile-menu-button"
                                 type="button"
-                                class="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:text-yellow-300 transition-colors"
+                                class="lg:hidden flex items-center justify-center w-11 h-11 text-white hover:text-yellow-300 transition-colors"
                                 aria-label="Abrir menu"
                                 style="margin: 0; padding: 0"
                             >
@@ -167,38 +170,30 @@
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         aria-current="page"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         >Contato</a
-                    >
-                    <a
-                        href="chaveiro-maua.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
-                        >FAQ</a
-                    >
-                    <a
-                        href="chaveiro-diadema.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
-                        >Dicas</a
                     >
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
+                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
+                <main id="conteudo" tabindex="-1">
                 <!-- ============================================
                      BANNER "SOBRE NÓS"
                      ============================================
@@ -242,7 +237,7 @@
                                     <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight uppercase">
                                         CHAVEIRO RESIDENCIAL E AUTOMOTIVO EM SANTO ANDRÉ
                                     </h2>
-                                    <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                    <p class="text-lg text-gray-700 leading-relaxed text-left">
                                         Chaveiro Senador em Santo André. Ligue Agora e chame um chaveiro profissional até você. Temos
                                         profissionais qualificados para executarem diversos tipos de serviços relacionados a chaveiro em
                                         Santo André e toda a região do ABC. Com 46 anos de experiência, oferecemos soluções completas para
@@ -264,8 +259,7 @@
                                     <img loading="lazy"
                                         alt="Chaveiro profissional trabalhando em Santo André"
                                         class="w-full h-full object-cover object-center"
-                                        src="imagens/sobre-nos/chaveiro-em-santo-andre-profissional-trabalhando.jpg"
-                                    />
+                                        src="imagens/sobre-nos/chaveiro-em-santo-andre-profissional-trabalhando.webp" width="800" height="600" decoding="async" />
                                 </div>
 
                                 <!-- Caixas de Visão e Valores - Sobrepostas na Imagem -->
@@ -274,11 +268,11 @@
                                     <div class="bg-white rounded-2xl p-6 shadow-xl border-2 border-gray-100">
                                         <div class="flex items-center gap-3 mb-4">
                                             <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
-                                                <i class="ri-eye-fill text-2xl text-white"></i>
+                                                <i class="ri-eye-fill text-2xl text-white" aria-hidden="true"></i>
                                             </div>
                                             <h3 class="text-xl sm:text-2xl font-bold text-yellow-700">Visão</h3>
                                         </div>
-                                        <p class="text-gray-700 leading-relaxed text-left md:text-justify">
+                                        <p class="text-gray-700 leading-relaxed text-left">
                                             Ser uma empresa reconhecida pela sua excelência de desempenho, comprometida com a melhoria da
                                             qualidade de nossos serviços e com a satisfação total de nossos clientes em Santo André e região
                                             do ABC.
@@ -289,11 +283,11 @@
                                     <div class="bg-white rounded-2xl p-6 shadow-xl border-2 border-gray-100">
                                         <div class="flex items-center gap-3 mb-4">
                                             <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
-                                                <i class="ri-rocket-fill text-2xl text-white"></i>
+                                                <i class="ri-rocket-fill text-2xl text-white" aria-hidden="true"></i>
                                             </div>
                                             <h3 class="text-xl sm:text-2xl font-bold text-yellow-700">Valores</h3>
                                         </div>
-                                        <p class="text-gray-700 leading-relaxed text-left md:text-justify">
+                                        <p class="text-gray-700 leading-relaxed text-left">
                                             Nossa conduta deve refletir os mais altos padrões de ética. Nosso relacionamento com nossos
                                             clientes deve ser baseado na confiança entre as partes, transparência e compromisso com a
                                             excelência.
@@ -329,10 +323,11 @@
                                         <!-- Imagem à Esquerda -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end relative">
                                             <div class="relative z-30 w-full max-w-md">
-                                                <img loading="lazy"
-                                                    alt="Chaveiro em Santo André - Chave codificada automotiva e serviços de chaveiro"
-                                                    class="w-full h-56 sm:h-auto rounded-2xl shadow-xl object-cover"
-                                                    src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.jpg"
+                                                <img
+                                                    alt="Fachada da loja Chaveiro e Carimbos Senador em Santo André, com estacionamento e placa amarela"
+                                                    class="foto-linha-tempo"
+                                                    src="imagens/sobre-nos/chaveiro-em-santo-andre-quem-somos-chaveiro.webp"
+                                                    width="595" height="664" loading="lazy" decoding="async"
                                                 />
                                             </div>
                                             <!-- Nó Circular -->
@@ -345,7 +340,7 @@
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Chaveiro</h3>
-                                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                                     Com o nosso serviço de Chaveiro, garantimos uma resposta rápida e eficiente. Nossos
                                                     técnicos chegarão ao seu local prontos para lidar com qualquer situação, desde perda ou
                                                     roubo de chaves até chaves quebradas ou fechaduras danificadas.
@@ -362,7 +357,7 @@
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end order-2 md:order-1">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Afiação</h3>
-                                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                                     Equipe de profissionais altamente qualificados e experientes está pronta para afiar suas
                                                     lâminas, garantindo que elas estejam afiadas e prontas para uso. Seja para facas de
                                                     cozinha, tesouras, ferramentas de jardinagem ou lâminas industriais.
@@ -372,10 +367,11 @@
                                         <!-- Imagem à Direita -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start relative order-1 md:order-2">
                                             <div class="relative z-30 w-full max-w-md">
-                                                <img loading="lazy"
-                                                    alt="Chaveiro em Santo André - Afiação profissional de facas, tesouras e ferramentas"
-                                                    class="w-full h-56 sm:h-auto rounded-2xl shadow-xl object-cover"
-                                                    src="imagens/nossa-visao/chaveiro-em-santo-andre-afiacao-profissional-qualidade.jpeg"
+                                                <img
+                                                    alt="Afiação de faca na pedra de amolar"
+                                                    class="foto-linha-tempo"
+                                                    src="imagens/sobre-nos/chaveiro-em-santo-andre-quem-somos-afiacao.webp"
+                                                    width="640" height="480" loading="lazy" decoding="async"
                                                 />
                                             </div>
                                             <!-- Nó Circular -->
@@ -393,10 +389,11 @@
                                         <!-- Imagem à Esquerda -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end relative">
                                             <div class="relative z-30 w-full max-w-md">
-                                                <img loading="lazy"
-                                                    alt="Chaveiro em Santo André - Carimbos personalizados com precisão para empresas e uso pessoal"
-                                                    class="w-full h-56 sm:h-auto rounded-2xl shadow-xl object-cover"
-                                                    src="imagens/nossa-visao/chaveiro-em-santo-andre-carimbos-personalizados-precisao.jpg"
+                                                <img
+                                                    alt="Carimbo personalizado com cabo de madeira e a impressão em papel"
+                                                    class="foto-linha-tempo"
+                                                    src="imagens/sobre-nos/chaveiro-em-santo-andre-quem-somos-carimbos.webp"
+                                                    width="640" height="480" loading="lazy" decoding="async"
                                                 />
                                             </div>
                                             <!-- Nó Circular -->
@@ -409,7 +406,7 @@
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Confecção de Carimbos</h3>
-                                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                                     Temos um conhecimento abrangente sobre os diferentes tipos de carimbos e suas
                                                     aplicações. Seja para uso pessoal ou empresarial, estamos prontos para ajudá-lo a
                                                     projetar e criar carimbos personalizados que atendam às suas necessidades específicas.
@@ -426,7 +423,7 @@
                                 href="tel:+551149942568"
                                 class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-12 py-5 rounded-full text-xl font-bold transition-all transform hover:scale-105 cursor-pointer text-center justify-center sm:whitespace-nowrap shadow-xl"
                             >
-                                <i class="ri-phone-fill text-2xl"></i>Entre em Contato Conosco
+                                <i class="ri-phone-fill text-2xl" aria-hidden="true"></i>Entre em Contato Conosco
                             </a>
                         </div>
                     </div>
@@ -437,12 +434,7 @@
                      ============================================
                      Chamada para contato com texto à esquerda e imagem à direita.
                      ============================================ -->
-                <section
-                    class="relative py-12 md:py-20 bg-cover bg-center"
-                    style="
-                        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/galeria/chaveiro-em-santo-andre-ferramentas-profissionais.jpg&quot;);
-                    "
+                <section class="relative py-12 md:py-20 faixa-escura"
                 >
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -471,8 +463,7 @@
                                 <img loading="lazy"
                                     alt="Chaveiro em Santo André - Fechadura com chave e chaveiro"
                                     class="w-full h-full object-cover object-center"
-                                    src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-fechadura.jpg"
-                                />
+                                    src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-fechadura.webp" width="592" height="800" decoding="async" />
                                 <div class="absolute inset-0 bg-gradient-to-l from-gray-900/50 to-transparent"></div>
                             </div>
                         </div>
@@ -495,8 +486,7 @@
                                         <img loading="lazy"
                                             alt="Chaveiro profissional trabalhando com chaves em Santo André"
                                             class="w-full h-full object-cover"
-                                            src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.jpg"
-                                        />
+                                            src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp" width="592" height="800" decoding="async" />
                                     </div>
                                 </div>
                             </div>
@@ -508,7 +498,7 @@
                                     <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
                                         Serviços de Chaveiro em Santo André. Profissional pronto para te atender
                                     </h2>
-                                    <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                    <p class="text-lg text-gray-700 leading-relaxed text-left">
                                         Nós do Chaveiro Senador temos como objetivo principal o melhor atendimento aos nossos clientes,
                                         começando pela rapidez em nosso atendimento e refletindo também na qualidade de nossos serviços. Com
                                         46 anos de experiência, estamos prontos para resolver suas necessidades com eficiência e
@@ -521,11 +511,11 @@
                                     <!-- Serviço 1: Aberturas de Portas -->
                                     <div class="flex items-start gap-4">
                                         <div class="flex-shrink-0 w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center">
-                                            <i class="ri-door-open-fill text-2xl text-white"></i>
+                                            <i class="ri-door-open-fill text-2xl text-white" aria-hidden="true"></i>
                                         </div>
                                         <div>
                                             <h3 class="text-xl font-bold text-gray-900 mb-2">Aberturas de Portas</h3>
-                                            <p class="text-gray-700 leading-relaxed text-left md:text-justify">
+                                            <p class="text-gray-700 leading-relaxed text-left">
                                                 Com profissionais preparados para realizar qualquer tipo de abertura de portas, sejam elas
                                                 simples, tetras ou multipontos. Atendimento rápido e sem danos à sua propriedade.
                                             </p>
@@ -535,11 +525,11 @@
                                     <!-- Serviço 2: Trocas de Segredo -->
                                     <div class="flex items-start gap-4">
                                         <div class="flex-shrink-0 w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center">
-                                            <i class="ri-key-fill text-2xl text-white"></i>
+                                            <i class="ri-key-fill text-2xl text-white" aria-hidden="true"></i>
                                         </div>
                                         <div>
                                             <h3 class="text-xl font-bold text-gray-900 mb-2">Trocas de Segredo</h3>
-                                            <p class="text-gray-700 leading-relaxed text-left md:text-justify">
+                                            <p class="text-gray-700 leading-relaxed text-left">
                                                 Realizamos serviços de trocas de segredo de fechaduras comuns e tetras e Trocas de Fechadura
                                                 em Geral. Renovação da segurança sem substituição completa.
                                             </p>
@@ -549,11 +539,11 @@
                                     <!-- Serviço 3: Atendimento Rápido -->
                                     <div class="flex items-start gap-4">
                                         <div class="flex-shrink-0 w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center">
-                                            <i class="ri-motorbike-fill text-2xl text-white"></i>
+                                            <i class="ri-motorbike-fill text-2xl text-white" aria-hidden="true"></i>
                                         </div>
                                         <div>
                                             <h3 class="text-xl font-bold text-gray-900 mb-2">Atendimento Rápido</h3>
-                                            <p class="text-gray-700 leading-relaxed text-left md:text-justify">
+                                            <p class="text-gray-700 leading-relaxed text-left">
                                                 Deslocamento até você de forma rápida com uma equipe totalmente motorizada. Atendemos toda a
                                                 região do ABC com agilidade e eficiência.
                                             </p>
@@ -570,12 +560,7 @@
                      ============================================
                      Quatro diferenciais com ícones, em 1 a 4 colunas conforme a tela.
                      ============================================ -->
-                <section
-                    class="relative py-12 md:py-20 bg-cover bg-center"
-                    style="
-                        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/galeria/chaveiro-em-santo-andre-ferramentas-profissionais.jpg&quot;);
-                    "
+                <section class="relative py-12 md:py-20 faixa-escura"
                 >
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-white space-y-8 z-10">
@@ -592,7 +577,7 @@
                             <div class="space-y-6">
                                 <div>
                                     <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Chaveiro em Santo André</h3>
-                                    <p class="text-base md:text-lg text-gray-300 leading-relaxed text-left md:text-justify">
+                                    <p class="text-base md:text-lg text-gray-300 leading-relaxed text-left">
                                         Atendemos toda a região do ABC, chegando até você onde estiver. Nossa equipe de chaveiro em Santo
                                         André é organizada para garantir um tempo de resposta rápido, reduzindo o tempo de espera e
                                         proporcionando um atendimento eficaz e confiável.
@@ -603,7 +588,7 @@
                                     <p class="text-lg sm:text-xl font-bold text-white mb-3">
                                         Quando Precisar de um Chaveiro em Santo André, Conte Conosco!
                                     </p>
-                                    <p class="text-base md:text-lg text-gray-300 leading-relaxed text-left md:text-justify">
+                                    <p class="text-base md:text-lg text-gray-300 leading-relaxed text-left">
                                         No Chaveiro Senador, sabemos como imprevistos podem acontecer. Por isso, estamos aqui para oferecer
                                         assistência rápida e de confiança em toda a região do ABC incluindo São Bernardo do Campo, Mauá,
                                         Diadema e São Caetano do Sul. Ligue agora e resolva seu problema de forma segura e prática.
@@ -618,7 +603,7 @@
                                     <div class="text-center">
                                         <div class="flex flex-col items-center">
                                             <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mb-3">
-                                                <i class="ri-team-fill text-3xl text-gray-900"></i>
+                                                <i class="ri-team-fill text-3xl text-gray-900" aria-hidden="true"></i>
                                             </div>
                                             <p class="text-yellow-400 font-bold text-sm md:text-base">Profissionais Capacitados</p>
                                         </div>
@@ -628,7 +613,7 @@
                                     <div class="text-center">
                                         <div class="flex flex-col items-center">
                                             <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mb-3">
-                                                <i class="ri-time-fill text-3xl text-gray-900"></i>
+                                                <i class="ri-time-fill text-3xl text-gray-900" aria-hidden="true"></i>
                                             </div>
                                             <p class="text-yellow-400 font-bold text-sm md:text-base">Serviços rápidos e confiáveis</p>
                                         </div>
@@ -638,7 +623,7 @@
                                     <div class="text-center">
                                         <div class="flex flex-col items-center">
                                             <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mb-3">
-                                                <i class="ri-award-fill text-3xl text-gray-900"></i>
+                                                <i class="ri-award-fill text-3xl text-gray-900" aria-hidden="true"></i>
                                             </div>
                                             <p class="text-yellow-400 font-bold text-sm md:text-base">A melhor qualidade</p>
                                         </div>
@@ -648,10 +633,10 @@
                                     <div class="text-center">
                                         <div class="flex flex-col items-center">
                                             <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mb-3">
-                                                <i class="ri-24-hours-fill text-3xl text-gray-900"></i>
+                                                <i class="ri-calendar-check-fill text-3xl text-gray-900" aria-hidden="true"></i>
                                             </div>
                                             <p class="text-yellow-400 font-bold text-sm md:text-base">
-                                                Atendimento 24 Horas / 7 dias da semana
+                                                Atendimento de segunda a sábado
                                             </p>
                                         </div>
                                     </div>
@@ -660,6 +645,8 @@
                         </div>
                     </div>
                 </section>
+
+            </main>
 
                 <!-- ============================================
                      RODAPÉ
@@ -678,7 +665,7 @@
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
                                 <div class="flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1"></i>
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
                                     <span class="text-gray-400 text-sm"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
@@ -738,10 +725,10 @@
                                 <h3 class="text-xl font-bold mb-3">Contato</h3>
                                 <!-- Botões de contato: Ligar (azul) e WhatsApp (verde), sem expor os números na tela -->
                                 <div class="flex flex-wrap justify-center gap-3">
-                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar agora para o Chaveiro Senador">
                                         <i class="ri-phone-fill" aria-hidden="true"></i>Ligar agora
                                     </a>
-                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="Conversar pelo WhatsApp">
+                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="WhatsApp do Chaveiro Senador (abre em nova aba)">
                                         <i class="ri-whatsapp-fill" aria-hidden="true"></i>WhatsApp
                                     </a>
                                 </div>
@@ -750,7 +737,7 @@
                         <div class="border-t border-gray-800 pt-6">
                             <div class="text-center">
                                 <p class="text-gray-400 text-sm">
-                                    Copyright © <span data-ano-atual>2026</span> Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
+                                    Copyright © 2026 Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
                                     direitos reservados.
                                 </p>
                             </div>
@@ -761,12 +748,14 @@
         </div>
 
         <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
-        <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
-            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
-        </a>
+        <aside aria-label="Atendimento pelo WhatsApp">
+            <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
+                <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
+            </a>
+        </aside>
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.js"></script>
+        <script src="assets/js/site.min.js" defer></script>
     </body>
 </html>

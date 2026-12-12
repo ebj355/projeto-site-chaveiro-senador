@@ -1,71 +1,85 @@
 <!doctype html>
-<!--
-    ============================================
-    PÁGINA NOSSOS SERVIÇOS - CATÁLOGO COMPLETO
-    ============================================
-    Catálogo com todos os serviços do Chaveiro Senador.
-
-    Estrutura:
-    - Header fixo (o mesmo de todas as páginas)
-    - Banner "Nossos Serviços"
-    - Grade de serviços (.grade-servicos: de 1 a 4 colunas conforme a
-      tela; 4 por linha no computador). Cada cartão (.cartao-servico) tem foto na frente, ícone,
-      título, resumo e um <details> "Ver detalhes". O id do cartão é o
-      slug do serviço: chaveiro-abc.html#abertura-de-portas abre e rola
-      até ele (módulo Catalogo em site.js)
-    - Marcas/montadoras atendidas (carrossel de logos)
-    - Chaves codificadas: um cartão por marca (logo, modelos em
-      etiquetas), 4 por linha, com busca por modelo (módulo
-      BuscaModelos em site.js) e cartão de consulta pelo WhatsApp
-    - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-      "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
-    - Botão flutuante de WhatsApp (acompanha a rolagem)
-    - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
-
-    Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
-    ============================================
--->
 <html lang="pt-BR">
     <head>
-        <!-- Meta Tags Básicas -->
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" />
+        <!--
+            ============================================
+            PÁGINA NOSSOS SERVIÇOS - CATÁLOGO COMPLETO
+            ============================================
+            Catálogo com todos os serviços do Chaveiro Senador.
+        
+            Estrutura:
+            - Header fixo (o mesmo de todas as páginas)
+            - Banner "Nossos Serviços"
+            - Grade de serviços (.grade-servicos: de 1 a 4 colunas conforme a
+              tela; 4 por linha no computador). Cada cartão (.cartao-servico) tem foto na frente, ícone,
+              título, resumo e um <details> "Ver detalhes". O id do cartão é o
+              slug do serviço: chaveiro-abc.html#abertura-de-portas abre e rola
+              até ele (módulo Catalogo em site.js)
+            - Marcas/montadoras atendidas (carrossel de logos)
+            - Chaves codificadas: um cartão por marca (logo, modelos em
+              etiquetas), 4 por linha, com busca por modelo (módulo
+              BuscaModelos em site.js) e cartão de consulta pelo WhatsApp
+            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Botão flutuante de WhatsApp (acompanha a rolagem)
+            - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
+        
+            Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
+            ============================================
+        -->
+
+        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
+        <meta name="theme-color" content="#2c3e50" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-abc.html" />
+        <meta property="og:title" content="Nossos Serviços | Chaveiro Senador - Chaveiro em Santo André" />
+        <meta property="og:description" content="Serviços profissionais de chaveiro em Santo André: abertura de portas, chaves codificadas, abertura de veículos, fechaduras digitais, reparo de ignição e mais. Atendemos toda a região do ABC." />
+        <meta property="og:image" content="https://chaveirosenador.com.br/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:locale" content="pt_BR" />
         <title>Nossos Serviços | Chaveiro Senador - Chaveiro em Santo André</title>
         <meta
             name="description"
-            content="Serviços de chaveiro em Santo André: abertura de portas e veículos, chave codificada, fechadura digital, reparo de ignição e mais. Atendemos todo o ABC."
+            content="Serviços profissionais de chaveiro em Santo André: abertura de portas, chaves codificadas, abertura de veículos, fechaduras digitais, reparo de ignição e mais. Atendemos toda a região do ABC."
         />
+        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
+        <meta name="geo.position" content="-23.6628;-46.5324" />
+        <meta name="geo.region" content="BR-SP" />
+        <meta name="geo.placename" content="Santo André" />
+        <meta name="ICBM" content="-23.6628, -46.5324" />
         <meta
             name="keywords"
             content="chaveiro em santo andré, serviços chaveiro, abertura de portas, chave codificada, fechadura digital, chaveiro automotivo"
         />
         <meta name="author" content="Chaveiro Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-abc.html" />
-        <!-- Cartão de compartilhamento (WhatsApp, Facebook...) -->
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-abc.html" />
-        <meta property="og:title" content="Nossos Serviços | Chaveiro Senador - Chaveiro em Santo André" />
-        <meta property="og:description" content="Serviços de chaveiro em Santo André: abertura de portas e veículos, chave codificada, fechadura digital, reparo de ignição e mais. Atendemos todo o ABC." />
-        <meta property="og:image" content="https://chaveirosenador.com.br/imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" />
-        <meta property="og:locale" content="pt_BR" />
+
+        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
+        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
 
         <!-- Remix Icon -->
-        <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+        <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-        <link rel="stylesheet" href="assets/css/site.css" />
-        <!-- Tailwind CSS gerado (npm run build:css). Vem depois do site.css, na mesma ordem em que a
-             antiga CDN injetava os estilos, para as classes do Tailwind continuarem valendo por cima. -->
-        <link rel="stylesheet" href="assets/css/tailwind.css" />
+        <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
+             ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
+        <link rel="stylesheet" href="assets/css/site.min.css" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css" />
     </head>
     <body>
+        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
+        <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
             <!-- =========================================================
              HEADER FIXO (igual em todas as páginas)
@@ -96,11 +110,10 @@
                         >
                             <a href="chaveiro-em-santo-andre.html" aria-label="Chaveiro Senador - página inicial">
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp"
+                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
-                                    style="display: block; margin: 0; padding: 0"
-                                />
+                                    style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
                             </a>
                             <span
                                 class="font-bold text-xl sm:text-2xl whitespace-nowrap"
@@ -135,16 +148,6 @@
                                 class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
                                 >Contato</a
                             >
-                            <a
-                                href="chaveiro-maua.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >FAQ</a
-                            >
-                            <a
-                                href="chaveiro-diadema.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >Dicas</a
-                            >
                         </nav>
                         <!-- Ações à direita -->
                         <div
@@ -155,7 +158,7 @@
                             <button
                                 id="mobile-menu-button"
                                 type="button"
-                                class="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:text-yellow-300 transition-colors"
+                                class="lg:hidden flex items-center justify-center w-11 h-11 text-white hover:text-yellow-300 transition-colors"
                                 aria-label="Abrir menu"
                                 style="margin: 0; padding: 0"
                             >
@@ -174,38 +177,30 @@
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         aria-current="page"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         >Contato</a
-                    >
-                    <a
-                        href="chaveiro-maua.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
-                        >FAQ</a
-                    >
-                    <a
-                        href="chaveiro-diadema.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
-                        >Dicas</a
                     >
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
+                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
+                <main id="conteudo" tabindex="-1">
                 <!-- ============================================
                      BANNER "NOSSOS SERVIÇOS"
                      ============================================
@@ -244,10 +239,10 @@
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nossos Serviços de Chaveiro em Santo André</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-600 mb-4">
+                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-700 mb-4">
                                 Soluções Completas para Sua Segurança e Conveniência no ABC
                             </h3>
-                            <p class="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed text-left md:text-justify">
+                            <p class="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed text-left">
                                 Como chaveiro em Santo André com 46 anos de experiência, oferecemos uma gama completa de serviços
                                 residenciais, automotivos e comerciais. Atendemos toda a região do ABC incluindo São Bernardo do Campo,
                                 Mauá, Diadema e São Caetano do Sul com equipe altamente qualificada e equipamentos de ponta.
@@ -259,10 +254,9 @@
                             <article class="cartao-servico" id="abertura-de-portas" aria-label="Abertura de Portas Residencial">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-portas-residencial.jpg"
+                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-portas-residencial.webp"
                                         alt="Chaveiro abrindo porta residencial em Santo André sem danos"
-                                        loading="lazy"
-                                    />
+                                        loading="lazy" width="592" height="800" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-home-4-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -281,10 +275,9 @@
                             <article class="cartao-servico" id="chave-codificada" aria-label="Chave Codificada Automotiva">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/galeria/chaveiro-em-santo-andre-fechadura-digital-instalacao.jpg"
+                                        src="imagens/galeria/chaveiro-em-santo-andre-chaves-automotivas.webp"
                                         alt="Chaves codificadas automotivas e chaves canivete"
-                                        loading="lazy"
-                                    />
+                                        loading="lazy" width="800" height="592" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-key-2-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -305,10 +298,9 @@
                             <article class="cartao-servico" id="abertura-de-veiculos" aria-label="Abertura de Veículos">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-fechadura.jpg"
-                                        alt="Chaveiro abrindo porta de carro em Santo André"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-veiculos.webp"
+                                        alt="Ilustração de carro sendo destravado com ferramenta própria, sem danificar a porta"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-car-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -326,10 +318,9 @@
                             <article class="cartao-servico" id="reparo-de-ignicao" aria-label="Reparo de Ignição">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.jpg"
+                                        src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp"
                                         alt="Reparo de ignição de veículo"
-                                        loading="lazy"
-                                    />
+                                        loading="lazy" width="592" height="800" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-steering-2-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -347,10 +338,9 @@
                             <article class="cartao-servico" id="fechadura-digital" aria-label="Fechadura Digital">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-reparo-de-ignicao.jpg"
+                                        src="imagens/servicos/chaveiro-em-santo-andre-reparo-de-ignicao.webp"
                                         alt="Fechadura digital com senha e biometria"
-                                        loading="lazy"
-                                    />
+                                        loading="lazy" width="640" height="823" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-fingerprint-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -369,10 +359,9 @@
                             <article class="cartao-servico" id="troca-de-segredo" aria-label="Troca de Segredo">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp"
-                                        alt="Chaves novas após troca de segredo de fechadura"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-cilindro.webp"
+                                        alt="Cilindro de fechadura em corte, mostrando os pinos do segredo, ao lado da chave"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-lock-unlock-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -393,10 +382,9 @@
                             <article class="cartao-servico" id="instalacao-de-fechaduras" aria-label="Instalação de Fechaduras">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/nossa-visao/chaveiro-em-santo-andre-carimbos-personalizados-precisao.jpg"
-                                        alt="Chaveiro instalando fechadura em porta"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-instalacao-de-fechaduras.webp"
+                                        alt="Chaveiro instalando fechadura com maçaneta em porta de madeira"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-door-lock-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -415,10 +403,9 @@
                             <article class="cartao-servico" id="conserto-de-fechaduras" aria-label="Conserto de Fechaduras">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/nossa-visao/chaveiro-em-santo-andre-afiacao-profissional-qualidade.jpeg"
-                                        alt="Chaveiro consertando fechadura"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-conserto-de-fechaduras.webp"
+                                        alt="Chaveiro consertando fechadura de porta com ferramentas"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-tools-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -437,10 +424,9 @@
                             <article class="cartao-servico" id="abertura-de-cofre" aria-label="Abertura de Cofre">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/galeria/chaveiro-em-santo-andre-afiacao-profissional.jpg"
-                                        alt="Chaveiro profissional na oficina"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-cofre.webp"
+                                        alt="Cofre de aço com fechadura de segredo"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-safe-2-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -459,10 +445,9 @@
                             <article class="cartao-servico" id="servicos-comerciais" aria-label="Serviços Comerciais">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/galeria/chaveiro-em-santo-andre-servico-automotivo-chave-codificada.webp"
-                                        alt="Loja do Chaveiro Senador em Santo André"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-servicos-comerciais.webp"
+                                        alt="Fechadura eletrônica com teclado em porta de escritório"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-building-2-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -482,10 +467,9 @@
                             <article class="cartao-servico" id="servicos-residenciais" aria-label="Serviços Residenciais">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/sobre-nos/chaveiro-em-santo-andre-profissional-trabalhando.jpg"
-                                        alt="Equipe do Chaveiro Senador"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-servicos-residenciais.webp"
+                                        alt="Maçaneta e fechadura de porta residencial"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-home-gear-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -505,10 +489,9 @@
                             <article class="cartao-servico" id="confeccao-de-chaves" aria-label="Confecção de Chaves">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/parcerias/chaveiro-em-santo-andre-parcerias-comerciais-empresas.webp"
-                                        alt="Chaveiro fazendo cópia de chave na máquina"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-confeccao-de-chaves.webp"
+                                        alt="Máquina copiadora cortando chaves automotivas tipo canivete"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-key-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -527,10 +510,9 @@
                             <article class="cartao-servico" id="controle-de-portao" aria-label="Controle de Portão">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-fechadura-digital-instalacao-servicos.jpg"
-                                        alt="Programação de controle eletrônico"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-controle-de-portao.webp"
+                                        alt="Ilustração de controle remoto de portão enviando sinal para o portão"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-remote-control-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -549,10 +531,9 @@
                             <article class="cartao-servico" id="olho-magico" aria-label="Instalação de Olho Mágico">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-veiculos.jpg"
-                                        alt="Porta residencial com fechadura"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-olho-magico.webp"
+                                        alt="Ilustração de olho mágico instalado em porta de madeira"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-eye-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -570,10 +551,9 @@
                             <article class="cartao-servico" id="baterias-e-cadeados" aria-label="Baterias e Cadeados">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/galeria/chaveiro-em-santo-andre-chave-codificada-automotiva.webp"
-                                        alt="Fachada da loja Chaveiro Senador"
-                                        loading="lazy"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-baterias-e-cadeados.webp"
+                                        alt="Cadeado de latão com as chaves"
+                                        loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-battery-charge-fill" aria-hidden="true"></i></span>
                                 </div>
                                 <div class="cartao-servico-corpo">
@@ -605,7 +585,7 @@
                                 rel="noopener noreferrer"
                                 class="inline-flex items-center gap-3 bg-green-700 hover:bg-green-800 text-white px-6 sm:px-12 py-5 rounded-full text-xl font-bold transition-all transform hover:scale-105 cursor-pointer text-center justify-center sm:whitespace-nowrap shadow-xl"
                             >
-                                <i class="ri-whatsapp-fill text-3xl"></i>Solicitar Orçamento Gratuito
+                                <i class="ri-whatsapp-fill text-3xl" aria-hidden="true"></i>Solicitar Orçamento Gratuito
                             </a>
                         </div>
                     </div>
@@ -622,14 +602,14 @@
                     class="relative py-12 md:py-20 bg-cover bg-center"
                     style="
                         background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/logos-carros/fundo/chaveiro-em-santo-andre-fundo-montadoras.png&quot;);
+                            url(&quot;imagens/logos-carros/fundo/chaveiro-em-santo-andre-fundo-montadoras.webp&quot;);
                     "
                 >
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-white mb-4">Chaveiro em Santo André - Confiança Comprovada</h2>
                             <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4">Atendemos as Maiores Montadoras</h3>
-                            <p class="text-lg sm:text-xl text-white max-w-3xl mx-auto text-left md:text-justify">
+                            <p class="text-lg sm:text-xl text-white max-w-3xl mx-auto text-left">
                                 Como chaveiro em Santo André, nossa expertise em chave codificada, programação de chave automotiva e
                                 sistemas automotivos é reconhecida pelas principais marcas do mercado. Atendemos toda a região do ABC.
                             </p>
@@ -642,7 +622,7 @@
                                 class="absolute left-0 lg:-left-8 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all hover:scale-110"
                                 aria-label="Slide anterior"
                             >
-                                <i class="ri-arrow-left-s-line text-2xl"></i>
+                                <i class="ri-arrow-left-s-line text-2xl" aria-hidden="true"></i>
                             </button>
                             <!-- Seta Direita -->
                             <button
@@ -650,7 +630,7 @@
                                 class="absolute right-0 lg:-right-8 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all hover:scale-110"
                                 aria-label="Próximo slide"
                             >
-                                <i class="ri-arrow-right-s-line text-2xl"></i>
+                                <i class="ri-arrow-right-s-line text-2xl" aria-hidden="true"></i>
                             </button>
                             <div id="brands-carousel-wrapper" class="overflow-hidden">
                                 <div id="brands-carousel" class="flex transition-transform duration-500 ease-in-out" style="width: 300%">
@@ -664,8 +644,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Toyota"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.webp" width="240" height="171" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Toyota</h4>
                                             </div>
@@ -676,8 +655,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Honda"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.webp" width="240" height="196" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Honda</h4>
                                             </div>
@@ -688,8 +666,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Renault"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.webp" width="219" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Renault</h4>
                                             </div>
@@ -700,8 +677,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Nissan"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.webp" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Nissan</h4>
                                             </div>
@@ -712,8 +688,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Peugeot"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.webp" width="240" height="193" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Peugeot</h4>
                                             </div>
@@ -724,8 +699,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Citroën"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.webp" width="240" height="234" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Citroën</h4>
                                             </div>
@@ -741,8 +715,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volkswagen"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.webp" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volkswagen</h4>
                                             </div>
@@ -753,8 +726,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Fiat"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.webp" width="240" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Fiat</h4>
                                             </div>
@@ -765,8 +737,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Chevrolet"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.webp" width="240" height="160" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Chevrolet</h4>
                                             </div>
@@ -777,8 +748,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Ford"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.webp" width="240" height="92" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Ford</h4>
                                             </div>
@@ -789,8 +759,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Hyundai"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.webp" width="240" height="122" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Hyundai</h4>
                                             </div>
@@ -801,8 +770,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Kia"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.webp" width="240" height="120" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Kia</h4>
                                             </div>
@@ -818,8 +786,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mercedes-Benz"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mercedes.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mercedes.webp" width="240" height="238" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mercedes-Benz</h4>
                                             </div>
@@ -830,8 +797,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Audi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-audi.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-audi.webp" width="240" height="168" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Audi</h4>
                                             </div>
@@ -842,8 +808,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mitsubishi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.webp" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mitsubishi</h4>
                                             </div>
@@ -854,8 +819,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo BMW"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-bmw.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-bmw.webp" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">BMW</h4>
                                             </div>
@@ -866,8 +830,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Jeep"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.webp" width="240" height="95" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Jeep</h4>
                                             </div>
@@ -878,8 +841,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volvo"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.png"
-                                                    />
+                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.webp" width="240" height="233" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volvo</h4>
                                             </div>
@@ -945,8 +907,10 @@
                                     <span class="marca-chave-logo marca-chave-sigla" aria-hidden="true">CC</span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> CAOA Chery</h3>
-                                        <p class="marca-chave-qtd">3 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-caoa-chery.webp" alt="Chery Tiggo 5X" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="arrizo">Arrizo</li>
@@ -957,11 +921,13 @@
 
                             <article class="marca-chave" data-busca="chevrolet agile astra camaro celta classic cobalt corsa corvette cruze d10/d20 equinox montana onix / onix plus prisma s10 silverado spin tracker vectra">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.png" alt="Logo Chevrolet" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.webp" alt="Logo Chevrolet" loading="lazy" width="240" height="160" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Chevrolet</h3>
-                                        <p class="marca-chave-qtd">19 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-chevrolet.webp" alt="Chevrolet Onix" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="agile">Agile</li>
@@ -988,11 +954,13 @@
 
                             <article class="marca-chave" data-busca="citroen aircross c3 c4 c4 cactus">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.png" alt="Logo Citroën" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.webp" alt="Logo Citroën" loading="lazy" width="240" height="234" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Citroën</h3>
-                                        <p class="marca-chave-qtd">4 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-citroen.webp" alt="Citroën C3" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="aircross">Aircross</li>
@@ -1004,11 +972,13 @@
 
                             <article class="marca-chave" data-busca="fiat argo cronos doblo ducato fiorino idea linea mobi palio punto siena strada toro uno">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.png" alt="Logo Fiat" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.webp" alt="Logo Fiat" loading="lazy" width="240" height="240" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Fiat</h3>
-                                        <p class="marca-chave-qtd">14 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-fiat.webp" alt="Fiat Argo" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="argo">Argo</li>
@@ -1030,11 +1000,13 @@
 
                             <article class="marca-chave" data-busca="ford courier ecosport edge f250 f1000 fiesta focus fusion ka ranger">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.png" alt="Logo Ford" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.webp" alt="Logo Ford" loading="lazy" width="240" height="92" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Ford</h3>
-                                        <p class="marca-chave-qtd">10 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-ford.webp" alt="Ford Ranger" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="courier">Courier</li>
@@ -1052,11 +1024,13 @@
 
                             <article class="marca-chave" data-busca="honda accord city civic cr-v fit hr-v wr-v">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.png" alt="Logo Honda" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.webp" alt="Logo Honda" loading="lazy" width="240" height="196" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Honda</h3>
-                                        <p class="marca-chave-qtd">7 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-honda.webp" alt="Honda Civic" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="accord">Accord</li>
@@ -1071,11 +1045,13 @@
 
                             <article class="marca-chave" data-busca="hyundai creta elantra hb20 hb20s hr i30 ix35 santa fe tucson veloster vera cruz">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.png" alt="Logo Hyundai" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.webp" alt="Logo Hyundai" loading="lazy" width="240" height="122" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Hyundai</h3>
-                                        <p class="marca-chave-qtd">11 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-hyundai.webp" alt="Hyundai HB20" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="creta">Creta</li>
@@ -1094,11 +1070,13 @@
 
                             <article class="marca-chave" data-busca="jeep cherokee compass wrangler">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.png" alt="Logo Jeep" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.webp" alt="Logo Jeep" loading="lazy" width="240" height="95" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Jeep</h3>
-                                        <p class="marca-chave-qtd">3 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-jeep.webp" alt="Jeep Compass" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="cherokee">Cherokee</li>
@@ -1109,11 +1087,13 @@
 
                             <article class="marca-chave" data-busca="kia besta carnival cerato k2500 rio sorento sportage">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.png" alt="Logo Kia" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.webp" alt="Logo Kia" loading="lazy" width="240" height="120" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Kia</h3>
-                                        <p class="marca-chave-qtd">7 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-kia.webp" alt="Kia Sportage" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="besta">Besta</li>
@@ -1131,8 +1111,10 @@
                                     <span class="marca-chave-logo marca-chave-sigla" aria-hidden="true">LR</span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Land Rover</h3>
-                                        <p class="marca-chave-qtd">5 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-land-rover.webp" alt="Land Rover Defender" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="defender">Defender</li>
@@ -1145,11 +1127,13 @@
 
                             <article class="marca-chave" data-busca="mitsubishi asx eclipse l200 lancer outlander pajero">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.png" alt="Logo Mitsubishi" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.webp" alt="Logo Mitsubishi" loading="lazy" width="240" height="205" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Mitsubishi</h3>
-                                        <p class="marca-chave-qtd">6 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-mitsubishi.webp" alt="Mitsubishi L200" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="asx">ASX</li>
@@ -1163,11 +1147,13 @@
 
                             <article class="marca-chave" data-busca="nissan frontier kicks livina march sentra tiida versa">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.png" alt="Logo Nissan" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.webp" alt="Logo Nissan" loading="lazy" width="240" height="205" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Nissan</h3>
-                                        <p class="marca-chave-qtd">7 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-nissan.webp" alt="Nissan Kicks" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="frontier">Frontier</li>
@@ -1182,11 +1168,13 @@
 
                             <article class="marca-chave" data-busca="peugeot 206/207 208/307 308/408 2008/3008 boxer hoggar partner">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.png" alt="Logo Peugeot" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.webp" alt="Logo Peugeot" loading="lazy" width="240" height="193" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Peugeot</h3>
-                                        <p class="marca-chave-qtd">7 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-peugeot.webp" alt="Peugeot 208" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="206/207">206/207</li>
@@ -1201,11 +1189,13 @@
 
                             <article class="marca-chave" data-busca="renault captur clio duster fluence kangoo kwid logan master megane oroch sandero scenic">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.png" alt="Logo Renault" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.webp" alt="Logo Renault" loading="lazy" width="219" height="240" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Renault</h3>
-                                        <p class="marca-chave-qtd">12 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-renault.webp" alt="Renault Kwid" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="captur">Captur</li>
@@ -1228,8 +1218,10 @@
                                     <span class="marca-chave-logo marca-chave-sigla" aria-hidden="true">S</span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Suzuki</h3>
-                                        <p class="marca-chave-qtd">4 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-suzuki.webp" alt="Suzuki Jimny" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="jimny">Jimny</li>
@@ -1241,11 +1233,13 @@
 
                             <article class="marca-chave" data-busca="toyota corolla etios fielder hilux rav4 yaris">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.png" alt="Logo Toyota" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.webp" alt="Logo Toyota" loading="lazy" width="240" height="171" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Toyota</h3>
-                                        <p class="marca-chave-qtd">6 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-toyota.webp" alt="Toyota Corolla" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="corolla">Corolla</li>
@@ -1259,11 +1253,13 @@
 
                             <article class="marca-chave" data-busca="volkswagen amarok crossfox fox gol golf jetta kombi nivus parati passat polo saveiro spacefox t-cross tiguan up virtus voyage">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.png" alt="Logo Volkswagen" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.webp" alt="Logo Volkswagen" loading="lazy" width="200" height="200" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Volkswagen</h3>
-                                        <p class="marca-chave-qtd">18 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-volkswagen.webp" alt="Volkswagen Voyage" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="amarok">Amarok</li>
@@ -1289,11 +1285,13 @@
 
                             <article class="marca-chave" data-busca="volvo s60 s90 xc40 xc60">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.png" alt="Logo Volvo" loading="lazy" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.webp" alt="Logo Volvo" loading="lazy" width="240" height="233" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Volvo</h3>
-                                        <p class="marca-chave-qtd">4 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-volvo.webp" alt="Volvo XC40" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="s60">S60</li>
@@ -1305,11 +1303,13 @@
 
                             <article class="marca-chave" data-busca="outras marcas iveco daily jac t40 jac t50 jac t60 jac t80 jac v-260 troller t4">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo marca-chave-sigla" aria-hidden="true"><i class="ri-car-line"></i></span>
+                                    <span class="marca-chave-logo marca-chave-sigla" aria-hidden="true"><i class="ri-car-line" aria-hidden="true"></i></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Outras marcas</h3>
-                                        <p class="marca-chave-qtd">7 modelos</p>
                                     </div>
+                                </div>
+                                <div class="marca-chave-foto">
+                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-outras.webp" alt="Troller T4" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
                                     <li data-modelo="iveco daily">Iveco Daily</li>
@@ -1332,6 +1332,8 @@
                     </div>
                 </section>
 
+            </main>
+
                 <!-- ============================================
                      RODAPÉ
                      ============================================
@@ -1349,7 +1351,7 @@
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
                                 <div class="flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1"></i>
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
                                     <span class="text-gray-400 text-sm"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
@@ -1415,7 +1417,7 @@
                                 <h3 class="text-xl font-bold mb-3">Contato</h3>
                                 <!-- Botões de contato: Ligar (azul) e WhatsApp (verde), sem expor os números na tela -->
                                 <div class="flex flex-wrap justify-center gap-3">
-                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar agora para o Chaveiro Senador">
                                         <i class="ri-phone-fill" aria-hidden="true"></i>Ligar agora
                                     </a>
                                     <a
@@ -1423,7 +1425,7 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="rodape-botao rodape-botao-whatsapp"
-                                        aria-label="Conversar pelo WhatsApp"
+                                        aria-label="WhatsApp do Chaveiro Senador (abre em nova aba)"
                                     >
                                         <i class="ri-whatsapp-fill" aria-hidden="true"></i>WhatsApp
                                     </a>
@@ -1433,7 +1435,7 @@
                         <div class="border-t border-gray-800 pt-6">
                             <div class="text-center">
                                 <p class="text-gray-400 text-sm">
-                                    Copyright © <span data-ano-atual>2026</span> Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
+                                    Copyright © 2026 Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
                                     direitos reservados.
                                 </p>
                             </div>
@@ -1444,18 +1446,20 @@
         </div>
 
         <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
-        <a
-            href="https://wa.me/5511999776208"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="whatsapp-flutuante"
-            aria-label="Fale conosco pelo WhatsApp"
-        >
-            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
-        </a>
+        <aside aria-label="Atendimento pelo WhatsApp">
+            <a
+                href="https://wa.me/5511999776208"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-flutuante"
+                aria-label="Fale conosco pelo WhatsApp"
+            >
+                <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
+            </a>
+        </aside>
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.js"></script>
+        <script src="assets/js/site.min.js" defer></script>
     </body>
 </html>

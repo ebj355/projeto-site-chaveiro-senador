@@ -43,25 +43,28 @@
 
         <!-- Não indexar, não seguir links e não guardar cópia em buscadores -->
         <meta name="robots" content="noindex, nofollow, noarchive" />
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
         <!-- Não envia o endereço do painel para outros sites ao clicar em links -->
         <meta name="referrer" content="no-referrer" />
-        <!-- Política de segurança de conteúdo: só scripts do próprio site (o Tailwind agora é um CSS local, sem CDN) -->
+        <!-- Política de segurança de conteúdo: só scripts do próprio site -->
         <meta
             http-equiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+            content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DXuNrykb5Yg+oMMQwZM1GGXtMu3ckC4vSfiqOBK2tTI=' 'sha256-doWMsXE7Gw2/dn1bnvxmVSmE2MB3Xl36Pp68k3c++Y8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
         />
 
         <title>Painel Administrativo | Chaveiro Senador</title>
-        <link rel="icon" type="image/webp" href="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" />
+        <link rel="icon" type="image/webp" href="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
 
-        <!-- Ícones (cópia local), fonte Inter e Tailwind: os mesmos do site -->
-        <link href="../assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+        <!-- Ícones (cópia local), fonte Inter e Tailwind gerado: os mesmos do site -->
+        <link href="../assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="css/admin.css" />
-        <!-- Tailwind CSS gerado (npm run build:css), depois do admin.css como a antiga CDN fazia -->
-        <link rel="stylesheet" href="css/tailwind.css" />
+        <link rel="stylesheet" href="css/admin.css?v=20261121-7" />
+        <!-- Utilitários do Tailwind gerados uma vez (antes vinham da internet a cada acesso) -->
+        <link rel="stylesheet" href="../assets/css/tailwind.min.css" />
 
         <!-- Proteção contra abrir o painel dentro de um iframe (carrega antes de tudo) -->
         <script src="js/nucleo/seguranca.js"></script>
@@ -163,14 +166,16 @@
 
                     <p class="menu-titulo" data-perm="relatorios.ver">Gestão</p>
                     <button class="menu-item" data-tela="relatorios" data-perm="relatorios.ver"><i class="ri-bar-chart-2-line"></i><span>Relatórios</span></button>
+                    <button class="menu-item" data-tela="faturamento" data-perm="faturamento.ver"><i class="ri-money-dollar-circle-line"></i><span>Faturamento</span></button>
                     <button class="menu-item" data-tela="usuarios" data-perm="usuarios.gerenciar"><i class="ri-team-line"></i><span>Usuários</span></button>
                     <button class="menu-item" data-tela="auditoria" data-perm="auditoria.ver"><i class="ri-file-shield-2-line"></i><span>Auditoria</span></button>
                     <button class="menu-item" data-tela="config" data-perm="config.alterar"><i class="ri-settings-3-line"></i><span>Configurações</span></button>
+                    <p class="menu-titulo">Conteúdo</p>
+                    <button class="menu-item" data-tela="catalogo" data-perm="catalogo.gerenciar"><i class="ri-book-open-line"></i><span>Catálogo</span></button>
+                    <button class="menu-item" data-tela="orcamentos" data-perm="orcamento.gerenciar"><i class="ri-file-list-3-line"></i><span>Orçamentos</span></button>
                 </nav>
 
                 <div class="menu-rodape">
-                    <!-- Onde os dados estão sendo gravados (preenchido por app.js) -->
-                    <p id="modo-dados" class="modo-dados" role="status"></p>
                     <button id="btn-conta" class="menu-usuario" title="Minha conta">
                         <span id="usuario-iniciais" class="avatar">A</span>
                         <span class="min-w-0 text-left">
@@ -301,14 +306,17 @@
                                     <div>
                                         <label for="ent-placa" class="rotulo">Placa *</label>
                                         <input id="ent-placa" class="campo campo-placa" type="text" maxlength="8" autocomplete="off" placeholder="ABC1D23" />
+                                        <div class="ocr-captura">
+                                            <button type="button" id="btn-ocr-iniciar" class="btn btn-secundario w-full"><i class="ri-camera-line"></i> Ler placa pela câmera</button>
+                                            <p id="ocr-camera-status" class="dica-campo" role="status" aria-live="polite">A leitura é feita neste dispositivo; alinhe a placa dentro da moldura.</p>
+                                            <div id="ocr-camera-preview" class="ocr-camera-preview hidden">
+                                                <video id="ocr-camera-video" autoplay muted playsinline aria-label="Prévia da câmera para leitura da placa"></video>
+                                                <div class="ocr-camera-moldura" aria-hidden="true"></div>
+                                                <button type="button" id="btn-ocr-parar" class="btn btn-secundario btn-pequeno">Parar câmera</button>
+                                            </div>
+                                        </div>
                                         <p class="erro-campo" data-erro="ent-placa"></p>
                                         <p id="ent-placa-info" class="dica-campo"></p>
-                                    </div>
-                                    <div>
-                                        <label for="ent-nome" class="rotulo">Nome do motorista *</label>
-                                        <input id="ent-nome" class="campo" type="text" maxlength="80" autocomplete="off" placeholder="Nome completo" list="lista-motoristas" />
-                                        <datalist id="lista-motoristas"></datalist>
-                                        <p class="erro-campo" data-erro="ent-nome"></p>
                                     </div>
                                     <div>
                                         <label for="ent-hora" class="rotulo">Hora de entrada *</label>
@@ -458,6 +466,67 @@
                         </div>
                     </section>
 
+                    <!-- ===================== FATURAMENTO (senha própria) ===================== -->
+                    <section id="tela-faturamento" class="tela hidden">
+                        <div id="fat-bloqueado" class="fat-bloqueado">
+                            <div class="fat-login-cartao">
+                                <i class="ri-lock-password-line fat-lock-icon"></i>
+                                <h2>Área de Faturamento</h2>
+                                <p>Esta senha é definida pelo administrador em Configurações.</p>
+                                <form id="form-fat-senha" novalidate>
+                                    <label for="fat-senha" class="rotulo">Senha de faturamento</label>
+                                    <input id="fat-senha" class="campo" type="password" autocomplete="off" maxlength="128" />
+                                    <p id="fat-senha-erro" class="erro-form hidden" role="alert"></p>
+                                    <button type="submit" class="btn btn-primario w-full"><i class="ri-lock-unlock-line"></i> Acessar faturamento</button>
+                                </form>
+                                <div id="fat-senha-nao-configurada" class="hidden">
+                                    <p class="dica-campo">A senha ainda não foi configurada neste navegador.</p>
+                                    <button type="button" class="btn btn-secundario w-full" data-ir="config">Configurar senha nas Configurações</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="fat-conteudo" class="hidden">
+                            <div class="fat-cabecalho">
+                                <div>
+                                    <h2><i class="ri-money-dollar-circle-line"></i> Faturamento</h2>
+                                    <p>Resumo financeiro detalhado das saídas pagas.</p>
+                                </div>
+                                <button id="btn-fat-bloquear" class="btn btn-secundario"><i class="ri-lock-line"></i> Bloquear área</button>
+                            </div>
+                            <div class="cartao">
+                                <div class="filtros-campos filtros-campos-curto">
+                                    <div><label for="fat-de" class="rotulo">De</label><input id="fat-de" class="campo" type="date" /></div>
+                                    <div><label for="fat-ate" class="rotulo">Até</label><input id="fat-ate" class="campo" type="date" /></div>
+                                    <div class="flex items-end gap-2">
+                                        <button id="btn-fat-hoje" class="btn btn-secundario flex-1">Hoje</button>
+                                        <button id="btn-fat-mes" class="btn btn-secundario flex-1">Este mês</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="fat-kpis" class="grade-kpi"></div>
+                            <div class="grade-2-1">
+                                <div class="cartao">
+                                    <div class="cartao-cabeca"><h3><i class="ri-bar-chart-box-line"></i> Faturamento por dia</h3></div>
+                                    <div id="fat-graf-dias" class="grafico"></div>
+                                </div>
+                                <div class="cartao">
+                                    <div class="cartao-cabeca"><h3><i class="ri-wallet-3-line"></i> Formas de pagamento</h3></div>
+                                    <div id="fat-pagamentos"></div>
+                                </div>
+                            </div>
+                            <div class="cartao">
+                                <div class="cartao-cabeca">
+                                    <h3><i class="ri-file-list-3-line"></i> Movimentos do período</h3>
+                                    <div class="flex gap-2">
+                                        <button id="btn-fat-csv" class="btn btn-verde"><i class="ri-file-excel-2-line"></i> Exportar CSV</button>
+                                        <button id="btn-fat-imprimir" class="btn btn-secundario"><i class="ri-printer-line"></i> Imprimir</button>
+                                    </div>
+                                </div>
+                                <div id="fat-lista"></div>
+                            </div>
+                        </div>
+                    </section>
+
                     <!-- ===================== USUÁRIOS (Administrador) ===================== -->
                     <section id="tela-usuarios" class="tela hidden">
                         <div class="grade-1-2">
@@ -532,6 +601,188 @@
                         </div>
                     </section>
 
+                    <!-- ===================== CATÁLOGO ===================== -->
+                    <section id="tela-catalogo" class="tela hidden">
+                        <div class="catalogo-admin">
+                            <div class="cartao catalogo-admin-cabecalho">
+                                <div>
+                                    <h3><i class="ri-book-open-line"></i> Catálogo de produtos e serviços</h3>
+                                    <p>Crie, edite, organize e altere preços, fotos e categorias do catálogo atual.</p>
+                                </div>
+                                <div class="catalogo-admin-acoes">
+                                    <button id="btn-catalogo-nova-categoria" class="btn btn-primario" type="button"><i class="ri-add-line"></i> Nova categoria</button>
+                                    <button id="btn-catalogo-preview" class="btn btn-secundario" type="button"><i class="ri-eye-line"></i> Prévia</button>
+                                    <button id="btn-catalogo-baixar" class="btn btn-secundario" type="button"><i class="ri-download-2-line"></i> Baixar catálogo</button>
+                                </div>
+                            </div>
+                            <div class="cartao catalogo-admin-workspace">
+                                <aside class="catalogo-editor-lateral">
+                                    <div class="catalogo-editor-lateral-cabecalho">
+                                        <strong>Categorias</strong>
+                                        <span id="catalogo-qtd-categorias">0</span>
+                                    </div>
+                                    <div id="catalogo-lista-categorias" class="catalogo-lista-categorias"></div>
+                                </aside>
+                                <div id="catalogo-painel-editor" class="catalogo-editor-principal">
+                                    <div id="catalogo-vazio" class="catalogo-vazio hidden">
+                                        <i class="ri-book-open-line"></i>
+                                        <strong>Nenhuma categoria selecionada</strong>
+                                        <span>Selecione uma categoria ou crie uma nova.</span>
+                                    </div>
+                                    <div id="catalogo-editor-conteudo" class="catalogo-editor-conteudo">
+                                        <div class="catalogo-categoria-cabecalho">
+                                            <div>
+                                                <label class="rotulo" for="catalogo-categoria-nome">Nome da categoria</label>
+                                                <input id="catalogo-categoria-nome" class="campo" maxlength="80" />
+                                            </div>
+                                            <div class="catalogo-campo-icone">
+                                                <label class="rotulo" for="catalogo-categoria-icone">Ícone</label>
+                                                <input id="catalogo-categoria-icone" class="campo" maxlength="8" />
+                                            </div>
+                                            <button id="btn-catalogo-excluir-categoria" class="btn btn-perigo" type="button"><i class="ri-delete-bin-line"></i> Excluir</button>
+                                        </div>
+                                        <div>
+                                            <label class="rotulo" for="catalogo-categoria-descricao">Descrição</label>
+                                            <textarea id="catalogo-categoria-descricao" class="campo" rows="2" maxlength="300"></textarea>
+                                        </div>
+                                        <div class="catalogo-produtos-cabecalho">
+                                            <strong>Produtos</strong>
+                                            <button id="btn-catalogo-novo-produto" class="btn btn-secundario btn-pequeno" type="button"><i class="ri-add-line"></i> Novo produto</button>
+                                        </div>
+                                        <div id="catalogo-lista-produtos" class="catalogo-lista-produtos"></div>
+                                    </div>
+                                </div>
+                                <div id="catalogo-painel-preview" class="catalogo-painel hidden">
+                                    <div class="cartao-cabeca">
+                                        <h3><i class="ri-eye-line"></i> Prévia do catálogo atual</h3>
+                                        <button id="btn-catalogo-recarregar" class="btn btn-secundario btn-pequeno" type="button"><i class="ri-refresh-line"></i> Atualizar prévia</button>
+                                    </div>
+                                    <iframe id="catalogo-preview" title="Prévia do catálogo" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ===================== ORÇAMENTOS ===================== -->
+                    <section id="tela-orcamentos" class="tela hidden">
+                    <div class="orc-abas" role="tablist" aria-label="Seções de orçamentos">
+                        <button type="button" class="orc-aba ativa" data-orc-view="clientes"><i class="ri-user-star-line"></i> Clientes</button>
+                        <button type="button" class="orc-aba" data-orc-view="novo"><i class="ri-file-add-line"></i> Novo orçamento</button>
+                        <button type="button" class="orc-aba" data-orc-view="salvos"><i class="ri-folder-list-line"></i> Orçamentos salvos</button>
+                    </div>
+
+                    <div id="orc-view-clientes" class="orc-view">
+                        <div class="orc-clientes-layout">
+                            <div class="cartao orc-cliente-form">
+                                <div class="cartao-cabeca"><h3><i class="ri-user-add-line"></i> <span id="orc-cliente-titulo">Novo cliente</span></h3></div>
+                                <form id="form-cliente" novalidate>
+                                    <input type="hidden" id="cliente-id" />
+                                    <div>
+                                        <label class="rotulo" for="cliente-nome">Nome *</label>
+                                        <input id="cliente-nome" class="campo" maxlength="120" required />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="cliente-whatsapp">Telefone / WhatsApp</label>
+                                        <input id="cliente-whatsapp" class="campo" maxlength="30" inputmode="tel" />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="cliente-endereco">Endereço</label>
+                                        <input id="cliente-endereco" class="campo" maxlength="180" />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="cliente-observacoes">Observações</label>
+                                        <textarea id="cliente-observacoes" class="campo" rows="3" maxlength="1000"></textarea>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <button type="submit" class="btn btn-primario flex-1"><i class="ri-save-3-line"></i> Salvar cliente</button>
+                                        <button type="button" id="btn-cliente-novo" class="btn btn-secundario">Novo</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="cartao orc-cliente-lista">
+                                <div class="cartao-cabeca"><h3><i class="ri-team-line"></i> Clientes</h3></div>
+                                <input id="busca-clientes" class="campo orc-busca" type="search" placeholder="Buscar por nome ou telefone" />
+                                <div id="lista-clientes" class="lista-clientes"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="orc-view-novo" class="orc-view hidden">
+                        <div class="orc-wizard">
+                            <ol class="orc-passos" aria-label="Etapas do orçamento">
+                                <li class="ativo" data-passo="1"><span>1</span> Cliente</li>
+                                <li data-passo="2"><span>2</span> Produtos</li>
+                                <li data-passo="3"><span>3</span> Extras</li>
+                                <li data-passo="4"><span>4</span> Revisão</li>
+                            </ol>
+                            <div id="orc-etapa-1" class="orc-etapa">
+                                <div class="orc-etapa-cabecalho"><h3>Escolha um cliente ou use um cliente avulso</h3></div>
+                                <div class="orc-cliente-wizard-layout">
+                                    <div>
+                                        <label class="rotulo" for="orc-cliente-selecionado">Cliente cadastrado</label>
+                                        <select id="orc-cliente-selecionado" class="campo"><option value="">Selecione um cliente</option></select>
+                                    </div>
+                                    <button type="button" id="btn-cliente-rapido" class="btn btn-secundario"><i class="ri-user-add-line"></i> Informar cliente avulso</button>
+                                </div>
+                                <div id="orc-cliente-novo" class="orc-cliente-rapido hidden">
+                                    <p class="dica-campo">Não precisa cadastrar a pessoa. Os dados ficam somente neste orçamento, a menos que você marque para salvar na lista de clientes.</p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div><label class="rotulo" for="orc-cliente-nome">Nome *</label><input id="orc-cliente-nome" class="campo" maxlength="120" /></div>
+                                        <div><label class="rotulo" for="orc-cliente-fone">Telefone / WhatsApp</label><input id="orc-cliente-fone" class="campo" maxlength="30" /></div>
+                                    </div>
+                                    <div><label class="rotulo" for="orc-cliente-endereco">Endereço</label><input id="orc-cliente-endereco" class="campo" maxlength="180" /></div>
+                                    <div><label class="rotulo" for="orc-cliente-observacoes">Observações</label><textarea id="orc-cliente-observacoes" class="campo" rows="2" maxlength="1000"></textarea></div>
+                                    <label class="orc-somente-favoritos"><input type="checkbox" id="orc-cliente-salvar" /> Salvar também na lista de clientes</label>
+                                </div>
+                            </div>
+
+                            <div id="orc-etapa-2" class="orc-etapa hidden">
+                                <div class="orc-etapa-cabecalho">
+                                    <h3>Selecione produtos e serviços</h3>
+                                    <label class="orc-somente-favoritos"><input type="checkbox" id="orc-somente-favoritos" /> Só favoritos</label>
+                                </div>
+                                <input id="orc-galeria-busca" class="campo orc-busca" type="search" placeholder="Buscar produto, serviço ou categoria" />
+                                <div id="orc-galeria" class="orc-galeria"></div>
+                            </div>
+
+                            <div id="orc-etapa-3" class="orc-etapa hidden">
+                                <div class="orc-etapa-cabecalho"><h3>Itens extras e observações</h3></div>
+                                <div class="orc-extras-cabecalho">
+                                    <strong>Itens que não estão no catálogo</strong>
+                                    <button type="button" id="btn-orc-extra" class="btn btn-secundario btn-pequeno"><i class="ri-add-line"></i> Adicionar item</button>
+                                </div>
+                                <div id="orc-extras" class="orc-extras"></div>
+                                <div class="orc-extras-dados">
+                                    <div><label class="rotulo" for="orc-validade">Validade</label><input id="orc-validade" class="campo" type="date" /></div>
+                                    <div><label class="rotulo" for="orc-observacoes">Observações</label><textarea id="orc-observacoes" class="campo" rows="4" maxlength="1000"></textarea></div>
+                                </div>
+                            </div>
+
+                            <div id="orc-etapa-4" class="orc-etapa hidden">
+                                <div class="orc-etapa-cabecalho"><h3>Revisão do orçamento</h3></div>
+                                <div id="orc-revisao" class="orc-revisao"></div>
+                                <div class="orc-acoes-finais">
+                                    <button type="button" id="btn-orc-salvar" class="btn btn-primario"><i class="ri-save-3-line"></i> Salvar orçamento</button>
+                                    <button type="button" id="btn-orc-imprimir" class="btn btn-secundario"><i class="ri-printer-line"></i> Imprimir / PDF</button>
+                                </div>
+                            </div>
+
+                            <div class="orc-wizard-acoes">
+                                <button type="button" id="btn-orc-voltar" class="btn btn-secundario" disabled><i class="ri-arrow-left-line"></i> Voltar</button>
+                                <div class="orc-total-fixo"><span>Total parcial</span><strong id="orc-total-parcial">R$ 0,00</strong></div>
+                                <button type="button" id="btn-orc-avancar" class="btn btn-primario">Avançar <i class="ri-arrow-right-line"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="orc-view-salvos" class="orc-view hidden">
+                        <div class="cartao">
+                            <div class="cartao-cabeca"><h3><i class="ri-folder-list-line"></i> Orçamentos salvos</h3></div>
+                            <input id="busca-orcamentos" class="campo orc-busca" type="search" placeholder="Buscar por cliente, número ou telefone" />
+                            <div id="lista-orcamentos" class="lista-orcamentos"></div>
+                        </div>
+                    </section>
+
                     <!-- ===================== CONFIGURAÇÕES (Administrador) ===================== -->
                     <section id="tela-config" class="tela hidden">
                         <div class="grade-2">
@@ -576,8 +827,26 @@
                                 </div>
 
                                 <div class="cartao">
+                                    <div class="cartao-cabeca"><h3><i class="ri-lock-password-line"></i> Senha do Faturamento</h3></div>
+                                    <form id="form-fat-config" class="space-y-3" novalidate>
+                                        <div>
+                                            <label for="cfg-fat-nova" class="rotulo">Nova senha exclusiva</label>
+                                            <input id="cfg-fat-nova" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                                        </div>
+                                        <div>
+                                            <label for="cfg-fat-confirmar" class="rotulo">Confirmar senha</label>
+                                            <input id="cfg-fat-confirmar" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                                        </div>
+                                        <p id="cfg-fat-status" class="dica-campo">Defina aqui a senha exclusiva para abrir Faturamento.</p>
+                                        <p id="cfg-fat-erro" class="erro-form hidden" role="alert"></p>
+                                        <button type="submit" class="btn btn-primario w-full"><i class="ri-save-3-line"></i> Salvar senha do faturamento</button>
+                                    </form>
+                                    <p class="dica-campo mt-2">A senha é gravada apenas neste navegador e é diferente da senha do administrador.</p>
+                                </div>
+
+                                <div class="cartao">
                                     <div class="cartao-cabeca"><h3><i class="ri-database-2-line"></i> Backup dos dados</h3></div>
-                                    <p id="backup-texto" class="text-sm text-slate-600 mb-4">
+                                    <p class="text-sm text-slate-600 mb-4">
                                         Os dados ficam só neste navegador. Baixe um backup toda semana e guarde em local seguro (pen drive, nuvem).
                                         O arquivo contém dados de clientes e os hashes das senhas: não compartilhe.
                                     </p>
@@ -730,21 +999,25 @@
 
         <!-- Scripts (a ordem importa: núcleo → interface → telas → app) -->
         <script src="js/nucleo/regras-estacionamento.js"></script>
-        <script src="js/nucleo/permissoes.js"></script>
+        <script src="js/nucleo/ocr-placa.js?v=20261121-7"></script>
         <script src="js/nucleo/armazenamento.js"></script>
         <script src="js/nucleo/auditoria.js"></script>
+        <script src="js/nucleo/limitador.js"></script>
         <script src="js/nucleo/sessao.js"></script>
-        <script src="js/nucleo/repositorio-local.js"></script>
-        <script src="js/nucleo/repositorio-servidor.js"></script>
-        <script src="js/ui.js"></script>
+        <script src="js/ui.js?v=20261121"></script>
         <script src="js/telas/acesso.js"></script>
         <script src="js/telas/painel.js"></script>
-        <script src="js/telas/patio.js"></script>
+        <script src="assets/ocr/tesseract.min.js?v=20261121-7"></script>
+        <script src="js/telas/patio.js?v=20261121-7"></script>
         <script src="js/telas/historico.js"></script>
         <script src="js/telas/relatorios.js"></script>
+        <script src="js/telas/faturamento.js?v=20261121-4"></script>
         <script src="js/telas/auditoria.js"></script>
         <script src="js/telas/usuarios.js"></script>
-        <script src="js/telas/configuracoes.js"></script>
+        <script src="js/telas/configuracoes.js?v=20261121-4"></script>
+        <!-- Scripts das telas Catálogo e Orçamentos (externos para respeitar a CSP) -->
+        <script src="js/telas/catalogo.js?v=20261121-4"></script>
+        <script src="js/telas/orcamentos.js?v=20261121-7"></script>
         <script src="js/app.js"></script>
     </body>
 </html>

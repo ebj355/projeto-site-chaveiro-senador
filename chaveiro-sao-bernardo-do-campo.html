@@ -1,65 +1,80 @@
 <!doctype html>
-<!--
-    ============================================
-    PÁGINA CONTATO - ORÇAMENTO E LOCALIZAÇÃO
-    ============================================
-    Página de contato do Chaveiro Senador.
-
-    Estrutura:
-    - Header fixo (o mesmo de todas as páginas)
-    - Banner "Fale Conosco"
-    - Destaque do chaveiro automotivo (texto + imagem)
-    - "Solicite Seu Orçamento": cartão "Fale com a gente" com os botões
-      Ligar agora / Chamar no WhatsApp (sem mostrar números) e o
-      formulário validado que abre o WhatsApp (módulo Formulario)
-    - Conveniência e Acessibilidade: endereço, botões de contato,
-      horários e mapa
-    - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-      "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
-    - Botão flutuante de WhatsApp (acompanha a rolagem)
-    - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
-
-    Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
-    ============================================
--->
 <html lang="pt-BR">
     <head>
-        <!-- Meta Tags Básicas -->
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" />
+        <!--
+            ============================================
+            PÁGINA CONTATO - ORÇAMENTO E LOCALIZAÇÃO
+            ============================================
+            Página de contato do Chaveiro Senador.
+        
+            Estrutura:
+            - Header fixo (o mesmo de todas as páginas)
+            - Banner "Fale Conosco"
+            - Destaque do chaveiro automotivo (texto + imagem)
+            - "Solicite Seu Orçamento": cartão "Fale com a gente" com os botões
+              Ligar agora / Chamar no WhatsApp (sem mostrar números) e o
+              formulário validado que abre o WhatsApp (módulo Formulario)
+            - Conveniência e Acessibilidade: endereço, botões de contato,
+              horários e mapa
+            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Botão flutuante de WhatsApp (acompanha a rolagem)
+            - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
+        
+            Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
+            ============================================
+        -->
+
+        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
+        <meta name="theme-color" content="#2c3e50" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-sao-bernardo-do-campo.html" />
+        <meta property="og:title" content="Contato | Chaveiro Senador - Chaveiro em Santo André" />
+        <meta property="og:description" content="Entre em contato com o Chaveiro Senador em Santo André. Telefone (11) 4994-2568, WhatsApp (11) 99977-6208. Atendemos toda a região do ABC." />
+        <meta property="og:image" content="https://chaveirosenador.com.br/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:locale" content="pt_BR" />
         <title>Contato | Chaveiro Senador - Chaveiro em Santo André</title>
         <meta
             name="description"
             content="Entre em contato com o Chaveiro Senador em Santo André. Telefone (11) 4994-2568, WhatsApp (11) 99977-6208. Atendemos toda a região do ABC."
         />
+        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
+        <meta name="geo.position" content="-23.6628;-46.5324" />
+        <meta name="geo.region" content="BR-SP" />
+        <meta name="geo.placename" content="Santo André" />
+        <meta name="ICBM" content="-23.6628, -46.5324" />
         <meta name="keywords" content="contato chaveiro santo andré, telefone chaveiro, whatsapp chaveiro, endereço chaveiro santo andré" />
         <meta name="author" content="Chaveiro Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-sao-bernardo-do-campo.html" />
-        <!-- Cartão de compartilhamento (WhatsApp, Facebook...) -->
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-sao-bernardo-do-campo.html" />
-        <meta property="og:title" content="Contato | Chaveiro Senador - Chaveiro em Santo André" />
-        <meta property="og:description" content="Entre em contato com o Chaveiro Senador em Santo André. Telefone (11) 4994-2568, WhatsApp (11) 99977-6208. Atendemos toda a região do ABC." />
-        <meta property="og:image" content="https://chaveirosenador.com.br/imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" />
-        <meta property="og:locale" content="pt_BR" />
+
+        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
+        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
 
         <!-- Remix Icon -->
-        <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet" />
+        <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
         <!-- Google Fonts -->
+        <link rel="preconnect" href="https://www.google.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-        <link rel="stylesheet" href="assets/css/site.css" />
-        <!-- Tailwind CSS gerado (npm run build:css). Vem depois do site.css, na mesma ordem em que a
-             antiga CDN injetava os estilos, para as classes do Tailwind continuarem valendo por cima. -->
-        <link rel="stylesheet" href="assets/css/tailwind.css" />
+        <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
+             ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
+        <link rel="stylesheet" href="assets/css/site.min.css" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css" />
     </head>
     <body>
+        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
+        <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
             <!-- =========================================================
              HEADER FIXO (igual em todas as páginas)
@@ -90,11 +105,10 @@
                         >
                             <a href="chaveiro-em-santo-andre.html" aria-label="Chaveiro Senador - página inicial">
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp"
+                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
-                                    style="display: block; margin: 0; padding: 0"
-                                />
+                                    style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
                             </a>
                             <span
                                 class="font-bold text-xl sm:text-2xl whitespace-nowrap"
@@ -129,16 +143,6 @@
                                 aria-current="page"
                                 >Contato</a
                             >
-                            <a
-                                href="chaveiro-maua.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >FAQ</a
-                            >
-                            <a
-                                href="chaveiro-diadema.html"
-                                class="text-base xl:text-lg transition-colors hover:text-yellow-300 text-white whitespace-nowrap"
-                                >Dicas</a
-                            >
                         </nav>
                         <!-- Ações à direita -->
                         <div
@@ -149,7 +153,7 @@
                             <button
                                 id="mobile-menu-button"
                                 type="button"
-                                class="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:text-yellow-300 transition-colors"
+                                class="lg:hidden flex items-center justify-center w-11 h-11 text-white hover:text-yellow-300 transition-colors"
                                 aria-label="Abrir menu"
                                 style="margin: 0; padding: 0"
                             >
@@ -168,38 +172,30 @@
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         aria-current="page"
                         >Contato</a
-                    >
-                    <a
-                        href="chaveiro-maua.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
-                        >FAQ</a
-                    >
-                    <a
-                        href="chaveiro-diadema.html"
-                        class="mobile-menu-link px-8 py-4 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
-                        >Dicas</a
                     >
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
+                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
+                <main id="conteudo" tabindex="-1">
                 <!-- ============================================
                      BANNER "FALE CONOSCO"
                      ============================================
@@ -216,7 +212,7 @@
                         <div class="relative flex items-center pl-5 sm:pl-8 md:pl-12 pr-5 sm:pr-8">
                             <div class="text-white z-10">
                                 <h1 class="text-[2rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 sm:mb-4">Fale Conosco</h1>
-                                <p class="text-lg md:text-xl text-white/90">Precisa de ajuda? Procure um chaveiro especializado no ABC.</p>
+                                <p class="text-lg md:text-xl text-white/90">Precisa de ajuda? procure um chaveiro especializado no abc</p>
                             </div>
                             <!-- Linha Amarela Vertical Separadora -->
                             <div class="absolute right-0 top-0 bottom-0 w-1 bg-yellow-400 z-20"></div>
@@ -238,31 +234,31 @@
                                     Orçamento Chaveiro Automotivo em Santo André
                                 </h2>
 
-                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     Quer fazer um <strong>Orçamento para Chaveiro Automotivo em Santo André</strong>?
                                 </p>
 
-                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     O <strong>Chaveiro Senador</strong> oferece soluções rápidas e eficientes para todas as suas
                                     necessidades automotivas. Nossa equipe de profissionais qualificados está pronta para atender
                                     emergências e também oferece orçamentos antecipados para seu conforto financeiro. Com 46 anos de
                                     experiência, garantimos qualidade e agilidade em cada serviço.
                                 </p>
 
-                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     Oferecemos serviços de alta qualidade, rapidez e agilidade para sua residência, empresa ou veículo.
                                     Nosso sistema exclusivo de atendimento garante segurança e conforto para você e sua família. Atendemos
                                     toda a região do ABC incluindo São Bernardo do Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
 
-                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     Entre em contato agora mesmo com o <strong>Chaveiro Senador</strong>. Atendimento personalizado para
                                     você, nosso cliente amigo.
                                 </p>
 
-                                <p class="text-lg text-gray-700 leading-relaxed text-left md:text-justify">
+                                <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     Ficou interessado? Conheça nossos
-                                    <a href="chaveiro-abc.html" class="text-yellow-800 hover:text-yellow-900 font-bold underline"
+                                    <a href="chaveiro-abc.html" class="text-blue-700 hover:text-blue-800 font-bold underline"
                                         ><strong>serviços</strong></a
                                     >
                                     agora mesmo!
@@ -275,8 +271,7 @@
                                     <img loading="lazy"
                                         alt="Chaveiro automotivo em Santo André - Chave codificada e serviços automotivos"
                                         class="w-full h-56 sm:h-auto rounded-2xl shadow-xl object-cover"
-                                        src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.jpg"
-                                    />
+                                        src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp" width="592" height="800" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -291,12 +286,9 @@
                      ============================================ -->
                 <section
                     id="orcamento"
-                    class="relative py-12 md:py-20 bg-cover bg-center"
-                    style="
-                        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/solicite-seu-orcamento/chaveiro-em-santo-andre-solicite-seu-orcamento.webp&quot;);
-                    "
+                    class="relative py-12 md:py-20 faixa-escura"
                 >
+                    <!-- Fundo liso em azul-escuro (sem foto) para o formulário ficar fácil de ler -->
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-12">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-white mb-6">Solicite Seu Orçamento - Chaveiro em Santo André</h2>
@@ -308,12 +300,12 @@
                                     <p class="text-gray-600 text-center mb-6">Escolha a forma mais prática para você.</p>
                                     <!-- Botões de contato (sem mostrar os números; estilo em site.css, seção 12) -->
                                     <div class="botoes-contato">
-                                        <a href="tel:+551149942568" class="botao-contato botao-contato-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                        <a href="tel:+551149942568" class="botao-contato botao-contato-ligar">
                                             <span class="botao-contato-icone"><i class="ri-phone-fill" aria-hidden="true"></i></span>
                                             <span class="botao-contato-texto"><strong>Ligar agora</strong><small>Telefone fixo da loja</small></span>
                                             <i class="ri-arrow-right-up-line botao-contato-seta" aria-hidden="true"></i>
                                         </a>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="botao-contato botao-contato-whatsapp" aria-label="Conversar pelo WhatsApp">
+                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="botao-contato botao-contato-whatsapp">
                                             <span class="botao-contato-icone"><i class="ri-whatsapp-fill" aria-hidden="true"></i></span>
                                             <span class="botao-contato-texto"><strong>Chamar no WhatsApp</strong><small>Resposta rápida pelo celular</small></span>
                                             <i class="ri-arrow-right-up-line botao-contato-seta" aria-hidden="true"></i>
@@ -325,7 +317,7 @@
                                                 <div
                                                     class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3"
                                                 >
-                                                    <i class="ri-award-fill text-3xl text-white"></i>
+                                                    <i class="ri-award-fill text-3xl text-white" aria-hidden="true"></i>
                                                 </div>
                                                 <p class="text-gray-900 font-semibold">Qualidade Garantida</p>
                                             </div>
@@ -333,7 +325,7 @@
                                                 <div
                                                     class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3"
                                                 >
-                                                    <i class="ri-shield-check-fill text-3xl text-white"></i>
+                                                    <i class="ri-shield-check-fill text-3xl text-white" aria-hidden="true"></i>
                                                 </div>
                                                 <p class="text-gray-900 font-semibold">Segurança Garantida</p>
                                             </div>
@@ -341,7 +333,7 @@
                                                 <div
                                                     class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3"
                                                 >
-                                                    <i class="ri-star-fill text-3xl text-white"></i>
+                                                    <i class="ri-star-fill text-3xl text-white" aria-hidden="true"></i>
                                                 </div>
                                                 <p class="text-gray-900 font-semibold">Excelência Comprovada</p>
                                             </div>
@@ -358,7 +350,7 @@
                                                 >Nome Completo *</label
                                             >
                                             <input
-                                                id="cta-name"
+                                                id="cta-name" maxlength="80" autocomplete="name"
                                                 required
                                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                                                 placeholder="Seu nome"
@@ -370,7 +362,7 @@
                                         <div>
                                             <label for="cta-email" class="block text-sm font-semibold text-gray-700 mb-2">E-mail *</label>
                                             <input
-                                                id="cta-email"
+                                                id="cta-email" maxlength="120" autocomplete="email" inputmode="email"
                                                 required
                                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                                                 placeholder="seu@email.com"
@@ -382,7 +374,7 @@
                                         <div>
                                             <label for="cta-phone" class="block text-sm font-semibold text-gray-700 mb-2">Telefone *</label>
                                             <input
-                                                id="cta-phone"
+                                                id="cta-phone" maxlength="16" autocomplete="tel-national" inputmode="tel"
                                                 required
                                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                                                 placeholder="(11) 99999-9999"
@@ -448,7 +440,7 @@
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Conveniência e Acessibilidade</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-600 mb-4">Encontre-nos no Google</h3>
+                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-700 mb-4">Encontre-nos no Google</h3>
                             <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
                                 Venha nos visitar ou solicite atendimento em domicílio. Estamos prontos para atender você com rapidez e
                                 qualidade.
@@ -460,7 +452,7 @@
                                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Chaveiro, Carimbos e Estacionamento Senador</h3>
                                     <div class="flex items-start gap-4 sm:gap-6 mb-6">
                                         <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-map-pin-fill text-2xl text-blue-600"></i>
+                                            <i class="ri-map-pin-fill text-2xl text-blue-600" aria-hidden="true"></i>
                                         </div>
                                         <div>
                                             <h4 class="text-xl font-bold text-gray-900 mb-3">Endereço</h4>
@@ -471,19 +463,19 @@
                                     </div>
                                     <div class="flex items-start gap-4 sm:gap-6 mb-6">
                                         <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-phone-fill text-2xl text-green-600"></i>
+                                            <i class="ri-phone-fill text-2xl text-green-600" aria-hidden="true"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xl font-bold text-gray-900 mb-3">Contato</h4>
                                             <p class="text-gray-700 mb-4">Ligue ou chame no WhatsApp: atendemos Santo André e todo o ABC.</p>
                                             <!-- Botões de contato (sem mostrar os números; estilo em site.css, seção 12) -->
                                             <div class="botoes-contato botoes-contato-compacto">
-                                                <a href="tel:+551149942568" class="botao-contato botao-contato-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                                <a href="tel:+551149942568" class="botao-contato botao-contato-ligar">
                                                     <span class="botao-contato-icone"><i class="ri-phone-fill" aria-hidden="true"></i></span>
                                                     <span class="botao-contato-texto"><strong>Ligar agora</strong><small>Telefone fixo da loja</small></span>
                                                     <i class="ri-arrow-right-up-line botao-contato-seta" aria-hidden="true"></i>
                                                 </a>
-                                                <a href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="botao-contato botao-contato-whatsapp" aria-label="Conversar pelo WhatsApp">
+                                                <a href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="botao-contato botao-contato-whatsapp">
                                                     <span class="botao-contato-icone"><i class="ri-whatsapp-fill" aria-hidden="true"></i></span>
                                                     <span class="botao-contato-texto"><strong>Chamar no WhatsApp</strong><small>Resposta rápida pelo celular</small></span>
                                                     <i class="ri-arrow-right-up-line botao-contato-seta" aria-hidden="true"></i>
@@ -493,7 +485,7 @@
                                     </div>
                                     <div class="flex items-start gap-6">
                                         <div class="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-time-fill text-2xl text-purple-600"></i>
+                                            <i class="ri-time-fill text-2xl text-purple-600" aria-hidden="true"></i>
                                         </div>
                                         <div>
                                             <h4 class="text-xl font-bold text-gray-900 mb-3">
@@ -512,22 +504,26 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 lg:pl-8">
-                                <!-- Mapa do Google (endereço da loja). O link antigo tinha códigos de exemplo e não apontava para o endereço. -->
+                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col lg:self-stretch">
+                                <!-- Mapa do Google incorporado (Chaveiro Senador - Rua Senador Flaquer, 561, Santo André).
+                                     Usa o modo "output=embed", que não precisa de chave de API.
+                                     O link abaixo do mapa abre a ficha da loja no Google Maps (link de compartilhamento do Google). -->
                                 <iframe
-                                    src="https://www.google.com/maps?q=Rua+Senador+Flaquer,+561+-+Centro,+Santo+Andr%C3%A9+-+SP,+09010-060&amp;output=embed"
-                                    width="100%"
-                                    height="600"
-                                    style="border: 0px"
-                                    allowfullscreen=""
+                                    src="https://www.google.com/maps?q=Chaveiro+Senador,+Rua+Senador+Flaquer,+561+-+Centro,+Santo+Andr%C3%A9+-+SP,+09010-060&z=17&output=embed"
+                                    title="Mapa: Chaveiro Senador, Rua Senador Flaquer, 561, Centro, Santo André - SP"
+                                    class="w-full block h-[320px] sm:h-[400px] lg:h-auto lg:flex-1 lg:min-h-[420px]"
+                                    style="border: 0"
                                     loading="lazy"
                                     referrerpolicy="no-referrer-when-downgrade"
-                                    title="Localização Chaveiro Senador"
+                                    allowfullscreen
                                 ></iframe>
+                                <a href="https://share.google/ACKSBXrrFC8JdpNho" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 text-blue-600 font-semibold px-6 py-4 min-h-[44px] border-t border-gray-100 hover:bg-gray-50"><i class="ri-map-pin-line" aria-hidden="true"></i>Abrir no Google Maps</a>
                             </div>
                         </div>
                     </div>
                 </section>
+
+            </main>
 
                 <!-- ============================================
                      RODAPÉ
@@ -546,7 +542,7 @@
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
                                 <div class="flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1"></i>
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
                                     <span class="text-gray-400 text-sm"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
@@ -606,10 +602,10 @@
                                 <h3 class="text-xl font-bold mb-3">Contato</h3>
                                 <!-- Botões de contato: Ligar (azul) e WhatsApp (verde), sem expor os números na tela -->
                                 <div class="flex flex-wrap justify-center gap-3">
-                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar para o Chaveiro Senador">
+                                    <a href="tel:+551149942568" class="rodape-botao rodape-botao-ligar" aria-label="Ligar agora para o Chaveiro Senador">
                                         <i class="ri-phone-fill" aria-hidden="true"></i>Ligar agora
                                     </a>
-                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="Conversar pelo WhatsApp">
+                                    <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="rodape-botao rodape-botao-whatsapp" aria-label="WhatsApp do Chaveiro Senador (abre em nova aba)">
                                         <i class="ri-whatsapp-fill" aria-hidden="true"></i>WhatsApp
                                     </a>
                                 </div>
@@ -618,7 +614,7 @@
                         <div class="border-t border-gray-800 pt-6">
                             <div class="text-center">
                                 <p class="text-gray-400 text-sm">
-                                    Copyright © <span data-ano-atual>2026</span> Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
+                                    Copyright © 2026 Chaveiro Senador - Chaveiro em Santo André com atendimento em todo ABC. Todos os
                                     direitos reservados.
                                 </p>
                             </div>
@@ -629,12 +625,14 @@
         </div>
 
         <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
-        <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
-            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
-        </a>
+        <aside aria-label="Atendimento pelo WhatsApp">
+            <a href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
+                <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
+            </a>
+        </aside>
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.js"></script>
+        <script src="assets/js/site.min.js" defer></script>
     </body>
 </html>
