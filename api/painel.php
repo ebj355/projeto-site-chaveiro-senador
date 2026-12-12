@@ -180,6 +180,26 @@ function abrir_sessao(array $u): void
     $_SESSION = ['id' => $u['id'], 'versao' => (int) $u['sessao'], 'inicio' => time(), 'uso' => time()];
 }
 
+/**
+ * Conta e registra a tentativa na mesma transação, ANTES de conferir a senha ou o código:
+ * pedidos simultâneos não passam do limite. Devolve false se o limite já estourou.
+ */
+function reservar_tentativa(string $chave, array $limites): bool
+{
+    $pdo = banco();
+    $pdo->exec('BEGIN IMMEDIATE');
+    sql('DELETE FROM falhas WHERE quando < ?', [time() - BLOQUEIO_S]);
+    foreach ($limites as [$onde, $valores, $maximo]) {
+        if ((int) sql("SELECT COUNT(*) FROM falhas WHERE $onde", $valores)->fetchColumn() >= $maximo) {
+            $pdo->exec('COMMIT');
+            return false;
+        }
+    }
+    sql('INSERT INTO falhas VALUES (?, ?, ?)', [$chave, ip(), time()]);
+    $pdo->exec('COMMIT');
+    return true;
+}
+
 /** Sem usuários: gera um código de instalação em um arquivo que só o dono da hospedagem lê. */
 function codigo_instalacao(): string
 {
@@ -235,12 +255,7 @@ try {
         $login = strtolower(trim((string) ($corpo['login'] ?? '')));
         $senha = (string) ($corpo['senha'] ?? '');
         if ($login === '' || strlen($login) > 30 || $senha === '' || strlen($senha) > 128) responder(400, ['erro' => 'Informe usuário e senha.']);
-        $desde = time() - BLOQUEIO_S;
-        sql('DELETE FROM falhas WHERE quando < ?', [$desde]);
-        $doUsuario = (int) sql('SELECT COUNT(*) FROM falhas WHERE login = ? AND ip = ?', [$login, ip()])->fetchColumn();
-        $doIp = (int) sql('SELECT COUNT(*) FROM falhas WHERE ip = ?', [ip()])->fetchColumn();
-        $doLogin = (int) sql('SELECT COUNT(*) FROM falhas WHERE login = ?', [$login])->fetchColumn();
-        if ($doUsuario >= MAX_FALHAS || $doLogin >= MAX_FALHAS_LOGIN) {
+        if (!reservar_tentativa($login, [['login = ? AND ip = ?', [$login, ip()], MAX_FALHAS], ['login = ?', [$login], MAX_FALHAS_LOGIN]])) {
             registrar($login, 'LOGIN_BLOQUEADO');
             header('Retry-After: ' . BLOQUEIO_S);
             responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
@@ -254,7 +269,6 @@ try {
         // confere um hash mesmo sem usuário, para o tempo de resposta não revelar se o login existe
         $hash = $u ? $u['senha'] : password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
         if (!password_verify($senha, $hash) || !$u || !$u['ativo']) {
-            sql('INSERT INTO falhas VALUES (?, ?, ?)', [$login, ip(), time()]);
             registrar($login, 'LOGIN_FALHA');
             if ((int) sql('SELECT COUNT(*) FROM falhas WHERE ip = ?', [ip()])->fetchColumn() >= MAX_FALHAS_IP) {
                 sql('INSERT OR REPLACE INTO ips_barrados VALUES (?, ?, ?)', [ip(), time() + BLOQUEIO_IP_S, 'muitas senhas erradas']);
@@ -287,22 +301,20 @@ try {
         $nova = (string) ($corpo['nova'] ?? '');
         $codigo = preg_replace('/[^0-9a-f]/', '', strtolower((string) ($corpo['codigo'] ?? '')));
         if ($login === '' || strlen($login) > 30) responder(400, ['erro' => 'Informe o usuário.']);
-        sql('DELETE FROM falhas WHERE quando < ?', [time() - BLOQUEIO_S]);
-        if ((int) sql("SELECT COUNT(*) FROM falhas WHERE ip = ? AND login LIKE 'rec:%'", [ip()])->fetchColumn() >= MAX_FALHAS) {
+        if ($erro = senha_fraca($nova, $login)) responder(422, ['erro' => $erro]);
+        if (!reservar_tentativa('rec:' . $login, [["ip = ? AND login LIKE 'rec:%'", [ip()], MAX_FALHAS]])) {
             responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
         }
-        if ($erro = senha_fraca($nova, $login)) responder(422, ['erro' => $erro]);
         clearstatcache();
         $u = sql("SELECT * FROM usuarios WHERE login = ? AND perfil = 'admin' AND ativo = 1", [$login])->fetch();
         if (!$u || !$codigoValido() || !hash_equals(trim((string) file_get_contents($arqRec)), (string) $codigo)) {
-            sql('INSERT INTO falhas VALUES (?, ?, ?)', ['rec:' . $login, ip(), time()]);
             registrar($login, 'RECUPERACAO_FALHA');
             responder(401, ['erro' => 'Usuário ou código inválido.']);
         }
         @unlink($arqRec);
         // sobe a versão: encerra sessões abertas
         sql('UPDATE usuarios SET senha = ?, trocar = 0, sessao = sessao + 1 WHERE id = ?', [password_hash($nova, PASSWORD_DEFAULT), $u['id']]);
-        sql('DELETE FROM falhas WHERE login = ?', [$login]);
+        sql('DELETE FROM falhas WHERE login IN (?, ?)', [$login, 'rec:' . $login]);
         registrar($login, 'SENHA_ALTERADA', 'esqueci a senha');
         responder(200, ['ok' => true]);
     }
