@@ -2,7 +2,7 @@
  * =====================================================================
  * TELAS/ACESSO.JS - LOGIN E TROCA DE SENHA
  * =====================================================================
- *   #form-login  : login (usuário padrão admin / admin; bloqueio progressivo em sessao.js)
+ *   #form-login  : login (usuário admin, senha criada no primeiro acesso; bloqueio progressivo em sessao.js)
  *   #form-troca  : troca obrigatória após o admin redefinir a senha
  *   #form-conta  : "Trocar minha senha" (modal, a qualquer momento)
  *
@@ -52,6 +52,9 @@
             var u = A.Sessao.usuarioAtual();
             if (u && u.trocarSenha) return mostrarFormulario('troca');
             mostrarFormulario('login');
+            var dica = $('login-primeiro-acesso');
+            var primeiro = !A.Servidor.ativo && A.Dados.usuarios().some(function (x) { return x.primeiroAcesso; });
+            if (dica) dica.classList.toggle('hidden', !primeiro);
         },
 
         /** Liga os eventos dos formulários de login, troca de senha e "minha conta". */

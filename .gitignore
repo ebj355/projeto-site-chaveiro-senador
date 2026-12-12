@@ -17,4 +17,7 @@ _backup*/
 .DS_Store
 Thumbs.db
 desktop.ini
+*.zip
 _*.tgz
+chaveiro-dados/
+__pycache__/

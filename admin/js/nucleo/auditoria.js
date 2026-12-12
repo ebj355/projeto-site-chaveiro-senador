@@ -12,7 +12,7 @@
        Auditoria.configurar({ repositorio: Auditoria.criarRepositorioApi({ url: '/api/auditoria.php' }) });
    No modo servidor quem calcula hash, data e IP é o PHP (o navegador
    manda só ação e detalhes) — o formato é o mesmo de
-   backend/includes/seguranca-servidor.php.
+   api/painel.php.
 
    LIMITES HONESTOS (modo local):
      - quem controla o computador consegue refazer a cadeia inteira;

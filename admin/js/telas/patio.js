@@ -118,6 +118,30 @@
         return 'Não foi possível iniciar a câmera ou o OCR local. Verifique a conexão e tente novamente.';
     }
 
+    function modoAutomatico() {
+        var c = $('ocr-automatico');
+        return !!c && c.checked;
+    }
+
+    /** Modo automático: a câmera segue ligada e cadastra cada placa nova sozinha. */
+    function capturaContinua(placa) {
+        var formatada = R.formatarPlaca(placa);
+        var recente = Date.now() - 10 * 60 * 1000;
+        if (A.Dados.patio().some(function (v) { return v.placa === placa; })) {
+            statusOCR(formatada + ' já está no pátio. Aguardando a próxima placa...');
+        } else if (visitasDaPlaca(placa).some(function (v) { return new Date(v.saida) > recente; })) {
+            statusOCR(formatada + ' saiu há pouco; não foi cadastrada de novo.');
+        } else {
+            ['ent-nome', 'ent-modelo'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+            $('ent-placa').value = formatada;
+            aoDigitarPlaca(); // preenche nome e modelo se o carro já veio antes
+            $('ent-hora').value = D.paraInputDataHora(new Date());
+            $('form-entrada').requestSubmit();
+            statusOCR($('ent-placa').value ? 'Não foi possível cadastrar ' + formatada + '. Confira os campos.' : formatada + ' cadastrado às ' + D.hora(new Date()) + '. Aguardando a próxima placa...', !!$('ent-placa').value);
+        }
+        capturaOCR.estabilidade.resetar();
+    }
+
     function registrarPlacaCapturada(placa) {
         $('ent-placa').value = R.formatarPlaca(placa);
         aoDigitarPlaca();
@@ -168,6 +192,7 @@
             if (!capturaOCR.ativo) return;
             var leitura = capturaOCR.estabilidade.adicionar(resposta.data.text, Number(resposta.data.confidence) || 0);
             if (leitura.estavel) {
+                if (modoAutomatico()) { capturaContinua(leitura.placa); return; }
                 registrarPlacaCapturada(leitura.placa);
                 return;
             }

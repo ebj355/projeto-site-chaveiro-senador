@@ -5,7 +5,7 @@
  * Regras de acesso ao painel:
  *
  *   - Usuário padrão: se não existir nenhum usuário, o sistema cria
- *     admin / admin (perfil Administrador). Enquanto essa senha estiver
+ *     admin (perfil Administrador), com senha criada no primeiro acesso. Enquanto uma senha antiga "admin" estiver
  *     em uso o painel mostra um aviso pedindo para trocá-la.
  *   - Login com usuário + senha (senha conferida por PBKDF2, ver seguranca.js).
  *   - Bloqueio progressivo por usuário após 5 erros seguidos:
@@ -89,19 +89,20 @@
         PERMISSOES: PERMISSOES,
 
         LOGIN_PADRAO: 'admin',
-        SENHA_PADRAO: 'admin',
 
         /**
-         * Se ainda não existe nenhum usuário, cria o Administrador padrão
-         * (admin / admin). Promise que resolve quando terminar.
+         * Se ainda não existe nenhum usuário, cria o Administrador SEM senha:
+         * a primeira senha digitada no login passa a ser a dele.
          */
         garantirAdminPadrao: function () {
             if (Dados().usuarios().length) return Promise.resolve(false);
-            return this.criarUsuario('Administrador', this.LOGIN_PADRAO, this.SENHA_PADRAO, 'admin', false).then(function (u) {
+            // o hash criado aqui é descartado: nenhuma senha vem no código
+            return this.criarUsuario('Administrador', this.LOGIN_PADRAO, Seg().gerarToken(24), 'admin', false).then(function (u) {
                 if (Dados().usuarios().length) return false; // outra aba criou antes
-                u.senhaPadrao = true; // marca para o aviso "troque a senha padrão"
+                delete u.senha; delete u.hash; delete u.sal;
+                u.primeiroAcesso = true;
                 Dados().salvar(Dados().CHAVES.usuarios, [u]);
-                Aud().registrar('SISTEMA_INSTALADO', { administrador: u.login, observacao: 'usuário padrão admin/admin criado' }, u);
+                Aud().registrar('SISTEMA_INSTALADO', { administrador: u.login }, u);
                 return true;
             });
         },
@@ -172,6 +173,21 @@
             }
 
             var usuario = Dados().usuarios().find(function (u) { return u.login === loginNorm; });
+            if (usuario && usuario.primeiroAcesso) {
+                var s = String(senha || '');
+                if (s.length < 8 || !/[A-Za-z]/.test(s) || !/\d/.test(s)) {
+                    return Promise.resolve({ ok: false, msg: 'Primeiro acesso: crie uma senha com 8 ou mais caracteres, com letras e números.' });
+                }
+                var self = this;
+                return Seg().hashSenha(s).then(function (h) {
+                    var lista = Dados().usuarios();
+                    var alvo = lista.find(function (u) { return u.id === usuario.id; });
+                    alvo.senha = h; delete alvo.primeiroAcesso;
+                    Dados().salvar(Dados().CHAVES.usuarios, lista);
+                    Aud().registrar('SENHA_ALTERADA', { alvo: alvo.login }, alvo);
+                    return self.entrar(login, s);
+                });
+            }
             // Mesmo sem usuário, faz o cálculo do hash para o tempo de resposta não revelar se o login existe
             var conferir = usuario
                 ? Seg().verificarSenha(senha, usuario)
@@ -205,6 +221,7 @@
                     var lista = Dados().usuarios();
                     var u = lista.find(function (x) { return x.id === usuario.id; });
                     if (novoHash) { u.senha = novoHash; delete u.hash; delete u.sal; }
+                    if (u.senhaPadrao) u.trocarSenha = true; // senha de fábrica não pode continuar
                     u.ultimoLoginAnterior = u.ultimoLogin || null;
                     u.ultimoLogin = new Date().toISOString();
                     Dados().salvar(Dados().CHAVES.usuarios, lista);

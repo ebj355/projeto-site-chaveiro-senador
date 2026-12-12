@@ -9,7 +9,7 @@
  *
  *   1. Reset e variáveis de cor (tokens usados no site e no painel admin)
  *   2. Base (body, html, foco acessível)
- *   3. Header fixo (cabeçalho azul-escuro #2c3e50 de 64px)
+ *   3. Header fixo (cabeçalho azul-escuro #12351f de 64px)
  *   4. Menus (<nav>) do header e do menu mobile
  *   5. Rodapé
  *   6. Carrossel de marcas/montadoras
@@ -45,21 +45,21 @@
 
 /* Paleta do site. Também é reutilizada pelo painel admin (admin/css/admin.css). */
 :root {
-    --primary-color: #2c3e50;     /* azul-escuro do header */
+    --primary-color: #12351f;     /* azul-escuro do header */
     --primary-dark: #1a252f;
     --primary-darker: #0f1419;
-    --secondary-color: #34495e;   /* azul-escuro secundário (hover do menu mobile) */
+    --secondary-color: #1b4a2c;   /* azul-escuro secundário (hover do menu mobile) */
     --accent-color: #25d366;      /* verde WhatsApp */
     --accent-yellow: #f39c12;
-    --accent-blue: #3498db;
-    --dark-bg: #2c3e50;
+    --accent-blue: #16a34a;
+    --dark-bg: #12351f;
     --card-bg: rgba(255, 255, 255, 0.95);
-    --text-primary: #2c3e50;
+    --text-primary: #12351f;
     --text-secondary: #7f8c8d;
-    --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-    --gradient-secondary: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    --gradient-primary: linear-gradient(135deg, #12351f 0%, #1b4a2c 100%);
+    --gradient-secondary: linear-gradient(135deg, #1b4a2c 0%, #12351f 100%);
     --gradient-accent: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
-    --shadow-soft: 0 10px 30px rgba(44, 62, 80, 0.1);
+    --shadow-soft: 0 10px 30px rgba(18, 53, 31, 0.1);
     --shadow-medium: 0 15px 35px rgba(0, 0, 0, 0.15);
     --shadow-strong: 0 20px 40px rgba(0, 0, 0, 0.2);
     --border-radius: 20px;
@@ -96,7 +96,7 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 select:focus-visible {
-    outline: 2px solid #007bff;
+    outline: 2px solid #15803d;
     outline-offset: 2px;
 }
 
@@ -107,7 +107,7 @@ select:focus-visible {
    altura fixa de 64px e fundo sólido, mesmo com as classes do Tailwind.
    ===================================================================== */
 header.menu-header {
-    background: #2c3e50 !important;
+    background: #12351f !important;
     backdrop-filter: none !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -139,7 +139,7 @@ header.menu-header .flex {
    O efeito "brilho" passa da esquerda para a direita no hover.
    ===================================================================== */
 nav {
-    background: rgba(44, 62, 80, 0.95);
+    background: rgba(18, 53, 31, 0.96);
     backdrop-filter: blur(20px);
     padding: 20px;
     text-align: center;
@@ -321,7 +321,7 @@ footer {
     scrollbar-width: none;           /* esconde a barra de rolagem (Firefox) */
 }
 .carrossel-trilho::-webkit-scrollbar { display: none; } /* (Chrome/Safari) */
-.carrossel-trilho:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; border-radius: 1rem; }
+.carrossel-trilho:focus-visible { outline: 2px solid #15803d; outline-offset: 4px; border-radius: 1rem; }
 
 /* Cartão: foto na frente + texto curto */
 .cartao-servico {
@@ -366,10 +366,10 @@ footer {
     width: 52px;
     height: 52px;
     border-radius: 9999px;
-    background: #2563eb;
+    background: #15803d;
     color: #fff;
     font-size: 1.5rem;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.35);
 }
 .cartao-servico-foto .cartao-servico-icone { position: absolute; z-index: 2; left: 16px; bottom: -30px; border: 4px solid #fff; width: 60px; height: 60px; }
 
@@ -389,13 +389,13 @@ footer {
     align-items: center;
     gap: 6px;
     font-weight: 700;
-    color: #2563eb;
+    color: #15803d;
 }
 .servico-link:hover { text-decoration: underline; }
 
 /* "Ver detalhes" (catálogo chaveiro-abc.html): texto completo continua na página (SEO) */
 .servico-detalhes { margin-top: auto; font-size: 0.92rem; color: #374151; }
-.servico-detalhes summary { cursor: pointer; font-weight: 700; color: #2563eb; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.servico-detalhes summary { cursor: pointer; font-weight: 700; color: #15803d; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
 .servico-detalhes summary::-webkit-details-marker { display: none; }
 .servico-detalhes summary::after { content: '+'; font-size: 1.1rem; }
 .servico-detalhes[open] summary::after { content: '−'; }
@@ -407,7 +407,7 @@ footer {
     justify-content: center;
     gap: 0.8rem;
     padding: 2rem 1.6rem;
-    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
     border: none;
 }
 .cartao-servico-todos h4, .cartao-servico-todos p, .cartao-servico-todos .servico-link { color: #fff; }
@@ -442,7 +442,7 @@ footer {
 /* gap de 14px: centros a 24px de distância, área mínima de toque recomendada (WCAG 2.5.8) */
 .carrossel-pontos { display: flex; justify-content: center; gap: 14px; margin-top: 4px; }
 .carrossel-pontos button { width: 10px; height: 10px; border-radius: 9999px; background: #cbd5e1; transition: background-color 0.3s, transform 0.3s, width 0.3s; position: relative; }
-.carrossel-pontos button.ativo { width: 28px; background: #2563eb; }
+.carrossel-pontos button.ativo { width: 28px; background: #15803d; }
 
 /* =====================================================================
    9. BOTÃO FLUTUANTE DO WHATSAPP (todas as páginas)
@@ -512,7 +512,7 @@ footer {
 }
 
 /* Cartão aberto pelo link "Saiba mais" da home: brilho azul por 2,5 s */
-.cartao-servico.destaque { box-shadow: 0 0 0 4px #2563eb, 0 18px 35px rgba(37, 99, 235, 0.25); }
+.cartao-servico.destaque { box-shadow: 0 0 0 4px #15803d, 0 18px 35px rgba(21, 128, 61, 0.25); }
 
 /* =====================================================================
    11. FUNDO CINZA CLARO (menos cansativo que o branco puro)
@@ -581,7 +581,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 .rodape-botao:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32); }
 .rodape-botao:hover i { transform: rotate(-12deg); }
 .rodape-botao:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
-.rodape-botao-ligar { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+.rodape-botao-ligar { background: linear-gradient(135deg, #16a34a 0%, #166534 100%); }
 .rodape-botao-whatsapp { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); }
 
 /* ---------------------------------------------------------------------
@@ -604,7 +604,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 }
 .botao-contato:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(15, 23, 42, 0.22); filter: brightness(1.05); }
 .botao-contato:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
-.botao-contato-ligar { background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); }
+.botao-contato-ligar { background: linear-gradient(135deg, #15803d 0%, #14532d 100%); }
 .botao-contato-whatsapp { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); }
 
 .botao-contato-icone {
@@ -674,7 +674,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
     padding: 6px 14px;
     border-radius: 9999px;
     background: #dbeafe;
-    color: #1d4ed8;
+    color: #166534;
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -702,7 +702,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
-.busca-modelos input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+.busca-modelos input:focus { outline: none; border-color: #15803d; box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.15); }
 .busca-modelos-resultado { margin-top: 0.6rem; text-align: center; font-size: 0.85rem; color: #4b5563; }
 
 /* Grade: 1 / 2 / 3 / 4 por linha */
@@ -744,7 +744,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 }
 .marca-chave-logo img { width: 38px; height: 38px; object-fit: contain; border-radius: 0; }
 /* Marcas sem logo: sigla ou ícone em azul */
-.marca-chave-sigla { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; font-weight: 800; font-size: 1rem; }
+.marca-chave-sigla { background: #eff6ff; border-color: #bfdbfe; color: #166534; font-weight: 800; font-size: 1rem; }
 .marca-chave-sigla i { font-size: 1.5rem; }
 
 .marca-chave h3 { font-size: 1.15rem; font-weight: 700; color: #111827; line-height: 1.2; }
@@ -770,13 +770,13 @@ section.bg-gradient-to-b:not(.bg-cover) {
     line-height: 1.4;
     transition: background 0.2s, color 0.2s;
 }
-.marca-chave-modelos li.achou { background: #2563eb; color: #fff; }
+.marca-chave-modelos li.achou { background: #15803d; color: #fff; }
 
 /* Último cartão: consultar outros modelos pelo WhatsApp */
 .marca-chave-cta {
     justify-content: center;
     gap: 0.6rem;
-    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
     border: none;
     color: #e0e7ff;
     font-size: 0.92rem;
@@ -785,7 +785,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 .marca-chave-cta strong { color: #fff; font-size: 1.15rem; }
 .marca-chave-cta .marca-chave-logo { background: rgba(255, 255, 255, 0.18); border: none; color: #fff; font-size: 1.6rem; }
 .marca-chave-cta-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 0.3rem; color: #fff; font-weight: 700; }
-.marca-chave-cta:hover { box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35); }
+.marca-chave-cta:hover { box-shadow: 0 14px 28px rgba(21, 128, 61, 0.35); }
 .marca-chave-cta:hover .marca-chave-cta-link { text-decoration: underline; }
 
 /* Nenhuma marca encontrada na busca */
@@ -876,7 +876,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
         font-family: 'remixicon';
         margin-left: auto;
         font-size: 1.5rem;
-        color: #2563eb;
+        color: #15803d;
         transition: transform 0.2s ease;
     }
     .grade-marcas.recolhivel .marca-chave.aberto .marca-chave-topo::after { transform: rotate(180deg); }
@@ -938,7 +938,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
    foto atrás, para o texto ficar fácil de ler */
 .faixa-escura {
     background-color: #1f2d3a;
-    background-image: linear-gradient(135deg, #1b2733 0%, #2c3e50 55%, #22313f 100%);
+    background-image: linear-gradient(135deg, #0c2616 0%, #12351f 55%, #14532d 100%);
 }
 
 /* Seções com foto de fundo: sombra leve no texto para ele se destacar da imagem */
@@ -1011,7 +1011,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
     color: #111827;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
-.faq-busca input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+.faq-busca input:focus { outline: none; border-color: #15803d; box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.15); }
 
 /* Filtros: no celular viram uma faixa que rola para o lado */
 .faq-filtros {
@@ -1038,7 +1038,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
     transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .faq-filtro:hover { border-color: #93c5fd; }
-.faq-filtro.ativo { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.faq-filtro.ativo { background: #166534; border-color: #166534; color: #fff; }
 .faq-contagem { min-height: 1.25rem; font-size: 0.875rem; color: #4b5563; margin: 0.25rem 0 1rem; }
 
 /* Blocos por assunto */
@@ -1056,7 +1056,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
     align-items: center;
     justify-content: center;
     background: #dbeafe;
-    color: #1d4ed8;
+    color: #166534;
     font-size: 1.35rem;
 }
 .faq-grupo[data-categoria="emergencia"] .faq-grupo-icone { background: #fee2e2; color: #b91c1c; }
@@ -1096,7 +1096,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
     min-height: 44px;
     cursor: pointer;
     font-weight: 600;
-    color: #1d4ed8;
+    color: #166534;
     list-style: none;
 }
 .faq-mais summary::-webkit-details-marker { display: none; }
@@ -1208,3 +1208,18 @@ a, button, summary, input, select, textarea { touch-action: manipulation; }
 .hero-botao-ligar:hover { background: rgba(0, 0, 0, 0.6); }
 .hero-botao:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 @media (max-width: 420px) { .hero-acoes { flex-direction: column; align-self: stretch; } }
+
+/* Barra fixa de contato no celular (substitui o botão flutuante) */
+.barra-contato { display: none; }
+@media (max-width: 767px) {
+    .barra-contato { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; inset: auto 0 0 0; z-index: 70;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #0c2616; }
+    .barra-contato a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .barra-ligar { background: #facc15; color: #12351f; }
+    .barra-whats { background: #15803d; color: #fff; }
+    .whatsapp-flutuante { display: none; }
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+.botao-contato-ligar, .botao-contato-whatsapp { background: #15803d; }
+.botao-contato-ligar { background: #14532d; }

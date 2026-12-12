@@ -14,11 +14,15 @@
     function gravar(chave, valor) {
         try { localStorage.setItem(chave, JSON.stringify(valor)); return true; } catch (e) { aviso('Não foi possível salvar neste navegador.'); return false; }
     }
-    var clientes = ler(C, []);
-    var orcamentos = ler(O, []);
-    var favoritos = ler(F, { clientes: [], produtos: [] });
-    if (!Array.isArray(favoritos.clientes)) favoritos.clientes = [];
-    if (!Array.isArray(favoritos.produtos)) favoritos.produtos = [];
+    var clientes, orcamentos, favoritos;
+    function carregar() {
+        clientes = ler(C, []);
+        orcamentos = ler(O, []);
+        favoritos = ler(F, { clientes: [], produtos: [] });
+        if (!Array.isArray(favoritos.clientes)) favoritos.clientes = [];
+        if (!Array.isArray(favoritos.produtos)) favoritos.produtos = [];
+    }
+    carregar();
 
     var etapa = 1;
     var esperandoCatalogo = false;
@@ -59,6 +63,12 @@
     function maisDias(n) {
         var d = new Date();
         d.setDate(d.getDate() + n);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    /** Instante gravado em UTC -> data (AAAA-MM-DD) no fuso deste computador. */
+    function dataLocal(instante) {
+        var d = new Date(instante || '');
+        if (isNaN(d.getTime())) return '';
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
     function dataBR(iso) {
@@ -405,9 +415,9 @@
     }
 
     function total() {
-        var totalProdutos = rascunho.produtos.reduce(function (n, p) { return n + p.qtd * p.valor; }, 0);
-        var totalExtras = rascunho.extras.reduce(function (n, p) { return n + p.qtd * p.valor; }, 0);
-        return totalProdutos + totalExtras;
+        // soma em centavos inteiros para não acumular erro de casas decimais
+        var centavos = rascunho.produtos.concat(rascunho.extras).reduce(function (n, p) { return n + Math.round(p.qtd * p.valor * 100); }, 0);
+        return centavos / 100;
     }
     function recalcular() {
         if ($('orc-total-parcial')) $('orc-total-parcial').textContent = brl(total());
@@ -450,6 +460,23 @@
     }
 
     /* Salvamento, edição, duplicação, exclusão e impressão */
+    function novoCodigo() {
+        return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    /** Link público do orçamento: código no servidor, ou os itens (sem dados do cliente) dentro do link. */
+    function linkOrcamento(o) {
+        var Q = window.Admin.QR;
+        if (window.Admin.Servidor.ativo) {
+            if (!o.codigo) { o.codigo = novoCodigo(); gravar(O, orcamentos); }
+            return Q.enderecoPublico('orcamento.html') + '?c=' + o.codigo;
+        }
+        var itens = (o.produtos || []).concat((o.extras || []).filter(function (i) { return i.descricao; })).map(function (i) {
+            return { descricao: i.descricao, qtd: i.qtd, valor: i.valor };
+        });
+        var bytes = new TextEncoder().encode(JSON.stringify({ numero: o.numero, criadoEm: dataLocal(o.criadoEm), validade: o.validade, total: o.total, observacoes: o.observacoes, itens: itens }));
+        var b64 = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return Q.enderecoPublico('orcamento.html') + '#d=' + b64;
+    }
     function salvarOrcamento() {
         if (!rascunho.cliente) return;
         rascunho.observacoes = $('orc-observacoes').value.trim();
@@ -461,6 +488,7 @@
         }
         rascunho.atualizadoEm = new Date().toISOString();
         rascunho.total = total();
+        rascunho.codigo = rascunho.codigo || novoCodigo();
         var indice = orcamentos.findIndex(function (o) { return o.id === rascunho.id; });
         if (indice >= 0) orcamentos[indice] = JSON.parse(JSON.stringify(rascunho));
         else orcamentos.unshift(JSON.parse(JSON.stringify(rascunho)));
@@ -490,6 +518,7 @@
     function duplicarOrcamento(o) {
         var copia = JSON.parse(JSON.stringify(o));
         copia.id = novoId('o');
+        delete copia.codigo;
         copia.numero = orcamentos.reduce(function (maior, x) { return Math.max(maior, Number(x.numero) || 0); }, 0) + 1;
         copia.criadoEm = new Date().toISOString();
         copia.validade = maisDias(7);
@@ -519,16 +548,20 @@
             var vencido = o.validade && o.validade < hojeIso();
             return '<article class="orc-salvo-card" data-id="' + esc(o.id) + '">' +
                 '<div><strong>Orçamento nº ' + esc(o.numero) + ' · ' + esc(o.cliente ? o.cliente.nome : '') + '</strong>' +
-                '<span>' + dataBR((o.criadoEm || '').slice(0, 10)) + ' · válido até ' + dataBR(o.validade) +
+                '<span>' + dataBR(dataLocal(o.criadoEm)) + ' · válido até ' + dataBR(o.validade) +
                 (vencido ? ' <b class="orc-vencido">Vencido</b>' : '') + '</span></div>' +
                 '<b>' + brl(o.total) + '</b><div class="orc-salvo-acoes">' +
                 '<button type="button" class="btn btn-secundario btn-pequeno" data-acao="editar">Editar</button>' +
                 '<button type="button" class="btn btn-secundario btn-pequeno" data-acao="duplicar">Duplicar</button>' +
                 '<button type="button" class="btn btn-secundario btn-pequeno" data-acao="imprimir">Imprimir</button>' +
+                '<button type="button" class="btn btn-secundario btn-pequeno" data-acao="qr">QR Code</button>' +
                 '<button type="button" class="btn btn-perigo btn-pequeno" data-acao="excluir">Excluir</button></div></article>';
         }).join('');
         alvo.querySelectorAll('.orc-salvo-card').forEach(function (card) {
             var o = orcamentos.find(function (x) { return x.id === card.dataset.id; });
+            card.querySelector('[data-acao="qr"]').addEventListener('click', function () {
+                window.Admin.QR.mostrar('Orçamento nº ' + o.numero, linkOrcamento(o), 'O cliente escaneia e vê itens, preços e validade. Funciona com o site publicado.');
+            });
             card.querySelector('[data-acao="editar"]').addEventListener('click', function () { abrirOrcamento(o); });
             card.querySelector('[data-acao="duplicar"]').addEventListener('click', function () { duplicarOrcamento(o); });
             card.querySelector('[data-acao="excluir"]').addEventListener('click', function () { excluirOrcamento(o); });
@@ -551,6 +584,7 @@
                 return '<tr><td>' + esc(i.descricao) + '</td><td>' + i.qtd + '</td><td>' + brl(i.valor) + '</td><td>' + brl(i.qtd * i.valor) + '</td></tr>';
             }).join('') + '</tbody></table><div class="total"><strong>Total: ' + brl(o.total) + '</strong></div>' +
             (o.observacoes ? '<div class="obs"><strong>Observações:</strong><br>' + esc(o.observacoes).replace(/\n/g, '<br>') + '</div>' : '') +
+            (window.Admin.QR.imagem(linkOrcamento(o)) ? '<p style="text-align:center"><img width="150" height="150" alt="QR Code do orçamento" src="' + window.Admin.QR.imagem(linkOrcamento(o)) + '"><br>Escaneie para ver este orçamento no celular</p>' : '') +
             '<script>window.onload=function(){window.print()}<\\/script></body></html>';
         var aba = window.open('', '_blank');
         if (!aba) { aviso('Permita pop-ups para imprimir o orçamento.'); return; }
@@ -609,6 +643,14 @@
         preencherSelectClientes();
     };
     window.Admin.Telas.orcamentos.iniciar = function () {};
+
+    /* Dados alterados por outra aba ou por um backup restaurado: relê antes de gravar por cima */
+    function recarregar() {
+        carregar();
+        window.Admin.Telas.orcamentos.renderizar();
+    }
+    window.addEventListener('storage', function (e) { if (!e.key || e.key === C || e.key === O || e.key === F) recarregar(); });
+    window.addEventListener('dados-restaurados', recarregar);
 
     limparCliente();
     novoOrcamento();

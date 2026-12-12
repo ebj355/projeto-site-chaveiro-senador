@@ -12,7 +12,7 @@
    LIMITE HONESTO: o estado fica no localStorage. Quem abre o DevTools no
    computador pode zerar o contador. Serve para conter erro e tentativa
    casual de funcionário. Contra ataque de verdade só o limitador do
-   servidor (backend/includes/seguranca-servidor.php).
+   servidor (api/painel.php).
 
    Carregue ANTES de sessao.js:
      <script src="js/nucleo/limitador.js"></script>

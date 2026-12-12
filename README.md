@@ -4,7 +4,7 @@ Projeto estático do site institucional e da área administrativa do Chaveiro Se
 
 ## Como executar
 
-Os arquivos podem ser publicados em hospedagem estática ou executados localmente.
+O site funciona em qualquer hospedagem. O **painel publicado na internet exige hospedagem com PHP e SQLite** (login, permissões e dados ficam no servidor).
 
 No Windows, dê duplo clique em `abrir-site-local.bat`. Ele inicia o servidor local
 e abre o site no Google Chrome (ou no navegador padrão, se o Chrome não estiver
@@ -22,12 +22,24 @@ Acesse:
 - Site: `http://127.0.0.1:4177/chaveiro-em-santo-andre.html`
 - Painel: `http://127.0.0.1:4177/admin/index.html`
 
-Credencial padrão inicial:
+## Primeiro acesso
 
-- Usuário: `admin`
-- Senha: `admin`
+Não existe senha padrão.
 
-A senha padrão deve ser alterada no primeiro uso.
+- No computador (arquivo ou localhost): usuário `admin` e a senha que você criar no primeiro login.
+- Publicado: abra o painel uma vez, pegue o código no arquivo `chaveiro-dados/codigo-instalacao.txt` (fica uma pasta acima do site) e entre com `admin` + código; o painel pede a senha nova.
+
+## Publicar
+
+1. Envie os arquivos para a hospedagem (Apache + PHP 8), com HTTPS ligado.
+2. Os dados ficam em `chaveiro-dados/`, fora da pasta do site. Outro local: variável `CHAVEIRO_DADOS`. Faça cópia dessa pasta.
+3. Trancado por restrição de IP: crie o arquivo `chaveiro-dados/liberar-acesso.txt`.
+4. Dados já lançados no computador: Configurações > Baixar backup, e Restaurar no painel publicado.
+
+## QR Code
+
+- Catálogo: Catálogo > QR Code (aponta para `catalogo.php`).
+- Orçamento: Orçamentos > Salvos > QR Code (ou na impressão). A página não mostra dados do cliente.
 
 ## Área administrativa
 
@@ -75,27 +87,9 @@ Os dados de clientes, favoritos e orçamentos ficam separados do catálogo no `l
 - `chaveiro_orcamentos_v2`
 - `chaveiro_favoritos_v1`
 
-## Auditoria
+## Segurança
 
-A auditoria usa registros encadeados por hash. O painel permite:
-
-- Consultar por período, usuário e ação.
-- Ver a gravidade dos eventos.
-- Verificar integridade da cadeia.
-- Exportar os registros em CSV.
-
-Arquivos principais:
-
-- `admin/js/nucleo/auditoria.js`
-- `admin/js/nucleo/limitador.js`
-- `admin/js/telas/auditoria.js`
-
-No modo estático, os dados ficam no navegador. Para implantação real em servidor, foram incluídos:
-
-- `backend/schema-chaveiro.sql`
-- `backend/includes/seguranca-servidor.php`
-
-O backend PHP usa tabelas MySQL com gatilhos que impedem UPDATE e DELETE no log. A chave HMAC deve ser definida fora do repositório por variáveis ou arquivo protegido.
+`api/painel.php` confere login e permissão em toda chamada, bloqueia IPs que erram muito e guarda um histórico encadeado (apagar uma linha é detectado). Testes: `testes/painel.e2e.py`, `testes/servidor.e2e.py`, `testes/recursos.e2e.py`.
 
 ## Segurança
 

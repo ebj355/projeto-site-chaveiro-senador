@@ -18,7 +18,8 @@
     var UI = A.UI, R = A.Regras, $ = UI.$, D = UI.Datas;
     var CHAVE_ULTIMO_BACKUP = 'adm_ultimo_backup';
     var CHAVE_SENHA_FATURAMENTO = 'adm_senha_faturamento';
-    var VERSAO_BACKUP = 1;
+    var VERSAO_BACKUP = 2;
+    var CHAVES_ORCAMENTOS = { clientes: 'chaveiro_clientes_v1', orcamentos: 'chaveiro_orcamentos_v2', favoritos: 'chaveiro_favoritos_v1' };
 
     /* ---------------- preços ---------------- */
 
@@ -131,13 +132,18 @@
             auditoria: A.Auditoria.listar(),
             ancora: A.Auditoria.ancora()
         };
+        Object.keys(CHAVES_ORCAMENTOS).forEach(function (campo) { dados[campo] = A.Dados.ler(CHAVES_ORCAMENTOS[campo], null); });
         A.Auditoria.registrar('BACKUP_EXPORTADO', { patio: dados.patio.length, historico: dados.historico.length });
-        dados.auditoria = A.Auditoria.listar(); // inclui o registro do próprio backup
-        var nome = 'backup-chaveiro-senador-' + D.hoje() + '.json';
-        UI.baixarArquivo(nome, JSON.stringify(dados, null, 2), 'application/json');
-        try { localStorage.setItem(CHAVE_ULTIMO_BACKUP, new Date().toISOString()); } catch (e) { /* sem armazenamento */ }
-        mostrarUltimoBackup();
-        UI.toast('Backup baixado: ' + nome);
+        var catalogo = window.CatalogoBackup ? window.CatalogoBackup.exportar() : Promise.resolve(null);
+        catalogo.then(function (c) {
+            dados.catalogo = c;
+            dados.auditoria = A.Auditoria.listar(); // inclui o registro do próprio backup
+            var nome = 'backup-chaveiro-senador-' + D.hoje() + '.json';
+            UI.baixarArquivo(nome, JSON.stringify(dados, null, 2), 'application/json');
+            try { localStorage.setItem(CHAVE_ULTIMO_BACKUP, new Date().toISOString()); } catch (e) { /* sem armazenamento */ }
+            mostrarUltimoBackup();
+            UI.toast('Backup baixado: ' + nome);
+        });
     }
 
     /** Confere se o arquivo tem o formato esperado. Retorna '' ou o erro. */
@@ -146,13 +152,22 @@
         if (b.versao > VERSAO_BACKUP) return 'Backup feito por uma versão mais nova do painel.';
         if (!Array.isArray(b.usuarios) || !Array.isArray(b.patio) || !Array.isArray(b.historico) || !Array.isArray(b.auditoria)) return 'Backup incompleto ou corrompido.';
         if (!b.usuarios.some(function (u) { return u.perfil === 'admin' && u.ativo !== false; })) return 'O backup não tem nenhum Administrador ativo.';
+        var objetos = function (lista, campos) {
+            return Array.isArray(lista) && lista.every(function (x) {
+                return x && typeof x === 'object' && campos.every(function (c) { return typeof x[c] === 'string' && x[c]; });
+            });
+        };
+        if (!objetos(b.usuarios, ['id', 'login']) || !objetos(b.patio, ['placa']) || !objetos(b.historico, ['placa']) ||
+            (b.clientes && !objetos(b.clientes, ['id', 'nome'])) || (b.orcamentos && !objetos(b.orcamentos, ['id']))) {
+            return 'Backup com registros inválidos. Nada foi alterado.';
+        }
         return '';
     }
 
     /** Lê um backup .json, valida, pede confirmação e substitui os dados atuais. */
     function importarBackup(arquivo) {
         if (!arquivo || !A.Sessao.exigir('config.backup')) return;
-        if (arquivo.size > 20 * 1024 * 1024) { UI.toast('Arquivo muito grande para um backup do painel.', 'erro'); return; }
+        if (arquivo.size > 100 * 1024 * 1024) { UI.toast('Arquivo muito grande para um backup do painel.', 'erro'); return; }
         var leitor = new FileReader();
         leitor.onload = function () {
             var b;
@@ -164,16 +179,23 @@
                 if (!A.Sessao.exigir('config.backup')) return;
                 var eu = A.Sessao.usuarioAtual();
                 var K = A.Dados.CHAVES;
-                A.Dados.salvar(K.usuarios, b.usuarios);
+                // no servidor os usuários (e senhas) continuam os do servidor
+                if (!A.Servidor.ativo) A.Dados.salvar(K.usuarios, b.usuarios);
                 A.Dados.salvar(K.patio, b.patio);
                 A.Dados.salvar(K.historico, b.historico);
                 A.Dados.salvar(K.config, b.config || {});
                 if (b.senhaFaturamento) A.Dados.salvar(K.senhaFaturamento, b.senhaFaturamento);
                 A.Dados.salvar(K.auditoria, b.auditoria);
                 if (b.ancora) A.Dados.salvar(K.ancora, b.ancora); else { try { localStorage.removeItem(K.ancora); } catch (e) { /* nada */ } }
+                // backups antigos não têm estes campos: o que existe no navegador é mantido
+                Object.keys(CHAVES_ORCAMENTOS).forEach(function (campo) { if (b[campo]) A.Dados.salvar(CHAVES_ORCAMENTOS[campo], b[campo]); });
+                window.dispatchEvent(new Event('dados-restaurados'));
                 A.Auditoria.registrar('BACKUP_RESTAURADO', { arquivo: arquivo.name, historico: b.historico.length, patio: b.patio.length }, eu);
                 UI.toast('Backup restaurado.');
                 A.App.atualizarEstado();
+                if (b.catalogo && window.CatalogoBackup) {
+                    window.CatalogoBackup.importar(b.catalogo).then(function () { setTimeout(function () { window.location.reload(); }, 1200); });
+                }
             }, { rotulo: 'Restaurar' });
         };
         leitor.readAsText(arquivo);

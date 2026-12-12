@@ -31,7 +31,7 @@
     # Envia só o domínio (e não a página) ao clicar em links externos
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     # Desliga recursos que o site não usa
-    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
     # Esconde a versão do servidor
     Header unset X-Powered-By
 </IfModule>
@@ -40,7 +40,7 @@ ServerSignature Off
 # ---------------------------------------------------------------------
 # 3. Arquivos que não devem ser baixados por ninguém
 # ---------------------------------------------------------------------
-<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite)$|^package)">
+<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py)$|^package)">
     Require all denied
 </FilesMatch>
 RedirectMatch 404 /(ferramentas|node_modules|testes|_backup[^/]*|\.git)(/|$)

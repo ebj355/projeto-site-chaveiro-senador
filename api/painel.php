@@ -1,0 +1,423 @@
+<?php
+/**
+ * API do painel (hospedagem com PHP + SQLite).
+ * Guarda usuários e dados no servidor e confere login e permissão em toda chamada.
+ * Os dados ficam FORA da pasta do site (variável CHAVEIRO_DADOS ou ../chaveiro-dados).
+ * Não há senha nem chave neste arquivo.
+ */
+declare(strict_types=1);
+
+const INATIVIDADE_S = 1800;
+const DURACAO_S = 28800;
+const MAX_FALHAS = 5;        // por usuário + IP
+const MAX_FALHAS_IP = 20;    // por IP: atingiu, o IP é barrado
+const MAX_FALHAS_LOGIN = 30; // por usuário, somando todos os IPs
+const BLOQUEIO_S = 1800;
+const BLOQUEIO_IP_S = 3600;
+const MAX_CORPO = 30 * 1024 * 1024;
+
+// chave => [quem lê, quem grava]
+const CHAVES = [
+    'est_patio' => ['operador', 'operador'],
+    'est_historico' => ['operador', 'operador'],
+    'est_config' => ['operador', 'admin'],
+    'chaveiro_clientes_v1' => ['operador', 'operador'],
+    'chaveiro_orcamentos_v2' => ['operador', 'operador'],
+    'chaveiro_favoritos_v1' => ['operador', 'operador'],
+    'adm_auditoria' => ['operador', 'operador'],
+    'adm_auditoria_ancora' => ['operador', 'operador'],
+    'adm_senha_faturamento' => ['admin', 'admin'],
+    'catalogo' => ['operador', 'admin'],
+];
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+
+function responder(int $status, array $corpo): void
+{
+    http_response_code($status);
+    echo json_encode($corpo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
+function pasta_dados(): string
+{
+    $pasta = getenv('CHAVEIRO_DADOS') ?: dirname(__DIR__, 2) . '/chaveiro-dados';
+    if (!is_dir($pasta) && !@mkdir($pasta, 0700, true)) {
+        responder(500, ['erro' => 'Não foi possível criar a pasta de dados no servidor.']);
+    }
+    return $pasta;
+}
+
+function banco(): PDO
+{
+    static $pdo = null;
+    if ($pdo) return $pdo;
+    $pdo = new PDO('sqlite:' . pasta_dados() . '/painel.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+    $pdo->exec('PRAGMA busy_timeout = 5000');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS usuarios (id TEXT PRIMARY KEY, login TEXT UNIQUE NOT NULL, nome TEXT NOT NULL, perfil TEXT NOT NULL, senha TEXT NOT NULL, ativo INTEGER NOT NULL, trocar INTEGER NOT NULL, sessao INTEGER NOT NULL DEFAULT 1, criado TEXT, ultimo TEXT)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS dados (chave TEXT PRIMARY KEY, valor TEXT NOT NULL, versao INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS falhas (login TEXT, ip TEXT, quando INTEGER)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS registro (quando TEXT, usuario TEXT, ip TEXT, navegador TEXT, acao TEXT, detalhe TEXT, hash TEXT)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ips_barrados (ip TEXT PRIMARY KEY, ate INTEGER NOT NULL, motivo TEXT)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS ips_autorizados (ip TEXT PRIMARY KEY, nome TEXT)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT)');
+    return $pdo;
+}
+
+function sql(string $q, array $p = []): PDOStatement
+{
+    $s = banco()->prepare($q);
+    $s->execute($p);
+    return $s;
+}
+
+function ip(): string { return substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45); }
+
+function segredo(): string
+{
+    $arq = pasta_dados() . '/chave-registro.bin';
+    if (!is_file($arq)) { file_put_contents($arq, random_bytes(32), LOCK_EX); @chmod($arq, 0600); }
+    return (string) file_get_contents($arq);
+}
+
+/** Cada linha leva o hash da anterior: apagar ou editar uma linha no banco quebra a cadeia. */
+function elo(string $anterior, array $l): string
+{
+    return hash_hmac('sha256', implode("\x1f", [$anterior, $l['quando'], $l['usuario'], $l['ip'], $l['navegador'], $l['acao'], $l['detalhe']]), segredo());
+}
+
+function registrar(string $usuario, string $acao, string $detalhe = ''): void
+{
+    $l = ['quando' => gmdate('c'), 'usuario' => substr($usuario, 0, 30), 'ip' => ip(),
+        'navegador' => substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160), 'acao' => $acao, 'detalhe' => substr($detalhe, 0, 300)];
+    $pdo = banco();
+    $pdo->exec('BEGIN IMMEDIATE');
+    $anterior = (string) sql('SELECT hash FROM registro ORDER BY rowid DESC LIMIT 1')->fetchColumn();
+    sql('INSERT INTO registro VALUES (?, ?, ?, ?, ?, ?, ?)', [...array_values($l), elo($anterior, $l)]);
+    $pdo->exec('COMMIT');
+}
+
+function cadeia_integra(): bool
+{
+    $anterior = '';
+    foreach (sql('SELECT * FROM registro ORDER BY rowid') as $l) {
+        if (!hash_equals(elo($anterior, $l), (string) $l['hash'])) return false;
+        $anterior = $l['hash'];
+    }
+    return true;
+}
+
+function somente_autorizados(): bool { return sql("SELECT valor FROM config WHERE chave = 'somente_autorizados'")->fetchColumn() === '1'; }
+
+/** Barra o pedido antes de qualquer outra coisa. */
+function barrar_ip(): void
+{
+    $liberar = pasta_dados() . '/liberar-acesso.txt'; // saída de emergência: só quem tem acesso à hospedagem cria
+    if (is_file($liberar)) {
+        sql('DELETE FROM ips_barrados'); sql('DELETE FROM falhas'); sql("DELETE FROM config WHERE chave = 'somente_autorizados'");
+        @unlink($liberar);
+        registrar('servidor', 'ACESSO_LIBERADO');
+    }
+    sql('DELETE FROM ips_barrados WHERE ate > 0 AND ate < ?', [time()]);
+    $barrado = sql('SELECT 1 FROM ips_barrados WHERE ip = ?', [ip()])->fetchColumn();
+    $fora = somente_autorizados() && !sql('SELECT 1 FROM ips_autorizados WHERE ip = ?', [ip()])->fetchColumn();
+    if ($barrado || $fora) {
+        if (($_GET['acao'] ?? '') !== 'estado') registrar('', $barrado ? 'IP_BARRADO' : 'IP_NAO_AUTORIZADO', (string) ($_GET['acao'] ?? ''));
+        else return; // o painel ainda precisa saber que existe servidor
+        responder(403, ['erro' => 'Acesso não autorizado deste endereço.']);
+    }
+}
+
+function https(): bool
+{
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+
+function iniciar_sessao(): void
+{
+    ini_set('session.use_strict_mode', '1');
+    session_name('chaveiro_painel');
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => https(), 'httponly' => true, 'samesite' => 'Strict']);
+    session_start();
+}
+
+/** Usuário da sessão, conferido no banco a cada chamada. Encerra com 401 se não houver. */
+function exigir_usuario(): array
+{
+    $agora = time();
+    $id = $_SESSION['id'] ?? null;
+    if ($id && $agora - $_SESSION['uso'] < INATIVIDADE_S && $agora - $_SESSION['inicio'] < DURACAO_S) {
+        $u = sql('SELECT * FROM usuarios WHERE id = ?', [$id])->fetch();
+        if ($u && $u['ativo'] && (int) $u['sessao'] === $_SESSION['versao']) {
+            $_SESSION['uso'] = $agora;
+            return $u;
+        }
+    }
+    $_SESSION = [];
+    if (($_GET['acao'] ?? '') !== 'usuarios') registrar('', 'ACESSO_SEM_LOGIN', (string) ($_GET['acao'] ?? ''));
+    responder(401, ['erro' => 'Sessão encerrada. Entre novamente.']);
+}
+
+function publico(array $u): array
+{
+    return ['id' => $u['id'], 'login' => $u['login'], 'nome' => $u['nome'], 'perfil' => $u['perfil'],
+        'ativo' => (bool) $u['ativo'], 'trocarSenha' => (bool) $u['trocar'], 'criadoEm' => $u['criado'], 'ultimoLogin' => $u['ultimo']];
+}
+
+function senha_fraca(string $s, string $login): string
+{
+    if (strlen($s) < 8 || strlen($s) > 128) return 'A senha precisa ter de 8 a 128 caracteres.';
+    if (!preg_match('/[A-Za-z]/', $s) || !preg_match('/\d/', $s)) return 'Use letras e números na senha.';
+    if (stripos($s, $login) !== false) return 'A senha não pode conter o nome de usuário.';
+    return '';
+}
+
+function abrir_sessao(array $u): void
+{
+    session_regenerate_id(true);
+    $_SESSION = ['id' => $u['id'], 'versao' => (int) $u['sessao'], 'inicio' => time(), 'uso' => time()];
+}
+
+/** Sem usuários: gera um código de instalação em um arquivo que só o dono da hospedagem lê. */
+function codigo_instalacao(): string
+{
+    $arq = pasta_dados() . '/codigo-instalacao.txt';
+    if (!is_file($arq)) {
+        file_put_contents($arq, bin2hex(random_bytes(6)) . "\n", LOCK_EX);
+        @chmod($arq, 0600);
+    }
+    return trim((string) file_get_contents($arq));
+}
+
+function sem_usuarios(): bool { return (int) sql('SELECT COUNT(*) FROM usuarios')->fetchColumn() === 0; }
+
+$acao = (string) ($_GET['acao'] ?? '');
+$metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$corpo = [];
+if ($metodo === 'POST') {
+    // Só o próprio painel envia este cabeçalho; outro site não consegue sem permissão CORS (não concedida).
+    if (($_SERVER['HTTP_X_CHAVEIRO'] ?? '') !== '1') responder(403, ['erro' => 'Pedido recusado.']);
+    $origem = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origem !== '' && parse_url($origem, PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
+        responder(403, ['erro' => 'Origem não permitida.']);
+    }
+    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_CORPO) responder(413, ['erro' => 'Arquivo grande demais.']);
+    $corpo = json_decode((string) file_get_contents('php://input'), true);
+    if (!is_array($corpo)) responder(400, ['erro' => 'Pedido inválido.']);
+}
+iniciar_sessao();
+
+try {
+    barrar_ip();
+
+    if ($acao === 'orcamento-publico' && $metodo === 'GET') {
+        $codigo = (string) ($_GET['c'] ?? '');
+        $lista = json_decode((string) sql("SELECT valor FROM dados WHERE chave = 'chaveiro_orcamentos_v2'")->fetchColumn(), true);
+        foreach (preg_match('/^[a-f0-9]{32}$/', $codigo) && is_array($lista) ? $lista : [] as $o) {
+            if (!hash_equals((string) ($o['codigo'] ?? ''), $codigo)) continue;
+            // só o que o cliente precisa ver: nenhum dado pessoal sai daqui
+            $item = static fn (array $i): array => ['descricao' => (string) ($i['descricao'] ?? ''), 'categoria' => (string) ($i['categoria'] ?? ''), 'qtd' => $i['qtd'] ?? 1, 'valor' => $i['valor'] ?? 0];
+            responder(200, ['orcamento' => ['numero' => $o['numero'] ?? 0, 'criadoEm' => $o['criadoEm'] ?? '', 'validade' => $o['validade'] ?? '',
+                'observacoes' => (string) ($o['observacoes'] ?? ''), 'total' => $o['total'] ?? 0,
+                'itens' => array_map($item, array_merge($o['produtos'] ?? [], $o['extras'] ?? []))]]);
+        }
+        responder(404, ['erro' => 'Orçamento não encontrado.']);
+    }
+
+    if ($acao === 'estado' && $metodo === 'GET') {
+        if (sem_usuarios()) codigo_instalacao();
+        responder(200, ['servidor' => true, 'instalado' => !sem_usuarios()]);
+    }
+
+    if ($acao === 'entrar' && $metodo === 'POST') {
+        $login = strtolower(trim((string) ($corpo['login'] ?? '')));
+        $senha = (string) ($corpo['senha'] ?? '');
+        if ($login === '' || strlen($login) > 30 || $senha === '' || strlen($senha) > 128) responder(400, ['erro' => 'Informe usuário e senha.']);
+        $desde = time() - BLOQUEIO_S;
+        sql('DELETE FROM falhas WHERE quando < ?', [$desde]);
+        $doUsuario = (int) sql('SELECT COUNT(*) FROM falhas WHERE login = ? AND ip = ?', [$login, ip()])->fetchColumn();
+        $doIp = (int) sql('SELECT COUNT(*) FROM falhas WHERE ip = ?', [ip()])->fetchColumn();
+        $doLogin = (int) sql('SELECT COUNT(*) FROM falhas WHERE login = ?', [$login])->fetchColumn();
+        if ($doUsuario >= MAX_FALHAS || $doLogin >= MAX_FALHAS_LOGIN) {
+            registrar($login, 'LOGIN_BLOQUEADO');
+            header('Retry-After: ' . BLOQUEIO_S);
+            responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
+        }
+        if (sem_usuarios() && $login === 'admin' && hash_equals(codigo_instalacao(), $senha)) {
+            sql('INSERT INTO usuarios (id, login, nome, perfil, senha, ativo, trocar, criado) VALUES (?, ?, ?, ?, ?, 1, 1, ?)',
+                [bin2hex(random_bytes(8)), 'admin', 'Administrador', 'admin', password_hash($senha, PASSWORD_DEFAULT), gmdate('c')]);
+            @unlink(pasta_dados() . '/codigo-instalacao.txt');
+        }
+        $u = sql('SELECT * FROM usuarios WHERE login = ?', [$login])->fetch();
+        // confere um hash mesmo sem usuário, para o tempo de resposta não revelar se o login existe
+        $hash = $u ? $u['senha'] : password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
+        if (!password_verify($senha, $hash) || !$u || !$u['ativo']) {
+            sql('INSERT INTO falhas VALUES (?, ?, ?)', [$login, ip(), time()]);
+            registrar($login, 'LOGIN_FALHA');
+            if ((int) sql('SELECT COUNT(*) FROM falhas WHERE ip = ?', [ip()])->fetchColumn() >= MAX_FALHAS_IP) {
+                sql('INSERT OR REPLACE INTO ips_barrados VALUES (?, ?, ?)', [ip(), time() + BLOQUEIO_IP_S, 'muitas senhas erradas']);
+                registrar($login, 'IP_BARRADO_AUTOMATICO');
+            }
+            responder(401, ['erro' => 'Usuário ou senha inválidos.']);
+        }
+        sql('DELETE FROM falhas WHERE login = ? AND ip = ?', [$login, ip()]);
+        sql('UPDATE usuarios SET ultimo = ? WHERE id = ?', [gmdate('c'), $u['id']]);
+        abrir_sessao($u);
+        registrar($login, 'LOGIN_OK');
+        responder(200, ['usuario' => publico($u)]);
+    }
+
+    if ($acao === 'sair' && $metodo === 'POST') {
+        if (isset($_SESSION['id'])) registrar((string) sql('SELECT login FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn(), 'SAIU');
+        $_SESSION = [];
+        session_destroy();
+        responder(200, ['ok' => true]);
+    }
+
+    $eu = exigir_usuario();
+    $admin = $eu['perfil'] === 'admin';
+
+    if ($acao === 'conferir-senha' && $metodo === 'POST') {
+        responder(200, ['ok' => password_verify((string) ($corpo['senha'] ?? ''), $eu['senha'])]);
+    }
+
+    if ($acao === 'minha-senha' && $metodo === 'POST') {
+        $nova = (string) ($corpo['nova'] ?? '');
+        if (!$eu['trocar'] && !password_verify((string) ($corpo['atual'] ?? ''), $eu['senha'])) responder(403, ['erro' => 'Senha atual incorreta.']);
+        if ($erro = senha_fraca($nova, $eu['login'])) responder(422, ['erro' => $erro]);
+        if (password_verify($nova, $eu['senha'])) responder(422, ['erro' => 'A nova senha deve ser diferente da atual.']);
+        // sobe a versão: encerra as outras sessões deste usuário
+        sql('UPDATE usuarios SET senha = ?, trocar = 0, sessao = sessao + 1 WHERE id = ?', [password_hash($nova, PASSWORD_DEFAULT), $eu['id']]);
+        abrir_sessao(sql('SELECT * FROM usuarios WHERE id = ?', [$eu['id']])->fetch());
+        registrar($eu['login'], 'SENHA_ALTERADA');
+        responder(200, ['ok' => true]);
+    }
+
+    if ($eu['trocar']) responder(403, ['erro' => 'Troque a senha antes de continuar.', 'trocarSenha' => true]);
+
+    if ($acao === 'usuarios' && $metodo === 'GET') {
+        $todos = array_map('publico', sql('SELECT * FROM usuarios ORDER BY criado')->fetchAll());
+        responder(200, ['usuarios' => $admin ? $todos : [publico($eu)]]);
+    }
+
+    if ($acao === 'usuarios' && $metodo === 'POST') {
+        if (!$admin) responder(403, ['erro' => 'Sem permissão.']);
+        $lista = $corpo['usuarios'] ?? null;
+        if (!is_array($lista) || count($lista) > 200) responder(400, ['erro' => 'Lista inválida.']);
+        $pdo = banco();
+        $pdo->exec('BEGIN IMMEDIATE');
+        $antes = [];
+        foreach (sql('SELECT * FROM usuarios')->fetchAll() as $u) $antes[$u['id']] = $u;
+        $ids = [];
+        foreach ($lista as $n) {
+            $id = (string) ($n['id'] ?? '');
+            $login = strtolower(trim((string) ($n['login'] ?? '')));
+            $nome = trim((string) ($n['nome'] ?? ''));
+            if (!preg_match('/^[A-Za-z0-9_-]{4,40}$/', $id) || !preg_match('/^[a-z0-9._-]{3,30}$/', $login) || strlen($nome) < 3 || strlen($nome) > 120) {
+                $pdo->exec('ROLLBACK');
+                responder(422, ['erro' => 'Dados de usuário inválidos.']);
+            }
+            $perfil = ($n['perfil'] ?? '') === 'admin' ? 'admin' : 'operador';
+            $ativo = ($n['ativo'] ?? true) === false ? 0 : 1;
+            $velho = $antes[$id] ?? null;
+            $nova = isset($n['novaSenha']) ? (string) $n['novaSenha'] : '';
+            if ($nova !== '' && ($erro = senha_fraca($nova, $login))) { $pdo->exec('ROLLBACK'); responder(422, ['erro' => $erro]); }
+            if (!$velho && $nova === '') { $pdo->exec('ROLLBACK'); responder(422, ['erro' => 'Usuário novo sem senha.']); }
+            $hash = $nova !== '' ? password_hash($nova, PASSWORD_DEFAULT) : $velho['senha'];
+            $trocar = !empty($n['trocarSenha']) ? 1 : 0;
+            if ($id === $eu['id']) { $perfil = 'admin'; $ativo = 1; $trocar = 0; } // ninguém tira o próprio acesso
+            $muda = $velho && ($nova !== '' || !$ativo || $perfil !== $velho['perfil']);
+            $sessao = $velho ? (int) $velho['sessao'] + ($muda && $id !== $eu['id'] ? 1 : 0) : 1;
+            sql('INSERT OR REPLACE INTO usuarios (id, login, nome, perfil, senha, ativo, trocar, sessao, criado, ultimo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [$id, $login, $nome, $perfil, $hash, $ativo, $trocar, $sessao, $velho['criado'] ?? gmdate('c'), $velho['ultimo'] ?? null]);
+            $ids[] = $id;
+        }
+        $mudancas = [];
+        foreach (sql('SELECT * FROM usuarios')->fetchAll() as $u) {
+            $v = $antes[$u['id']] ?? null;
+            if (!in_array((string) $u['id'], $ids, true)) { $mudancas[] = 'removeu ' . $u['login']; continue; }
+            if (!$v) $mudancas[] = 'criou ' . $u['login'] . ' (' . $u['perfil'] . ')';
+            elseif ($v['perfil'] !== $u['perfil'] || $v['ativo'] != $u['ativo'] || $v['senha'] !== $u['senha']) {
+                $mudancas[] = $u['login'] . ': ' . $v['perfil'] . '/' . ($v['ativo'] ? 'ativo' : 'inativo') . ' → ' . $u['perfil'] . '/' . ($u['ativo'] ? 'ativo' : 'inativo') . ($v['senha'] !== $u['senha'] ? ', senha trocada' : '');
+            }
+        }
+        foreach (array_keys($antes) as $id) if (!in_array((string) $id, $ids, true) && (string) $id !== $eu['id']) sql('DELETE FROM usuarios WHERE id = ?', [$id]);
+        $pdo->exec('COMMIT');
+        if ($mudancas) registrar($eu['login'], 'USUARIOS_ALTERADOS', implode('; ', $mudancas));
+        responder(200, ['ok' => true]);
+    }
+
+    if ($acao === 'publicar-catalogo' && $metodo === 'POST') {
+        if (!$admin) responder(403, ['erro' => 'Sem permissão.']);
+        $html = $corpo['html'] ?? null;
+        if (!is_string($html) || strlen($html) > 20 * 1024 * 1024 || stripos(substr($html, 0, 200), '<!doctype html') === false) responder(422, ['erro' => 'Catálogo inválido.']);
+        file_put_contents(pasta_dados() . '/catalogo-publicado.html', $html, LOCK_EX);
+        registrar($eu['login'], 'CATALOGO_PUBLICADO');
+        responder(200, ['ok' => true]);
+    }
+
+    if ($acao === 'seguranca') {
+        if (!$admin) { registrar($eu['login'], 'ACESSO_NEGADO', 'seguranca'); responder(403, ['erro' => 'Sem permissão.']); }
+        if ($metodo === 'POST') {
+            $op = (string) ($corpo['op'] ?? '');
+            $alvo = (string) ($corpo['ip'] ?? '');
+            if ($op !== 'somente' && !filter_var($alvo, FILTER_VALIDATE_IP)) responder(422, ['erro' => 'Endereço IP inválido.']);
+            if ($op === 'barrar') {
+                if ($alvo === ip()) responder(422, ['erro' => 'Você não pode barrar o seu próprio endereço.']);
+                sql('INSERT OR REPLACE INTO ips_barrados VALUES (?, 0, ?)', [$alvo, 'barrado por ' . $eu['login']]);
+            } elseif ($op === 'liberar') {
+                sql('DELETE FROM ips_barrados WHERE ip = ?', [$alvo]); sql('DELETE FROM falhas WHERE ip = ?', [$alvo]);
+            } elseif ($op === 'autorizar') {
+                sql('INSERT OR REPLACE INTO ips_autorizados VALUES (?, ?)', [$alvo, substr(trim((string) ($corpo['nome'] ?? '')), 0, 60)]);
+            } elseif ($op === 'desautorizar') {
+                if ($alvo === ip() && somente_autorizados()) responder(422, ['erro' => 'Desligue a restrição antes de remover o seu endereço.']);
+                sql('DELETE FROM ips_autorizados WHERE ip = ?', [$alvo]);
+            } elseif ($op === 'somente') {
+                $ligar = !empty($corpo['ligado']);
+                if ($ligar) sql('INSERT OR IGNORE INTO ips_autorizados VALUES (?, ?)', [ip(), 'computador de ' . $eu['login']]);
+                sql("INSERT OR REPLACE INTO config VALUES ('somente_autorizados', ?)", [$ligar ? '1' : '0']);
+            } else responder(400, ['erro' => 'Operação desconhecida.']);
+            registrar($eu['login'], 'SEGURANCA_' . strtoupper($op), $op === 'somente' ? (empty($corpo['ligado']) ? 'desligado' : 'ligado') : $alvo);
+        }
+        responder(200, ['meuIp' => ip(), 'somente' => somente_autorizados(), 'integro' => cadeia_integra(),
+            'autorizados' => sql('SELECT * FROM ips_autorizados')->fetchAll(), 'barrados' => sql('SELECT * FROM ips_barrados')->fetchAll(),
+            'registro' => sql('SELECT quando, usuario, ip, navegador, acao, detalhe FROM registro ORDER BY rowid DESC LIMIT 300')->fetchAll()]);
+    }
+
+    $pode = static fn (string $nivel): bool => $nivel === 'operador' || $admin;
+
+    if ($acao === 'dados' && $metodo === 'GET') {
+        $saida = [];
+        foreach (sql('SELECT * FROM dados')->fetchAll() as $d) {
+            if (isset(CHAVES[$d['chave']]) && $pode(CHAVES[$d['chave']][0])) $saida[$d['chave']] = ['valor' => $d['valor'], 'versao' => (int) $d['versao']];
+        }
+        responder(200, ['dados' => (object) $saida]);
+    }
+
+    if ($acao === 'dados' && $metodo === 'POST') {
+        $chave = (string) ($corpo['chave'] ?? '');
+        $valor = $corpo['valor'] ?? null;
+        if (!isset(CHAVES[$chave])) responder(400, ['erro' => 'Chave desconhecida.']);
+        if (!$pode(CHAVES[$chave][1])) { registrar($eu['login'], 'ACESSO_NEGADO', $chave); responder(403, ['erro' => 'Sem permissão.']); }
+        if (!is_string($valor) || (json_decode($valor) === null && $valor !== 'null')) responder(422, ['erro' => 'Conteúdo inválido.']);
+        $pdo = banco();
+        $pdo->exec('BEGIN IMMEDIATE');
+        $atual = sql('SELECT * FROM dados WHERE chave = ?', [$chave])->fetch();
+        $versao = $atual ? (int) $atual['versao'] : 0;
+        if ((int) ($corpo['versao'] ?? -1) !== $versao) {
+            $pdo->exec('ROLLBACK');
+            responder(409, ['erro' => 'Alterado em outro computador.', 'valor' => $atual['valor'] ?? null, 'versao' => $versao]);
+        }
+        sql('INSERT OR REPLACE INTO dados VALUES (?, ?, ?)', [$chave, $valor, $versao + 1]);
+        $pdo->exec('COMMIT');
+        registrar($eu['login'], 'DADOS_GRAVADOS', $chave);
+        responder(200, ['versao' => $versao + 1]);
+    }
+
+    responder(404, ['erro' => 'Ação inexistente.']);
+} catch (Throwable $e) {
+    error_log('painel: ' . $e->getMessage());
+    responder(500, ['erro' => 'Erro no servidor.']);
+}

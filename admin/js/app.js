@@ -3,7 +3,7 @@
  * APP.JS - INICIALIZAÇÃO, NAVEGAÇÃO E SESSÃO DO PAINEL
  * =====================================================================
  *   1. Proteções iniciais (anti-iframe), migração de dados antigos e
- *      criação do usuário padrão admin / admin (se não houver usuários)
+ *      criação do administrador no primeiro acesso (sem senha no código)
  *   2. Estado da tela: deslogado (tela de acesso) ou logado (plataforma)
  *   3. Navegação: menu lateral (gaveta no celular) e endereço #tela
  *      - Itens sem permissão ficam escondidos
@@ -262,7 +262,7 @@
 
         // Sessão encontrada vencida ao abrir a página
         if (A.Sessao.expirou()) A.Sessao.sair('SESSAO_EXPIRADA');
-        // Sem nenhum usuário: cria admin / admin e só então mostra o login
+        // Sem nenhum usuário: cria o administrador (a senha é escolhida no primeiro acesso)
         A.Sessao.garantirAdminPadrao().then(function () { atualizarEstado(); });
     }
 
@@ -273,5 +273,7 @@
         fecharMenuMobile: fecharMenuMobile
     };
 
-    document.addEventListener('DOMContentLoaded', iniciar);
+    document.addEventListener('DOMContentLoaded', function () {
+        A.Servidor.preparar().then(function (ok) { if (ok) iniciar(); });
+    });
 })(window);

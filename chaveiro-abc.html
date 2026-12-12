@@ -36,7 +36,7 @@
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
-        <meta name="theme-color" content="#2c3e50" />
+        <meta name="theme-color" content="#12351f" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-abc.html" />
         <meta property="og:title" content="Nossos Serviços | Chaveiro Senador - Chaveiro em Santo André" />
@@ -68,15 +68,14 @@
         <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
         <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css" />
-        <link rel="stylesheet" href="assets/css/tailwind.min.css" />
-    </head>
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212" />
+        <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212" />
+        <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/fonte.css" />
+</head>
     <body>
         <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
         <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
@@ -88,12 +87,12 @@
              - Centro (desktop >= 1024px): links de navegação
              - Direita: botão "hambúrguer" do menu mobile
              (O WhatsApp agora é um botão flutuante no canto da tela.)
-             Estilos fixos (altura 64px, fundo #2c3e50): assets/css/site.css
+             Estilos fixos (altura 64px, fundo #12351f): assets/css/site.css
              ========================================================= -->
             <header
                 class="menu-header fixed top-0 left-0 right-0 z-50 w-full"
                 style="
-                    background-color: #2c3e50 !important;
+                    background-color: #12351f !important;
                     background-image: none !important;
                     margin: 0 !important;
                     padding: 0 !important;
@@ -172,28 +171,28 @@
             <!-- Menu mobile suspenso: abre abaixo do header (max-height animado pelo JS) -->
             <div
                 id="mobile-menu"
-                class="lg:hidden fixed top-16 left-0 right-0 bg-[#2c3e50] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="lg:hidden fixed top-16 left-0 right-0 bg-[#12351f] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
             >
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors border-b border-[#34495e] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
                         aria-current="page"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#34495e] hover:text-yellow-300 transition-colors text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         >Contato</a
                     >
                 </nav>
@@ -1461,5 +1460,9 @@
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
         <script src="assets/js/site.min.js" defer></script>
-    </body>
+            <nav class="barra-contato" aria-label="Contato rápido">
+            <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
+            <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp</a>
+        </nav>
+</body>
 </html>

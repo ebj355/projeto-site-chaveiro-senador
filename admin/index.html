@@ -51,7 +51,7 @@
         <!-- Política de segurança de conteúdo: só scripts do próprio site -->
         <meta
             http-equiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DXuNrykb5Yg+oMMQwZM1GGXtMu3ckC4vSfiqOBK2tTI=' 'sha256-doWMsXE7Gw2/dn1bnvxmVSmE2MB3Xl36Pp68k3c++Y8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+            content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DXuNrykb5Yg+oMMQwZM1GGXtMu3ckC4vSfiqOBK2tTI=' 'sha256-doWMsXE7Gw2/dn1bnvxmVSmE2MB3Xl36Pp68k3c++Y8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
         />
 
         <title>Painel Administrativo | Chaveiro Senador</title>
@@ -59,16 +59,15 @@
 
         <!-- Ícones (cópia local), fonte Inter e Tailwind gerado: os mesmos do site -->
         <link href="../assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="css/admin.css?v=20261121-7" />
         <!-- Utilitários do Tailwind gerados uma vez (antes vinham da internet a cada acesso) -->
         <link rel="stylesheet" href="../assets/css/tailwind.min.css" />
 
         <!-- Proteção contra abrir o painel dentro de um iframe (carrega antes de tudo) -->
         <script src="js/nucleo/seguranca.js"></script>
-    </head>
+        <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/fonte.css" />
+</head>
     <body>
         <!-- =============================================================
              TELA DE ACESSO (login e troca obrigatória de senha)
@@ -101,6 +100,7 @@
 
                     <!-- Login -->
                     <form id="form-login" class="space-y-5" novalidate autocomplete="on">
+                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden">Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (8 ou mais caracteres, letras e números).</p>
                         <div>
                             <label for="login-usuario" class="rotulo">Usuário</label>
                             <div class="campo-icone">
@@ -307,6 +307,7 @@
                                         <label for="ent-placa" class="rotulo">Placa *</label>
                                         <input id="ent-placa" class="campo campo-placa" type="text" maxlength="8" autocomplete="off" placeholder="ABC1D23" />
                                         <div class="ocr-captura">
+                                            <label class="ocr-auto"><input type="checkbox" id="ocr-automatico" checked /> Cadastrar sozinho (câmera fica ligada)</label>
                                             <button type="button" id="btn-ocr-iniciar" class="btn btn-secundario w-full"><i class="ri-camera-line"></i> Ler placa pela câmera</button>
                                             <p id="ocr-camera-status" class="dica-campo" role="status" aria-live="polite">A leitura é feita neste dispositivo; alinhe a placa dentro da moldura.</p>
                                             <div id="ocr-camera-preview" class="ocr-camera-preview hidden">
@@ -1003,21 +1004,25 @@
         <script src="js/nucleo/armazenamento.js"></script>
         <script src="js/nucleo/auditoria.js"></script>
         <script src="js/nucleo/limitador.js"></script>
-        <script src="js/nucleo/sessao.js"></script>
+        <script src="js/nucleo/sessao.js?v=20261212d"></script>
         <script src="js/ui.js?v=20261121"></script>
-        <script src="js/telas/acesso.js"></script>
+        <script src="js/telas/acesso.js?v=20261212d"></script>
         <script src="js/telas/painel.js"></script>
         <script src="assets/ocr/tesseract.min.js?v=20261121-7"></script>
-        <script src="js/telas/patio.js?v=20261121-7"></script>
+        <script src="js/telas/patio.js?v=20261212c"></script>
         <script src="js/telas/historico.js"></script>
         <script src="js/telas/relatorios.js"></script>
         <script src="js/telas/faturamento.js?v=20261121-4"></script>
         <script src="js/telas/auditoria.js"></script>
         <script src="js/telas/usuarios.js"></script>
-        <script src="js/telas/configuracoes.js?v=20261121-4"></script>
+        <script src="js/telas/configuracoes.js?v=20261212b"></script>
         <!-- Scripts das telas Catálogo e Orçamentos (externos para respeitar a CSP) -->
-        <script src="js/telas/catalogo.js?v=20261121-4"></script>
-        <script src="js/telas/orcamentos.js?v=20261121-7"></script>
-        <script src="js/app.js"></script>
+        <script src="js/telas/catalogo.js?v=20261212c"></script>
+        <script src="js/telas/orcamentos.js?v=20261212c"></script>
+        <script src="js/vendor/qrcode.js"></script>
+        <script src="js/nucleo/qr.js?v=20261212"></script>
+        <script src="js/nucleo/servidor.js?v=20261212"></script>
+        <script src="js/telas/acessos-servidor.js?v=20261212"></script>
+        <script src="js/app.js?v=20261212"></script>
     </body>
 </html>

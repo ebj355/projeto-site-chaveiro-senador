@@ -69,11 +69,12 @@
     }
 
     /* ---------- armazenamento (IndexedDB) ---------- */
+    var importando = false;
     var DB = {
         _p: null,
         abrir: function () { var me = this; return me._p || (me._p = new Promise(function (ok, ko) { try { var r = indexedDB.open('chaveiro-catalogo', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { ko(r.error); }; } catch (e) { ko(e); } })); },
         ler: function (k) { return this.abrir().then(function (d) { return new Promise(function (ok, ko) { var q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result); }; q.onerror = function () { ko(q.error); }; }); }).catch(function () { return undefined; }); },
-        gravar: function (k, v) { return this.abrir().then(function (d) { return new Promise(function (ok, ko) { var t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ok; t.onerror = function () { ko(t.error); }; }); }).catch(function () { }); }
+        gravar: function (k, v) { return this.abrir().then(function (d) { return new Promise(function (ok, ko) { var t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { if (!importando) window.dispatchEvent(new Event('catalogo-gravado')); ok(); }; t.onerror = function () { ko(t.error); }; }); }).catch(function () { }); }
     };
     var tmr = null;
     function salvar(marcar) {
@@ -82,6 +83,18 @@
         clearTimeout(tmr); tmr = setTimeout(function () { DB.gravar('dados', { S: S, sujo: sujo }); }, 300);
     }
     window.addEventListener('beforeunload', function (e) { if (sujo) { e.preventDefault(); e.returnValue = ''; } });
+
+    /* usado pelo backup em Configurações */
+    window.CatalogoBackup = {
+        exportar: function () {
+            return Promise.all([DB.ler('dados'), DB.ler('modelo')]).then(function (r) { return { dados: r[0] || null, modelo: r[1] || null }; });
+        },
+        importar: function (c, silencioso) {
+            clearTimeout(tmr); sujo = false; importando = !!silencioso;
+            return Promise.all([c.dados && DB.gravar('dados', c.dados), c.modelo && DB.gravar('modelo', c.modelo)])
+                .then(function () { importando = false; });
+        }
+    };
 
     /* ---------- arquivo do catálogo ---------- */
     function achar(t, n) {
@@ -372,6 +385,14 @@
         sujo = false; salvar(false); aviso('Catálogo baixado. Envie este arquivo ao site para atualizar o link.');
     }
     $('btn-catalogo-baixar').addEventListener('click', baixar);
+    var btnQr = document.createElement('button');
+    btnQr.type = 'button'; btnQr.id = 'btn-catalogo-qr'; btnQr.className = 'btn btn-secundario'; btnQr.textContent = 'QR Code';
+    btnQr.addEventListener('click', function () {
+        var servidor = window.Admin.Servidor.ativo;
+        window.Admin.QR.mostrar('Catálogo', window.Admin.QR.enderecoPublico('catalogo.php'),
+            servidor ? 'As alterações aparecem sozinhas para quem abrir este QR.' : 'Funciona depois que o site for publicado. Para atualizar: Baixar catálogo e enviar à hospedagem.');
+    });
+    $('btn-catalogo-baixar').after(btnQr);
 
     function urlPublicada() { try { return localStorage.getItem('catalogo_url') || CANDIDATOS[0]; } catch (e) { return CANDIDATOS[0]; } }
     function abrirPrevia() {
@@ -398,6 +419,7 @@
 
     /* ---------- interface para outras telas (orçamentos) ---------- */
     window.CatalogoAdmin = {
+        html: function () { return S && TPL ? gerarHtml() : null; },
         itens: function () { var r = []; if (S) S.CATEGORIAS.forEach(function (c) { c.produtos.forEach(function (p) { r.push({ categoria: c.nome, nome: p.nome, grupo: p.grupo || '', preco: p.preco, condicao: p.condicao || '' }); }); }); return r; },
         galeria: function () {
             var r = [];
@@ -428,6 +450,16 @@
         }
     };
 
+    function carregarCopia() {
+        return new Promise(function (ok, ko) {
+            var s = document.createElement('script');
+            s.src = '../catalogo/dist/catalogo-modelo.js';
+            s.onload = function () { window.CATALOGO_MODELO ? ok(window.CATALOGO_MODELO) : ko(); };
+            s.onerror = ko;
+            document.head.appendChild(s);
+        });
+    }
+
     /* ---------- início ---------- */
     function iniciar() {
         promessaCarregamento = Promise.all([DB.ler('dados'), DB.ler('modelo')]).then(function (r) {
@@ -452,7 +484,9 @@
                     return tentar(i + 1);
                 });
             }
-            return tentar(0);
+            return tentar(0).catch(function (erro) {
+                return carregarCopia().then(aplicarModelo, function () { throw erro; });
+            });
         }).catch(function (erro) {
             erroCarregamento = erro;
             if (!S) aviso(erro.message || 'Não foi possível carregar o catálogo.');
