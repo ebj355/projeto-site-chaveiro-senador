@@ -22,3 +22,4 @@ _*.tgz
 chaveiro-dados/
 __pycache__/
 graft/
+Claude outputs/

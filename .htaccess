@@ -43,7 +43,7 @@ ServerSignature Off
 <FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py)$|^package)">
     Require all denied
 </FilesMatch>
-RedirectMatch 404 /(graft|ferramentas|node_modules|testes|_backup[^/]*|\.git)(/|$)
+RedirectMatch 404 /(Claude[^/]*outputs|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git)(/|$)
 Options -Indexes
 
 # ---------------------------------------------------------------------
