@@ -29,7 +29,7 @@
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- SEO Meta Tags -->
-        <meta name="theme-color" content="#12351f" />
+        <meta name="theme-color" content="#1a1d1c" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-diadema.html" />
         <meta property="og:title" content="Dicas | Chaveiro Senador - Chaveiro em Santo André" />
@@ -61,7 +61,7 @@
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212f" />
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212j" />
         <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212e" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/fonte.css" />
@@ -82,7 +82,7 @@
             <header
                 class="menu-header fixed top-0 left-0 right-0 z-50 w-full"
                 style="
-                    background-color: #12351f !important;
+                    background-color: #1a1d1c !important;
                     background-image: none !important;
                     margin: 0 !important;
                     padding: 0 !important;
@@ -97,18 +97,22 @@
                             class="flex items-center gap-2 flex-shrink-0 min-w-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
                         >
-                            <a href="chaveiro-em-santo-andre.html" aria-label="Chaveiro Senador - página inicial">
+                            <a
+                                href="chaveiro-em-santo-andre.html"
+                                aria-label="Chaveiro Senador - página inicial"
+                                class="flex items-center gap-2"
+                            >
                                 <img
                                     src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
                                     style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
+                                <span
+                                    class="font-bold text-xl sm:text-2xl whitespace-nowrap"
+                                    style="color: #facc15; margin: 0; padding: 0; line-height: 1"
+                                    >Chaveiro Senador</span
+                                >
                             </a>
-                            <span
-                                class="font-bold text-xl sm:text-2xl whitespace-nowrap"
-                                style="color: #facc15; margin: 0; padding: 0; line-height: 1"
-                                >Chaveiro Senador</span
-                            >
                         </div>
                         <!-- Navegação principal (somente desktop) -->
                         <nav
@@ -160,27 +164,27 @@
             <!-- Menu mobile suspenso: abre abaixo do header (max-height animado pelo JS) -->
             <div
                 id="mobile-menu"
-                class="lg:hidden fixed top-16 left-0 right-0 bg-[#12351f] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="lg:hidden fixed top-16 left-0 right-0 bg-[#1a1d1c] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
             >
                 <nav class="flex flex-col" aria-label="Menu mobile">
                     <a
                         href="chaveiro-em-santo-andre.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#2a2f2d] hover:text-yellow-300 transition-colors border-b border-[#2a2f2d] text-lg font-semibold"
                         >Início</a
                     >
                     <a
                         href="chaveiro-santo-andre.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#2a2f2d] hover:text-yellow-300 transition-colors border-b border-[#2a2f2d] text-lg font-semibold"
                         >Quem Somos</a
                     >
                     <a
                         href="chaveiro-abc.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors border-b border-[#1b4a2c] text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#2a2f2d] hover:text-yellow-300 transition-colors border-b border-[#2a2f2d] text-lg font-semibold"
                         >Nossos Serviços</a
                     >
                     <a
                         href="chaveiro-sao-bernardo-do-campo.html"
-                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#1b4a2c] hover:text-yellow-300 transition-colors text-lg font-semibold"
+                        class="mobile-menu-link px-8 py-6 text-white hover:bg-[#2a2f2d] hover:text-yellow-300 transition-colors text-lg font-semibold"
                         >Contato</a
                     >
                 </nav>
@@ -1416,7 +1420,7 @@
                                     Chaveiro Residencial, Automotivo e Comercial. Atendemos toda a região do ABC incluindo São Bernardo do
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
-                                <div class="flex items-start gap-3">
+                                <div class="rodape-endereco flex items-start gap-3">
                                     <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
                                     <span class="text-gray-400 text-sm"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
@@ -1511,7 +1515,7 @@
         <script src="assets/js/site.min.js?v=20261212e" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
-            <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp</a>
+            <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> WhatsApp</a>
         </nav>
 </body>
 </html>

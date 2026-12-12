@@ -1,11 +1,22 @@
 /* Visual novo (só nas páginas com <body class="nv">). Cores e fontes também em ferramentas/tailwind.config.js */
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/bricolage.woff2') format('woff2'); }
 
-.nv { --verde: #0b7a3b; --cofre: #0e2a1b; --chave: #ffc914; --tinta: #14201a; --nevoa: #f3f6f2; --suave: cubic-bezier(.2, .7, .2, 1); color: var(--tinta); }
+.nv { --verde: #0b7a3b; --cofre: #1a1d1c; --chave: #ffc914; --tinta: #14201a; --nevoa: #f3f6f2; --suave: cubic-bezier(.2, .7, .2, 1); color: var(--tinta); }
 .nv h2, .nv h3, .nv h4 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.015em; text-wrap: balance; }
 .nv :focus-visible { outline: 3px solid var(--chave); outline-offset: 3px; }
 
 /* topo: mascote sobre o círculo amarelo e o recorte de dentes de chave (o único enfeite) */
+.nv .nv-topo {
+    background-color: #0e301c;
+    /* filtro verde sobre a foto: ela fica ao fundo e não atrapalha a leitura (cabeçalho e rodapé são grafite) */
+    background-image: linear-gradient(rgba(14, 48, 28, .84), rgba(14, 48, 28, .84)), url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp');
+    background-position: center;
+    background-size: cover;
+}
+@media (min-width: 1024px) {
+    .nv .nv-topo { background-image: linear-gradient(90deg, rgba(14, 48, 28, .92) 0%, rgba(14, 48, 28, .84) 55%, rgba(14, 48, 28, .74) 100%), url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp'); }
+}
+.nv .bg-senador-cofre { background-color: #1a1d1c; }
 .nv .nv-topo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
     clip-path: polygon(0 100%, 0 40%, 6% 40%, 9% 100%, 12% 0, 17% 0, 20% 65%, 24% 65%, 27% 15%, 33% 15%, 36% 100%, 41% 30%, 46% 30%, 49% 80%, 53% 80%, 56% 0, 61% 0, 64% 55%, 69% 55%, 72% 100%, 76% 20%, 82% 20%, 85% 70%, 90% 70%, 93% 35%, 100% 35%, 100% 100%); }
 .nv .nv-mascote { position: relative; display: grid; place-items: end center; width: min(13rem, 55vw); aspect-ratio: 1; }
@@ -31,6 +42,63 @@
 .nv #services .cartao-servico { border-radius: 1.25rem; overflow: hidden; border: 1px solid #dfe7e0; }
 .nv #services .cartao-servico-foto { aspect-ratio: 4 / 3; height: auto; }
 .nv #services .cartao-servico-foto img { width: 100%; height: 100%; object-fit: cover; }
+.nv #services .cartao-servico-todos {
+    position: relative;
+    min-height: 240px;
+    justify-content: center;
+    gap: .65rem;
+    padding: 1.5rem;
+    background: linear-gradient(145deg, #176c3a 0%, #0e4b2a 100%);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 40px -24px rgb(14 42 27 / .65);
+}
+.nv #services .cartao-servico-todos::after {
+    content: '';
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    right: -70px;
+    top: -70px;
+    border: 22px solid rgba(255, 201, 20, .08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.nv #services .cartao-servico-todos .cartao-servico-icone {
+    width: 52px;
+    height: 52px;
+    margin-bottom: .15rem;
+    background: rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 14px;
+    color: #ffc914;
+}
+.nv #services .cartao-servico-todos h4 {
+    max-width: 13rem;
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+.nv #services .cartao-servico-todos p {
+    max-width: 14rem;
+    color: rgba(255, 255, 255, .82);
+    font-size: .9375rem;
+    line-height: 1.45;
+}
+.nv #services .cartao-servico-todos .servico-link {
+    min-height: 44px;
+    margin-top: .25rem;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #ffc914;
+    color: #14201a;
+    font-weight: 800;
+}
+.nv #services .cartao-servico-todos .servico-link:hover {
+    background: #facc15;
+    color: #14201a;
+}
 
 /* reação ao mouse e ao toque */
 .nv .btn-s, .nv .hero-botao { transition: transform .2s var(--suave), filter .2s; }
@@ -59,6 +127,24 @@
 
 .nv .menu-header nav { background: transparent; border: 0; }
 .nv .nv-mascote img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; }
+.nv footer .rodape-botao {
+    width: 156px;
+    min-height: 56px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+.nv footer .rodape-botao i {
+    font-size: 1.25rem;
+}
+.nv footer .rodape-botao-ligar {
+    background: #ffc914;
+    color: #14201a;
+}
+.nv footer .rodape-botao-whatsapp {
+    background: #15803d;
+    color: #fff;
+}
 @media (max-width: 1023px) {
     .nv .nv-mascote { width: 8.5rem; }
     .nv .nv-topo h1 { font-size: 2.15rem; margin-bottom: .75rem; }

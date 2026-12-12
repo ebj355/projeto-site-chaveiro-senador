@@ -107,7 +107,7 @@ select:focus-visible {
    altura fixa de 64px e fundo sólido, mesmo com as classes do Tailwind.
    ===================================================================== */
 header.menu-header {
-    background: #12351f !important;
+    background: #1a1d1c !important;
     backdrop-filter: none !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -215,7 +215,7 @@ nav a:hover {
    5. RODAPÉ
    ===================================================================== */
 footer {
-    background: linear-gradient(#12351f, #12351f); /* imagem vence o bg-gray-900; cor do fim da .faixa-escura */
+    background: linear-gradient(#1a1d1c, #1a1d1c); /* imagem vence o bg-gray-900; cor do fim da .faixa-escura */
     color: white;
     padding: 20px;
     text-align: center;
@@ -896,6 +896,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     /* Rodapé: botões lado a lado e com a mesma largura */
     footer .rodape-botao { flex: 1 1 0; justify-content: center; padding-right: 14px; font-size: 0.9rem; }
     footer .flex.flex-wrap.justify-center.gap-3 { flex-wrap: nowrap; max-width: 340px; margin: 0 auto; }
+    footer .rodape-endereco { justify-content: center; width: 100%; text-align: center; }
+    footer .rodape-endereco span { max-width: 240px; }
 
     /* Botão flutuante do WhatsApp um pouco menor para não cobrir o conteúdo */
     .whatsapp-flutuante { right: 14px; bottom: 14px; }
@@ -906,8 +908,14 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     .grade-servicos .cartao-servico-foto { flex-basis: 30%; }
     #brands-carousel .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 logos por linha */
     .botao-contato-texto small { display: none; }
+    .barra-contato { gap: 6px; padding-left: 6px; padding-right: 6px; }
+    .barra-contato a { gap: 6px; font-size: 0.82rem; }
+    .barra-contato i { width: 18px; height: 18px; flex-basis: 18px; font-size: 1.1rem; }
     footer .rodape-botao { font-size: 0.82rem; gap: 6px; }
     footer .rodape-botao i { width: 28px; height: 28px; }
+    footer .flex.flex-wrap.justify-center.gap-3 { flex-direction: column; align-items: stretch; width: 100%; }
+    body .parceria-icone { margin-inline: auto; }
+    body .parceria-cta { width: 100%; min-width: 0; }
 }
 
 /* =====================================================================
@@ -938,11 +946,34 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
    foto atrás, para o texto ficar fácil de ler */
 .faixa-escura {
     background-color: #1f2d3a;
-    background-image: linear-gradient(180deg, #0c2616 0%, #14532d 50%, #12351f 100%);
+    background-image: linear-gradient(180deg, #121413 0%, #232826 50%, #1a1d1c 100%);
 }
 
 /* Seções com foto de fundo: sombra leve no texto para ele se destacar da imagem */
 .texto-destacado h2, .texto-destacado h3, .texto-destacado > div > div > p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+
+body .vantagens-sobre {
+    background: #2b302e; /* cinza grafite, da mesma família do cabeçalho e do rodapé */
+    color: #fff;
+    border-top: 1px solid #3a403d;
+    border-bottom: 1px solid #3a403d;
+}
+body .vantagens-sobre h2,
+body .vantagens-sobre h3,
+body .vantagens-sobre .text-white {
+    color: #fff;
+}
+body .vantagens-sobre .vantagens-sobre-eyebrow,
+body .vantagens-sobre .vantagens-sobre-destaque {
+    color: #facc15;
+}
+body .vantagens-sobre .vantagens-sobre-intro,
+body .vantagens-sobre .vantagens-sobre-texto {
+    color: #d5d9d7;
+}
+body .vantagens-sobre .vantagens-sobre-grade {
+    border-color: #4a514e;
+}
 
 /* Linha do tempo de serviços (Quem Somos): as três fotos com o mesmo
    tamanho, recortadas no centro */
@@ -1215,10 +1246,42 @@ a, button, summary, input, select, textarea { touch-action: manipulation; }
     .barra-contato { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; inset: auto 0 0 0; z-index: 70;
         padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #0c2616; }
     .barra-contato a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+    .barra-contato i { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px; font-size: 1.25rem; line-height: 1; }
     .barra-ligar { background: #facc15; color: #12351f; }
     .barra-whats { background: #15803d; color: #fff; }
     .whatsapp-flutuante { display: none; }
     body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+body .contato-destaques { align-items: start; }
+body .contato-destaque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+body .contato-destaque-icone {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 64px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: #12351f;
+    color: #facc15;
+}
+body .contato-destaque-icone i { color: #facc15; }
+body .contato-destaque p {
+    min-height: 44px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+}
+@media (max-width: 359px) {
+    body .contato-destaques { gap: 8px; }
+    body .contato-destaque-icone { width: 56px; height: 56px; flex-basis: 56px; }
+    body .contato-destaque p { min-height: 40px; font-size: 0.75rem; }
 }
 
 .botao-contato-ligar, .botao-contato-whatsapp { background: #15803d; }
@@ -1237,13 +1300,55 @@ body .btn-s:active, body .hero-botao:active, body .rodape-botao:active, body .bo
 body .btn-cheio { display: flex; width: 100%; }
 body .btn-verde, body .hero-botao-whats, body .rodape-botao-whatsapp, body .botao-contato-whatsapp, body .barra-contato .barra-whats, body form button[type="submit"] { background: #15803d; color: #fff; }
 body .btn-verde:hover, body .hero-botao-whats:hover, body .rodape-botao-whatsapp:hover, body .botao-contato-whatsapp:hover, body form button[type="submit"]:hover { background: #166534; }
+body .parceria-icone {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #12351f;
+    color: #facc15;
+}
+body .parceria-cta {
+    min-width: 210px;
+    min-height: 56px;
+    gap: 10px;
+    padding-inline: 18px;
+    box-shadow: 0 10px 24px rgba(21, 128, 61, 0.22);
+}
+body .parceria-cta .parceria-seta {
+    margin-left: 2px;
+    font-size: 1.15rem;
+    transition: transform 0.15s ease;
+}
+body .parceria-cta:hover .parceria-seta { transform: translateX(3px); }
+body .parceria-cta:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 4px;
+}
 body .btn-amarelo, body .rodape-botao-ligar, body .botao-contato-ligar, body .barra-contato .barra-ligar { background: #facc15; color: #12351f; }
 body .btn-amarelo:hover, body .rodape-botao-ligar:hover, body .botao-contato-ligar:hover { background: #eab308; }
 body .hero-botao-ligar { background: rgba(0, 0, 0, 0.35); color: #fff; box-shadow: inset 0 0 0 2px #facc15; }
-body .botao-contato { justify-content: flex-start; padding: 10px 14px; }
+body .botao-contato { justify-content: center; padding: 10px 14px; }
 body .botao-contato-texto small { opacity: 1; }
 body .botao-contato-seta { display: none; }
-body .botao-contato-icone, body .rodape-botao i { background: none; width: auto; height: auto; font-size: 1.35rem; }
+body .botao-contato-icone { width: 24px; height: 24px; flex: 0 0 24px; background: none; font-size: 1.25rem; }
+body .botao-contato-icone i { line-height: 1; }
+body .rodape-botao i { background: none; width: auto; height: auto; font-size: 1.35rem; }
+body .barra-contato i { width: 20px; height: 20px; flex-basis: 20px; font-size: 1.15rem; line-height: 1; }
+body .barra-contato i,
+body .botao-contato-icone i,
+body .rodape-botao i,
+body .hero-botao i.ri-phone-fill,
+body .btn-s i.ri-phone-fill { color: #14201a !important; }
+/* WhatsApp: ícone branco nos botões verdes (antes ficava preto); no link de texto herda a cor do texto */
+body .hero-botao-whats i,
+body .btn-s.btn-verde i,
+body .rodape-botao-whatsapp i,
+body .botao-contato-whatsapp .botao-contato-icone i,
+body .barra-contato .barra-whats i,
+body .whatsapp-flutuante i { color: #fff !important; }
 
 body .servico-link { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 40px; padding: 0 16px; border: 2px solid #15803d; border-radius: 10px; color: #14532d; font-weight: 700; text-decoration: none; }
 body .servico-link:hover { background: #15803d; color: #fff; text-decoration: none; }
@@ -1260,6 +1365,19 @@ body .carrossel-seta:hover, body button.rounded-full.absolute:hover { background
 body .whatsapp-flutuante::before { display: none; }
 
 body .rodape-botao { white-space: nowrap; padding: 10px 16px; }
+
+@media (max-width: 640px) {
+    body .parceria-icone { margin-inline: auto; }
+    body .parceria-cta { display: flex; width: 100%; min-width: 0; justify-content: center; }
+    footer .rodape-endereco { flex-direction: column; align-items: center; gap: 6px; }
+    footer .rodape-endereco span { text-align: center; }
+}
+
+@media (max-width: 359px) {
+    body .barra-contato { gap: 6px; padding-left: 6px; padding-right: 6px; }
+    body .barra-contato a { gap: 5px; padding: 8px 4px; font-size: 0.75rem; }
+    body .barra-contato i { width: 18px; height: 18px; flex-basis: 18px; font-size: 1rem; }
+}
 
 /* ---------- Mapa sob demanda ---------- */
 .mapa-capa, .mapa-quadro { flex: 1; width: 100%; min-height: 320px; border: 0; }
@@ -1299,4 +1417,17 @@ body .rodape-botao { white-space: nowrap; padding: 10px 16px; }
     .faq-lado { position: sticky; top: 96px; }
     .faq-lado .faq-filtros { display: grid; gap: 8px; }
     .faq-lado .faq-filtro { justify-content: flex-start; min-height: 48px; border-radius: 12px; }
+}
+
+/* Endereço do rodapé: ícone e texto centralizados em todas as telas */
+.rodape-endereco { justify-content: center; }
+
+/* Menu do cabeçalho sem faixa verde própria: usa o mesmo grafite do cabeçalho */
+header.menu-header nav, nav[aria-label="Menu mobile"] { background: transparent; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Ícone do WhatsApp: símbolo oficial (Simple Icons, CC0) desenhado em SVG, no lugar do glifo da fonte; usa a cor do texto */
+i.ri-whatsapp-fill { display: inline-flex; align-items: center; justify-content: center; }
+i.ri-whatsapp-fill::before {
+    content: "" !important; display: block; width: 1.15em; height: 1.15em; background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
