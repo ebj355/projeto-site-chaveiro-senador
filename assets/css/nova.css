@@ -1,0 +1,67 @@
+/* Visual novo (só nas páginas com <body class="nv">). Cores e fontes também em ferramentas/tailwind.config.js */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/bricolage.woff2') format('woff2'); }
+
+.nv { --verde: #0b7a3b; --cofre: #0e2a1b; --chave: #ffc914; --tinta: #14201a; --nevoa: #f3f6f2; --suave: cubic-bezier(.2, .7, .2, 1); color: var(--tinta); }
+.nv h2, .nv h3, .nv h4 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+.nv :focus-visible { outline: 3px solid var(--chave); outline-offset: 3px; }
+
+/* topo: mascote sobre o círculo amarelo e o recorte de dentes de chave (o único enfeite) */
+.nv .nv-topo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
+    clip-path: polygon(0 100%, 0 40%, 6% 40%, 9% 100%, 12% 0, 17% 0, 20% 65%, 24% 65%, 27% 15%, 33% 15%, 36% 100%, 41% 30%, 46% 30%, 49% 80%, 53% 80%, 56% 0, 61% 0, 64% 55%, 69% 55%, 72% 100%, 76% 20%, 82% 20%, 85% 70%, 90% 70%, 93% 35%, 100% 35%, 100% 100%); }
+.nv .nv-mascote { position: relative; display: grid; place-items: end center; width: min(13rem, 55vw); aspect-ratio: 1; }
+.nv .nv-mascote::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: var(--chave); }
+.nv .nv-mascote img { position: relative; width: auto; height: 108%; object-fit: contain; }
+@media (min-width: 1024px) { .nv .nv-mascote { width: min(26rem, 100%); } }
+.nv .nv-topo .hero-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; justify-content: center; }
+@media (min-width: 1024px) { .nv .nv-topo .hero-acoes { justify-content: flex-start; } }
+.nv .nv-topo .hero-botao-ligar { background: var(--chave); color: var(--tinta); border-color: var(--chave); }
+.nv .nv-topo .hero-botao-whats { background: var(--verde); color: #fff; }
+
+/* faixa de atendimento */
+.nv main { background: var(--nevoa); }
+.nv .nv-rapido { position: relative; padding-top: 2rem; }
+.nv .nv-rapido-caixa { box-shadow: 0 1px 2px rgb(14 42 27 / .06), 0 18px 40px -24px rgb(14 42 27 / .35); }
+.nv .nv-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; list-style: none; }
+.nv .nv-tipos li { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; background: var(--nevoa); border-radius: 1rem; padding: 1rem .4rem; font-size: .8125rem; font-weight: 600; line-height: 1.3; }
+.nv .nv-tipos i { font-size: 1.6rem; color: var(--verde); }
+
+/* seções */
+.nv #about, .nv #partnerships { background: var(--nevoa); }
+.nv #services, .nv #gallery { background: #fff; }
+.nv #services .cartao-servico { border-radius: 1.25rem; overflow: hidden; border: 1px solid #dfe7e0; }
+.nv #services .cartao-servico-foto { aspect-ratio: 4 / 3; height: auto; }
+.nv #services .cartao-servico-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* reação ao mouse e ao toque */
+.nv .btn-s, .nv .hero-botao { transition: transform .2s var(--suave), filter .2s; }
+.nv .btn-s:active, .nv .hero-botao:active { transform: scale(.97); }
+.nv .cartao-servico, .nv .nv-tipos li { transition: transform .35s var(--suave), box-shadow .35s var(--suave); }
+.nv #gallery img { transition: transform .6s var(--suave); }
+@media (hover: hover) {
+    .nv .btn-s:hover, .nv .hero-botao:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .nv .cartao-servico:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgb(14 42 27 / .4); }
+    .nv .nv-tipos li:hover { transform: translateY(-3px); }
+    .nv #gallery figure:hover img, .nv #gallery button:hover img { transform: scale(1.05); }
+}
+
+/* entrada ao rolar (nova.js). O título do topo só se move: fica visível desde o primeiro quadro. */
+@keyframes nv-sobe { from { transform: translateY(18px); } }
+@keyframes nv-chega { from { transform: scale(.9) rotate(-4deg); opacity: 0; } }
+.nv .nv-topo h1, .nv .nv-topo h1 ~ * { animation: nv-sobe .7s var(--suave) both; }
+.nv .nv-mascote { animation: nv-chega .8s var(--suave) .1s both; }
+.nv [data-rv] { opacity: 0; translate: 0 24px; }
+.nv [data-rv].visto { opacity: 1; translate: 0 0; transition: opacity .6s var(--suave) var(--atraso, 0s), translate .6s var(--suave) var(--atraso, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+    .nv *, .nv *::before, .nv *::after { animation: none !important; transition: none !important; }
+    .nv [data-rv] { opacity: 1; translate: none; }
+}
+
+.nv .menu-header nav { background: transparent; border: 0; }
+.nv .nv-mascote img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; }
+@media (max-width: 1023px) {
+    .nv .nv-mascote { width: 8.5rem; }
+    .nv .nv-topo h1 { font-size: 2.15rem; margin-bottom: .75rem; }
+    .nv .nv-topo .hero-acoes { margin-top: 1rem; }
+    .nv .nv-topo p + p { font-size: .9375rem; }
+}
