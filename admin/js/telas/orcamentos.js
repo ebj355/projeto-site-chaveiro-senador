@@ -329,7 +329,7 @@
                 '<strong>' + esc(i.nome) + '</strong><small>' + esc(detalhe) + '</small>' +
                 '</button>' +
                 '<div class="orc-produto-preco"><span>Preço</span><strong>' + brl(valor) + '</strong></div>' +
-                (selecionado ? '<div class="orc-produto-controles"><label>Qtd.<input type="number" min="1" step="1" value="' + qtd + '" data-prod-qtd /></label><label>Valor R$<input type="text" inputmode="decimal" value="' + String(valor).replace('.', ',') + '" data-prod-valor /></label></div>' : '') +
+                (selecionado ? '<div class="orc-produto-controles"><label>Qtd.<input type="number" min="1" max="999" step="1" value="' + qtd + '" data-prod-qtd /></label><label>Valor R$<input type="text" inputmode="decimal" value="' + String(valor).replace('.', ',') + '" data-prod-valor /></label></div>' : '') +
                 '</article>';
         }).join('') + '</div>';
 
@@ -349,7 +349,7 @@
             input.addEventListener('input', function () {
                 var card = input.closest('[data-chave]');
                 var p = rascunho.produtos.find(function (x) { return x.chave === card.dataset.chave; });
-                if (p) { p.qtd = Math.max(1, parseInt(input.value, 10) || 1); recalcular(); }
+                if (p) { p.qtd = Math.min(999, Math.max(1, parseInt(input.value, 10) || 1)); recalcular(); }
             });
         });
         alvo.querySelectorAll('[data-prod-valor]').forEach(function (input) {
@@ -388,7 +388,7 @@
         alvo.innerHTML = rascunho.extras.map(function (item, indice) {
             return '<div class="orc-extra-item" data-extra="' + indice + '">' +
                 '<input class="campo" data-extra-desc maxlength="160" placeholder="Descrição" value="' + esc(item.descricao) + '" />' +
-                '<input class="campo" data-extra-qtd type="number" min="1" step="1" value="' + item.qtd + '" aria-label="Quantidade" />' +
+                '<input class="campo" data-extra-qtd type="number" min="1" max="999" step="1" value="' + item.qtd + '" aria-label="Quantidade" />' +
                 '<input class="campo" data-extra-valor inputmode="decimal" placeholder="0,00" value="' + String(item.valor).replace('.', ',') + '" aria-label="Valor" />' +
                 '<strong>' + brl(item.qtd * item.valor) + '</strong>' +
                 '<button type="button" class="btn btn-perigo btn-pequeno" data-extra-remover aria-label="Remover"><i class="ri-delete-bin-line"></i></button></div>';
@@ -397,7 +397,7 @@
             var indice = Number(linha.dataset.extra);
             linha.querySelector('[data-extra-desc]').addEventListener('input', function (e) { rascunho.extras[indice].descricao = e.target.value; });
             linha.querySelector('[data-extra-qtd]').addEventListener('input', function (e) {
-                rascunho.extras[indice].qtd = Math.max(1, parseInt(e.target.value, 10) || 1);
+                rascunho.extras[indice].qtd = Math.min(999, Math.max(1, parseInt(e.target.value, 10) || 1));
                 renderizarExtras(); recalcular();
             });
             linha.querySelector('[data-extra-valor]').addEventListener('input', function (e) {

@@ -250,6 +250,51 @@ function regra_operador(string $chave, ?string $antes, string $depois): string
     return '';
 }
 
+/** Valor do estacionamento, igual ao de admin/js/nucleo/regras-estacionamento.js, com a tabela gravada no servidor. */
+function valor_estacionamento(int $minutos): float
+{
+    $c = json_decode((string) sql("SELECT valor FROM dados WHERE chave = 'est_config'")->fetchColumn(), true);
+    $c = (is_array($c) ? $c : []) + ['valorMinimo' => 5, 'valorHoraAdicional' => 2, 'toleranciaMin' => 0];
+    $excedente = $minutos - 60 - (float) $c['toleranciaMin'];
+    return round((float) $c['valorMinimo'] + (float) $c['valorHoraAdicional'] * ($excedente > 0 ? ceil($excedente / 60) : 0), 2);
+}
+
+/** Confere um registro novo ou alterado pelo operador. Devolve '' ou o motivo da recusa. */
+function registro_invalido(string $chave, array $r): string
+{
+    if ($chave === 'chaveiro_orcamentos_v2') {
+        $centavos = 0;
+        $itens = array_merge((array) ($r['produtos'] ?? []), (array) ($r['extras'] ?? []));
+        if (count($itens) > 200) return 'Itens demais no orçamento.';
+        foreach ($itens as $i) {
+            $q = $i['qtd'] ?? null;
+            $v = $i['valor'] ?? null;
+            if (!is_int($q) || $q < 1 || $q > 999 || !(is_int($v) || is_float($v)) || $v < 0 || $v > 100000) return 'Quantidade ou valor inválido no orçamento.';
+            $centavos += (int) round($q * $v * 100);
+        }
+        return abs($centavos - (int) round((float) ($r['total'] ?? -1) * 100)) > 0 ? 'O total do orçamento não confere.' : '';
+    }
+    if ($chave !== 'est_patio' && $chave !== 'est_historico') return '';
+    $campos = ['id', 'nome', 'placa', 'entrada', 'modelo', 'chave', 'registradoPor'];
+    if ($chave === 'est_historico') array_push($campos, 'saida', 'minutos', 'valor', 'pagamento', 'tabela', 'recebidoPor', 'valorRecebido', 'troco');
+    if (array_diff(array_keys($r), $campos)) return 'Campo não permitido.';
+    foreach ($r as $k => $v) if ($k !== 'tabela' && !(is_scalar($v) && strlen((string) $v) <= 200)) return 'Campo inválido.';
+    if (!preg_match('/^[A-Z0-9-]{7,8}$/', (string) ($r['placa'] ?? ''))) return 'Placa inválida.';
+    $entrada = strtotime((string) ($r['entrada'] ?? ''));
+    if ($entrada === false || $entrada > time() + 300) return 'Hora de entrada inválida.';
+    if ($chave === 'est_patio') return '';
+
+    $noPatio = por_id(sql("SELECT valor FROM dados WHERE chave = 'est_patio'")->fetchColumn() ?: null)[$r['id']] ?? null;
+    if (!$noPatio || $noPatio['placa'] !== $r['placa'] || $noPatio['entrada'] !== $r['entrada']) return 'Saída sem entrada correspondente no pátio.';
+    $saida = strtotime((string) ($r['saida'] ?? ''));
+    if ($saida === false || $saida < $entrada || $saida < time() - 1800 || $saida > time() + 300) return 'Hora de saída inválida. Abra a saída novamente.';
+    $minutos = intdiv($saida - $entrada, 60);
+    if (abs((int) ($r['minutos'] ?? -1) - $minutos) > 1) return 'Permanência não confere.';
+    if (abs((float) ($r['valor'] ?? -1) - valor_estacionamento((int) $r['minutos'])) > 0.001) return 'Valor não confere com a tabela de preços.';
+    if (isset($r['valorRecebido']) && (float) $r['valorRecebido'] < (float) $r['valor']) return 'Valor recebido menor que o total.';
+    return '';
+}
+
 $acao = (string) ($_GET['acao'] ?? '');
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $corpo = [];
@@ -501,6 +546,15 @@ try {
             $pdo->exec('ROLLBACK');
             registrar($eu['login'], 'ACESSO_NEGADO', $chave);
             responder(403, ['erro' => $motivo]);
+        }
+        if (!$admin && in_array($chave, ['est_patio', 'est_historico', 'chaveiro_orcamentos_v2'], true)) {
+            $antes = por_id($atual['valor'] ?? null) ?? [];
+            foreach (por_id($valor) ?? [] as $id => $registro) {
+                if (($antes[$id] ?? null) === $registro || !($motivo = registro_invalido($chave, $registro))) continue;
+                $pdo->exec('ROLLBACK');
+                registrar($eu['login'], 'DADOS_RECUSADOS', $chave . ': ' . $motivo);
+                responder(422, ['erro' => $motivo]);
+            }
         }
         sql('INSERT OR REPLACE INTO dados VALUES (?, ?, ?)', [$chave, $valor, $versao + 1]);
         $pdo->exec('COMMIT');

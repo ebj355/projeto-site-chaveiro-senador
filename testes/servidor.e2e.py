@@ -73,10 +73,14 @@ try:
         agora = dt.datetime.now(dt.timezone.utc)
         iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%S.000Z')
         carro = {'id': 'v1abc', 'nome': 'Fulano', 'placa': 'ABC1D23', 'entrada': iso(agora - dt.timedelta(minutes=90)), 'modelo': '', 'chave': '', 'registradoPor': 'Funcionario Um'}
-        saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7.0, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um'}
+        saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um'}
         checar('operador registra entrada', gravar(o, 'est_patio', [carro]) == 200)
         checar('operador não altera veículo do pátio', gravar(o, 'est_patio', [{**carro, 'placa': 'XXX0000'}]) == 403)
         checar('operador não tira veículo sem registrar saída', gravar(o, 'est_patio', []) == 403)
+        checar('servidor recusa valor menor que a tabela', gravar(o, 'est_historico', [{**saida, 'valor': 0.01}]) == 422)
+        checar('servidor recusa saída sem entrada no pátio', gravar(o, 'est_historico', [{**saida, 'id': 'inventado'}]) == 422)
+        checar('servidor recusa hora de saída antiga', gravar(o, 'est_historico', [{**saida, 'saida': iso(agora - dt.timedelta(minutes=80)), 'minutos': 10, 'valor': 5.0}]) == 422)
+        checar('servidor recusa campo desconhecido', gravar(o, 'est_historico', [{**saida, 'perfil': 'admin'}]) == 422)
         checar('operador registra saída', gravar(o, 'est_historico', [saida]) == 200)
         checar('e então libera a vaga', gravar(o, 'est_patio', []) == 200)
         checar('operador não altera o histórico', gravar(o, 'est_historico', [{**saida, 'valor': 1}]) == 403)
@@ -87,6 +91,16 @@ try:
         checar('operador apaga um cliente', gravar(o, 'chaveiro_clientes_v1', lista[1:]) == 200)
         r = api(o, 'dados', {'chave': 'chaveiro_orcamentos_v2', 'valor': 'null', 'versao': 0})
         checar('operador não zera uma lista', r['status'] == 403, r)
+        orc = {'id': 'o1', 'numero': 1, 'produtos': [{'descricao': 'Chave', 'qtd': 2, 'valor': 15.5}], 'extras': [], 'total': 31}
+        checar('total errado de orçamento é recusado', gravar(o, 'chaveiro_orcamentos_v2', [{**orc, 'total': 1}]) == 422)
+        checar('quantidade negativa é recusada', gravar(o, 'chaveiro_orcamentos_v2', [{**orc, 'produtos': [{'descricao': 'x', 'qtd': -2, 'valor': 15.5}], 'total': -31}]) == 422)
+        checar('orçamento correto é aceito', gravar(o, 'chaveiro_orcamentos_v2', [orc]) == 200)
+        o.reload(); o.wait_for_timeout(2000)
+        o.evaluate("() => { document.querySelector('[data-tela=patio]').click(); const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); document.getElementById('ent-hora').value = d.toISOString().slice(0, 16); document.getElementById('ent-placa').value = 'UIX1A23'; document.getElementById('form-entrada').requestSubmit(); }"); o.wait_for_timeout(1500)
+        o.evaluate("() => { const v = JSON.parse(localStorage.getItem('est_patio')).find(x => x.placa === 'UIX1A23'); document.querySelector(`[data-saida=\"${v.id}\"]`).click(); }"); o.wait_for_timeout(500)
+        o.evaluate("() => document.getElementById('btn-confirmar-saida').click()"); o.wait_for_timeout(2500)
+        o.reload(); o.wait_for_timeout(2000)
+        checar('saída feita pela tela do operador é aceita pelo servidor', o.evaluate("() => localStorage.getItem('est_historico').includes('UIX1A23') && !localStorage.getItem('est_patio').includes('UIX1A23')"))
         checar('dono pode excluir do histórico', gravar(a, 'est_historico', []) == 200)
 
         a.evaluate("() => { const g = i => document.getElementById(i); g('conta-atual').value = 'Senha#Dono2026'; g('conta-nova').value = 'Outra#Senha2026'; g('conta-nova2').value = 'Outra#Senha2026'; g('form-conta').requestSubmit(); }"); a.wait_for_timeout(2500)
