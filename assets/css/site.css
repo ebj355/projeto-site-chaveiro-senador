@@ -215,7 +215,7 @@ nav a:hover {
    5. RODAPÉ
    ===================================================================== */
 footer {
-    background: var(--gradient-primary);
+    background: linear-gradient(#12351f, #12351f); /* imagem vence o bg-gray-900; cor do fim da .faixa-escura */
     color: white;
     padding: 20px;
     text-align: center;
@@ -938,7 +938,7 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
    foto atrás, para o texto ficar fácil de ler */
 .faixa-escura {
     background-color: #1f2d3a;
-    background-image: linear-gradient(135deg, #0c2616 0%, #12351f 55%, #14532d 100%);
+    background-image: linear-gradient(180deg, #0c2616 0%, #14532d 50%, #12351f 100%);
 }
 
 /* Seções com foto de fundo: sombra leve no texto para ele se destacar da imagem */
