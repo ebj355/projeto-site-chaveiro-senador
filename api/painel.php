@@ -312,6 +312,7 @@ function regra_operador(string $chave, ?string $antes, string $depois): string
     $a = por_id($antes);
     $d = por_id($depois);
     if ($d === null) return 'Conteúdo inválido.';
+    if ($chave === 'est_patio' && count(array_column($d, 'placa')) !== count(array_unique(array_column($d, 'placa')))) return 'Este veículo já está no pátio.';
     $a ??= [];
     $removidos = array_diff_key($a, $d);
     $alterados = array_filter(array_intersect_key($d, $a), static fn ($r, $id) => $r !== $a[$id], ARRAY_FILTER_USE_BOTH);

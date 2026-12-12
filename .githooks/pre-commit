@@ -1,0 +1,6 @@
+#!/bin/sh
+# Barra commit com senha ou chave. Ativar uma vez: git config core.hooksPath .githooks
+if command -v gitleaks >/dev/null 2>&1; then
+    exec gitleaks protect --staged --redact --no-banner
+fi
+echo "aviso: gitleaks não instalado; commit sem verificação de segredos"

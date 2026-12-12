@@ -1,0 +1,17 @@
+name: seguranca
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: docker run --rm -v "$PWD:/r" ghcr.io/gitleaks/gitleaks:v8.24.3 detect -s /r --redact --no-banner
+      - name: semgrep
+        run: pipx run semgrep==1.189.0 scan --config p/javascript --config p/php --config p/python --severity ERROR --error --metrics=off --exclude '*.min.js' --exclude dist --exclude assets
+      - name: osv-scanner
+        run: docker run --rm -v "$PWD:/r" ghcr.io/google/osv-scanner:v1.9.2 --lockfile=/r/package-lock.json

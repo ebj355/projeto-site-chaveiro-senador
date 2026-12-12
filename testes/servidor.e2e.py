@@ -75,6 +75,7 @@ try:
         carro = {'id': 'v1abc', 'nome': 'Fulano', 'placa': 'ABC1D23', 'entrada': iso(agora - dt.timedelta(minutes=90)), 'modelo': '', 'chave': '', 'registradoPor': 'Funcionario Um'}
         saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um'}
         checar('operador registra entrada', gravar(o, 'est_patio', [carro]) == 200)
+        checar('envio repetido do mesmo veículo é recusado', gravar(o, 'est_patio', [carro, {**carro, 'id': 'v2rep'}]) == 403)
         checar('operador não altera veículo do pátio', gravar(o, 'est_patio', [{**carro, 'placa': 'XXX0000'}]) == 403)
         checar('operador não tira veículo sem registrar saída', gravar(o, 'est_patio', []) == 403)
         checar('servidor recusa valor menor que a tabela', gravar(o, 'est_historico', [{**saida, 'valor': 0.01}]) == 422)
