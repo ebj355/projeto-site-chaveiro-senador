@@ -57,6 +57,8 @@
             return;
         }
         avisar(r.erro || 'Não foi possível salvar no servidor.');
+        await baixarDados(); // recusado: a tela volta ao que está gravado
+        raiz.dispatchEvent(new Event('dados-restaurados'));
     }
     const enfileirar = (tarefa) => { fila = fila.then(tarefa).catch(() => avisar('Sem conexão com o servidor. A alteração não foi salva.')); return fila; };
 

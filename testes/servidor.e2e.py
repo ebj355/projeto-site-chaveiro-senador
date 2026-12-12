@@ -66,6 +66,28 @@ try:
         d = api(a, 'dados')['dados']
         checar('funcionário grava cliente no servidor', 'Cliente do Funcionario' in d['chaveiro_clientes_v1']['valor'])
         checar('gravação desatualizada é recusada', api(a, 'dados', {'chave': 'chaveiro_clientes_v1', 'valor': '[]', 'versao': 0})['status'] == 409)
+        import datetime as dt
+        def gravar(p, chave, lista):
+            atual = api(p, 'dados')['dados'].get(chave, {'versao': 0})
+            return api(p, 'dados', {'chave': chave, 'valor': json.dumps(lista), 'versao': atual['versao']})['status']
+        agora = dt.datetime.now(dt.timezone.utc)
+        iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+        carro = {'id': 'v1abc', 'nome': 'Fulano', 'placa': 'ABC1D23', 'entrada': iso(agora - dt.timedelta(minutes=90)), 'modelo': '', 'chave': '', 'registradoPor': 'Funcionario Um'}
+        saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7.0, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um'}
+        checar('operador registra entrada', gravar(o, 'est_patio', [carro]) == 200)
+        checar('operador não altera veículo do pátio', gravar(o, 'est_patio', [{**carro, 'placa': 'XXX0000'}]) == 403)
+        checar('operador não tira veículo sem registrar saída', gravar(o, 'est_patio', []) == 403)
+        checar('operador registra saída', gravar(o, 'est_historico', [saida]) == 200)
+        checar('e então libera a vaga', gravar(o, 'est_patio', []) == 200)
+        checar('operador não altera o histórico', gravar(o, 'est_historico', [{**saida, 'valor': 1}]) == 403)
+        checar('operador não apaga o histórico', gravar(o, 'est_historico', []) == 403)
+        v = api(o, 'dados')['dados']['chaveiro_clientes_v1']
+        lista = json.loads(v['valor'])
+        checar('operador não apaga vários clientes de uma vez', len(lista) >= 2 and gravar(o, 'chaveiro_clientes_v1', []) == 403)
+        checar('operador apaga um cliente', gravar(o, 'chaveiro_clientes_v1', lista[1:]) == 200)
+        r = api(o, 'dados', {'chave': 'chaveiro_orcamentos_v2', 'valor': 'null', 'versao': 0})
+        checar('operador não zera uma lista', r['status'] == 403, r)
+        checar('dono pode excluir do histórico', gravar(a, 'est_historico', []) == 200)
 
         a.evaluate("() => { const g = i => document.getElementById(i); g('conta-atual').value = 'Senha#Dono2026'; g('conta-nova').value = 'Outra#Senha2026'; g('conta-nova2').value = 'Outra#Senha2026'; g('form-conta').requestSubmit(); }"); a.wait_for_timeout(2500)
         checar('trocar a senha encerra outras sessões', api(a2, 'dados')['status'] == 401)

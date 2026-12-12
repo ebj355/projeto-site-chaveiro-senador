@@ -213,6 +213,43 @@ function codigo_instalacao(): string
 
 function sem_usuarios(): bool { return (int) sql('SELECT COUNT(*) FROM usuarios')->fetchColumn() === 0; }
 
+/** Lista gravada (id => registro em ordem estável). null = conteúdo que não é uma lista de registros. */
+function por_id(?string $json): ?array
+{
+    $lista = json_decode($json ?? '[]', true);
+    if (!is_array($lista)) return null;
+    $saida = [];
+    foreach ($lista as $r) {
+        if (!is_array($r) || !isset($r['id']) || !is_string($r['id']) || isset($saida[$r['id']])) return null;
+        ksort($r);
+        $saida[$r['id']] = $r;
+    }
+    return $saida;
+}
+
+/**
+ * O que o operador pode mudar em cada lista, registro por registro (o administrador não passa por aqui).
+ * Devolve '' ou o motivo da recusa.
+ */
+function regra_operador(string $chave, ?string $antes, string $depois): string
+{
+    if (!in_array($chave, ['est_patio', 'est_historico', 'chaveiro_clientes_v1', 'chaveiro_orcamentos_v2'], true)) return '';
+    $a = por_id($antes);
+    $d = por_id($depois);
+    if ($d === null) return 'Conteúdo inválido.';
+    $a ??= [];
+    $removidos = array_diff_key($a, $d);
+    $alterados = array_filter(array_intersect_key($d, $a), static fn ($r, $id) => $r !== $a[$id], ARRAY_FILTER_USE_BOTH);
+    if ($chave === 'est_historico' && ($removidos || $alterados)) return 'Só o administrador altera ou exclui o histórico.';
+    if ($chave === 'est_patio') {
+        if ($alterados) return 'Só o administrador altera um veículo já lançado.';
+        $hist = por_id(sql("SELECT valor FROM dados WHERE chave = 'est_historico'")->fetchColumn() ?: null) ?? [];
+        if (array_diff_key($removidos, $hist)) return 'Registre a saída antes de liberar o veículo.';
+    }
+    if (count($removidos) > 1) return 'Só o administrador apaga vários registros de uma vez.';
+    return '';
+}
+
 $acao = (string) ($_GET['acao'] ?? '');
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $corpo = [];
@@ -459,6 +496,11 @@ try {
         if ((int) ($corpo['versao'] ?? -1) !== $versao) {
             $pdo->exec('ROLLBACK');
             responder(409, ['erro' => 'Alterado em outro computador.', 'valor' => $atual['valor'] ?? null, 'versao' => $versao]);
+        }
+        if (!$admin && ($motivo = regra_operador($chave, $atual['valor'] ?? null, $valor))) {
+            $pdo->exec('ROLLBACK');
+            registrar($eu['login'], 'ACESSO_NEGADO', $chave);
+            responder(403, ['erro' => $motivo]);
         }
         sql('INSERT OR REPLACE INTO dados VALUES (?, ?, ?)', [$chave, $valor, $versao + 1]);
         $pdo->exec('COMMIT');
