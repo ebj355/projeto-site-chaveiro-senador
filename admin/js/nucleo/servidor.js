@@ -133,9 +133,9 @@
         };
 
         S.garantirAdminPadrao = () => Promise.resolve(false);
-        S.entrar = async (login, senha) => {
-            const r = await chamar('entrar', { login: String(login).trim().toLowerCase(), senha });
-            if (r.status !== 200) return { ok: false, msg: r.erro };
+        S.entrar = async (login, senha, codigo) => {
+            const r = await chamar('entrar', { login: String(login).trim().toLowerCase(), senha, codigo });
+            if (r.status !== 200) return { ok: false, msg: r.erro, precisa2fa: r.precisa2fa === true };
             limpar();
             if (r.usuario.trocarSenha) { senhaAtual = senha; guardarUsuarios([r.usuario]); }
             else await baixarDados();

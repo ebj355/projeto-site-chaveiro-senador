@@ -79,10 +79,16 @@
                 var senha = $('login-senha').value;
                 if (!login.trim() || !senha) { UI.erroForm('login-erro', 'Informe usuário e senha.'); return; }
                 ocupado(form, true);
-                A.Sessao.entrar(login, senha).then(function (r) {
+                A.Sessao.entrar(login, senha, $('login-codigo').value.trim()).then(function (r) {
                     ocupado(form, false);
+                    $('login-codigo').value = '';
+                    if (r.precisa2fa) {
+                        $('login-codigo-area').classList.remove('hidden');
+                        UI.erroForm('login-erro', r.msg); $('login-codigo').focus(); return;
+                    }
                     $('login-senha').value = '';
                     if (!r.ok) { UI.erroForm('login-erro', r.msg); $('login-senha').focus(); return; }
+                    $('login-codigo-area').classList.add('hidden');
                     UI.erroForm('login-erro', '');
                     form.reset();
                     if (r.trocarSenha) { mostrarFormulario('troca'); return; }

@@ -7,6 +7,7 @@
         IP_BARRADO: 'Tentativa de IP barrado', IP_BARRADO_AUTOMATICO: 'IP barrado automaticamente', IP_NAO_AUTORIZADO: 'IP não autorizado',
         ACESSO_SEM_LOGIN: 'Acesso sem login', ACESSO_NEGADO: 'Sem permissão', SENHA_ALTERADA: 'Trocou a senha',
         USUARIOS_ALTERADOS: 'Alterou usuários', DADOS_GRAVADOS: 'Gravou dados', CATALOGO_PUBLICADO: 'Publicou o catálogo', SEGURANCA_BARRAR: 'Barrou IP', SEGURANCA_LIBERAR: 'Liberou IP',
+        DUAS_ETAPAS_LIGADA: 'Ligou a verificação em duas etapas', DUAS_ETAPAS_DESLIGADA: 'Desligou a verificação em duas etapas',
         SEGURANCA_AUTORIZAR: 'Autorizou IP', SEGURANCA_DESAUTORIZAR: 'Removeu IP', SEGURANCA_SOMENTE: 'Restrição por IP'
     };
     let caixa = null;
@@ -54,6 +55,61 @@
                     el('td', { textContent: l.detalhe }),
                     el('td', {}, l.ip !== d.meuIp ? botao('Barrar', fazer('barrar', l.ip)) : null)))))));
     }
+
+    /* ---- Verificação em duas etapas (Configurações) ---- */
+    async function doisFatores(corpo) {
+        const r = await fetch('../api/painel.php?acao=2fa', corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Chaveiro': '1' }, body: JSON.stringify(corpo) } : { cache: 'no-store' });
+        const json = await r.json();
+        if (!r.ok) throw new Error(json.erro);
+        return json;
+    }
+    const campo = (id, rotulo, props) => el('label', { className: 'rotulo' }, rotulo, el('input', { id, className: 'campo', autocomplete: 'off', ...props }));
+    const tentar = (tarefa) => async () => { try { await tarefa(); } catch (e) { A.UI.toast(e.message || 'Sem conexão com o servidor.', 'erro'); } };
+
+    function cartao2fa(...filhos) {
+        document.getElementById('totp-caixa').replaceChildren(el('h3', { textContent: 'Verificação em duas etapas' }), ...filhos);
+    }
+
+    async function desenhar2fa() {
+        const { ativo } = await doisFatores();
+        const senha = campo('totp-senha', 'Sua senha', { type: 'password', autocomplete: 'current-password' });
+        const valor = (no) => no.querySelector('input').value.trim();
+        if (ativo) {
+            const codigo = campo('totp-codigo', 'Código do aplicativo ou reserva', { maxLength: 10 });
+            cartao2fa(el('p', { textContent: 'Ligada. O login pede a senha e um código do celular.' }), senha, codigo,
+                botao('Desligar', tentar(async () => { await doisFatores({ op: 'desativar', senha: valor(senha), codigo: valor(codigo) }); await desenhar2fa(); }), 'btn-perigo'));
+            return;
+        }
+        const iniciar = botao('Ligar', tentar(async () => {
+            const d = await doisFatores({ op: 'iniciar', senha: valor(senha) });
+            const codigo = campo('totp-codigo', 'Código de 6 números que o aplicativo mostrar', { inputMode: 'numeric', maxLength: 6, autocomplete: 'one-time-code' });
+            const ativar = botao('Confirmar', tentar(async () => {
+                const { reserva } = await doisFatores({ op: 'ativar', codigo: valor(codigo) });
+                cartao2fa(el('p', { textContent: 'Ligada. Guarde estes códigos reserva em papel. Cada um vale uma vez e eles não aparecem de novo.' }),
+                    el('pre', { id: 'totp-reservas', textContent: reserva.join('\n') }), botao('Já guardei', tentar(desenhar2fa)));
+            }));
+            ativar.id = 'totp-ativar';
+            cartao2fa(el('p', { textContent: 'Leia o QR Code com o Google Authenticator ou similar, ou digite a chave.' }),
+                el('img', { src: A.QR.imagem(d.uri), alt: 'QR Code para o aplicativo autenticador' }),
+                el('code', { id: 'totp-segredo', textContent: d.segredo.replace(/(.{4})/g, '$1 ').trim() }), codigo, ativar);
+        }));
+        iniciar.id = 'totp-iniciar';
+        cartao2fa(el('p', { textContent: 'Desligada. Ligue para que só a senha não baste para entrar.' }), senha, iniciar);
+    }
+
+    function observar2fa() {
+        const tela = document.getElementById('tela-config');
+        if (!tela) return;
+        new MutationObserver(() => {
+            const eu = A.Sessao.usuarioAtual();
+            const caixa2fa = document.getElementById('totp-caixa');
+            if (tela.classList.contains('hidden') || !A.Servidor.ativo || !eu || eu.perfil !== 'admin') { if (caixa2fa) caixa2fa.remove(); return; }
+            if (caixa2fa) return;
+            tela.prepend(el('section', { className: 'cartao seg-caixa', id: 'totp-caixa' }));
+            tentar(desenhar2fa)();
+        }).observe(tela, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('DOMContentLoaded', observar2fa);
 
     /** Chamado sempre que a tela Auditoria fica visível. */
     function observar() {

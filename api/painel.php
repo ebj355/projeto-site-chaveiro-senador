@@ -34,6 +34,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
+const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 function responder(int $status, array $corpo): void
 {
     http_response_code($status);
@@ -58,6 +60,7 @@ function banco(): PDO
     $pdo->exec('PRAGMA busy_timeout = 5000');
     $pdo->exec('CREATE TABLE IF NOT EXISTS usuarios (id TEXT PRIMARY KEY, login TEXT UNIQUE NOT NULL, nome TEXT NOT NULL, perfil TEXT NOT NULL, senha TEXT NOT NULL, ativo INTEGER NOT NULL, trocar INTEGER NOT NULL, sessao INTEGER NOT NULL DEFAULT 1, criado TEXT, ultimo TEXT)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS dados (chave TEXT PRIMARY KEY, valor TEXT NOT NULL, versao INTEGER NOT NULL)');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS totp (id TEXT PRIMARY KEY, segredo TEXT NOT NULL, ativo INTEGER NOT NULL, ultimo INTEGER NOT NULL DEFAULT 0, reserva TEXT NOT NULL)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS falhas (login TEXT, ip TEXT, quando INTEGER)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS registro (quando TEXT, usuario TEXT, ip TEXT, navegador TEXT, acao TEXT, detalhe TEXT, hash TEXT)');
     $pdo->exec('CREATE TABLE IF NOT EXISTS ips_barrados (ip TEXT PRIMARY KEY, ate INTEGER NOT NULL, motivo TEXT)');
@@ -164,6 +167,38 @@ function publico(array $u): array
 {
     return ['id' => $u['id'], 'login' => $u['login'], 'nome' => $u['nome'], 'perfil' => $u['perfil'],
         'ativo' => (bool) $u['ativo'], 'trocarSenha' => (bool) $u['trocar'], 'criadoEm' => $u['criado'], 'ultimoLogin' => $u['ultimo']];
+}
+
+/** Código de 6 dígitos (RFC 6238) para o segredo em base32 no passo de 30 s. */
+function totp_codigo(string $segredo, int $passo): string
+{
+    $bits = '';
+    foreach (str_split($segredo) as $c) $bits .= str_pad(decbin(strpos(BASE32, $c)), 5, '0', STR_PAD_LEFT);
+    $chave = '';
+    foreach (str_split($bits, 8) as $byte) if (strlen($byte) === 8) $chave .= chr(bindec($byte));
+    $h = hash_hmac('sha1', pack('J', $passo), $chave, true);
+    $n = unpack('N', substr($h, ord($h[19]) & 15, 4))[1] & 0x7fffffff;
+    return str_pad((string) ($n % 1000000), 6, '0', STR_PAD_LEFT);
+}
+
+/** Aceita o código do aplicativo (uma vez cada) ou um código reserva (que é descartado). */
+function totp_confere(array $t, string $codigo): bool
+{
+    $codigo = preg_replace('/[^0-9a-f]/', '', strtolower($codigo));
+    if (strlen($codigo) === 6) {
+        foreach ([-1, 0, 1] as $d) {
+            $passo = intdiv(time(), 30) + $d;
+            // o UPDATE condicional impede reusar o mesmo código, mesmo em pedidos simultâneos
+            if (hash_equals(totp_codigo($t['segredo'], $passo), $codigo))
+                return sql('UPDATE totp SET ultimo = ? WHERE id = ? AND ultimo < ?', [$passo, $t['id'], $passo])->rowCount() === 1;
+        }
+        return false;
+    }
+    $reserva = json_decode($t['reserva'], true);
+    $i = array_search(hash('sha256', $codigo), $reserva, true);
+    if ($i === false) return false;
+    array_splice($reserva, $i, 1);
+    return sql('UPDATE totp SET reserva = ? WHERE id = ? AND reserva = ?', [json_encode($reserva), $t['id'], $t['reserva']])->rowCount() === 1;
 }
 
 function senha_fraca(string $s, string $login): string
@@ -358,6 +393,15 @@ try {
             }
             responder(401, ['erro' => 'Usuário ou senha inválidos.']);
         }
+        $t = sql('SELECT * FROM totp WHERE id = ? AND ativo = 1', [$u['id']])->fetch();
+        if ($t) {
+            $codigo = (string) ($corpo['codigo'] ?? '');
+            if ($codigo === '') responder(401, ['erro' => 'Digite o código do aplicativo autenticador.', 'precisa2fa' => true]);
+            if (!totp_confere($t, $codigo)) {
+                registrar($login, 'LOGIN_FALHA', 'código de verificação');
+                responder(401, ['erro' => 'Código inválido ou já usado.', 'precisa2fa' => true]);
+            }
+        }
         sql('DELETE FROM falhas WHERE login = ? AND ip = ?', [$login, ip()]);
         sql('UPDATE usuarios SET ultimo = ? WHERE id = ?', [gmdate('c'), $u['id']]);
         abrir_sessao($u);
@@ -394,6 +438,7 @@ try {
             responder(401, ['erro' => 'Usuário ou código inválido.']);
         }
         @unlink($arqRec);
+        sql('DELETE FROM totp WHERE id = ?', [$u['id']]); // quem lê o arquivo da hospedagem também recupera um celular perdido
         // sobe a versão: encerra sessões abertas
         sql('UPDATE usuarios SET senha = ?, trocar = 0, sessao = sessao + 1 WHERE id = ?', [password_hash($nova, PASSWORD_DEFAULT), $u['id']]);
         sql('DELETE FROM falhas WHERE login IN (?, ?)', [$login, 'rec:' . $login]);
@@ -410,6 +455,42 @@ try {
 
     $eu = exigir_usuario();
     $admin = $eu['perfil'] === 'admin';
+
+    if ($acao === '2fa') {
+        if (!$admin) { registrar($eu['login'], 'ACESSO_NEGADO', '2fa'); responder(403, ['erro' => 'Sem permissão.']); }
+        $t = sql('SELECT * FROM totp WHERE id = ?', [$eu['id']])->fetch();
+        $ligado = $t && $t['ativo'];
+        if ($metodo === 'GET') responder(200, ['ativo' => (bool) $ligado]);
+        $op = (string) ($corpo['op'] ?? '');
+        $codigo = (string) ($corpo['codigo'] ?? '');
+        if (!reservar_tentativa('2fa:' . $eu['login'], [['login = ?', ['2fa:' . $eu['login']], MAX_FALHAS]])) responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
+        $liberar = static fn () => sql('DELETE FROM falhas WHERE login = ?', ['2fa:' . $eu['login']]);
+        if ($op === 'ativar') {
+            if ($ligado || !$t || !totp_confere($t, $codigo)) responder(401, ['erro' => 'Código inválido. Confira o relógio do celular.']);
+            $codigos = array_map(static fn () => bin2hex(random_bytes(5)), range(1, 8));
+            sql('UPDATE totp SET ativo = 1, reserva = ? WHERE id = ?', [json_encode(array_map(static fn ($c) => hash('sha256', $c), $codigos)), $eu['id']]);
+            $liberar();
+            registrar($eu['login'], 'DUAS_ETAPAS_LIGADA');
+            responder(200, ['reserva' => $codigos]);
+        }
+        if (!password_verify((string) ($corpo['senha'] ?? ''), $eu['senha'])) responder(401, ['erro' => 'Senha incorreta.']);
+        if ($op === 'iniciar') {
+            $liberar();
+            if ($ligado) responder(409, ['erro' => 'A verificação já está ligada.']);
+            $segredo = '';
+            for ($i = 0; $i < 32; $i++) $segredo .= BASE32[random_int(0, 31)];
+            sql("INSERT OR REPLACE INTO totp (id, segredo, ativo, ultimo, reserva) VALUES (?, ?, 0, 0, '[]')", [$eu['id'], $segredo]);
+            responder(200, ['segredo' => $segredo, 'uri' => 'otpauth://totp/Chaveiro%20Senador:' . rawurlencode($eu['login']) . '?secret=' . $segredo . '&issuer=Chaveiro%20Senador']);
+        }
+        if ($op === 'desativar') {
+            if (!$ligado || !totp_confere($t, $codigo)) responder(401, ['erro' => 'Código inválido ou já usado.']);
+            sql('DELETE FROM totp WHERE id = ?', [$eu['id']]);
+            $liberar();
+            registrar($eu['login'], 'DUAS_ETAPAS_DESLIGADA');
+            responder(200, ['ok' => true]);
+        }
+        responder(400, ['erro' => 'Pedido inválido.']);
+    }
 
     if ($acao === 'conferir-senha' && $metodo === 'POST') {
         responder(200, ['ok' => password_verify((string) ($corpo['senha'] ?? ''), $eu['senha'])]);
