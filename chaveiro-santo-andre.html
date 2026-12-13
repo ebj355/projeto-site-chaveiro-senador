@@ -14,7 +14,6 @@
             - Apresentação da empresa com caixas de Visão e Valores
             - Linha do tempo de serviços (Chaveiro, Afiação, Carimbos)
             - Faixa "Entre em contato"
-            - "O que fazemos": lista dos principais serviços
             - "Por que somos os melhores": quatro diferenciais com ícones
             - Rodapé: logo, links, endereço e botões discretos "Ligar" e
               "WhatsApp" (sem números na tela)
@@ -236,7 +235,7 @@
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
                             <!-- Coluna Esquerda - Texto -->
-                            <div class="space-y-8 relative">
+                            <div class="space-y-8 relative sobre-texto">
                                 <!-- Background com chaves (opcional, pode usar uma imagem de fundo) -->
                                 <div class="space-y-6">
                                     <p class="text-yellow-800 font-bold text-sm uppercase tracking-wider">SOBRE NÓS</p>
@@ -252,29 +251,14 @@
                                         .sobre-numeros li { padding: 1rem .75rem; text-align: center; background: #f3f6f2; border: 1px solid #dfe7e0; border-radius: 1rem; }
                                         .sobre-numeros strong { display: block; color: #14532d; font-size: 1.5rem; line-height: 1.15; font-weight: 800; }
                                         .sobre-numeros span { display: block; margin-top: .25rem; color: #4b5563; font-size: .875rem; line-height: 1.35; }
-                                        .sobre-lista-titulo { margin: 0 0 .875rem; color: #111827; font-size: 1.125rem; font-weight: 800; }
-                                        .sobre-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.25rem; }
-                                        .sobre-lista li { display: flex; align-items: center; gap: .625rem; color: #374151; font-size: 1rem; line-height: 1.35; font-weight: 600; }
-                                        .sobre-check { flex: none; display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #facc15; color: #12351f; font-size: 1.125rem; }
-                                        .sobre-check i { display: block; line-height: 1; }
-                                        @media (max-width: 767px) { .sobre-numeros, .sobre-extra { display: none; } }
+                                        @media (max-width: 767px) { .sobre-numeros { display: none; } }
+                                        @media (min-width: 1024px) { .sobre-texto { align-self: center; } }
                                     </style>
                                     <ul class="sobre-numeros">
                                         <li><strong>46 anos</strong><span>de tradição em chaveiro</span></li>
                                         <li><strong>5 cidades</strong><span>do ABC atendidas</span></li>
                                         <li><strong>8h às 22h</strong><span>de segunda a sexta</span></li>
                                     </ul>
-                                    <div class="sobre-extra">
-                                        <h3 class="sobre-lista-titulo">O que fazemos</h3>
-                                        <ul class="sobre-lista">
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Abertura de portas e de veículos</li>
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Chaves codificadas e controles</li>
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Reparo de ignição</li>
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Fechaduras digitais</li>
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Troca de segredo</li>
-                                        <li><span class="sobre-check"><i class="ri-check-line" aria-hidden="true"></i></span>Cópia de chaves, carimbos e afiação</li>
-                                        </ul>
-                                    </div>
                                 </div>
                             </div>
 

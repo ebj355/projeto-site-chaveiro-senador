@@ -10,13 +10,16 @@
         
             Estrutura:
             - Header fixo (o mesmo de todas as páginas)
-            - Banner "Perguntas Frequentes"
-            - Lista de perguntas: cada uma abre/fecha ao clicar (módulo
-              Perguntas em site.js, com aria-expanded para leitores de tela)
+            - Faixa de título "Perguntas Frequentes" (compacta)
+            - Coluna "Escolha um assunto" (4 assuntos, cada um com sua cor) + busca
+            - Perguntas agrupadas por assunto; cada uma abre/fecha e, quando há mais
+              informação, tem um "Ver detalhes" dentro da resposta
             - Rodapé: logo, links, endereço e botões discretos "Ligar" e
               "WhatsApp" (sem números na tela)
             - Botão flutuante de WhatsApp (acompanha a rolagem)
-            - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
+            - Estilos em assets/css/faq-dicas.css (tudo começa com .pg); busca e
+              filtros em assets/js/faq-dicas.js
+        
         
             Tecnologias: HTML5, Tailwind CSS (CDN), JavaScript puro, RemixIcon
             ============================================
@@ -68,6 +71,8 @@
 <link rel="stylesheet" href="assets/css/nova.css?v=5" />
     <link rel="stylesheet" href="assets/css/paginas.css?v=5" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=17">
+<link rel="stylesheet" href="assets/css/faq-dicas.css?v=20261213a" />
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Abrimos com ferramentas próprias, sem quebrar a fechadura nem marcar a porta. Na maioria dos casos, ela continua funcionando normalmente depois."}}, {"@type": "Question", "name": "Quanto tempo o chaveiro leva para abrir a minha porta?", "acceptedAnswer": {"@type": "Answer", "text": "Uma fechadura comum costuma abrir em 5 a 10 minutos. Multiponto ou blindada leva de 15 a 30 minutos, e as eletrônicas, até uns 40. Diga o tipo de fechadura quando chamar que já passamos uma estimativa. Ver detalhes Ocultar detalhes Fechadura comum: 5 a 10 minutos. Multiponto ou blindada: 15 a 30 minutos. Eletrônica ou de alta segurança: até 40 minutos. Porta apenas encostada abre bem mais rápido. Se alguém já tentou forçar a fechadura, pode demorar mais e ser preciso trocá-la. Em Santo André e região, o chaveiro costuma chegar em 15 a 30 minutos, conforme o trânsito e a distância."}}, {"@type": "Question", "name": "Vocês atendem 24 horas para emergências?", "acceptedAnswer": {"@type": "Answer", "text": "A loja funciona de segunda a sexta, das 8h às 22h, e aos sábados, das 8h às 16h. Não abrimos 24 horas, mas aos domingos fazemos atendimento emergencial: chame no WhatsApp e conte o que aconteceu."}}, {"@type": "Question", "name": "Perdi a chave do carro, e agora? Vocês fazem a cópia codificada?", "acceptedAnswer": {"@type": "Answer", "text": "Fazemos. Chave codificada, canivete, presencial (keyless) e programação do imobilizador para a maioria dos carros vendidos no Brasil. Mande a marca, o modelo e o ano pelo WhatsApp que confirmamos na hora. Ver modelos atendidos Ocultar modelos Fiat Toro, Argo, Mobi, Cronos, Doblo, Ducato, Fiorino, Idea, Linea, Palio, Punto, Siena, Strada, Uno. Volkswagen T-Cross, Nivus, Polo, Virtus, Amarok, Tiguan, Passat, Parati, Kombi, CrossFox, Fox, Gol, Golf, Jetta, Saveiro, SpaceFox, Up, Voyage. Chevrolet Tracker, S10, Equinox, Camaro, Corvette, Silverado, Corsa, Vectra, Astra, Agile, D10/D20, Celta, Classic, Cobalt, Cruze, Montana, Onix / Onix Plus, Prisma, Spin. Ford F1000, F250, Courier, EcoSport, Edge, Fiesta, Focus, Fusion, Ka, Ranger. Hyundai Elantra, Creta, HR, HB20, HB20S, i30, ix35, Santa Fé, Tucson, Veloster, Vera Cruz. Renault Captur, Oroch, Kwid, Master, Kangoo, Clio, Duster, Fluence, Logan, Mégane, Sandero, Scénic. Toyota Corolla, Etios, Fielder, Hilux, RAV4, Yaris. Honda City, Civic, CR-V, Fit, HR-V, WR-V, Accord. Mitsubishi ASX, L200, Eclipse, Lancer, Outlander, Pajero. Nissan Frontier, Livina, March, Kicks, Sentra, Tiida, Versa. Citroën Aircross, C3, C4, C4 Cactus. Peugeot 206/207, 208/307, 308/408, 2008/3008, Hoggar, Boxer, Partner. CAOA Chery Tiggo, Arrizo, QQ. Volvo XC40, S60, XC60, S90. Kia Sportage, Cerato, Rio, Sorento, Carnival, Besta, K2500. Land Rover Defender, Evoque, Discovery, Velar, Range Rover. Outras Marcas Iveco Daily, JAC T40, T50, T60, T80, V-260, Troller T4. Suzuki e Jeep Swift, S-Cross, Jimny, Vitara, Compass, Wrangler, Cherokee."}}, {"@type": "Question", "name": "Vocês atendem a marca do meu carro?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, trabalhamos com todas as principais marcas de veículos, incluindo Toyota, Honda, Volkswagen, Fiat, Chevrolet, Ford, Hyundai, Kia, Mercedes-Benz, BMW, Audi e muitas outras. Nossa expertise abrange desde modelos mais antigos até os mais modernos."}}, {"@type": "Question", "name": "Mudei de casa: preciso trocar a fechadura?", "acceptedAnswer": {"@type": "Answer", "text": "Vale muito a pena. Você não sabe com quem ficaram as cópias das chaves antigas. Na maioria das vezes nem é preciso trocar a fechadura inteira: a troca de segredo já invalida as chaves antigas e custa menos. Ver detalhes Ocultar detalhes Depois de uma mudança, não dá para saber quantas cópias da chave antiga existem. Antigos moradores e prestadores de serviço podem ter ficado com uma. O ideal é resolver antes de se mudar ou no mesmo dia. Se a fechadura estiver boa, a troca de segredo já resolve; se for antiga ou simples, vale trocar a peça inteira. Opções para a porta de entrada Tetra: boa resistência contra arrombamento. Eletrônica com senha: dispensa chave e permite códigos temporários. Biométrica: abre com a impressão digital. De sobrepor reforçada: segunda camada de proteção."}}, {"@type": "Question", "name": "Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta?", "acceptedAnswer": {"@type": "Answer", "text": "Para quem esquece ou perde chave, para casas com muita gente entrando e saindo e para empresas, costuma valer. Ela abre por senha, cartão, digital ou celular, mas precisa de pilhas e custa mais que a comum. O modelo depende da porta: a gente avalia e indica. Ver detalhes Ocultar detalhes A fechadura digital abre por senha, cartão, biometria ou aplicativo. Compensa para quem perde chaves ou tem muita gente entrando e saindo. Pontos de atenção depende de bateria ou energia custa mais que a fechadura convencional precisa de instalação correta e manutenção Faixas de preço Com senha: R$ 600 a R$ 900 Biométrica: R$ 1.000 a R$ 2.500 Ligada à automação: a partir de R$ 3.000 Antes de comprar, confira a autonomia da bateria, a assistência técnica na região e se o modelo serve na sua porta."}}, {"@type": "Question", "name": "Qual a melhor fechadura para porta de madeira, aço ou vidro?", "acceptedAnswer": {"@type": "Answer", "text": "Cada porta pede um tipo: madeira aceita bem tetra e multiponto, aço pede modelos próprios para chapa metálica e vidro precisa de fechadura específica, sem furar o vidro de qualquer jeito. Veja o guia completo abaixo. Ver detalhes Ocultar detalhes Madeira: fechadura de embutir, reforçada ou digital. Aço: de sobrepor reforçada, multiponto ou com cilindro europeu. Vidro: de sobrepor para vidro, tipo boca de lobo ou digital própria para vidro. Observe a resistência do cilindro, o número de travas, o material e a certificação. Uma fechadura incompatível com a porta ou mal instalada perde boa parte da proteção."}}, {"@type": "Question", "name": "Chaveiro para casa ou para empresa: o que muda?", "acceptedAnswer": {"@type": "Answer", "text": "Em casa o foco é proteger a família: troca de segredo, abertura e fechaduras mais fortes. Na empresa entram controle de acesso, chave mestra e manutenção de várias portas. Atendemos os dois. Ver detalhes Ocultar detalhes Para casas e condomínios abertura de portas troca de fechadura ou de segredo cópia de chaves instalação de fechadura digital Para empresas e lojas fechaduras de alta segurança controle de cópias de chaves controle de acesso por senha, cartão ou biometria troca de segredo após saída de funcionários abertura e manutenção de cofres"}}, {"@type": "Question", "name": "Vocês atendem na minha cidade?", "acceptedAnswer": {"@type": "Answer", "text": "O Chaveiro Senador atende em Santo André e toda a região do ABC, incluindo São Bernardo do Campo, Mauá, Diadema, São Caetano do Sul e também São Paulo."}}, {"@type": "Question", "name": "Onde fica a loja?", "acceptedAnswer": {"@type": "Answer", "text": "Estamos localizados na Rua Senador Flaquer, 561, Centro, Santo André - SP, CEP 09010-060."}}, {"@type": "Question", "name": "Quanto custa chamar um chaveiro no ABC?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do serviço, da fechadura e da urgência. Para ter uma ideia: abrir uma porta comum fica, em média, entre R$ 120 e R$ 250 na região. O jeito mais rápido de saber o valor certo é pedir o orçamento pelo WhatsApp. Ver tabela de preços Ocultar tabela O preço depende do serviço, do tipo de fechadura, da urgência e da distância. Valores médios na região: Serviço Preço Médio Cópia de chave simples R$ 10 a R$ 25 Abertura de porta residencial R$ 120 a R$ 250 Troca de fechadura comum R$ 150 a R$ 350 Troca de segredo R$ 200 a R$ 400 Instalação de fechadura eletrônica R$ 300 a R$ 600 Abertura de cofre R$ 300 a R$ 800 Serviço automotivo (abrir carro) R$ 120 a R$ 300 Programação de chave automotiva R$ 250 a R$ 900 Valores podem variar conforme o bairro e a complexidade."}}, {"@type": "Question", "name": "Quais serviços vocês fazem?", "acceptedAnswer": {"@type": "Answer", "text": "O Chaveiro Senador oferece uma ampla gama de serviços especializados em Santo André e região do ABC. Nossos principais serviços incluem: Abertura de Portas Residencial Chave Codificada Automotiva Abertura de Veículos Reparo de Ignição Fechadura Digital Troca de Segredo Instalação de Fechaduras Conserto de Fechaduras Abertura de Cofre Serviços Comerciais Serviços Residenciais Confecção de Chaves Venda e Codificação de Controle de Portão Instalação de Olho Mágico Venda de Bateria e Cadeados Para mais detalhes sobre cada serviço, visite nossa página de Nossos Serviços."}}, {"@type": "Question", "name": "Por que chamar um chaveiro profissional em vez de improvisar?", "acceptedAnswer": {"@type": "Answer", "text": "Forçar a porta ou a fechadura por conta própria costuma sair mais caro: estraga o miolo, a porta ou o batente. O chaveiro tem ferramenta certa, resolve rápido e sem danos."}}]}</script>
 </head>
     <body class="nv">
         <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
@@ -195,548 +200,138 @@
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
                 <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
                 <main id="conteudo" tabindex="-1">
-                <!-- ============================================
-                     BANNER "PERGUNTAS FREQUENTES"
-                     ============================================
-                     Faixa de título da página com a trilha "Início > FAQ".
-                     ============================================ -->
-                <section
-                    class="nv-interno relative w-full h-[260px] sm:h-[400px] md:h-[500px] overflow-hidden bg-cover bg-center"
-                    style="
-                        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a&quot;);
-                    "
-                >
-                    <div class="relative w-full h-full flex items-center">
-                        <div class="relative flex items-center pl-5 sm:pl-8 md:pl-12 pr-5 sm:pr-8">
-                            <div class="text-white z-10">
-                                <h1 class="text-[2rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 sm:mb-4">Perguntas Frequentes</h1>
-                                <p class="text-base sm:text-xl md:text-2xl text-white/90">Tire suas dúvidas sobre o Chaveiro Senador em Santo André</p>
-                            </div>
-                            <!-- Linha Amarela Vertical Separadora -->
-                            <div class="absolute right-0 top-0 bottom-0 w-1 bg-yellow-400 z-20"></div>
-                        </div>
+                <div class="pg">
+                <div class="pg-hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), url(&quot;imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a&quot;);">
+                    <div class="pg-cont">
+                        <p class="pg-trilha"><a href="chaveiro-em-santo-andre.html">Início</a> &rsaquo; Perguntas Frequentes</p>
+                        <h1>Perguntas Frequentes</h1>
+                        <p class="pg-sub">Tire suas dúvidas sobre o Chaveiro Senador em Santo André</p>
+                        <div class="pg-risco"></div>
                     </div>
-                </section>
-
-                <!-- ============================================
-                     PERGUNTAS FREQUENTES
-                     ============================================
-                     Cada item tem um botão (pergunta) e um painel (resposta).
-                     O módulo Perguntas de site.js abre um item e fecha os outros.
-                     ============================================ -->
-                <section id="faq" class="py-12 md:py-20 bg-white">
-                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-8 md:mb-10">
-                            <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3">Como podemos ajudar?</h2>
-                            <p class="text-base sm:text-xl text-gray-600 max-w-2xl mx-auto">
-                                Respostas diretas para as dúvidas mais comuns. Está com pressa? Digite abaixo ou fale com a gente no WhatsApp.
-                            </p>
-                        </div>
-
-                        <!-- Busca: filtra perguntas e respostas enquanto a pessoa digita (módulo FaqBusca em site.js) -->
-                        <div class="urgente"><h2>Precisa de ajuda agora?</h2><div class="urgente-lista"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener"><i class="ri-door-lock-line" aria-hidden="true"></i><span>Fiquei trancado fora</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20chave%20do%20meu%20carro." target="_blank" rel="noopener"><i class="ri-car-line" aria-hidden="true"></i><span>Chave do carro</span><small>Chamar no WhatsApp</small></a><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20A%20chave%20quebrou%20dentro%20da%20fechadura." target="_blank" rel="noopener"><i class="ri-key-2-line" aria-hidden="true"></i><span>Chave quebrou na fechadura</span><small>Chamar no WhatsApp</small></a></div></div>
-<div class="faq-layout"><aside class="faq-lado">
-<div class="faq-busca" role="search">
-                            <i class="ri-search-line" aria-hidden="true"></i>
-                            <label for="faq-busca" class="sr-only">Buscar nas perguntas frequentes</label>
-                            <input id="faq-busca" type="search" placeholder="Digite sua dúvida (ex.: porta trancada, chave do carro)" autocomplete="off" maxlength="60" />
-                        </div>
-
-                        <!-- Filtros por categoria -->
-                        <div class="faq-filtros" aria-label="Filtrar por assunto">
-                            <button type="button" class="faq-filtro ativo" data-faq-filtro="todas" aria-pressed="true"><i class="ri-apps-2-fill" aria-hidden="true"></i>Todas</button>
-                            <button type="button" class="faq-filtro" data-faq-filtro="emergencia" aria-pressed="false"><i class="ri-alarm-warning-fill" aria-hidden="true"></i>Emergências e aberturas</button>
-                            <button type="button" class="faq-filtro" data-faq-filtro="automotivo" aria-pressed="false"><i class="ri-car-fill" aria-hidden="true"></i>Automotivo</button>
-                            <button type="button" class="faq-filtro" data-faq-filtro="fechaduras" aria-pressed="false"><i class="ri-shield-keyhole-fill" aria-hidden="true"></i>Fechaduras e segurança</button>
-                            <button type="button" class="faq-filtro" data-faq-filtro="atendimento" aria-pressed="false"><i class="ri-store-2-fill" aria-hidden="true"></i>Atendimento e preços</button>
-                        </div>
-                        <p id="faq-contagem" class="faq-contagem" aria-live="polite"></p>
-
-                        <!-- Grupo: Emergências e aberturas -->
-                        </aside><div class="faq-principal">
-<div class="faq-grupo" data-faq-grupo data-categoria="emergencia">
-                            <div class="faq-grupo-titulo">
-                                <span class="faq-grupo-icone"><i class="ri-alarm-warning-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <h3>Emergências e aberturas</h3>
-                                    <p>Porta trancada, chave quebrada ou perdida</p>
-                                </div>
-                            </div>
-                            <div class="faq-lista">
-                                <!-- Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada? -->
-                                <div class="faq-item" data-faq-item data-categoria="emergencia">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada?</h4><span class="faq-previa">Sim. Abrimos com ferramentas próprias, sem quebrar a fechadura nem marcar a porta.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p><strong>Sim.</strong> Abrimos com ferramentas próprias, sem quebrar a fechadura nem marcar a porta. Na maioria dos casos, ela continua funcionando normalmente depois.</p></div>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Ficou preso do lado de fora? Chame no WhatsApp para atendimento imediato</span>
-                                        </a>
+                </div>
+                <div class="pg-corpo" data-pg data-pg-exclusivo data-pg-singular="pergunta" data-pg-plural="perguntas">
+                    <div class="pg-cont">
+                        <div class="pg-layout">
+                            <div class="pg-lateral">
+                                <p class="pg-rotulo">Escolha um assunto</p>
+                                <div class="pg-cats" role="group" aria-label="Filtrar por assunto"><button type="button" class="pg-cat cat-emergencia" data-pg-chip="emergencia" aria-pressed="false"><span class="pg-cat-ico"><i class="ri-alarm-warning-fill" aria-hidden="true"></i></span><span class="pg-cat-txt"><span class="pg-cat-nome">Emergências e aberturas</span><span class="pg-cat-qtd">3 perguntas</span></span></button><button type="button" class="pg-cat cat-automotivo" data-pg-chip="automotivo" aria-pressed="false"><span class="pg-cat-ico"><i class="ri-car-fill" aria-hidden="true"></i></span><span class="pg-cat-txt"><span class="pg-cat-nome">Automotivo</span><span class="pg-cat-qtd">2 perguntas</span></span></button><button type="button" class="pg-cat cat-fechaduras" data-pg-chip="fechaduras" aria-pressed="false"><span class="pg-cat-ico"><i class="ri-shield-keyhole-fill" aria-hidden="true"></i></span><span class="pg-cat-txt"><span class="pg-cat-nome">Fechaduras e segurança</span><span class="pg-cat-qtd">4 perguntas</span></span></button><button type="button" class="pg-cat cat-atendimento" data-pg-chip="atendimento" aria-pressed="false"><span class="pg-cat-ico"><i class="ri-store-2-fill" aria-hidden="true"></i></span><span class="pg-cat-txt"><span class="pg-cat-nome">Atendimento e preços</span><span class="pg-cat-qtd">5 perguntas</span></span></button></div>
+                                <div class="pg-busca-bloco">
+                                    <p class="pg-rotulo">Ou busque pela palavra</p>
+                                    <div class="pg-busca" role="search">
+                                        <i class="ri-search-line" aria-hidden="true"></i>
+                                        <label for="pg-busca" class="pg-so-leitor">Buscar nas perguntas frequentes</label>
+                                        <input id="pg-busca" type="search" data-pg-busca placeholder="Ex.: chave do carro" autocomplete="off" maxlength="60" />
                                     </div>
-                                </div>
-                                <!-- Quanto tempo o chaveiro leva para abrir a minha porta? -->
-                                <div class="faq-item" data-faq-item data-categoria="emergencia">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto tempo o chaveiro leva para abrir a minha porta?</h4><span class="faq-previa">Uma fechadura comum costuma abrir em 5 a 10 minutos.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Uma fechadura comum costuma abrir em <strong>5 a 10 minutos</strong>. Multiponto ou blindada leva de 15 a 30 minutos, e as eletrônicas, até uns 40. Diga o tipo de fechadura quando chamar que já passamos uma estimativa.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><ul class="list-disc pl-5 space-y-1"><li><strong>Fechadura comum:</strong> 5 a 10 minutos.</li><li><strong>Multiponto ou blindada:</strong> 15 a 30 minutos.</li><li><strong>Eletrônica ou de alta segurança:</strong> até 40 minutos.</li></ul><p>Porta apenas encostada abre bem mais rápido. Se alguém já tentou forçar a fechadura, pode demorar mais e ser preciso trocá-la.</p><p>Em Santo André e região, o chaveiro costuma chegar em 15 a 30 minutos, conforme o trânsito e a distância.</p></div></div></details>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Ficou preso do lado de fora? Chame no WhatsApp para atendimento imediato</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- Vocês atendem 24 horas para emergências? -->
-                                <div class="faq-item" data-faq-item data-categoria="emergencia">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Vocês atendem 24 horas para emergências?</h4><span class="faq-previa">A loja funciona de segunda a sexta, das 8h às 22h, e aos sábados, das 8h às 16h.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>A loja funciona de <strong>segunda a sexta, das 8h às 22h</strong>, e aos <strong>sábados, das 8h às 16h</strong>. Não abrimos 24 horas, mas aos domingos fazemos atendimento emergencial: chame no WhatsApp e conte o que aconteceu.</p></div>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Estou%20trancado%20do%20lado%20de%20fora%20e%20preciso%20de%20um%20chaveiro." target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Ficou preso do lado de fora? Chame no WhatsApp para atendimento imediato</span>
-                                        </a>
+                                    <div class="pg-contagem-linha">
+                                        <p class="pg-contagem" data-pg-contagem aria-live="polite"></p>
+                                        <button type="button" class="pg-link" data-pg-limpar data-pg-todas hidden>Ver tudo</button>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- Grupo: Automotivo -->
-                        <div class="faq-grupo" data-faq-grupo data-categoria="automotivo">
-                            <div class="faq-grupo-titulo">
-                                <span class="faq-grupo-icone"><i class="ri-car-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <h3>Automotivo</h3>
-                                    <p>Chave codificada, cópias e ignição</p>
+                            <div class="pg-principal" data-pg-resultados>
+                        <div class="pg-grupo cat-emergencia" data-pg-grupo data-cat="emergencia" role="group" aria-labelledby="g-emergencia">
+                                <div class="pg-grupo-tit">
+                                    <span class="pg-grupo-ico"><i class="ri-alarm-warning-fill" aria-hidden="true"></i></span>
+                                    <div><h2 id="g-emergencia">Emergências e aberturas</h2><p>Porta trancada, chave quebrada ou perdida</p></div>
+                                    <span class="pg-grupo-qtd">3 perguntas</span>
+                                </div>
+                                <div class="pg-lista">
+                                    <details class="pg-q" id="faq-1" data-pg-item data-cat="emergencia">
+                                    <summary><span>Fiquei trancado do lado de fora! Vocês abrem a porta sem estragar nada?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p><strong>Sim.</strong> Abrimos com ferramentas próprias, sem quebrar a fechadura nem marcar a porta. Na maioria dos casos, ela continua funcionando normalmente depois.</p></div>
+                                </details>
+<details class="pg-q" id="faq-2" data-pg-item data-cat="emergencia">
+                                    <summary><span>Quanto tempo o chaveiro leva para abrir a minha porta?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Uma fechadura comum costuma abrir em <strong>5 a 10 minutos</strong>. Multiponto ou blindada leva de 15 a 30 minutos, e as eletrônicas, até uns 40. Diga o tipo de fechadura quando chamar que já passamos uma estimativa.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver detalhes</span><span class="pg-t-fechar">Ocultar detalhes</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><ul><li><strong>Fechadura comum:</strong> 5 a 10 minutos.</li><li><strong>Multiponto ou blindada:</strong> 15 a 30 minutos.</li><li><strong>Eletrônica ou de alta segurança:</strong> até 40 minutos.</li></ul><p>Porta apenas encostada abre bem mais rápido. Se alguém já tentou forçar a fechadura, pode demorar mais e ser preciso trocá-la.</p><p>Em Santo André e região, o chaveiro costuma chegar em 15 a 30 minutos, conforme o trânsito e a distância.</p></div></details></div>
+                                </details>
+<details class="pg-q" id="faq-3" data-pg-item data-cat="emergencia">
+                                    <summary><span>Vocês atendem 24 horas para emergências?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>A loja funciona de <strong>segunda a sexta, das 8h às 22h</strong>, e aos <strong>sábados, das 8h às 16h</strong>. Não abrimos 24 horas, mas aos domingos fazemos atendimento emergencial: chame no WhatsApp e conte o que aconteceu.</p></div>
+                                </details>
                                 </div>
                             </div>
-                            <div class="faq-lista">
-                                <!-- Perdi a chave do carro, e agora? Vocês fazem a cópia codificada? -->
-                                <div class="faq-item" data-faq-item data-categoria="automotivo">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Perdi a chave do carro, e agora? Vocês fazem a cópia codificada?</h4><span class="faq-previa">Fazemos. Chave codificada, canivete, presencial (keyless) e programação do imobilizador para a maioria dos carros vendidos no Brasil.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p><strong>Fazemos.</strong> Chave codificada, canivete, presencial (keyless) e programação do imobilizador para a maioria dos carros vendidos no Brasil. Mande a marca, o modelo e o ano pelo WhatsApp que confirmamos na hora.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><p>Fazemos chave codificada, canivete, presencial (keyless) e programação do imobilizador. Veja alguns modelos atendidos e consulte os demais:</p><div class="space-y-4 mt-6">
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Fiat</p>
-                                                            <p class="text-gray-700">
-                                                                Toro, Argo, Mobi, Cronos, Doblo, Ducato, Fiorino, Idea, Linea, Palio, Punto, Siena,
-                                                                Strada, Uno.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Volkswagen</p>
-                                                            <p class="text-gray-700">
-                                                                T-Cross, Nivus, Polo, Virtus, Amarok, Tiguan, Passat, Parati, Kombi, CrossFox, Fox, Gol,
-                                                                Golf, Jetta, Saveiro, SpaceFox, Up, Voyage.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Chevrolet</p>
-                                                            <p class="text-gray-700">
-                                                                Tracker, S10, Equinox, Camaro, Corvette, Silverado, Corsa, Vectra, Astra, Agile,
-                                                                D10/D20, Celta, Classic, Cobalt, Cruze, Montana, Onix / Onix Plus, Prisma, Spin.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Ford</p>
-                                                            <p class="text-gray-700">
-                                                                F1000, F250, Courier, EcoSport, Edge, Fiesta, Focus, Fusion, Ka, Ranger.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Hyundai</p>
-                                                            <p class="text-gray-700">
-                                                                Elantra, Creta, HR, HB20, HB20S, i30, ix35, Santa Fé, Tucson, Veloster, Vera Cruz.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Renault</p>
-                                                            <p class="text-gray-700">
-                                                                Captur, Oroch, Kwid, Master, Kangoo, Clio, Duster, Fluence, Logan, Mégane, Sandero,
-                                                                Scénic.
-                                                            </p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Toyota</p>
-                                                            <p class="text-gray-700">Corolla, Etios, Fielder, Hilux, RAV4, Yaris.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Honda</p>
-                                                            <p class="text-gray-700">City, Civic, CR-V, Fit, HR-V, WR-V, Accord.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Mitsubishi</p>
-                                                            <p class="text-gray-700">ASX, L200, Eclipse, Lancer, Outlander, Pajero.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Nissan</p>
-                                                            <p class="text-gray-700">Frontier, Livina, March, Kicks, Sentra, Tiida, Versa.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Citroën</p>
-                                                            <p class="text-gray-700">Aircross, C3, C4, C4 Cactus.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Peugeot</p>
-                                                            <p class="text-gray-700">206/207, 208/307, 308/408, 2008/3008, Hoggar, Boxer, Partner.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para CAOA Chery</p>
-                                                            <p class="text-gray-700">Tiggo, Arrizo, QQ.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Volvo</p>
-                                                            <p class="text-gray-700">XC40, S60, XC60, S90.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Kia</p>
-                                                            <p class="text-gray-700">Sportage, Cerato, Rio, Sorento, Carnival, Besta, K2500.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Land Rover</p>
-                                                            <p class="text-gray-700">Defender, Evoque, Discovery, Velar, Range Rover.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Outras Marcas</p>
-                                                            <p class="text-gray-700">Iveco Daily, JAC T40, T50, T60, T80, V-260, Troller T4.</p>
-                                                        </div>
-                                                        <div>
-                                                            <p class="font-bold text-gray-900 mb-2">🔑 Chave Codificada para Suzuki e Jeep</p>
-                                                            <p class="text-gray-700">Swift, S-Cross, Jimny, Vitara, Compass, Wrangler, Cherokee.</p>
-                                            </div>
-                                        </details></div></div></details>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20chave%20para%20o%20meu%20carro.%20Marca%2C%20modelo%20e%20ano%3A%20" target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Mande marca, modelo e ano do carro pelo WhatsApp</span>
-                                        </a>
-                                    </div>
+<div class="pg-grupo cat-automotivo" data-pg-grupo data-cat="automotivo" role="group" aria-labelledby="g-automotivo">
+                                <div class="pg-grupo-tit">
+                                    <span class="pg-grupo-ico"><i class="ri-car-fill" aria-hidden="true"></i></span>
+                                    <div><h2 id="g-automotivo">Automotivo</h2><p>Chave codificada, cópias e ignição</p></div>
+                                    <span class="pg-grupo-qtd">2 perguntas</span>
                                 </div>
-                                <!-- Vocês atendem a marca do meu carro? -->
-                                <div class="faq-item" data-faq-item data-categoria="automotivo">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Vocês atendem a marca do meu carro?</h4>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <p class="text-gray-700 leading-relaxed">
-                                            Sim, trabalhamos com todas as principais marcas de veículos, incluindo Toyota, Honda, Volkswagen,
-                                            Fiat, Chevrolet, Ford, Hyundai, Kia, Mercedes-Benz, BMW, Audi e muitas outras. Nossa expertise
-                                            abrange desde modelos mais antigos até os mais modernos.
-                                        </p>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20chave%20para%20o%20meu%20carro.%20Marca%2C%20modelo%20e%20ano%3A%20" target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Mande marca, modelo e ano do carro pelo WhatsApp</span>
-                                        </a>
-                                    </div>
+                                <div class="pg-lista">
+                                    <details class="pg-q" id="faq-4" data-pg-item data-cat="automotivo">
+                                    <summary><span>Perdi a chave do carro, e agora? Vocês fazem a cópia codificada?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p><strong>Fazemos.</strong> Chave codificada, canivete, presencial (keyless) e programação do imobilizador para a maioria dos carros vendidos no Brasil. Mande a marca, o modelo e o ano pelo WhatsApp que confirmamos na hora.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver modelos atendidos</span><span class="pg-t-fechar">Ocultar modelos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><p class="pg-nota">Alguns dos modelos que atendemos. Não achou o seu? Consulte pelo WhatsApp.</p><div class="pg-marcas"><div class="pg-marca"><strong>Fiat</strong><span>Toro, Argo, Mobi, Cronos, Doblo, Ducato, Fiorino, Idea, Linea, Palio, Punto, Siena, Strada, Uno.</span></div><div class="pg-marca"><strong>Volkswagen</strong><span>T-Cross, Nivus, Polo, Virtus, Amarok, Tiguan, Passat, Parati, Kombi, CrossFox, Fox, Gol, Golf, Jetta, Saveiro, SpaceFox, Up, Voyage.</span></div><div class="pg-marca"><strong>Chevrolet</strong><span>Tracker, S10, Equinox, Camaro, Corvette, Silverado, Corsa, Vectra, Astra, Agile, D10/D20, Celta, Classic, Cobalt, Cruze, Montana, Onix / Onix Plus, Prisma, Spin.</span></div><div class="pg-marca"><strong>Ford</strong><span>F1000, F250, Courier, EcoSport, Edge, Fiesta, Focus, Fusion, Ka, Ranger.</span></div><div class="pg-marca"><strong>Hyundai</strong><span>Elantra, Creta, HR, HB20, HB20S, i30, ix35, Santa Fé, Tucson, Veloster, Vera Cruz.</span></div><div class="pg-marca"><strong>Renault</strong><span>Captur, Oroch, Kwid, Master, Kangoo, Clio, Duster, Fluence, Logan, Mégane, Sandero, Scénic.</span></div><div class="pg-marca"><strong>Toyota</strong><span>Corolla, Etios, Fielder, Hilux, RAV4, Yaris.</span></div><div class="pg-marca"><strong>Honda</strong><span>City, Civic, CR-V, Fit, HR-V, WR-V, Accord.</span></div><div class="pg-marca"><strong>Mitsubishi</strong><span>ASX, L200, Eclipse, Lancer, Outlander, Pajero.</span></div><div class="pg-marca"><strong>Nissan</strong><span>Frontier, Livina, March, Kicks, Sentra, Tiida, Versa.</span></div><div class="pg-marca"><strong>Citroën</strong><span>Aircross, C3, C4, C4 Cactus.</span></div><div class="pg-marca"><strong>Peugeot</strong><span>206/207, 208/307, 308/408, 2008/3008, Hoggar, Boxer, Partner.</span></div><div class="pg-marca"><strong>CAOA Chery</strong><span>Tiggo, Arrizo, QQ.</span></div><div class="pg-marca"><strong>Volvo</strong><span>XC40, S60, XC60, S90.</span></div><div class="pg-marca"><strong>Kia</strong><span>Sportage, Cerato, Rio, Sorento, Carnival, Besta, K2500.</span></div><div class="pg-marca"><strong>Land Rover</strong><span>Defender, Evoque, Discovery, Velar, Range Rover.</span></div><div class="pg-marca"><strong>Outras Marcas</strong><span>Iveco Daily, JAC T40, T50, T60, T80, V-260, Troller T4.</span></div><div class="pg-marca"><strong>Suzuki e Jeep</strong><span>Swift, S-Cross, Jimny, Vitara, Compass, Wrangler, Cherokee.</span></div></div></div></details><a class="pg-cta" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Preciso%20de%20chave%20para%20o%20meu%20carro.%20Marca%2C%20modelo%20e%20ano%3A%20" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Mandar marca, modelo e ano pelo WhatsApp</span></a></div>
+                                </details>
+<details class="pg-q" id="faq-5" data-pg-item data-cat="automotivo">
+                                    <summary><span>Vocês atendem a marca do meu carro?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p> Sim, trabalhamos com todas as principais marcas de veículos, incluindo Toyota, Honda, Volkswagen, Fiat, Chevrolet, Ford, Hyundai, Kia, Mercedes-Benz, BMW, Audi e muitas outras. Nossa expertise abrange desde modelos mais antigos até os mais modernos. </p></div>
+                                </details>
                                 </div>
                             </div>
-                        </div>
-                        <!-- Grupo: Fechaduras e segurança -->
-                        <div class="faq-grupo" data-faq-grupo data-categoria="fechaduras">
-                            <div class="faq-grupo-titulo">
-                                <span class="faq-grupo-icone"><i class="ri-shield-keyhole-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <h3>Fechaduras e segurança</h3>
-                                    <p>Troca de segredo, digital e qual fechadura escolher</p>
+<div class="pg-grupo cat-fechaduras" data-pg-grupo data-cat="fechaduras" role="group" aria-labelledby="g-fechaduras">
+                                <div class="pg-grupo-tit">
+                                    <span class="pg-grupo-ico"><i class="ri-shield-keyhole-fill" aria-hidden="true"></i></span>
+                                    <div><h2 id="g-fechaduras">Fechaduras e segurança</h2><p>Troca de segredo, digital e qual fechadura escolher</p></div>
+                                    <span class="pg-grupo-qtd">4 perguntas</span>
+                                </div>
+                                <div class="pg-lista">
+                                    <details class="pg-q" id="faq-6" data-pg-item data-cat="fechaduras">
+                                    <summary><span>Mudei de casa: preciso trocar a fechadura?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p><strong>Vale muito a pena.</strong> Você não sabe com quem ficaram as cópias das chaves antigas. Na maioria das vezes nem é preciso trocar a fechadura inteira: a <strong>troca de segredo</strong> já invalida as chaves antigas e custa menos.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver detalhes</span><span class="pg-t-fechar">Ocultar detalhes</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><p>Depois de uma mudança, não dá para saber quantas cópias da chave antiga existem. Antigos moradores e prestadores de serviço podem ter ficado com uma.</p><p>O ideal é resolver antes de se mudar ou no mesmo dia. Se a fechadura estiver boa, a troca de segredo já resolve; se for antiga ou simples, vale trocar a peça inteira.</p><h5>Opções para a porta de entrada</h5><ul><li><strong>Tetra:</strong> boa resistência contra arrombamento.</li><li><strong>Eletrônica com senha:</strong> dispensa chave e permite códigos temporários.</li><li><strong>Biométrica:</strong> abre com a impressão digital.</li><li><strong>De sobrepor reforçada:</strong> segunda camada de proteção.</li></ul></div></details></div>
+                                </details>
+<details class="pg-q" id="faq-7" data-pg-item data-cat="fechaduras">
+                                    <summary><span>Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Para quem esquece ou perde chave, para casas com muita gente entrando e saindo e para empresas, costuma valer. Ela abre por senha, cartão, digital ou celular, mas precisa de pilhas e custa mais que a comum. O modelo depende da porta: a gente avalia e indica.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver detalhes</span><span class="pg-t-fechar">Ocultar detalhes</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><p>A fechadura digital abre por senha, cartão, biometria ou aplicativo. Compensa para quem perde chaves ou tem muita gente entrando e saindo.</p><h5>Pontos de atenção</h5><ul><li>depende de bateria ou energia</li><li>custa mais que a fechadura convencional</li><li>precisa de instalação correta e manutenção</li></ul><h5>Faixas de preço</h5><ul><li>Com senha: R$ 600 a R$ 900</li><li>Biométrica: R$ 1.000 a R$ 2.500</li><li>Ligada à automação: a partir de R$ 3.000</li></ul><p>Antes de comprar, confira a autonomia da bateria, a assistência técnica na região e se o modelo serve na sua porta.</p></div></details></div>
+                                </details>
+<details class="pg-q" id="faq-8" data-pg-item data-cat="fechaduras">
+                                    <summary><span>Qual a melhor fechadura para porta de madeira, aço ou vidro?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Cada porta pede um tipo: madeira aceita bem tetra e multiponto, aço pede modelos próprios para chapa metálica e vidro precisa de fechadura específica, sem furar o vidro de qualquer jeito. Veja o guia completo abaixo.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver detalhes</span><span class="pg-t-fechar">Ocultar detalhes</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><ul><li><strong>Madeira:</strong> fechadura de embutir, reforçada ou digital.</li><li><strong>Aço:</strong> de sobrepor reforçada, multiponto ou com cilindro europeu.</li><li><strong>Vidro:</strong> de sobrepor para vidro, tipo boca de lobo ou digital própria para vidro.</li></ul><p>Observe a resistência do cilindro, o número de travas, o material e a certificação. Uma fechadura incompatível com a porta ou mal instalada perde boa parte da proteção.</p></div></details></div>
+                                </details>
+<details class="pg-q" id="faq-9" data-pg-item data-cat="fechaduras">
+                                    <summary><span>Chaveiro para casa ou para empresa: o que muda?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Em casa o foco é proteger a família: troca de segredo, abertura e fechaduras mais fortes. Na empresa entram controle de acesso, chave mestra e manutenção de várias portas. Atendemos os dois.</p><details class="pg-mais"><summary><span class="pg-t-abrir">Ver detalhes</span><span class="pg-t-fechar">Ocultar detalhes</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><h5>Para casas e condomínios</h5><ul><li>abertura de portas</li><li>troca de fechadura ou de segredo</li><li>cópia de chaves</li><li>instalação de fechadura digital</li></ul><h5>Para empresas e lojas</h5><ul><li>fechaduras de alta segurança</li><li>controle de cópias de chaves</li><li>controle de acesso por senha, cartão ou biometria</li><li>troca de segredo após saída de funcionários</li><li>abertura e manutenção de cofres</li></ul></div></details></div>
+                                </details>
                                 </div>
                             </div>
-                            <div class="faq-lista">
-                                <!-- [Dica] Mudei de casa: preciso trocar a fechadura? -->
-                                <div class="faq-item" data-faq-item data-categoria="fechaduras">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Mudei de casa: preciso trocar a fechadura?</h4><span class="faq-previa">Vale muito a pena. Você não sabe com quem ficaram as cópias das chaves antigas.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p><strong>Vale muito a pena.</strong> Você não sabe com quem ficaram as cópias das chaves antigas. Na maioria das vezes nem é preciso trocar a fechadura inteira: a <strong>troca de segredo</strong> já invalida as chaves antigas e custa menos.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><p>Depois de uma mudança, não dá para saber quantas cópias da chave antiga existem. Antigos moradores e prestadores de serviço podem ter ficado com uma.</p><p>O ideal é resolver antes de se mudar ou no mesmo dia. Se a fechadura estiver boa, a troca de segredo já resolve; se for antiga ou simples, vale trocar a peça inteira.</p><h5 class="font-bold text-gray-900">Opções para a porta de entrada</h5><ul class="list-disc pl-5 space-y-1"><li><strong>Tetra:</strong> boa resistência contra arrombamento.</li><li><strong>Eletrônica com senha:</strong> dispensa chave e permite códigos temporários.</li><li><strong>Biométrica:</strong> abre com a impressão digital.</li><li><strong>De sobrepor reforçada:</strong> segunda camada de proteção.</li></ul></div></div></details>
-                                    </div>
+<div class="pg-grupo cat-atendimento" data-pg-grupo data-cat="atendimento" role="group" aria-labelledby="g-atendimento">
+                                <div class="pg-grupo-tit">
+                                    <span class="pg-grupo-ico"><i class="ri-store-2-fill" aria-hidden="true"></i></span>
+                                    <div><h2 id="g-atendimento">Atendimento e preços</h2><p>Onde estamos, cidades, serviços e valores</p></div>
+                                    <span class="pg-grupo-qtd">5 perguntas</span>
                                 </div>
-                                <!-- [Dica] Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta? -->
-                                <div class="faq-item" data-faq-item data-categoria="fechaduras">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900"><span class="faq-selo">Dica</span> Vale a pena trocar para fechadura digital? Qual o modelo ideal para a minha porta?</h4><span class="faq-previa">Para quem esquece ou perde chave, para casas com muita gente entrando e saindo e para empresas, costuma valer.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Para quem esquece ou perde chave, para casas com muita gente entrando e saindo e para empresas, costuma valer. Ela abre por senha, cartão, digital ou celular, mas precisa de pilhas e custa mais que a comum. O modelo depende da porta: a gente avalia e indica.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><p>A fechadura digital abre por senha, cartão, biometria ou aplicativo. Compensa para quem perde chaves ou tem muita gente entrando e saindo.</p><h5 class="font-bold text-gray-900">Pontos de atenção</h5><ul class="list-disc pl-5 space-y-1"><li>depende de bateria ou energia</li><li>custa mais que a fechadura convencional</li><li>precisa de instalação correta e manutenção</li></ul><h5 class="font-bold text-gray-900">Faixas de preço</h5><ul class="list-disc pl-5 space-y-1"><li>Com senha: R$ 600 a R$ 900</li><li>Biométrica: R$ 1.000 a R$ 2.500</li><li>Ligada à automação: a partir de R$ 3.000</li></ul><p>Antes de comprar, confira a autonomia da bateria, a assistência técnica na região e se o modelo serve na sua porta.</p></div></div></details>
-                                    </div>
-                                </div>
-                                <!-- Qual a melhor fechadura para porta de madeira, aço ou vidro? -->
-                                <div class="faq-item" data-faq-item data-categoria="fechaduras">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Qual a melhor fechadura para porta de madeira, aço ou vidro?</h4><span class="faq-previa">Cada porta pede um tipo: madeira aceita bem tetra e multiponto, aço pede modelos próprios para chapa metálica e vidro precisa de fechadura específica, sem furar o vidro de qualquer jeito.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Cada porta pede um tipo: madeira aceita bem tetra e multiponto, aço pede modelos próprios para chapa metálica e vidro precisa de fechadura específica, sem furar o vidro de qualquer jeito. Veja o guia completo abaixo.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><ul class="list-disc pl-5 space-y-1"><li><strong>Madeira:</strong> fechadura de embutir, reforçada ou digital.</li><li><strong>Aço:</strong> de sobrepor reforçada, multiponto ou com cilindro europeu.</li><li><strong>Vidro:</strong> de sobrepor para vidro, tipo boca de lobo ou digital própria para vidro.</li></ul><p>Observe a resistência do cilindro, o número de travas, o material e a certificação. Uma fechadura incompatível com a porta ou mal instalada perde boa parte da proteção.</p></div></div></details>
-                                    </div>
-                                </div>
-                                <!-- Chaveiro para casa ou para empresa: o que muda? -->
-                                <div class="faq-item" data-faq-item data-categoria="fechaduras">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Chaveiro para casa ou para empresa: o que muda?</h4><span class="faq-previa">Em casa o foco é proteger a família: troca de segredo, abertura e fechaduras mais fortes.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Em casa o foco é proteger a família: troca de segredo, abertura e fechaduras mais fortes. Na empresa entram controle de acesso, chave mestra e manutenção de várias portas. Atendemos os dois.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><h5 class="font-bold text-gray-900">Para casas e condomínios</h5><ul class="list-disc pl-5 space-y-1"><li>abertura de portas</li><li>troca de fechadura ou de segredo</li><li>cópia de chaves</li><li>instalação de fechadura digital</li></ul><h5 class="font-bold text-gray-900">Para empresas e lojas</h5><ul class="list-disc pl-5 space-y-1"><li>fechaduras de alta segurança</li><li>controle de cópias de chaves</li><li>controle de acesso por senha, cartão ou biometria</li><li>troca de segredo após saída de funcionários</li><li>abertura e manutenção de cofres</li></ul></div></div></details>
-                                    </div>
+                                <div class="pg-lista">
+                                    <details class="pg-q" id="faq-10" data-pg-item data-cat="atendimento">
+                                    <summary><span>Vocês atendem na minha cidade?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p> O Chaveiro Senador atende em Santo André e toda a região do ABC, incluindo São Bernardo do Campo, Mauá, Diadema, São Caetano do Sul e também São Paulo. </p></div>
+                                </details>
+<details class="pg-q" id="faq-11" data-pg-item data-cat="atendimento">
+                                    <summary><span>Onde fica a loja?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p> Estamos localizados na Rua Senador Flaquer, 561, Centro, Santo André - SP, CEP 09010-060. </p><a class="pg-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Senador+Flaquer+561+Santo+Andr%C3%A9+SP" target="_blank" rel="noopener noreferrer"><i class="ri-map-pin-fill" aria-hidden="true"></i><span>Ver no mapa</span></a></div>
+                                </details>
+<details class="pg-q" id="faq-12" data-pg-item data-cat="atendimento">
+                                    <summary><span>Quanto custa chamar um chaveiro no ABC?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Depende do serviço, da fechadura e da urgência. Para ter uma ideia: abrir uma porta comum fica, em média, entre <strong>R$ 120 e R$ 250</strong> na região. O jeito mais rápido de saber o valor certo é pedir o orçamento pelo WhatsApp.</p><details class="pg-mais" open><summary><span class="pg-t-abrir">Ver tabela de preços</span><span class="pg-t-fechar">Ocultar tabela</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary><div class="pg-mais-corpo"><p>O preço depende do serviço, do tipo de fechadura, da urgência e da distância. Valores médios na região:</p> <div class="pg-tabela"><table> <thead> <tr> <th>Serviço</th> <th> Preço Médio </th> </tr> </thead> <tbody> <tr> <td>Cópia de chave simples</td> <td>R$ 10 a R$ 25</td> </tr> <tr> <td>Abertura de porta residencial</td> <td>R$ 120 a R$ 250</td> </tr> <tr> <td>Troca de fechadura comum</td> <td>R$ 150 a R$ 350</td> </tr> <tr> <td>Troca de segredo</td> <td>R$ 200 a R$ 400</td> </tr> <tr> <td> Instalação de fechadura eletrônica </td> <td>R$ 300 a R$ 600</td> </tr> <tr> <td>Abertura de cofre</td> <td>R$ 300 a R$ 800</td> </tr> <tr> <td> Serviço automotivo (abrir carro) </td> <td>R$ 120 a R$ 300</td> </tr> <tr> <td> Programação de chave automotiva </td> <td>R$ 250 a R$ 900</td> </tr> </tbody> </table></div> <p>Valores podem variar conforme o bairro e a complexidade.</p></div></details><a class="pg-cta" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Pedir orçamento pelo WhatsApp</span></a></div>
+                                </details>
+<details class="pg-q" id="faq-13" data-pg-item data-cat="atendimento">
+                                    <summary><span>Quais serviços vocês fazem?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p> O <strong>Chaveiro Senador</strong> oferece uma ampla gama de serviços especializados em Santo André e região do ABC. Nossos principais serviços incluem: </p> <ul class="pg-duas-colunas"> <li>Abertura de Portas Residencial</li> <li>Chave Codificada Automotiva</li> <li>Abertura de Veículos</li> <li>Reparo de Ignição</li> <li>Fechadura Digital</li> <li>Troca de Segredo</li> <li>Instalação de Fechaduras</li> <li>Conserto de Fechaduras</li> <li>Abertura de Cofre</li> <li>Serviços Comerciais</li> <li>Serviços Residenciais</li> <li>Confecção de Chaves</li> <li>Venda e Codificação de Controle de Portão</li> <li>Instalação de Olho Mágico</li> <li>Venda de Bateria e Cadeados</li> </ul> <p> Para mais detalhes sobre cada serviço, visite nossa página de <a href="chaveiro-abc.html">Nossos Serviços</a>. </p></div>
+                                </details>
+<details class="pg-q" id="faq-14" data-pg-item data-cat="atendimento">
+                                    <summary><span>Por que chamar um chaveiro profissional em vez de improvisar?</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+                                    <div class="pg-resp"><p>Forçar a porta ou a fechadura por conta própria costuma sair mais caro: estraga o miolo, a porta ou o batente. O chaveiro tem ferramenta certa, resolve rápido e sem danos.</p></div>
+                                </details>
                                 </div>
                             </div>
-                        </div>
-                        <!-- Grupo: Atendimento e preços -->
-                        <div class="faq-grupo" data-faq-grupo data-categoria="atendimento">
-                            <div class="faq-grupo-titulo">
-                                <span class="faq-grupo-icone"><i class="ri-store-2-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <h3>Atendimento e preços</h3>
-                                    <p>Onde estamos, cidades, serviços e valores</p>
-                                </div>
-                            </div>
-                            <div class="faq-lista">
-                                <!-- Vocês atendem na minha cidade? -->
-                                <div class="faq-item" data-faq-item data-categoria="atendimento">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Vocês atendem na minha cidade?</h4>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <p class="text-gray-700 leading-relaxed">
-                                            O Chaveiro Senador atende em Santo André e toda a região do ABC, incluindo São Bernardo do Campo,
-                                            Mauá, Diadema, São Caetano do Sul e também São Paulo.
-                                        </p>
-                                    </div>
-                                </div>
-                                <!-- Onde fica a loja? -->
-                                <div class="faq-item" data-faq-item data-categoria="atendimento">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Onde fica a loja?</h4>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <p class="text-gray-700 leading-relaxed">
-                                            Estamos localizados na Rua Senador Flaquer, 561, Centro, Santo André - SP, CEP 09010-060.
-                                        </p>
-                                    </div>
-                                </div>
-                                <!-- Quanto custa chamar um chaveiro no ABC? -->
-                                <div class="faq-item" data-faq-item data-categoria="atendimento">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Quanto custa chamar um chaveiro no ABC?</h4><span class="faq-previa">Depende do serviço, da fechadura e da urgência.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Depende do serviço, da fechadura e da urgência. Para ter uma ideia: abrir uma porta comum fica, em média, entre <strong>R$ 120 e R$ 250</strong> na região. O jeito mais rápido de saber o valor certo é pedir o orçamento pelo WhatsApp.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><p>O preço depende do serviço, do tipo de fechadura, da urgência e da distância. Valores médios na região:</p><div class="overflow-x-auto">
-                                                            <table class="min-w-full border-collapse border border-gray-300 mt-2">
-                                                                <thead>
-                                                                    <tr class="bg-gray-100">
-                                                                        <th class="border border-gray-300 px-4 py-2 text-left font-bold">Serviço</th>
-                                                                        <th class="border border-gray-300 px-4 py-2 text-left font-bold">
-                                                                            Preço Médio
-                                                                        </th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td class="border border-gray-300 px-4 py-2">Cópia de chave simples</td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 10 a R$ 25</td>
-                                                                    </tr>
-                                                                    <tr class="bg-gray-50">
-                                                                        <td class="border border-gray-300 px-4 py-2">Abertura de porta residencial</td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 120 a R$ 250</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="border border-gray-300 px-4 py-2">Troca de fechadura comum</td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 150 a R$ 350</td>
-                                                                    </tr>
-                                                                    <tr class="bg-gray-50">
-                                                                        <td class="border border-gray-300 px-4 py-2">Troca de segredo</td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 200 a R$ 400</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="border border-gray-300 px-4 py-2">
-                                                                            Instalação de fechadura eletrônica
-                                                                        </td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 300 a R$ 600</td>
-                                                                    </tr>
-                                                                    <tr class="bg-gray-50">
-                                                                        <td class="border border-gray-300 px-4 py-2">Abertura de cofre</td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 300 a R$ 800</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td class="border border-gray-300 px-4 py-2">
-                                                                            Serviço automotivo (abrir carro)
-                                                                        </td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 120 a R$ 300</td>
-                                                                    </tr>
-                                                                    <tr class="bg-gray-50">
-                                                                        <td class="border border-gray-300 px-4 py-2">
-                                                                            Programação de chave automotiva
-                                                                        </td>
-                                                                        <td class="border border-gray-300 px-4 py-2">R$ 250 a R$ 900</td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </div><p>Valores podem variar conforme o bairro e a complexidade.</p></div></div></details>
-                                        <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                            <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Pedir orçamento pelo WhatsApp</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <!-- Quais serviços vocês fazem? -->
-                                <div class="faq-item" data-faq-item data-categoria="atendimento">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <h4 class="text-base sm:text-xl font-bold text-gray-900">Quais serviços vocês fazem?</h4>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary>
-                                            <div class="faq-mais-texto">
-                                                <p class="text-gray-700 leading-relaxed mb-4">
-                                                    O <strong>Chaveiro Senador</strong> oferece uma ampla gama de serviços especializados em Santo André
-                                                    e região do ABC. Nossos principais serviços incluem:
-                                                </p>
-                                                <ul class="text-gray-700 leading-relaxed space-y-2 list-disc list-inside">
-                                                    <li>Abertura de Portas Residencial</li>
-                                                    <li>Chave Codificada Automotiva</li>
-                                                    <li>Abertura de Veículos</li>
-                                                    <li>Reparo de Ignição</li>
-                                                    <li>Fechadura Digital</li>
-                                                    <li>Troca de Segredo</li>
-                                                    <li>Instalação de Fechaduras</li>
-                                                    <li>Conserto de Fechaduras</li>
-                                                    <li>Abertura de Cofre</li>
-                                                    <li>Serviços Comerciais</li>
-                                                    <li>Serviços Residenciais</li>
-                                                    <li>Confecção de Chaves</li>
-                                                    <li>Venda e Codificação de Controle de Portão</li>
-                                                    <li>Instalação de Olho Mágico</li>
-                                                    <li>Venda de Bateria e Cadeados</li>
-                                                </ul>
-                                                <p class="text-gray-700 leading-relaxed mt-4">
-                                                    Para mais detalhes sobre cada serviço, visite nossa página de
-                                                    <a href="chaveiro-abc.html" class="text-blue-600 hover:text-blue-700 font-semibold underline"
-                                                        >Nossos Serviços</a
-                                                    >.
-                                                </p>
-                                            </div>
-                                        </details>
-                                    </div>
-                                </div>
-                                <!-- Por que chamar um chaveiro profissional em vez de improvisar? -->
-                                <div class="faq-item" data-faq-item data-categoria="atendimento">
-                                    <button
-                                        class="faq-question w-full px-5 py-4 sm:px-8 sm:py-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
-                                    >
-                                        <span class="faq-texto"><h4 class="text-base sm:text-xl font-bold text-gray-900">Por que chamar um chaveiro profissional em vez de improvisar?</h4><span class="faq-previa">Forçar a porta ou a fechadura por conta própria costuma sair mais caro: estraga o miolo, a porta ou o batente.</span></span>
-                                        <i class="ri-arrow-down-s-line text-2xl text-blue-600 faq-icon transition-transform flex-shrink-0" aria-hidden="true"></i>
-                                    </button>
-                                    <div class="faq-answer hidden px-5 pb-5 sm:px-8 sm:pb-6 text-gray-700 leading-relaxed">
-                                        <div class="faq-resumo"><p>Forçar a porta ou a fechadura por conta própria costuma sair mais caro: estraga o miolo, a porta ou o batente. O chaveiro tem ferramenta certa, resolve rápido e sem danos.</p></div>
-                                        <details class="faq-mais">
-                                            <summary>Ler a explicação completa</summary><div class="faq-mais-texto"><div class="text-gray-700 leading-relaxed space-y-4"><p>O chaveiro abre portas e veículos em emergências, faz chaves codificadas e instala fechaduras com a ferramenta certa para cada caso. Improvisar pode estragar a porta, a fechadura ou a chave, e o conserto sai mais caro.</p></div></div></details>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mensagem quando a busca não encontra nada -->
-                        <div id="faq-vazio" class="faq-vazio" hidden>
-                            <p class="font-semibold text-gray-900 mb-1">Não achamos essa dúvida por aqui.</p>
-                            <p class="mb-4">Pergunte direto para a gente: respondemos rapidinho pelo WhatsApp.</p>
-                            <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener noreferrer" class="faq-cta">
-                                <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Perguntar no WhatsApp</span>
-                            </a>
-                        </div>
-
-                        <!-- ============================================
-                             DICAS RÁPIDAS DE SEGURANÇA
-                             Pílulas curtas com cuidados que evitam
-                             golpes e perrengues no dia a dia.
-                             ============================================ -->
-                        </div></div>
-<div class="dicas-rapidas">
-                            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Dicas de ouro do chaveiro</h2>
-                            <p class="text-gray-600 mb-6">Cuidados simples que evitam dor de cabeça (e gasto) depois.</p>
-                            <div class="dicas-grade">
-                            <div class="dica-pilula">
-                                <span class="dica-icone"><i class="ri-home-4-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <p class="dica-titulo">Dica rápida: Mudou de casa?</p>
-                                    <p>A primeira coisa a fazer é a <strong>troca de segredo</strong> do cilindro. Nunca se sabe com quem ficaram cópias das chaves antigas.</p>
-                                </div>
-                            </div>
-                            <div class="dica-pilula">
-                                <span class="dica-icone"><i class="ri-drop-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <p class="dica-titulo">Dica rápida: Chave emperrada?</p>
-                                    <p>Evite jogar óleo ou WD-40 por conta própria: o óleo junta poeira e pode travar o miolo de vez. Prefira <strong>grafite em pó</strong> ou chame um profissional.</p>
-                                </div>
-                            </div>
-                            <div class="dica-pilula">
-                                <span class="dica-icone"><i class="ri-key-2-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <p class="dica-titulo">Dica rápida: Chave quebrou dentro da fechadura?</p>
-                                    <p>Não tente puxar com cola ou alicate: isso empurra o pedaço mais para dentro. Deixe como está e chame o chaveiro, que tira sem estragar o miolo.</p>
-                                </div>
-                            </div>
-                            <div class="dica-pilula">
-                                <span class="dica-icone"><i class="ri-car-fill" aria-hidden="true"></i></span>
-                                <div>
-                                    <p class="dica-titulo">Dica rápida: Só tem uma chave do carro?</p>
-                                    <p>Faça a cópia codificada <strong>antes</strong> de perder a única que tem. Com a original em mãos, o serviço é mais rápido e mais barato.</p>
-                                </div>
+                        <div class="pg-vazio" data-pg-vazio hidden>
+                                <i class="ri-search-line" aria-hidden="true"></i>
+                                <h3>Não encontramos essa pergunta</h3>
+                                <p>Tente outra palavra ou escolha um assunto ao lado.</p>
+                                <button type="button" class="pg-botao" data-pg-limpar>Limpar busca</button>
                             </div>
                             </div>
                         </div>
                     </div>
-                </section>
-
+                </div>
+                </div>
             </main>
 
                 <!-- ============================================
@@ -838,6 +433,7 @@
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
         <script src="assets/js/site.min.js?v=20261212ab" defer></script>
+        <script src="assets/js/faq-dicas.js?v=20261213a" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
             <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> WhatsApp</a>
