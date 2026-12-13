@@ -37,6 +37,14 @@
 </IfModule>
 ServerSignature Off
 
+# Arquivos estáticos versionados podem ficar no navegador por mais tempo.
+# O nome das versões no HTML muda quando CSS, JS ou fontes são atualizados.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2|webp|png|jpe?g|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
 # ---------------------------------------------------------------------
 # 3. Arquivos que não devem ser baixados por ninguém
 # ---------------------------------------------------------------------

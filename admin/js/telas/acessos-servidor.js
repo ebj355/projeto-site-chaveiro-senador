@@ -8,7 +8,9 @@
         ACESSO_SEM_LOGIN: 'Acesso sem login', ACESSO_NEGADO: 'Sem permissão', SENHA_ALTERADA: 'Trocou a senha',
         USUARIOS_ALTERADOS: 'Alterou usuários', DADOS_GRAVADOS: 'Gravou dados', CATALOGO_PUBLICADO: 'Publicou o catálogo', SEGURANCA_BARRAR: 'Barrou IP', SEGURANCA_LIBERAR: 'Liberou IP',
         DUAS_ETAPAS_LIGADA: 'Ligou a verificação em duas etapas', DUAS_ETAPAS_DESLIGADA: 'Desligou a verificação em duas etapas',
-        SEGURANCA_AUTORIZAR: 'Autorizou IP', SEGURANCA_DESAUTORIZAR: 'Removeu IP', SEGURANCA_SOMENTE: 'Restrição por IP'
+        SEGURANCA_AUTORIZAR: 'Autorizou IP', SEGURANCA_DESAUTORIZAR: 'Removeu IP', SEGURANCA_SOMENTE: 'Restrição por IP',
+        RECUPERACAO_PEDIDA: 'Pediu código de recuperação de senha', RECUPERACAO_FALHA: 'Código de recuperação errado',
+        DADOS_RECUSADOS: 'Alteração recusada pelo servidor', ACESSO_LIBERADO: 'Acesso liberado pela hospedagem'
     };
     let caixa = null;
 

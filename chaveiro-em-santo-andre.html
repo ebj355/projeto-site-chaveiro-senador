@@ -20,9 +20,8 @@
             - Parcerias (imobiliárias, condomínios, empresas)
             - Conveniência e Acessibilidade: endereço, horários e mapa, sobre
               fundo azul-escuro liso
-            - Galeria de imagens dos trabalhos
-            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Rodapé: logo, links, endereço e botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela)
             - Botão flutuante de WhatsApp (acompanha a rolagem)
             - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
         
@@ -30,7 +29,7 @@
             ============================================
         -->
 
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
+        <link rel="icon" type="image/webp" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
@@ -163,16 +162,42 @@
         <link rel="preconnect" href="https://www.google.com" />
 
         <!-- Recursos críticos da primeira tela -->
-        <link rel="preload" as="image" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-media.webp" />
-        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
+        <link rel="preload" as="image" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-media.webp?v=20261212a" />
+        <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a" fetchpriority="high" />
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212j" />
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212m" />
         <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212i" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/fonte.css" />
-    <link rel="stylesheet" href="assets/css/nova.css?v=3" />
+    <link rel="stylesheet" href="assets/css/nova.css?v=5" />
+    <link rel="stylesheet" href="assets/css/paginas.css?v=5" />
+<link rel="stylesheet" href="assets/css/mobile.css?v=17">
+<style>
+/* Itens clicáveis da seção Sobre */
+.itens-confianca { align-items: start; }
+.itens-confianca details { border-radius: 1.5rem; border: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.itens-confianca details:hover, .itens-confianca details[open] { border-color: #0b7a3b; box-shadow: 0 8px 20px -12px rgb(14 42 27 / .5); }
+.itens-confianca summary { cursor: pointer; list-style: none; min-height: 48px; }
+.itens-confianca summary::-webkit-details-marker { display: none; }
+.itens-confianca summary > i:last-child { transition: transform .2s; }
+.itens-confianca details[open] summary > i:last-child { transform: rotate(180deg); }
+.itens-confianca p { margin: 0; padding: 0 1rem .875rem; text-align: center; }
+.itens-confianca a { display: block; margin-top: .5rem; font-weight: 700; color: #0b7a3b; text-decoration: underline; }
+/* abertura e fechamento suaves */
+.itens-confianca details { interpolate-size: allow-keywords; }
+.itens-confianca details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .35s ease, opacity .25s ease, content-visibility .35s allow-discrete; }
+.itens-confianca details[open]::details-content { block-size: auto; opacity: 1; }
+.itens-confianca details[open] p { animation: confianca-surge .35s ease both; }
+@keyframes confianca-surge { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .itens-confianca details::details-content { transition: none; } }
+/* Celular e tela reduzida: mascote inteiro, abaixo do cabeçalho */
+@media (max-width: 1023px) {
+  /* mascote do tamanho do círculo, para não ser cortado pelo cabeçalho */
+  #home .nv-mascote img { height: 108% !important; }
+}
+</style>
 </head>
     <body class="nv">
         <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
@@ -212,7 +237,7 @@
                                 class="flex items-center gap-2"
                             >
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
+                                    src="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
                                     style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
@@ -320,8 +345,7 @@
                                 <span class="block">Chaveiro com 46 Anos</span>
                                 <span class="block">no mercado</span>
                             </h1>
-                            <p class="font-titulo text-white text-xl sm:text-2xl font-semibold mb-3">Atendimento Rápido e Confiável</p>
-                            <p class="text-white/85 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">Profissionais especializados em chaveiro em Santo André, prontos para resolver suas necessidades com
+                            <p class="hero-descricao text-white/85 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">Profissionais especializados em chaveiro em Santo André, prontos para resolver suas necessidades com
                                     qualidade, segurança e eficiência. Atendemos toda a região do ABC com serviços residenciais, automotivos
                                     e comerciais.</p>
                             <div class="hero-acoes">
@@ -330,7 +354,7 @@
                                 </div>
                         </div>
                         <div class="nv-mascote order-1 lg:order-2 mx-auto">
-                            <img src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-media.webp" alt="Chaveiro Senador - Chaveiro em Santo André com 46 anos de experiência" width="480" height="673" fetchpriority="high" decoding="async" />
+                            <img src="imagens/chaveiro-e-carimbos-em-santo-andre-logo-media.webp?v=20261212a" alt="Chaveiro Senador - Chaveiro em Santo André com 46 anos de experiência" width="480" height="673" fetchpriority="high" decoding="async" />
                         </div>
                     </div>
                 </section>
@@ -339,12 +363,8 @@
                     <div class="nv-rapido-caixa grid gap-6 lg:gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] bg-white rounded-3xl p-6 md:p-10">
                         <div>
                             <h2 id="titulo-rapido" class="font-titulo text-2xl sm:text-3xl font-bold text-senador-tinta mb-4">Atendimento rápido</h2>
-                            <p class="text-gray-700 leading-relaxed mb-3">Serviços de chaveiro em Santo André com agilidade e conveniência. Atendimento rápido para suas
-                                        necessidades residenciais, automotivas e comerciais. Nossa equipe está sempre pronta para atender
-                                        você com qualidade e eficiência.</p>
-                            <p class="text-gray-700 leading-relaxed">Com 46 anos de experiência no mercado, oferecemos soluções completas para todas as suas necessidades
-                                        de chaveiro. Atendemos toda a região do ABC incluindo São Bernardo do Campo, Mauá, Diadema e São
-                                        Caetano do Sul.</p>
+                            <p class="text-gray-700 leading-relaxed mb-3">Ficou sem acesso à casa, ao carro ou à empresa? Ligue ou chame no WhatsApp, conte onde você está e o que aconteceu. Combinamos o atendimento na hora.</p>
+                            <p class="text-gray-700 leading-relaxed">Prefere vir até nós? A loja fica na Rua Senador Flaquer, 561, no Centro de Santo André. Abrimos de segunda a sexta, das 8h às 22h, e aos sábados, das 8h às 16h. Aos domingos, atendemos só emergências.</p>
                         </div>
                         <div class="flex flex-col gap-4 justify-center">
                             <ul class="nv-tipos">
@@ -372,12 +392,12 @@
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Sobre Nós</h2>
                             <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-600">Tradição, Confiança e Inovação em Chaveiro</h3>
                         </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-20">
-                            <div class="relative h-64 sm:h-96 lg:h-full lg:min-h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-20">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl" style="aspect-ratio: 4 / 3;">
                                 <img loading="lazy"
-                                    alt="Profissional Trabalhando com Precisão e Dedicação"
-                                    class="w-full h-full object-cover object-top"
-                                    src="imagens/sobre-nos/chaveiro-em-santo-andre-profissional-trabalhando.webp" width="800" height="600" decoding="async" />
+                                    alt="Fachada da loja Chaveiro e Carimbos Senador em Santo André, com estacionamento e placa amarela"
+                                    class="w-full h-full object-cover object-center"
+                                    src="imagens/chaveiro-em-santo-andre-quem-somos-chaveiro.webp?v=20261212a" width="466" height="350" decoding="async" />
                             </div>
                             <div class="space-y-6">
                                 <h4 class="text-3xl font-bold text-gray-900 mb-6">Chaveiro em Santo André há 46 anos</h4>
@@ -387,48 +407,39 @@
                                 <p class="text-lg text-gray-700 leading-relaxed text-left">
                                     Nosso compromisso é com a sua tranquilidade: acesso rápido e seguro aos seus bens, com transparência do começo ao fim.
                                 </p>
-                                <a
-                                    href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Preciso%20de%20um%20chaveiro."
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-2 font-bold text-green-700 hover:text-green-800"
-                                >
-                                    <i class="ri-whatsapp-fill text-xl" aria-hidden="true"></i>
-                                    Chave esquecida ou fechadura emperrada? Chame no WhatsApp.
-                                </a>
-                                <div class="grid grid-cols-2 gap-3 sm:gap-4 md:gap-4 pt-6">
-                                    <div
-                                        class="flex items-center justify-center gap-2 sm:gap-3 bg-blue-50 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-3 rounded-full"
-                                    >
-                                        <i class="ri-shield-check-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center"
-                                            >Qualidade Garantida</span
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex items-center justify-center gap-2 sm:gap-3 bg-blue-50 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-3 rounded-full"
-                                    >
-                                        <i class="ri-map-pin-line text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center"
-                                            >Fazemos Visita Técnica</span
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex items-center justify-center gap-2 sm:gap-3 bg-blue-50 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-3 rounded-full"
-                                    >
-                                        <i class="ri-team-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center"
-                                            >Equipe Experiente</span
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex items-center justify-center gap-2 sm:gap-3 bg-blue-50 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-3 rounded-full"
-                                    >
-                                        <i class="ri-calendar-check-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center"
-                                            >Agendamos Serviço</span
-                                        >
-                                    </div>
+                                <div class="grid grid-cols-2 gap-3 sm:gap-4 md:gap-4 pt-6 itens-confianca">
+                                    <details class="bg-blue-50" name="confianca">
+                                        <summary class="flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-3">
+                                            <i class="ri-shield-check-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                            <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center">Qualidade Garantida</span>
+                                            <i class="ri-arrow-down-s-line text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                        </summary>
+                                        <p class="text-sm text-gray-700">Serviço rápido, preciso e sem danos, com transparência do começo ao fim.</p>
+                                    </details>
+                                    <details class="bg-blue-50" name="confianca">
+                                        <summary class="flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-3">
+                                            <i class="ri-map-pin-line text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                            <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center">Fazemos Visita Técnica</span>
+                                            <i class="ri-arrow-down-s-line text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                        </summary>
+                                        <p class="text-sm text-gray-700">Vamos até a sua casa ou empresa em Santo André e região. <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20pedir%20uma%20visita%20t%C3%A9cnica." target="_blank" rel="noopener noreferrer">Pedir uma visita</a></p>
+                                    </details>
+                                    <details class="bg-blue-50" name="confianca">
+                                        <summary class="flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-3">
+                                            <i class="ri-team-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                            <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center">Equipe Experiente</span>
+                                            <i class="ri-arrow-down-s-line text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                        </summary>
+                                        <p class="text-sm text-gray-700">Profissionais preparados e equipamentos modernos, em um chaveiro com 46 anos de mercado.</p>
+                                    </details>
+                                    <details class="bg-blue-50" name="confianca">
+                                        <summary class="flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-4 py-3">
+                                            <i class="ri-calendar-check-fill text-lg sm:text-xl md:text-2xl text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                            <span class="font-semibold text-gray-800 text-xs sm:text-sm md:text-base text-center">Agendamos Serviço</span>
+                                            <i class="ri-arrow-down-s-line text-blue-600 flex-shrink-0" aria-hidden="true"></i>
+                                        </summary>
+                                        <p class="text-sm text-gray-700">Escolha o melhor dia e horário para você. <a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a></p>
+                                    </details>
                                 </div>
                             </div>
                         </div>
@@ -489,7 +500,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-portas-residencial.webp"
+                                            src="imagens/chaveiro-em-santo-andre-abertura-de-portas-residencial.webp?v=20261212a"
                                             alt="Chaveiro abrindo porta residencial em Santo André sem danos"
                                             loading="lazy" width="592" height="800" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-home-4-fill" aria-hidden="true"></i></span>
@@ -511,7 +522,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/galeria/chaveiro-em-santo-andre-chaves-automotivas.webp"
+                                            src="imagens/chaveiro-em-santo-andre-chaves-automotivas.webp?v=20261212a"
                                             alt="Chaves codificadas automotivas e chaves canivete"
                                             loading="lazy" width="800" height="592" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-key-2-fill" aria-hidden="true"></i></span>
@@ -533,7 +544,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-veiculos.webp"
+                                            src="imagens/chaveiro-em-santo-andre-abertura-de-veiculos.webp?v=20261212a"
                                             alt="Ilustração de carro sendo destravado com ferramenta própria, sem danificar a porta"
                                             loading="lazy" width="640" height="480" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-car-fill" aria-hidden="true"></i></span>
@@ -555,7 +566,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp"
+                                            src="imagens/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp?v=20261212a"
                                             alt="Reparo de ignição de veículo"
                                             loading="lazy" width="592" height="800" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-steering-2-fill" aria-hidden="true"></i></span>
@@ -575,7 +586,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/servicos/chaveiro-em-santo-andre-reparo-de-ignicao.webp"
+                                            src="imagens/chaveiro-em-santo-andre-reparo-de-ignicao.webp?v=20261212a"
                                             alt="Fechadura digital com senha e biometria"
                                             loading="lazy" width="640" height="823" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-fingerprint-fill" aria-hidden="true"></i></span>
@@ -597,7 +608,7 @@
                                 >
                                     <div class="cartao-servico-foto">
                                         <img
-                                            src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-cilindro.webp"
+                                            src="imagens/chaveiro-em-santo-andre-troca-de-segredo-cilindro.webp?v=20261212a"
                                             alt="Cilindro de fechadura em corte, mostrando os pinos do segredo, ao lado da chave"
                                             loading="lazy" width="640" height="480" decoding="async" />
                                         <span class="cartao-servico-icone"><i class="ri-lock-unlock-fill" aria-hidden="true"></i></span>
@@ -650,7 +661,7 @@
                     class="relative py-12 md:py-20 bg-cover bg-center texto-destacado"
                     style="
                         background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/logos-carros/fundo/chaveiro-em-santo-andre-fundo-montadoras-desfocado.webp&quot;);
+                            url(&quot;imagens/chaveiro-em-santo-andre-fundo-montadoras-desfocado.webp?v=20261212a&quot;);
                     "
                 >
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -692,7 +703,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Toyota"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.webp" width="240" height="171" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-toyota.webp?v=20261212a" width="240" height="171" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Toyota</h4>
                                             </div>
@@ -703,7 +714,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Honda"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.webp" width="240" height="196" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-honda.webp?v=20261212a" width="240" height="196" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Honda</h4>
                                             </div>
@@ -714,7 +725,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Renault"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.webp" width="219" height="240" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-renault.webp?v=20261212a" width="219" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Renault</h4>
                                             </div>
@@ -725,7 +736,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Nissan"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.webp" width="240" height="205" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-nissan.webp?v=20261212a" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Nissan</h4>
                                             </div>
@@ -736,7 +747,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Peugeot"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.webp" width="240" height="193" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-peugeot.webp?v=20261212a" width="240" height="193" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Peugeot</h4>
                                             </div>
@@ -747,7 +758,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Citroën"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.webp" width="240" height="234" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-citroen.webp?v=20261212a" width="240" height="234" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Citroën</h4>
                                             </div>
@@ -763,7 +774,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volkswagen"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.webp" width="200" height="200" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-volkswagen.webp?v=20261212a" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volkswagen</h4>
                                             </div>
@@ -774,7 +785,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Fiat"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.webp" width="240" height="240" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-fiat.webp?v=20261212a" width="240" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Fiat</h4>
                                             </div>
@@ -785,7 +796,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Chevrolet"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.webp" width="240" height="160" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-chevrolet.webp?v=20261212a" width="240" height="160" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Chevrolet</h4>
                                             </div>
@@ -796,7 +807,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Ford"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.webp" width="240" height="92" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-ford.webp?v=20261212a" width="240" height="92" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Ford</h4>
                                             </div>
@@ -807,7 +818,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Hyundai"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.webp" width="240" height="122" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-hyundai.webp?v=20261212a" width="240" height="122" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Hyundai</h4>
                                             </div>
@@ -818,7 +829,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Kia"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.webp" width="240" height="120" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-kia.webp?v=20261212a" width="240" height="120" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Kia</h4>
                                             </div>
@@ -834,7 +845,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mercedes-Benz"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mercedes.webp" width="240" height="238" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-mercedes.webp?v=20261212a" width="240" height="238" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mercedes-Benz</h4>
                                             </div>
@@ -845,7 +856,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Audi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-audi.webp" width="240" height="168" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-audi.webp?v=20261212a" width="240" height="168" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Audi</h4>
                                             </div>
@@ -856,7 +867,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mitsubishi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.webp" width="240" height="205" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-mitsubishi.webp?v=20261212a" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mitsubishi</h4>
                                             </div>
@@ -867,7 +878,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo BMW"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-bmw.webp" width="200" height="200" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-bmw.webp?v=20261212a" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">BMW</h4>
                                             </div>
@@ -878,7 +889,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Jeep"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.webp" width="240" height="95" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-jeep.webp?v=20261212a" width="240" height="95" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Jeep</h4>
                                             </div>
@@ -889,7 +900,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volvo"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.webp" width="240" height="233" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-volvo.webp?v=20261212a" width="240" height="233" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volvo</h4>
                                             </div>
@@ -930,106 +941,38 @@
                  ============================================ -->
                 <section id="partnerships" class="py-14 md:py-24 bg-gradient-to-b from-white to-gray-50">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-10 md:mb-16">
-                            <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Buscando Parcerias?</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-600">Cresça Conosco!</h3>
-                        </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                            <div class="space-y-6">
-                                <div class="relative h-80 rounded-3xl overflow-hidden shadow-2xl mb-8">
-                                    <img loading="lazy"
+                        <div class="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-2xl">
+                            <div class="relative" style="min-height:20rem">
+                                <img loading="lazy"
                                         alt="Chaveiro em Santo André - Parcerias comerciais para empresas e condomínios"
-                                        class="w-full h-full object-cover object-top"
-                                        src="imagens/parcerias/chaveiro-em-santo-andre-parcerias-comerciais-empresas-otimizada.webp" width="900" height="454" decoding="async" />
-                                </div>
-                                <h4 class="text-3xl font-bold text-gray-900">
-                                    Chaveiro Comercial em Santo André - Parcerias para Empresas
-                                </h4>
-                                <p class="text-lg text-gray-700 leading-relaxed text-left">
-                                    Se sua empresa precisa de serviços de chaveiro regularmente, conheça nosso modelo de parceria. Como
-                                    chaveiro comercial em Santo André, estamos sempre abertos a novas oportunidades de colaboração com
-                                    empresas que buscam um parceiro confiável e eficiente. Seja você uma imobiliária, administradora de
-                                    condomínios, oficina mecânica ou concessionária de veículos, temos a solução ideal para suas
-                                    necessidades. Atendemos empresas e condomínios em toda a região do ABC.
-                                </p>
-                                <div class="flex flex-wrap gap-4 pt-4">
-                                    <div class="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full">
-                                        <i class="ri-building-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800">Imobiliárias</span>
-                                    </div>
-                                    <div class="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full">
-                                        <i class="ri-community-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800">Condomínios</span>
-                                    </div>
-                                    <div class="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full">
-                                        <i class="ri-car-washing-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800">Oficinas</span>
-                                    </div>
-                                    <div class="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full">
-                                        <i class="ri-store-2-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800">Concessionárias</span>
-                                    </div>
-                                    <div class="flex items-center gap-3 bg-blue-50 px-6 py-3 rounded-full">
-                                        <i class="ri-truck-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        <span class="font-semibold text-gray-800">Locadoras</span>
-                                    </div>
-                                </div>
+                                        class="w-full h-full object-cover object-top absolute inset-0"
+                                        src="imagens/chaveiro-em-santo-andre-parcerias-comerciais-empresas-otimizada.webp?v=20261212a" width="900" height="454" decoding="async" />
                             </div>
-                            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-blue-100">
-                                <div class="parceria-icone mb-8" aria-hidden="true">
-                                    <i class="ri-shake-hands-fill text-3xl"></i>
-                                </div>
-                                <h4 class="text-2xl font-bold text-gray-900 mb-6">Vantagens Exclusivas para Parceiros</h4>
-                                <p class="text-lg text-gray-700 leading-relaxed mb-8 text-left">
-                                    Oficinas, concessionárias, locadoras ou até mesmo empresas que possuem frota de veículos, necessitam
-                                    regularmente de serviços qualificados de chaveiro. Se este é o seu caso, saiba que contar com um bom
-                                    parceiro é fundamental para garantir agilidade, confiança e o principal:
-                                    <strong>muito mais economia</strong>.
+                            <div class="p-6 sm:p-10">
+                                <h2 class="text-[1.75rem] sm:text-4xl font-bold text-gray-900 mb-4">Chaveiro para empresas em Santo André</h2>
+                                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                                    Cuidamos das chaves e fechaduras de imobiliárias, condomínios, oficinas,
+                                    concessionárias, locadoras e frotas em toda a região do ABC.
                                 </p>
-                                <div class="space-y-4 mb-8">
-                                    <div class="flex items-start gap-4">
-                                        <div class="w-8 h-8 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
-                                        </div>
-                                        <p class="text-gray-700">
-                                            <strong>Atendimento Prioritário:</strong> Resposta rápida para suas demandas com agilidade e
-                                            eficiência
-                                        </p>
-                                    </div>
-                                    <div class="flex items-start gap-4">
-                                        <div class="w-8 h-8 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
-                                        </div>
-                                        <p class="text-gray-700">
-                                            <strong>Condições Especiais:</strong> Preços diferenciados para contratos de parceria
-                                        </p>
-                                    </div>
-                                    <div class="flex items-start gap-4">
-                                        <div class="w-8 h-8 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
-                                        </div>
-                                        <p class="text-gray-700">
-                                            <strong>Flexibilidade:</strong> Soluções personalizadas para o seu negócio
-                                        </p>
-                                    </div>
-                                    <div class="flex items-start gap-4">
-                                        <div class="w-8 h-8 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
-                                        </div>
-                                        <p class="text-gray-700">
-                                            <strong>Confiabilidade:</strong> Equipe experiente e equipamentos de última geração
-                                        </p>
-                                    </div>
-                                </div>
-                                <p class="text-lg text-gray-700 mb-8">
-                                    Oferecemos benefícios exclusivos para parceiros. Entre em contato e saiba mais!
-                                </p>
+                                <ul class="space-y-4 mb-8 text-gray-700">
+                                    <li class="flex items-start gap-4">
+                                        <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
+                                        <span>Atendimento prioritário para a sua empresa</span>
+                                    </li>
+                                    <li class="flex items-start gap-4">
+                                        <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
+                                        <span>Preços diferenciados para parceiros</span>
+                                    </li>
+                                    <li class="flex items-start gap-4">
+                                        <i class="ri-check-line text-xl text-green-600" aria-hidden="true"></i>
+                                        <span>Serviço sob medida para a sua rotina</span>
+                                    </li>
+                                </ul>
                                 <a
                                     href="mailto:contato@chaveirosenador.com.br?subject=Solicitação%20de%20Parceria&body=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20parcerias%20com%20o%20Chaveiro%20Senador."
                                     class="btn-s btn-verde parceria-cta"
                                 >
-                                    <i class="ri-shake-hands-fill text-xl" aria-hidden="true"></i>
-                                    <span>Iniciar Parceria</span>
+                                    <span>Quero ser parceiro</span>
                                     <i class="ri-arrow-right-line parceria-seta" aria-hidden="true"></i>
                                 </a>
                             </div>
@@ -1040,7 +983,7 @@
                 <!-- ============================================
                  SEÇÃO DE LOCALIZAÇÃO ("Conveniência e Acessibilidade")
                  ============================================
-                 Fundo azul-escuro liso (classe .faixa-escura), sem foto,
+                 Fundo verde-escuro liso (classe .faixa-escura), sem foto,
                  para o texto e o mapa ficarem fáceis de ler.
                  Informações de contato e localização:
                  - Endereço completo
@@ -1052,7 +995,7 @@
                     id="location"
                     class="py-12 md:py-20 faixa-escura"
                 >
-                    <!-- Fundo liso em azul-escuro (sem foto) para o endereço e o mapa ficarem fáceis de ler -->
+                    <!-- Fundo liso em verde-escuro (sem foto) para o endereço e o mapa ficarem fáceis de ler -->
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-white mb-4">Conveniência e Acessibilidade</h2>
@@ -1062,227 +1005,25 @@
                                 qualidade.
                             </p>
                         </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-                            <div class="space-y-8">
-                                <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-8 border border-gray-100">
-                                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Chaveiro, Carimbos e Estacionamento Senador</h3>
-                                    <div class="flex items-start gap-4 sm:gap-6 mb-6">
-                                        <div class="w-14 h-14 bg-blue-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-map-pin-fill text-2xl text-blue-600" aria-hidden="true"></i>
-                                        </div>
-                                        <div>
-                                            <h4 class="text-xl font-bold text-gray-900 mb-3">Endereço</h4>
-                                            <p class="text-gray-700 leading-relaxed">
-                                                Rua Senador Flaquer, 561<br />Centro - Santo André - SP<br />CEP: 09010-060
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-4 sm:gap-6 mb-6">
-                                        <div class="w-14 h-14 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-phone-fill text-2xl text-green-600" aria-hidden="true"></i>
-                                        </div>
-                                        <div class="flex-1 min-w-0">
-                                            <h4 class="text-xl font-bold text-gray-900 mb-3">Contato</h4>
-                                            <p class="text-gray-700 mb-4">Ligue ou chame no WhatsApp: atendemos Santo André e todo o ABC.</p>
-                                            <!-- Botões de contato (sem mostrar os números; estilo em site.css, seção 12) -->
-                                            <div class="botoes-contato botoes-contato-compacto">
-                                                <a href="tel:+551149942568" class="botao-contato botao-contato-ligar">
-                                                    <span class="botao-contato-icone"><i class="ri-phone-fill" aria-hidden="true"></i></span>
-                                                    <span class="botao-contato-texto"><strong>Ligar agora</strong><small>Telefone fixo da loja</small></span>
-                                                </a>
-                                                <a href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="botao-contato botao-contato-whatsapp">
-                                                    <span class="botao-contato-icone"><i class="ri-whatsapp-fill" aria-hidden="true"></i></span>
-                                                    <span class="botao-contato-texto"><strong>Chamar no WhatsApp</strong><small>Resposta rápida pelo celular</small></span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-6">
-                                        <div class="w-14 h-14 bg-green-100 icone-caixa flex items-center justify-center flex-shrink-0">
-                                            <i class="ri-time-fill text-2xl text-green-700" aria-hidden="true"></i>
-                                        </div>
-                                        <div>
-                                            <h4 class="text-xl font-bold text-gray-900 mb-3">
-                                                Horário de Funcionamento do Chaveiro em Santo André
-                                            </h4>
-                                            <div class="space-y-2 text-gray-700">
-                                                <p><strong>Segunda a Sexta:</strong> 8h às 22h</p>
-                                                <p><strong>Sábado:</strong> 8h às 16h</p>
-                                                <p><strong>Domingo:</strong> Atendimento emergencial</p>
-                                                <p class="text-sm text-gray-600 mt-3">
-                                                    Atendemos durante todo o horário de funcionamento para serviços de chaveiro residencial,
-                                                    automotivo e comercial em Santo André e região do ABC.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col lg:self-stretch">
-                                <!-- Mapa do Google incorporado (Chaveiro Senador - Rua Senador Flaquer, 561, Santo André).
-                                     Usa o modo "output=embed", que não precisa de chave de API.
-                                     O link abaixo do mapa abre a ficha da loja no Google Maps (link de compartilhamento do Google). -->
-                                <div class="mapa-capa" data-src="https://www.google.com/maps?q=Chaveiro+Senador,+Rua+Senador+Flaquer,+561+-+Centro,+Santo+Andr%C3%A9+-+SP,+09010-060&z=17&output=embed" data-titulo="Mapa: Chaveiro Senador, Rua Senador Flaquer, 561, Centro, Santo André - SP">
-                                    <i class="ri-map-pin-fill" aria-hidden="true"></i>
-                                    <p>Rua Senador Flaquer, 561<br>Centro, Santo André</p>
-                                    <button type="button" class="btn-s btn-verde">Ver mapa aqui</button>
-                                </div>
-                                <a href="https://share.google/ACKSBXrrFC8JdpNho" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 text-blue-600 font-semibold px-6 py-4 min-h-[44px] border-t border-gray-100 hover:bg-gray-50"><i class="ri-map-pin-line" aria-hidden="true"></i>Abrir no Google Maps</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ============================================
-                 SEÇÃO DE GALERIA
-                 ============================================
-                 Galeria de imagens dos trabalhos realizados:
-                 - Grid responsivo 3 colunas
-                 - Hover effect com overlay
-                 - Imagens otimizadas para SEO
-                 - Alt text descritivo
-                 ============================================ -->
-                <section id="gallery" class="py-14 md:py-24 bg-gray-100">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="text-center mb-10 md:mb-16">
-                            <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">Galeria de Imagens - Chaveiro em Santo André</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-700 mb-4">A Qualidade Que Você Vê</h3>
-                            <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
-                                Explore alguns dos nossos trabalhos e veja o profissionalismo em cada detalhe.
-                            </p>
-                        </div>
-                        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Interior da loja do Chaveiro Senador em Santo André, com balcão, prateleiras e freezer de sorvetes"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-interior-da-loja.webp" width="816" height="612" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Interior da Loja</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Fachada do Chaveiro Senador e do estacionamento na Rua Senador Flaquer, 561, em Santo André"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-fachada-da-loja.webp" width="595" height="664" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Fachada da Loja</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Chaves automotivas com controle remoto e chaves canivete de várias marcas"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-chaves-automotivas.webp" width="800" height="592" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Chaves Automotivas</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Carimbos automáticos e de madeira com exemplos de impressão personalizada"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-ferramentas-profissionais.webp" width="800" height="592" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Carimbos Personalizados</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Chaveiro instalando fechadura com maçaneta em porta de madeira"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-galeria-instalacao-de-fechaduras.webp" width="640" height="480" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Instalação de Fechaduras</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer bg-white border-2 border-gray-100 hover:border-blue-400"
-                            >
-                                <div class="aspect-[4/3] overflow-hidden relative">
-                                    <img loading="lazy"
-                                        alt="Afiação de faca no rebolo"
-                                        class="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-500"
-                                        src="imagens/galeria/chaveiro-em-santo-andre-galeria-afiacao.webp" width="640" height="480" decoding="async" />
-                                </div>
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                                    style="z-index: 20"
-                                >
-                                    <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-auto">
-                                        <h4 class="text-white text-xl font-bold mb-2">Afiação Profissional</h4>
-                                        <div class="flex items-center gap-2 text-white">
-                                            <i class="ri-zoom-in-line text-xl" aria-hidden="true"></i>
-                                            <span class="text-sm">Clique para ampliar</span>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div class="horario-grade grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+                            <div class="horario-cartao">
+    <h3 class="horario-titulo"><i class="ri-time-fill" aria-hidden="true"></i><span>Horário de Funcionamento do Chaveiro em Santo André</span></h3>
+    <dl class="horario-lista">
+        <div><dt>Segunda a Sexta</dt><dd>8h às 22h</dd></div>
+        <div><dt>Sábado</dt><dd>8h às 16h</dd></div>
+        <div><dt>Domingo</dt><dd>Atendimento emergencial</dd></div>
+    </dl>
+    <p class="horario-nota">Atendemos durante todo o horário de funcionamento para serviços de chaveiro residencial, automotivo e comercial em Santo André e região do ABC.</p>
+</div>
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col lg:self-stretch">
+                                <iframe
+                                    class="mapa-direto"
+                                    src="https://www.google.com/maps?q=Chaveiro+Senador,+Rua+Senador+Flaquer,+561+-+Centro,+Santo+Andr%C3%A9+-+SP,+09010-060&z=17&output=embed"
+                                    title="Mapa: Chaveiro Senador, Rua Senador Flaquer, 561, Centro, Santo André - SP"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    loading="eager"
+                                    allowfullscreen
+                                ></iframe>
                             </div>
                         </div>
                     </div>
@@ -1309,9 +1050,9 @@
                                     Chaveiro Residencial, Automotivo e Comercial. Atendemos toda a região do ABC incluindo São Bernardo do
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
-                                <div class="rodape-endereco flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
-                                    <span class="text-gray-400 text-sm"
+                                <div class="rodape-endereco flex items-center gap-3">
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg leading-none" aria-hidden="true"></i>
+                                    <span class="text-gray-400 text-sm" style="text-align: left"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
                                 </div>
@@ -1353,15 +1094,6 @@
                                     <li>
                                         <a href="chaveiro-diadema.html" class="text-gray-400 hover:text-white transition-colors cursor-pointer text-sm"
                                             >Dicas</a
-                                        >
-                                    </li>
-                                    <!-- Acesso discreto ao painel administrativo (não indexado pelo Google) -->
-                                    <li>
-                                        <a
-                                            href="admin/index.html"
-                                            rel="nofollow"
-                                            class="text-gray-500 hover:text-white transition-colors cursor-pointer text-sm"
-                                            ><i class="ri-lock-2-line" aria-hidden="true"></i> Área Restrita</a
                                         >
                                     </li>
                                 </ul>
@@ -1406,7 +1138,7 @@
         </aside>
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
-        <script src="assets/js/site.min.js?v=20261212e" defer></script>
+        <script src="assets/js/site.min.js?v=20261212ab" defer></script>
         <script src="assets/js/nova.js?v=1" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>

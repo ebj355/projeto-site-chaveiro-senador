@@ -87,8 +87,8 @@
         var nova = $('cfg-fat-nova').value;
         var confirmar = $('cfg-fat-confirmar').value;
         var erro = '';
-        if (nova.length < 6) erro = 'Use pelo menos 6 caracteres.';
-        else if (nova !== confirmar) erro = 'As duas senhas não conferem.';
+        erro = A.Seguranca.validarSenhaForte(nova, '');
+        if (!erro && nova !== confirmar) erro = 'As duas senhas não conferem.';
         UI.erroForm('cfg-fat-erro', erro);
         if (erro) return;
         A.Seguranca.hashSenha(nova).then(function (registro) {
@@ -115,8 +115,32 @@
         $('backup-ultimo').textContent = ultimo ? 'Último backup baixado neste navegador: ' + D.dataHora(ultimo) + '.' : 'Nenhum backup baixado ainda neste navegador.';
     }
 
+    /** Pergunta a senha do arquivo (opcional) e chama aoConfirmar(senha). Senha vazia = backup sem criptografia. */
+    function pedirSenhaBackup(aoConfirmar) {
+        var html = '<label for="bkp-senha" class="rotulo">Senha do arquivo (opcional)</label>' +
+            '<input id="bkp-senha" type="password" class="campo" autocomplete="new-password" maxlength="128">' +
+            '<p class="erro-campo" data-erro="bkp-senha"></p>' +
+            '<p class="text-xs text-gray-500 mt-2">Com senha, o backup é criptografado: ninguém lê o arquivo sem ela. ' +
+            'Guarde a senha em lugar seguro, pois sem ela não é possível restaurar. Deixe em branco para baixar sem criptografia.</p>';
+        UI.confirmar('Baixar backup', 'O arquivo terá todos os dados do painel, incluindo o histórico financeiro e as senhas (protegidas por hash).', function () {
+            var senha = $('bkp-senha').value;
+            if (senha) {
+                var erro = A.Seguranca.validarSenhaForte(senha, '');
+                if (erro) { UI.erroCampo('bkp-senha', erro); return false; }
+            }
+            // abre o download depois que esta janela fecha
+            setTimeout(function () { aoConfirmar(senha); }, 150);
+        }, { rotulo: 'Baixar backup', estilo: 'normal', htmlExtra: html });
+        setTimeout(function () { var c = $('bkp-senha'); if (c) c.focus(); }, 60);
+    }
+
     /** Gera o arquivo .json com todos os dados do painel e baixa no computador. */
     function exportarBackup() {
+        if (!A.Sessao.exigir('config.backup')) return;
+        pedirSenhaBackup(gerarBackup);
+    }
+
+    function gerarBackup(senhaArquivo) {
         if (!A.Sessao.exigir('config.backup')) return;
         var K = A.Dados.CHAVES;
         var dados = {
@@ -133,16 +157,22 @@
             ancora: A.Auditoria.ancora()
         };
         Object.keys(CHAVES_ORCAMENTOS).forEach(function (campo) { dados[campo] = A.Dados.ler(CHAVES_ORCAMENTOS[campo], null); });
-        A.Auditoria.registrar('BACKUP_EXPORTADO', { patio: dados.patio.length, historico: dados.historico.length });
+        A.Auditoria.registrar('BACKUP_EXPORTADO', { patio: dados.patio.length, historico: dados.historico.length, criptografado: senhaArquivo ? 'sim' : 'não' });
         var catalogo = window.CatalogoBackup ? window.CatalogoBackup.exportar() : Promise.resolve(null);
         catalogo.then(function (c) {
             dados.catalogo = c;
             dados.auditoria = A.Auditoria.listar(); // inclui o registro do próprio backup
-            var nome = 'backup-chaveiro-senador-' + D.hoje() + '.json';
-            UI.baixarArquivo(nome, JSON.stringify(dados, null, 2), 'application/json');
-            try { localStorage.setItem(CHAVE_ULTIMO_BACKUP, new Date().toISOString()); } catch (e) { /* sem armazenamento */ }
-            mostrarUltimoBackup();
-            UI.toast('Backup baixado: ' + nome);
+            var nome = 'backup-chaveiro-senador-' + D.hoje() + (senhaArquivo ? '-criptografado' : '') + '.json';
+            var pronto = senhaArquivo
+                ? A.Seguranca.cifrar(JSON.stringify(dados), senhaArquivo).then(function (env) { return JSON.stringify(env); })
+                : Promise.resolve(JSON.stringify(dados, null, 2));
+            pronto.then(function (texto) {
+                UI.baixarArquivo(nome, texto, 'application/json');
+                try { localStorage.setItem(CHAVE_ULTIMO_BACKUP, new Date().toISOString()); } catch (e) { /* sem armazenamento */ }
+                mostrarUltimoBackup();
+                window.dispatchEvent(new Event('backup-feito'));
+                UI.toast('Backup baixado: ' + nome);
+            }).catch(function (e) { UI.toast(e.message || 'Não foi possível criptografar o backup.', 'erro'); });
         });
     }
 
@@ -172,6 +202,30 @@
         leitor.onload = function () {
             var b;
             try { b = JSON.parse(leitor.result); } catch (e) { UI.toast('Arquivo inválido: não é um JSON.', 'erro'); return; }
+            if (b && b.sistema === A.Seguranca.FORMATO_CIFRADO) { pedirSenhaRestauro(b, arquivo); return; }
+            restaurarDe(b, arquivo);
+        };
+        leitor.readAsText(arquivo);
+    }
+
+    /** Backup criptografado: pede a senha, abre o arquivo e segue o fluxo normal de restauração. */
+    function pedirSenhaRestauro(envelope, arquivo) {
+        var html = '<label for="bkp-abrir" class="rotulo">Senha do backup</label>' +
+            '<input id="bkp-abrir" type="password" class="campo" autocomplete="off" maxlength="128">' +
+            '<p class="erro-campo" data-erro="bkp-abrir"></p>';
+        UI.confirmar('Backup criptografado', 'Digite a senha que foi definida quando o backup foi baixado.', function () {
+            return A.Seguranca.decifrar(envelope, $('bkp-abrir').value).then(function (texto) {
+                var b;
+                try { b = JSON.parse(texto); } catch (e) { UI.erroCampo('bkp-abrir', 'Arquivo danificado.'); return false; }
+                setTimeout(function () { restaurarDe(b, arquivo); }, 350);
+            }, function (e) { UI.erroCampo('bkp-abrir', e.message); return false; });
+        }, { rotulo: 'Abrir backup', estilo: 'normal', htmlExtra: html });
+        setTimeout(function () { var c = $('bkp-abrir'); if (c) c.focus(); }, 60);
+    }
+
+    /** Valida o backup já aberto, pede confirmação e substitui os dados atuais. */
+    function restaurarDe(b, arquivo) {
+        {
             var erro = validarBackup(b);
             if (erro) { UI.toast(erro, 'erro'); return; }
             var resumo = b.historico.length + ' saídas, ' + b.patio.length + ' veículos no pátio e ' + b.usuarios.length + ' usuário(s), gerado em ' + D.dataHora(b.geradoEm) + '.';
@@ -197,8 +251,7 @@
                     window.CatalogoBackup.importar(b.catalogo).then(function () { setTimeout(function () { window.location.reload(); }, 1200); });
                 }
             }, { rotulo: 'Restaurar' });
-        };
-        leitor.readAsText(arquivo);
+        }
     }
 
     A.Telas = A.Telas || {};
@@ -218,7 +271,7 @@
             A.Telas.faturamento.prepararSenha().then(function (senha) {
                 $('cfg-fat-status').textContent = senha
                     ? 'Senha configurada neste navegador. Para trocá-la, defina e confirme uma nova senha.'
-                    : 'Nenhuma senha configurada. Defina uma senha de pelo menos 6 caracteres abaixo.';
+                    : 'Nenhuma senha configurada. Defina uma senha de pelo menos ' + A.Seguranca.MIN_SENHA + ' caracteres, com letras e números, abaixo.';
             }).catch(function (erro) {
                 $('cfg-fat-status').textContent = erro.message || 'Não foi possível verificar a senha do faturamento.';
             });

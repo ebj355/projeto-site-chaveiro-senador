@@ -1,0 +1,216 @@
+/* Ajustes para celular. Carregado por último; acima de 767px nada muda. */
+@media (max-width: 767px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 76px; }
+  body { overflow-x: clip; }
+  body img, body iframe { max-width: 100%; }
+  body main h1, body main h2, body main h3 { text-wrap: balance; overflow-wrap: break-word; }
+  body main p { text-align: left; text-wrap: pretty; }
+  body main h2 { font-size: 1.625rem; line-height: 1.2; }
+  body main h2 + h3 { font-size: 1.125rem; line-height: 1.4; }
+  body main p.text-lg { font-size: 1rem; line-height: 1.65; }
+  body main section:not(.nv-topo):not(.nv-interno) { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  body main .mb-10, body main .mb-20 { margin-bottom: 1.5rem; }
+  body main h4.text-3xl { font-size: 1.375rem; line-height: 1.3; }
+  body main .rounded-3xl.p-6, body main .rounded-3xl.shadow-2xl.p-6 { padding: 1.25rem; }
+
+  /* Cabeçalho e menu */
+  .menu-header span.font-bold { font-size: 1.125rem; }
+  #mobile-menu a.mobile-menu-link { padding: 1rem 1.5rem; }
+
+  /* Topo da página inicial: botões visíveis mais cedo */
+  body .nv-topo > div { padding-top: 1.25rem; padding-bottom: 3.5rem; gap: .75rem; }
+  body .nv-topo .nv-mascote img { width: auto; height: clamp(110px, 24svh, 210px); margin-inline: auto; }
+  body .nv-topo h1 { font-size: clamp(1.875rem, 9vw, 2.5rem); margin-bottom: .75rem; }
+  body .nv-topo p { text-align: center; }
+  body .nv-topo .hero-descricao { font-size: .9375rem; line-height: 1.6; }
+  body .hero-acoes { display: flex; flex-direction: column; gap: .625rem; margin-top: 1rem; }
+  body .hero-acoes .hero-botao { width: 100%; min-height: 52px; justify-content: center; }
+
+  /* Topo das páginas internas */
+  body section.nv-interno { height: auto; min-height: 210px; padding-block: 1.5rem; }
+  body .nv-interno h1 { font-size: clamp(1.625rem, 8vw, 2.125rem); }
+
+  /* Marcas: 3 por linha em vez de 2 */
+  #brands .relative.px-11 { padding-inline: 2.75rem; }
+  #brands-carousel .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+  #brands-carousel .grid > div { padding: .625rem .25rem; border-radius: .75rem; }
+  #brands-carousel .grid > div > div { width: 3.25rem; height: 3.25rem; margin-bottom: .375rem; }
+  #brands-carousel h4 { font-size: .6875rem; overflow-wrap: anywhere; }
+  #brands-carousel-prev, #brands-carousel-next { width: 40px; height: 40px; }
+
+  /* Parcerias e localização */
+  #partnerships .flex.flex-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  #partnerships .flex.flex-wrap > div { padding: .625rem .75rem; gap: .5rem; font-size: .875rem; min-width: 0; }
+  #partnerships .h-80 { height: 12rem; margin-bottom: 1rem; }
+  #partnerships .parceria-cta { width: 100%; justify-content: center; }
+  body #location .gap-6, body #location .gap-4 { gap: .75rem; }
+  body #location .w-14 { width: 2.5rem; height: 2.5rem; }
+  body #location h4 { font-size: 1.0625rem; margin-bottom: .375rem; }
+
+  /* Formulário: 16px evita o zoom automático do iPhone */
+  body main input:not([type="checkbox"]):not([type="radio"]), body main select, body main textarea { font-size: 16px; min-height: 48px; width: 100%; max-width: 100%; }
+  #cta-contact-form button[type="submit"] { width: 100%; min-height: 52px; }
+
+  /* Filtros do FAQ e das Dicas: uma linha que desliza com o dedo */
+  body main .faq-filtros { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: .5rem; padding-bottom: .5rem; scroll-snap-type: x proximity; }
+  body main .faq-filtros .faq-filtro { flex: 0 0 auto; width: auto; min-height: 44px; white-space: nowrap; scroll-snap-align: start; }
+  body main .faq-question { padding: 1rem; gap: .75rem; }
+  body main table { display: block; width: 100%; min-width: 0; overflow-x: auto; }
+
+  /* Rodapé: áreas de toque maiores */
+  body footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  body footer ul a { display: flex; align-items: center; min-height: 44px; }
+
+  /* Orçamento */
+  body main > section .botao { display: block; text-align: center; padding-block: .875rem; margin-top: .625rem; }
+}
+
+/* Telas de toque não têm "passar o mouse": legendas da galeria sempre visíveis */
+@media (hover: none) and (max-width: 767px) {
+  #gallery .group > .absolute { opacity: 1; }
+  #gallery .group > .absolute > div { padding: .625rem; }
+  #gallery .group h4 { font-size: .8125rem; line-height: 1.25; margin: 0; }
+  #gallery .group h4 + div { display: none; }
+}
+
+/* Nossos Serviços: cartões compactos, com a foto ao lado do texto */
+@media (max-width: 767px) {
+  main section .w-80.h-80 { width: 11rem; height: 11rem; }
+  main section .border-8.rounded-full { border-width: 5px; }
+
+  #services .grade-servicos { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 1rem; }
+  #services .grade-servicos article.cartao-servico { display: flex !important; flex-direction: column !important; width: 100% !important; height: auto !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; scroll-margin-top: 76px; }
+  #services .grade-servicos .cartao-servico-foto { position: relative; flex: none !important; width: 100% !important; height: 11rem !important; min-height: 0 !important; }
+  #services .grade-servicos .cartao-servico-foto img { position: static; width: 100% !important; height: 100% !important; object-fit: cover; }
+  #services .grade-servicos .cartao-servico-icone { display: none !important; }
+  #services .grade-servicos .cartao-servico-corpo { width: 100% !important; box-sizing: border-box; padding: 1rem 1.125rem .75rem !important; }
+  #services .grade-servicos h4 { font-size: 1.1875rem !important; line-height: 1.3; margin: 0 0 .5rem; text-align: left !important; }
+  #services .grade-servicos p { font-size: 1rem !important; line-height: 1.6; margin: 0; text-align: left !important; hyphens: manual; }
+  #services .grade-servicos .servico-detalhes summary { display: flex; align-items: center; min-height: 48px; font-size: 1rem; }
+
+  /* Marcas e modelos */
+  #chaves-codificadas .grade-marcas { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  #chaves-codificadas .marca-chave-foto { height: 8rem; aspect-ratio: auto; }
+  #chaves-codificadas .marca-chave-foto img { width: 100%; height: 100%; object-fit: contain; }
+  #chaves-codificadas .marca-chave h3 { font-size: 1.0625rem; margin: 0; }
+  #chaves-codificadas .marca-chave-modelos { display: flex; flex-wrap: wrap; gap: .375rem; }
+  #chaves-codificadas .marca-chave-modelos li { font-size: .8125rem; }
+  /* a busca esconde marcas com o atributo hidden; o grid não pode desfazer isso */
+  #chaves-codificadas [hidden] { display: none !important; }
+}
+
+/* Mapa carregado direto, sem capa (vale para todas as telas) */
+iframe.mapa-direto { display: block; flex: 1 1 auto; width: 100%; height: 22rem; min-height: 22rem; border: 0; }
+
+/* Rodapé no celular: sem a coluna "Contato", pois a barra fixa já tem Ligar e WhatsApp */
+@media (max-width: 767px) {
+  body:has(.barra-contato) footer .grid > div:has(.rodape-botao) { display: none; }
+}
+
+/* Horário de funcionamento + mapa (todas as telas) */
+#location .horario-grade { gap: 1.5rem; align-items: stretch; }
+#location .horario-cartao { display: flex; flex-direction: column; justify-content: center; background: #fff; border-radius: 1rem; padding: 2rem; color: #14201a; }
+#location .horario-titulo { display: flex; align-items: flex-start; gap: .75rem; margin: 0 0 1.25rem; font-size: 1.25rem; line-height: 1.35; text-align: left; color: #14201a; }
+#location .horario-titulo i { color: #0b7a3b; font-size: 1.5rem; line-height: 1.1; }
+#location .horario-lista { margin: 0; }
+#location .horario-lista > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: .875rem 0; border-top: 1px solid #e3e9e4; }
+#location .horario-lista dt { color: #46544c; }
+#location .horario-lista dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+#location .horario-nota { margin: 0; padding-top: 1rem; border-top: 1px solid #e3e9e4; font-size: .875rem; line-height: 1.6; color: #5b6860; text-align: left; }
+@media (min-width: 1024px) { #location .horario-grade { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+@media (max-width: 767px) { #location .horario-cartao { padding: 1.25rem; } }
+
+/* Títulos em Montserrat (arquivo local); os textos continuam em Inter */
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+body h1, body h2, body h3, body h4, body .font-titulo, body .menu-header span.font-bold { font-family: "Montserrat", "Inter", system-ui, sans-serif !important; letter-spacing: -0.01em; }
+
+@media (max-width: 767px) {
+  #gallery { display: none !important; }
+
+  /* Botões repetidos: a barra fixa já tem Ligar e WhatsApp */
+  body .nv-topo .hero-acoes, body .nv-rapido .btn-verde,
+  body main .mt-16:has(> a.btn-verde[href^="tel:"]),
+  body main a.btn-amarelo[href="chaveiro-sao-bernardo-do-campo.html"] { display: none !important; }
+  body main section.vantagens-sobre { display: none !important; }
+
+  /* Início: carrossel de serviços menor */
+  #services .carrossel .cartao-servico { flex: 0 0 68% !important; width: 68% !important; min-width: 0 !important; min-height: 0 !important; }
+  #services .carrossel .cartao-servico-foto { height: 8.5rem !important; min-height: 0 !important; aspect-ratio: auto !important; }
+  #services .carrossel .cartao-servico-foto img { width: 100%; height: 100% !important; object-fit: cover; }
+  #services .carrossel .cartao-servico-corpo { padding: 2.5rem .875rem .875rem !important; }
+  #services .carrossel h4 { font-size: .9375rem !important; line-height: 1.3; margin-bottom: .375rem; }
+  #services .carrossel p { font-size: .8125rem !important; line-height: 1.5; text-align: left !important; }
+
+  /* Quem Somos: Visão e Valores lado a lado */
+  .visao-valores { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .625rem !important; margin-top: 0 !important; padding-inline: 0 !important; }
+  .visao-valores > div { padding: .875rem !important; }
+  .visao-valores > div > div:first-child { flex-direction: column; align-items: flex-start; gap: .5rem; margin-bottom: .625rem; }
+  .visao-valores .icone-caixa { width: 2.25rem; height: 2.25rem; }
+  .visao-valores h3 { font-size: 1.0625rem !important; }
+  .visao-valores p { font-size: .8125rem !important; line-height: 1.55 !important; text-align: left !important; }
+
+  /* Quem Somos: serviços em zigue-zague, com a linha no meio */
+  .linha-zigzag .linha-tempo-divisoria { display: block !important; }
+  .linha-zigzag > .relative { margin-bottom: 2rem !important; }
+  .linha-zigzag > .relative > .flex { flex-direction: row !important; align-items: center; gap: 1.5rem !important; }
+  .linha-zigzag > .relative > .flex > div { flex: 1 1 0; width: auto !important; min-width: 0; }
+  .linha-zigzag .order-2 { order: 1 !important; }
+  .linha-zigzag .order-1 { order: 2 !important; }
+  .linha-zigzag img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; }
+  .linha-zigzag h3 { font-size: 1rem !important; line-height: 1.3; margin-bottom: .375rem !important; }
+  .linha-zigzag p { font-size: .8125rem !important; line-height: 1.5 !important; text-align: left !important; }
+}
+
+@media (max-width: 767px) {
+  /* Rodapé sem a coluna "Links Rápidos"; Contato sem a foto do automotivo */
+  body footer .grid > div:has(> ul), body .foto-automotivo { display: none !important; }
+  body footer .grid > div:first-child > p { display: none !important; }
+  body footer .rodape-endereco { display: none !important; }
+  /* Cabeçalho: menu à esquerda, logo à direita */
+  .menu-header .justify-between { flex-direction: row-reverse; }
+}
+
+@media (max-width: 767px) {
+  /* Nossos Serviços: sem o cartão "Precisa de outro serviço?" (a barra fixa já tem WhatsApp) */
+  body #services .grade-servicos > a.cartao-servico-todos { display: none !important; }
+}
+
+/* Botão de orçamento dentro dos serviços abertos e dos cartões de marca (só no celular) */
+.pedir-orcamento { display: none !important; }
+@media (max-width: 767px) {
+  body main .pedir-orcamento { display: flex !important; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; margin-top: .75rem; padding: .625rem .75rem; border-radius: .75rem; background: #0b7a3b; color: #fff; font-size: .9375rem; font-weight: 700; text-align: center; text-decoration: none; }
+}
+
+/* Cartão de marca fechado: sem o botão de orçamento (aparece ao expandir) */
+@media (max-width: 767px) {
+  body main #chaves-codificadas .grade-marcas.recolhivel .marca-chave:not(.aberto) .pedir-orcamento { display: none !important; }
+}
+
+/* Rodapé no celular: só o copyright e a política de privacidade */
+@media (max-width: 767px) {
+  body footer > div > .grid { display: none !important; }
+  body footer > div > .border-t { border-top: 0; padding-top: 0; }
+  body footer > div > .border-t p { text-align: center; }
+}
+
+/* Marcas e modelos: tocar no modelo pede o orçamento */
+.marca-chave-modelos li a { color: inherit; text-decoration: none; }
+@media (min-width: 768px) { .marca-chave-modelos li a { pointer-events: none; } }
+@media (max-width: 767px) {
+  #chaves-codificadas .marca-chave-foto { display: none !important; }
+  /* cartão fechado: só a marca (ou o modelo encontrado pela busca) */
+  body main #chaves-codificadas .grade-marcas.recolhivel .marca-chave:not(.aberto) .marca-chave-modelos:not(:has(li.achou)),
+  body main #chaves-codificadas .grade-marcas.recolhivel .marca-chave:not(.aberto) .marca-chave-modelos li:not(.achou) { display: none; }
+  body main #chaves-codificadas .marca-chave-modelos { gap: .5rem; }
+  body main #chaves-codificadas .marca-chave-modelos::before { content: "Toque no seu modelo para pedir orçamento"; width: 100%; font-size: .875rem; color: #4b5563; }
+  body main #chaves-codificadas .marca-chave-modelos li { padding: 0; }
+  body main #chaves-codificadas .marca-chave-modelos li a { display: flex; align-items: center; gap: .375rem; min-height: 44px; padding: 0 .875rem; font-size: .9375rem; font-weight: 600; }
+  body main #chaves-codificadas .marca-chave-modelos li a::after { content: "\203A"; color: #0b7a3b; font-size: 1.25rem; }
+  body main #chaves-codificadas .marca-chave-modelos li.achou a::after { color: #fff; }
+  body main #chaves-codificadas .marca-chave .pedir-orcamento { background: transparent; color: #0b7a3b; text-decoration: underline; margin-top: .25rem; }
+}
+
+/* Cartão "Seu carro precisa de chave?": escondido no celular */
+@media (max-width: 767px) {
+  body main #chaves-codificadas a.marca-chave-cta { display: none !important; }
+}

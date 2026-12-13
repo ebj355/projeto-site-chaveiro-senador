@@ -55,6 +55,9 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 - Tesseract.js e arquivos WebAssembly para OCR.
 - QR Code gerado no navegador.
 - CSS separado de `admin/css/admin.css`.
+- Visual verde/amarelo alinhado ao site.
+- Fontes locais Bricolage Grotesque e Inter.
+- Ícones Remix hospedados no próprio projeto.
 
 ### Catálogo
 
@@ -206,9 +209,33 @@ Para recompilar apenas o CSS Tailwind:
 npm run build:css
 ```
 
+As imagens locais em `imagens/` foram otimizadas no próprio nome e caminho.
+As referências usam `?v=20261212a` para evitar cópias antigas no navegador.
+
+Arquivos estáticos podem usar cache longo no navegador. O `.htaccess` aplica essa regra em
+hospedagens Apache; o `_headers` aplica regras equivalentes no Netlify. CSS, JavaScript e imagens
+com versão na URL ficam em cache por um ano. Fontes, ícones e `fonte.css`, que não têm versão na
+URL, ficam em cache por 30 dias. Atualize as versões nos links quando alterar arquivos versionados.
+
 ## Painel administrativo
 
 A interface fica em `admin/index.html`.
+
+### Identidade visual
+
+O painel usa a mesma linguagem visual do site:
+
+- fundo grafite `#1a1d1c` para áreas fortes do menu;
+- verde de ação `#0b7a3b`;
+- amarelo de destaque `#facc15`;
+- tinta escura `#14201a`;
+- fundo claro do tipo névoa `#f3f6f2`;
+- títulos em Bricolage Grotesque;
+- textos em Inter;
+- ícones Remix locais.
+
+As regras principais ficam em `admin/css/admin.css` e em `admin/css/acesso-verde.css`.
+O `theme-color` do painel acompanha o fundo grafite do site.
 
 ### Telas
 
@@ -232,7 +259,7 @@ O painel possui rotas por hash:
 - `app.js`: inicialização, navegação, sessão, atalhos e atualização.
 - `nucleo/armazenamento.js`: persistência local/servidor.
 - `nucleo/auditoria.js`: registro encadeado de ações.
-- `nucleo/limitador.js`: limite de tentativas/ações.
+- `nucleo/limitador.js`: limite de ações sensíveis.
 - `nucleo/ocr-placa.js`: extração e estabilidade da leitura.
 - `nucleo/qr.js`: geração de QR Codes.
 - `nucleo/regras-estacionamento.js`: regras de entradas e permanência.
@@ -254,6 +281,11 @@ Em ambos os casos, a senha deve ter pelo menos 12 caracteres com letras e númer
 ### Sessão
 
 A sessão possui atualização com o uso, aviso próximo do vencimento e encerramento por inatividade. A tela é protegida contra iframe e verifica permissões antes de abrir módulos.
+
+O bloqueio progressivo de login é centralizado em `nucleo/sessao.js`.
+Tentativas incorretas não mostram uma contagem pública de tentativas restantes.
+Hashes antigos do formato `sha256i` são bloqueados no login e devem ser substituídos por uma senha nova.
+Tokens aleatórios são gerados somente com a API criptográfica do navegador.
 
 ## Catalogo digital
 
@@ -482,6 +514,10 @@ Resumo obrigatório:
 - usar CSRF em ações que alteram dados;
 - impedir login por tentativa excessiva;
 - manter senha com 12 caracteres ou mais;
+- não aceitar um fallback com `Math.random()` para tokens;
+- não usar formatos de senha antigos fracos no login;
+- não contar tentativas de login em dois limitadores diferentes;
+- não informar ao usuário quantas tentativas restam;
 - ativar 2FA no servidor;
 - não registrar senha ou dado pessoal em log;
 - não alterar backend ou PHP para ajustes visuais;
@@ -552,6 +588,7 @@ Edite a fonte e execute o build correspondente.
 - `assets/css/fonte.css`: carregamento das fontes locais.
 - `assets/css/tailwind.min.css`: utilitários gerados.
 - `admin/css/admin.css`: somente painel administrativo.
+- `admin/css/acesso-verde.css`: tela de login e estados relacionados ao acesso.
 
 ### JavaScript
 

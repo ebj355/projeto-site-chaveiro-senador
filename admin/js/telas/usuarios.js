@@ -110,7 +110,7 @@
         if (!A.Sessao.exigir('usuarios.gerenciar')) return;
         var alvo = A.Dados.usuarios().find(function (u) { return u.id === id; });
         if (!alvo) return;
-        var html = '<label for="nova-senha" class="rotulo">Nova senha (mín. 8, letras e números)</label>' +
+        var html = '<label for="nova-senha" class="rotulo">Nova senha (mín. ' + A.Seguranca.MIN_SENHA + ' caracteres, com letras e números)</label>' +
             '<input id="nova-senha" type="password" class="campo" autocomplete="new-password" maxlength="128">' +
             '<p class="erro-campo" data-erro="nova-senha"></p>' +
             '<p class="text-xs text-gray-500 mt-2">' + esc(alvo.nome) + ' será obrigado(a) a criar uma senha nova no próximo login.</p>';

@@ -343,7 +343,7 @@
         /** Retorna a mensagem de erro do primeiro campo inválido, ou '' se tudo ok. */
         validar: function (c) {
             if (c.nome.length < 3 || !/[A-Za-zÀ-ÿ]/.test(c.nome)) return 'Informe seu nome completo.';
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Informe um e-mail válido.';
+            if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Informe um e-mail válido.';
             if (c.telefone.replace(/\D/g, '').length < 10) return 'Informe um telefone com DDD.';
             if (!c.servico || !this.servicoValido(c.servico)) return 'Selecione o serviço desejado.';
             if (c.mensagem.length < 5) return 'Escreva uma mensagem.';
@@ -362,8 +362,8 @@
             var corpo = 'Olá,\n\nRecebemos um novo contato através do site:\n\n' +
                 'Nome: ' + c.nome + '\n' +
                 'Telefone: ' + c.telefone + '\n' +
-                'E-mail: ' + c.email + '\n' +
-                (c.servico ? 'Serviço Desejado: ' + c.servico + '\n' : '') +
+                (c.email ? 'E-mail: ' + c.email + '\n' : '') +
+                (c.servico ? 'Serviço Desejado: ' + document.querySelector('#cta-service option[value="' + c.servico + '"]').textContent + '\n' : '') +
                 'Mensagem: ' + c.mensagem + '\n\n---\nEste email foi enviado automaticamente pelo site.';
             window.location.href = 'mailto:' + this.EMAIL_DESTINO +
                 '?subject=' + encodeURIComponent('Novo Contato - Chaveiro Senador') +
@@ -591,16 +591,46 @@
             // Avanço automático (só se pedido e se o usuário não preferir menos movimento)
             var intervalo = parseInt(raiz.getAttribute('data-autoplay'), 10);
             var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var visivel = !('IntersectionObserver' in window);
             var timer = null, pausado = false;
-            /** Recomeça o avanço automático, se ativado e se o usuário não pediu menos movimento. */
-            function reiniciar() {
+            function parar() {
                 if (timer) clearInterval(timer);
                 timer = null;
-                if (!intervalo || reduzir) return;
+            }
+            /** Recomeça o avanço automático, se ativado e se o usuário não pediu menos movimento. */
+            function reiniciar() {
+                parar();
+                if (!intervalo || reduzir || pausado || !visivel || document.hidden) return;
                 timer = setInterval(function () { if (!pausado) irParaPagina(paginaAtual() + 1); }, intervalo);
             }
-            ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { raiz.addEventListener(ev, function () { pausado = true; }, { passive: true }); });
-            ['mouseleave', 'focusout'].forEach(function (ev) { raiz.addEventListener(ev, function () { pausado = false; }); });
+            function pausar() {
+                pausado = true;
+                parar();
+            }
+            function retomar() {
+                if (raiz.contains(document.activeElement) && document.activeElement !== document.body) return;
+                pausado = false;
+                reiniciar();
+            }
+            ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
+                raiz.addEventListener(ev, pausar, { passive: true });
+            });
+            raiz.addEventListener('mouseleave', retomar);
+            raiz.addEventListener('touchend', retomar, { passive: true });
+            raiz.addEventListener('touchcancel', retomar, { passive: true });
+            raiz.addEventListener('focusout', function () {
+                if (!raiz.contains(document.activeElement)) retomar();
+            });
+            document.addEventListener('visibilitychange', function () {
+                document.hidden ? parar() : reiniciar();
+            });
+            if ('IntersectionObserver' in window) {
+                var observador = new IntersectionObserver(function (entradas) {
+                    visivel = entradas[0].isIntersecting;
+                    visivel ? reiniciar() : parar();
+                }, { rootMargin: '100px 0px' });
+                observador.observe(raiz);
+            }
 
             // Endereço com #servico: rola até o cartão e abre os detalhes
             var abrirDoEndereco = function () {
@@ -786,17 +816,5 @@
         BuscaModelos.iniciar();
         FaqBusca.iniciar();
 
-        // Mapa: o Google só é carregado quando a pessoa pede (a página abre rápido)
-        document.querySelectorAll('.mapa-capa').forEach(function (capa) {
-            capa.querySelector('button').addEventListener('click', function () {
-                var f = document.createElement('iframe');
-                f.src = capa.getAttribute('data-src');
-                f.title = capa.getAttribute('data-titulo');
-                f.className = 'mapa-quadro';
-                f.referrerPolicy = 'no-referrer-when-downgrade';
-                f.allowFullscreen = true;
-                capa.replaceWith(f);
-            });
-        });
     });
 })();

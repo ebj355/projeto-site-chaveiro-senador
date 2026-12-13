@@ -5,8 +5,8 @@
  * Regras de acesso ao painel:
  *
  *   - Usuário padrão: se não existir nenhum usuário, o sistema cria
- *     admin (perfil Administrador), com senha criada no primeiro acesso. Enquanto uma senha antiga "admin" estiver
- *     em uso o painel mostra um aviso pedindo para trocá-la.
+ *     admin (perfil Administrador), sem senha: ela é criada no primeiro acesso (não existe senha padrão).
+ *     Se alguma conta antiga estiver marcada como "senhaPadrao", o painel mostra um aviso e exige a troca.
  *   - Login com usuário + senha (senha conferida por PBKDF2, ver seguranca.js).
  *   - Bloqueio progressivo por usuário após 5 erros seguidos:
  *       1º bloqueio 5 min · 2º 15 min · 3º em diante 60 min.
@@ -158,12 +158,6 @@
          */
         entrar: function (login, senha) {
             var loginNorm = String(login || '').trim().toLowerCase();
-            if (raiz.Limitador) {
-                var limiteLocal = raiz.Limitador.verificarLogin(loginNorm);
-                if (!limiteLocal.permitido) {
-                    return Promise.resolve({ ok: false, msg: raiz.Limitador.mensagemBloqueio(limiteLocal.restanteMs) });
-                }
-            }
             var bloq = situacaoBloqueio(loginNorm);
             var agora = Date.now();
 
@@ -195,7 +189,6 @@
 
             return conferir.then(function (ok) {
                 if (!ok || !usuario || usuario.ativo === false) {
-                    if (raiz.Limitador) raiz.Limitador.registrarFalha(loginNorm);
                     bloq.erros = (bloq.erros || 0) + 1;
                     bloq.ate = 0;
                     if (bloq.erros >= MAX_TENTATIVAS) {
@@ -209,12 +202,10 @@
                     }
                     gravarBloqueio(loginNorm, bloq);
                     Aud().registrar('LOGIN_FALHA', { login: loginNorm, tentativa: bloq.erros }, { login: loginNorm || '(vazio)', nome: '', perfil: '' });
-                    var restam = MAX_TENTATIVAS - bloq.erros;
-                    return { ok: false, msg: 'Usuário ou senha inválidos. (' + restam + ' tentativa' + (restam === 1 ? '' : 's') + ' restante' + (restam === 1 ? '' : 's') + ')' };
+                    return { ok: false, msg: 'Usuário ou senha inválidos.' };
                 }
 
                 // Sucesso: zera bloqueio, cria sessão e migra o hash antigo, se for o caso
-                if (raiz.Limitador) raiz.Limitador.registrarSucesso(loginNorm);
                 gravarBloqueio(loginNorm, null);
                 var atualizar = Seg().precisaAtualizarHash(usuario) ? Seg().hashSenha(senha) : Promise.resolve(null);
                 return atualizar.then(function (novoHash) {
@@ -233,15 +224,33 @@
             });
         },
 
-        /** Gera um código de recuperação para o usuário logado. Guarda só o hash. Promise<codigo> */
-        gerarCodigo: function () {
+        /**
+         * Prepara um código de recuperação (64 bits) para o usuário logado SEM gravar nada.
+         * O hash só é gravado quando a pessoa confirma que anotou o código (salvar()).
+         * Promise<{codigo, salvar}>
+         */
+        prepararCodigo: function () {
             var eu = this.usuarioAtual();
-            var codigo = Seg().gerarToken(6).toUpperCase().match(/.{4}/g).join('-');
-            return Seg().hashSenha(codigo.replace(/-/g, '')).then(function (h) {
-                var lista = Dados().usuarios();
-                lista.find(function (u) { return u.id === eu.id; }).recuperacao = h;
-                Dados().salvar(Dados().CHAVES.usuarios, lista);
-                return codigo;
+            var codigo = Seg().gerarToken(8).toUpperCase().match(/.{4}/g).join('-');
+            return Promise.resolve({
+                codigo: codigo,
+                salvar: function () {
+                    return Seg().hashSenha(codigo.replace(/-/g, '')).then(function (h) {
+                        var lista = Dados().usuarios();
+                        var u = lista.find(function (x) { return x.id === eu.id; });
+                        if (!u) return false;
+                        u.recuperacao = h;
+                        Dados().salvar(Dados().CHAVES.usuarios, lista);
+                        return true;
+                    });
+                }
+            });
+        },
+
+        /** Gera e grava um código de uma vez (compatibilidade). Promise<codigo> */
+        gerarCodigo: function () {
+            return this.prepararCodigo().then(function (p) {
+                return p.salvar().then(function () { return p.codigo; });
             });
         },
 
@@ -256,7 +265,8 @@
             if (erro) return negar(erro);
             var alvo = Dados().usuarios().find(function (u) { return u.login === nome && u.ativo !== false && u.recuperacao; });
             var limpo = String(codigo || '').toUpperCase().replace(/[^0-9A-F]/g, '');
-            var conferir = alvo ? Seg().verificarSenha(limpo, { senha: alvo.recuperacao }) : Promise.resolve(false);
+            // Sem usuário válido, faz o mesmo cálculo de hash: o tempo de resposta não revela se o usuário existe
+            var conferir = alvo ? Seg().verificarSenha(limpo, { senha: alvo.recuperacao }) : Seg().hashSenha(limpo || 'x').then(function () { return false; });
             return conferir.then(function (ok) {
                 if (!ok) {
                     bloq.erros = (bloq.erros || 0) + 1;
@@ -272,7 +282,6 @@
                     u.trocarSenha = false; u.senhaPadrao = false;
                     Dados().salvar(Dados().CHAVES.usuarios, lista);
                     gravarBloqueio(chave, null); gravarBloqueio(nome, null);
-                    if (raiz.Limitador) raiz.Limitador.registrarSucesso(nome);
                     Aud().registrar('SENHA_ALTERADA', { alvo: u.login, motivo: 'esqueci a senha' }, u);
                     return { ok: true };
                 });

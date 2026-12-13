@@ -7,8 +7,7 @@
  *   - sha256()            hash SHA-256 em JavaScript puro (funciona em
  *                         file://, http, https e no Node para testes)
  *   - hashSenha()         PBKDF2-SHA256 com sal aleatório e 120.000
- *                         iterações (Web Crypto). Se o navegador não
- *                         oferecer Web Crypto, usa SHA-256 iterado.
+ *                         iteracoes (exige Web Crypto seguro).
  *   - verificarSenha()    compara em tempo constante e aceita o formato
  *                         antigo do módulo de estacionamento (migração)
  *   - validarSenhaForte() política mínima de senha
@@ -31,6 +30,8 @@
     'use strict';
 
     var ITERACOES_PBKDF2 = 120000;
+    /** Tamanho mínimo de qualquer senha do painel. Os textos da tela leem este valor (não escreva o número à mão). */
+    var MIN_SENHA = 12;
     var cryptoApi = (typeof crypto !== 'undefined') ? crypto : null;
 
     /* -----------------------------------------------------------------
@@ -96,16 +97,19 @@
     /** Bytes aleatórios criptográficos em hexadecimal (16 bytes = 32 caracteres). */
     function gerarToken(bytes) {
         var n = bytes || 16;
+        if (!Number.isInteger(n) || n < 1) throw new Error('Tamanho de token inválido.');
+        if (!cryptoApi || typeof cryptoApi.getRandomValues !== 'function') {
+            throw new Error('O navegador não oferece geração segura de números aleatórios.');
+        }
         var arr = new Uint8Array(n);
-        if (cryptoApi && cryptoApi.getRandomValues) cryptoApi.getRandomValues(arr);
-        else for (var i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 256); // só em ambientes muito antigos
+        cryptoApi.getRandomValues(arr);
         return Array.prototype.map.call(arr, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     }
 
     /* -----------------------------------------------------------------
        SENHAS
        Formato gravado: "pbkdf2$<iterações>$<sal>$<hash>"
-                     ou "sha256i$<iterações>$<sal>$<hash>" (sem Web Crypto)
+                     ou "sha256i$<iterações>$<sal>$<hash>" (legado bloqueado)
        ----------------------------------------------------------------- */
 
     function webCryptoDisponivel() {
@@ -142,8 +146,7 @@
                 return 'pbkdf2$' + ITERACOES_PBKDF2 + '$' + sal + '$' + h;
             });
         }
-        var it = 5000;
-        return Promise.resolve('sha256i$' + it + '$' + sal + '$' + sha256Iterado(senha, sal, it));
+        return Promise.reject(new Error('Este navegador não permite criar ou verificar senhas com segurança. Use uma versão atualizada do navegador.'));
     }
 
     /** Comparação em tempo constante (não revela em que posição a senha difere). */
@@ -165,7 +168,9 @@
             if (tipo === 'pbkdf2' && webCryptoDisponivel()) {
                 return pbkdf2(senha, sal, it).then(function (h) { return iguais(h, esperado); });
             }
-            if (tipo === 'sha256i') return Promise.resolve(iguais(sha256Iterado(senha, sal, it), esperado));
+            if (tipo === 'sha256i') {
+                return Promise.reject(new Error('Este formato de senha não é seguro. Peça ao administrador para redefinir a senha.'));
+            }
             return Promise.resolve(false);
         }
         // Formato antigo do módulo estacionamento.html (SHA-256 x1000 com sal)
@@ -183,12 +188,12 @@
     }
 
     /**
-     * Política de senha: mínimo 8 caracteres, com letra e número,
+     * Política de senha: mínimo 12 caracteres, com letra e número,
      * e diferente do nome de usuário. Retorna '' se ok ou a mensagem de erro.
      */
     function validarSenhaForte(senha, login) {
         senha = String(senha || '');
-        if (senha.length < 12) return 'A senha precisa ter pelo menos 12 caracteres.';
+        if (senha.length < MIN_SENHA) return 'A senha precisa ter pelo menos ' + MIN_SENHA + ' caracteres.';
         if (!/[A-Za-z]/.test(senha) || !/[0-9]/.test(senha)) return 'Use letras e números na senha.';
         if (login && senha.toLowerCase().indexOf(String(login).toLowerCase()) !== -1) return 'A senha não pode conter o nome de usuário.';
         // mesma lista em api/painel.php
@@ -196,6 +201,75 @@
         var nucleo = senha.toLowerCase().replace(/[^a-z]/g, '');
         if ((nucleo && comuns.indexOf(' ' + nucleo + ' ') !== -1) || new Set(senha).size < 6) return 'Essa senha é muito comum. Escolha outra.';
         return '';
+    }
+
+    /**
+     * Lista de regras para mostrar enquanto a pessoa digita:
+     * [{ok: true/false, texto: '...'}]. Usa as mesmas constantes da validação.
+     */
+    function regrasSenha(senha, login) {
+        senha = String(senha || '');
+        var regras = [
+            { ok: senha.length >= MIN_SENHA, texto: 'Pelo menos ' + MIN_SENHA + ' caracteres' },
+            { ok: /[A-Za-z]/.test(senha), texto: 'Tem letra' },
+            { ok: /[0-9]/.test(senha), texto: 'Tem número' }
+        ];
+        if (login) regras.push({ ok: !senha || senha.toLowerCase().indexOf(String(login).toLowerCase()) === -1, texto: 'Não contém o nome de usuário' });
+        return regras;
+    }
+
+    /* -----------------------------------------------------------------
+       BACKUP CRIPTOGRAFADO (AES-GCM 256 bits, chave derivada da senha por PBKDF2)
+       O arquivo guarda sal, iv e dados; sem a senha não dá para ler.
+       ----------------------------------------------------------------- */
+    var ITERACOES_BACKUP = 200000;
+    var FORMATO_CIFRADO = 'chaveiro-senador-painel-cifrado';
+
+    function paraBase64(buf) {
+        var bytes = new Uint8Array(buf), s = '';
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s);
+    }
+    function deBase64(texto) {
+        var s = atob(texto), bytes = new Uint8Array(s.length);
+        for (var i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+        return bytes;
+    }
+    function chaveDaSenha(senha, sal, iteracoes) {
+        var enc = new TextEncoder();
+        return cryptoApi.subtle.importKey('raw', enc.encode(senha), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+            return cryptoApi.subtle.deriveKey(
+                { name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: iteracoes },
+                base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        });
+    }
+
+    /** Criptografa o texto com a senha. Promise<objeto que pode ir para JSON.stringify>. */
+    function cifrar(texto, senha) {
+        if (!webCryptoDisponivel()) return Promise.reject(new Error('Este navegador não oferece criptografia. Baixe o backup sem senha.'));
+        var sal = cryptoApi.getRandomValues(new Uint8Array(16));
+        var iv = cryptoApi.getRandomValues(new Uint8Array(12));
+        return chaveDaSenha(senha, sal, ITERACOES_BACKUP).then(function (chave) {
+            return cryptoApi.subtle.encrypt({ name: 'AES-GCM', iv: iv }, chave, new TextEncoder().encode(texto));
+        }).then(function (dados) {
+            return { sistema: FORMATO_CIFRADO, versao: 1, kdf: 'PBKDF2-SHA256', iteracoes: ITERACOES_BACKUP,
+                sal: paraBase64(sal), iv: paraBase64(iv), dados: paraBase64(dados) };
+        });
+    }
+
+    /** Desfaz cifrar(). Promise<string>; rejeita se a senha estiver errada ou o arquivo alterado. */
+    function decifrar(envelope, senha) {
+        if (!webCryptoDisponivel()) return Promise.reject(new Error('Este navegador não oferece criptografia.'));
+        if (!envelope || envelope.sistema !== FORMATO_CIFRADO) return Promise.reject(new Error('Arquivo não reconhecido.'));
+        var it = parseInt(envelope.iteracoes, 10);
+        if (!(it >= 100000 && it <= 2000000)) return Promise.reject(new Error('Arquivo não reconhecido.'));
+        return chaveDaSenha(senha, deBase64(envelope.sal), it).then(function (chave) {
+            return cryptoApi.subtle.decrypt({ name: 'AES-GCM', iv: deBase64(envelope.iv) }, chave, deBase64(envelope.dados));
+        }).then(function (buf) {
+            return new TextDecoder().decode(buf);
+        }, function () {
+            throw new Error('Senha incorreta ou arquivo danificado.');
+        });
     }
 
     /* -----------------------------------------------------------------
@@ -233,6 +307,11 @@
 
     var Seguranca = {
         ITERACOES_PBKDF2: ITERACOES_PBKDF2,
+        MIN_SENHA: MIN_SENHA,
+        FORMATO_CIFRADO: FORMATO_CIFRADO,
+        regrasSenha: regrasSenha,
+        cifrar: cifrar,
+        decifrar: decifrar,
         sha256: sha256,
         gerarToken: gerarToken,
         hashSenha: hashSenha,

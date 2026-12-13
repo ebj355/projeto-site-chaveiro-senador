@@ -9,12 +9,12 @@
 .nv .nv-topo {
     background-color: #0e301c;
     /* filtro verde sobre a foto: ela fica ao fundo e não atrapalha a leitura (cabeçalho e rodapé são grafite) */
-    background-image: linear-gradient(rgba(14, 48, 28, .84), rgba(14, 48, 28, .84)), url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp');
+    background-image: linear-gradient(rgba(14, 48, 28, .84), rgba(14, 48, 28, .84)), url('../../imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a');
     background-position: center;
     background-size: cover;
 }
 @media (min-width: 1024px) {
-    .nv .nv-topo { background-image: linear-gradient(90deg, rgba(14, 48, 28, .92) 0%, rgba(14, 48, 28, .84) 55%, rgba(14, 48, 28, .74) 100%), url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp'); }
+    .nv .nv-topo { background-image: linear-gradient(90deg, rgba(14, 48, 28, .92) 0%, rgba(14, 48, 28, .84) 55%, rgba(14, 48, 28, .74) 100%), url('../../imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a'); }
 }
 .nv .bg-senador-cofre { background-color: #1a1d1c; }
 .nv .nv-topo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
@@ -39,12 +39,15 @@
 /* seções */
 .nv #about, .nv #partnerships { background: var(--nevoa); }
 .nv #services, .nv #gallery { background: #fff; }
+.nv #location { background: var(--primary-color); }
 .nv #services .cartao-servico { border-radius: 1.25rem; overflow: hidden; border: 1px solid #dfe7e0; }
 .nv #services .cartao-servico-foto { aspect-ratio: 4 / 3; height: auto; }
 .nv #services .cartao-servico-foto img { width: 100%; height: 100%; object-fit: cover; }
-.nv #services .cartao-servico-todos {
+.nv #services .cartao-servico-todos,
+.nv #chaves-codificadas .marca-chave-cta {
     position: relative;
     min-height: 240px;
+    align-items: flex-start;
     justify-content: center;
     gap: .65rem;
     padding: 1.5rem;
@@ -52,8 +55,10 @@
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 1.25rem;
     box-shadow: 0 18px 40px -24px rgb(14 42 27 / .65);
+    overflow: hidden;
 }
-.nv #services .cartao-servico-todos::after {
+.nv #services .cartao-servico-todos::after,
+.nv #chaves-codificadas .marca-chave-cta::after {
     content: '';
     position: absolute;
     width: 140px;
@@ -64,7 +69,8 @@
     border-radius: 50%;
     pointer-events: none;
 }
-.nv #services .cartao-servico-todos .cartao-servico-icone {
+.nv #services .cartao-servico-todos .cartao-servico-icone,
+.nv #chaves-codificadas .marca-chave-cta .marca-chave-logo {
     width: 52px;
     height: 52px;
     margin-bottom: .15rem;
@@ -73,19 +79,22 @@
     border-radius: 14px;
     color: #ffc914;
 }
-.nv #services .cartao-servico-todos h4 {
+.nv #services .cartao-servico-todos h4,
+.nv #chaves-codificadas .marca-chave-cta strong {
     max-width: 13rem;
     color: #fff;
     font-size: 1.25rem;
     line-height: 1.2;
 }
-.nv #services .cartao-servico-todos p {
+.nv #services .cartao-servico-todos p,
+.nv #chaves-codificadas .marca-chave-cta-text {
     max-width: 14rem;
     color: rgba(255, 255, 255, .82);
     font-size: .9375rem;
     line-height: 1.45;
 }
-.nv #services .cartao-servico-todos .servico-link {
+.nv #services .cartao-servico-todos .servico-link,
+.nv #chaves-codificadas .marca-chave-cta .marca-chave-cta-link {
     min-height: 44px;
     margin-top: .25rem;
     padding: 0 18px;
@@ -95,7 +104,8 @@
     color: #14201a;
     font-weight: 800;
 }
-.nv #services .cartao-servico-todos .servico-link:hover {
+.nv #services .cartao-servico-todos .servico-link:hover,
+.nv #chaves-codificadas .marca-chave-cta .marca-chave-cta-link:hover {
     background: #facc15;
     color: #14201a;
 }
@@ -107,7 +117,9 @@
 .nv #gallery img { transition: transform .6s var(--suave); }
 @media (hover: hover) {
     .nv .btn-s:hover, .nv .hero-botao:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .nv .cartao-servico:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgb(14 42 27 / .4); }
+    .nv .cartao-servico:hover,
+    .nv #chaves-codificadas .marca-chave-cta:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgb(14 42 27 / .4); }
+    .nv #chaves-codificadas .marca-chave-cta:hover { border-color: rgba(255, 255, 255, .12); }
     .nv .nv-tipos li:hover { transform: translateY(-3px); }
     .nv #gallery figure:hover img, .nv #gallery button:hover img { transform: scale(1.05); }
 }

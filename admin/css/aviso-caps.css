@@ -1,0 +1,16 @@
+/* Aviso "Caps Lock está ligado" mostrado embaixo dos campos de senha. */
+.aviso-caps {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: .4rem 0 0;
+    padding: .4rem .6rem;
+    border: 1px solid #fcd34d;
+    border-radius: .5rem;
+    background: #fef3c7;
+    color: #78350f;
+    font-size: .85rem;
+    font-weight: 600;
+}
+/* Mais específico que ".aviso-caps" para a classe "hidden" continuar escondendo */
+.aviso-caps.hidden { display: none; }

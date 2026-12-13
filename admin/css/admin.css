@@ -25,21 +25,29 @@
 /* =====================================================================
    1. VARIÁVEIS
    ===================================================================== */
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('../../assets/fonts/bricolage.woff2') format('woff2');
+}
+
 :root {
-    --fundo: #eef1f5;            /* fundo cinza claro (pedido: menos branco) */
-    --fundo-2: #e5e9ef;          /* faixas e áreas recuadas */
+    --fundo: #f3f6f2;            /* nevoa do site */
+    --fundo-2: #e4ece6;          /* faixas e areas recuadas */
     --superficie: #ffffff;       /* cartões */
-    --borda: #dfe4ea;
-    --borda-forte: #cbd3dc;
-    --texto: #0f172a;
-    --texto-2: #475569;
-    --texto-3: #8693a5;
-    --marca: #2c3e50;            /* azul-escuro do site */
-    --marca-2: #34495e;
+    --borda: #dfe7e1;
+    --borda-forte: #c9d5cd;
+    --texto: #14201a;
+    --texto-2: #47564e;
+    --texto-3: #65766d;
+    --marca: #1a1d1c;            /* cofre / grafite do site */
+    --marca-2: #14201a;
     --amarelo: #facc15;
-    --primaria: #15803d;
-    --primaria-escura: #166534;
-    --primaria-clara: #dcfce7;
+    --primaria: #0b7a3b;
+    --primaria-escura: #095e31;
+    --primaria-clara: #e6f3ea;
     --verde: #16a34a;
     --verde-claro: #e8f7ee;
     --ambar: #d97706;
@@ -73,7 +81,14 @@ body.logado .so-deslogado { display: none !important; }
 body:not(.perfil-admin) .so-admin { display: none !important; }
 [data-perm].sem-permissao { display: none !important; }
 
-:focus-visible { outline: 3px solid rgba(21, 128, 61, 0.45); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+h1, h2, h3, h4,
+.topo-titulo,
+.acesso-marca h2,
+.menu-marca strong {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+}
 
 kbd {
     display: inline-flex;
@@ -109,7 +124,7 @@ kbd {
     position: relative;
     color: #fff;
     background: linear-gradient(160deg, rgba(44, 62, 80, 0.92), rgba(15, 23, 42, 0.88)),
-        url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp') center / cover;
+        url('../../imagens/banner/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a') center / cover;
 }
 @media (min-width: 1024px) { .acesso-marca { display: flex; align-items: center; justify-content: center; padding: 48px; } }
 .acesso-marca-conteudo { max-width: 420px; }

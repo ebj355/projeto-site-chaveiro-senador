@@ -31,13 +31,17 @@
             }).join('');
             if (usuariosOrd.indexOf(uAtual) >= 0) selU.value = uAtual;
         });
-        selA.innerHTML = '<option value="">Todas</option>' +
-            '<option value="login_sucesso">Login realizado</option>' +
-            '<option value="login_falha">Login inválido</option>' +
-            '<option value="login_bloqueado">Login bloqueado</option>' +
-            '<option value="logout">Logout</option>' +
-            '<option value="auditoria_exportada">Auditoria exportada</option>' +
-            '<option value="auditoria_export">Exportação limitada</option>';
+        // Ações agrupadas por assunto; os nomes vêm da tabela do núcleo (nucleo/auditoria.js)
+        var grupos = [], porGrupo = {};
+        A.Auditoria.acoesParaFiltro().forEach(function (a) {
+            if (!porGrupo[a.grupo]) { porGrupo[a.grupo] = []; grupos.push(a.grupo); }
+            porGrupo[a.grupo].push(a);
+        });
+        selA.innerHTML = '<option value="">Todas</option>' + grupos.map(function (g) {
+            return '<optgroup label="' + esc(g) + '">' + porGrupo[g].map(function (a) {
+                return '<option value="' + esc(a.valor) + '">' + esc(a.rotulo) + '</option>';
+            }).join('') + '</optgroup>';
+        }).join('');
         if (aAtual) selA.value = aAtual;
     }
 
@@ -51,21 +55,80 @@
     }
 
     function rotuloAcao(acao) {
-        var criticas = ['login_bloqueado', 'acesso_negado'];
-        var alertas = ['login_falha', 'auditoria_exportada', 'auditoria_export'];
-        var gravidade = criticas.indexOf(acao) >= 0 ? 'critico' : (alertas.indexOf(acao) >= 0 ? 'alerta' : 'info');
-        return '<span class="gravidade gravidade-' + gravidade + '">' + esc(A.Auditoria.rotulo(acao)) + '</span>';
+        // gravidade: info, alerta ou critico (definida na tabela do núcleo)
+        return '<span class="gravidade gravidade-' + A.Auditoria.gravidade(acao) + '">' + esc(A.Auditoria.rotulo(acao)) + '</span>';
     }
 
+    // Nomes amigáveis dos campos que aparecem nos detalhes
+    var CAMPOS = {
+        alvo: 'Usuário', login: 'Login', perfil: 'Perfil', administrador: 'Administrador',
+        tentativa: 'Tentativa', minutos: 'Duração', permissao: 'Permissão', motivo: 'Motivo',
+        registro: 'Registro', registros: 'Registros', arquivo: 'Arquivo', valor: 'Valor', total: 'Total',
+        pagamento: 'Pagamento', entrada: 'Entrada', saida: 'Saída', antes: 'Antes', depois: 'Depois',
+        recurso: 'Recurso', patio: 'Veículos no pátio', historico: 'Saídas no histórico',
+        criptografado: 'Criptografado', resultado: 'Resultado'
+    };
+
+    function nomeCampo(chave) {
+        if (CAMPOS[chave]) return CAMPOS[chave];
+        var t = String(chave).replace(/_/g, ' ');
+        return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+
+    function valorLegivel(chave, v) {
+        if (v === null || v === undefined || v === '') return '—';
+        if (typeof v === 'object') return JSON.stringify(v);
+        if (chave === 'perfil') return v === 'admin' ? 'Administrador' : (v === 'operador' ? 'Operador' : String(v));
+        if ((chave === 'valor' || chave === 'total') && isFinite(Number(v))) return A.Regras.formatarMoeda(Number(v));
+        if (chave === 'minutos' && isFinite(Number(v))) return A.Regras.formatarDuracao(Number(v));
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) && !isNaN(new Date(v))) return D.dataHora(v);
+        return String(v);
+    }
+
+    /** Transforma {"alvo":"maria","perfil":"operador"} em "Usuário: maria · Perfil: Operador". */
     function detalhesTexto(detalhes) {
-        if (!detalhes) return '—';
+        if (detalhes === null || detalhes === undefined || detalhes === '') return '—';
+        if (typeof detalhes === 'string' && /^\s*\{/.test(detalhes)) {
+            try { detalhes = JSON.parse(detalhes); } catch (e) { /* segue como texto */ }
+        }
         if (typeof detalhes === 'string') return detalhes;
-        return Object.keys(detalhes).map(function (k) {
-            return k + ': ' + String(detalhes[k]);
+        var chaves = Object.keys(detalhes);
+        if (!chaves.length) return '—';
+        return chaves.map(function (k) {
+            return nomeCampo(k) + ': ' + valorLegivel(k, detalhes[k]);
         }).join(' · ');
     }
 
+    /**
+     * No modo servidor, este quadro continua sendo o registro DESTE navegador (não é compartilhado
+     * e quem usa o computador pode alterá-lo). O registro oficial é o do servidor, no cartão
+     * "Acessos ao servidor". O aviso deixa isso claro para quem lê.
+     */
+    function avisoOrigem() {
+        var servidor = !!(A.Servidor && A.Servidor.ativo);
+        var caixa = $('aud-aviso-origem');
+        if (!caixa) {
+            if (!servidor) return;
+            caixa = document.createElement('div');
+            caixa.id = 'aud-aviso-origem';
+            caixa.className = 'aviso aviso-amarelo';
+            caixa.setAttribute('role', 'note');
+            var icone = document.createElement('i');
+            icone.className = 'ri-information-line';
+            var texto = document.createElement('div');
+            texto.className = 'flex-1';
+            texto.textContent = 'Este quadro mostra o registro deste navegador (entradas, saídas e outras ações feitas aqui). ' +
+                'Ele não é compartilhado com outros computadores e pode ser alterado por quem usa este computador. ' +
+                'O registro oficial, protegido contra adulteração, é o do servidor: veja o cartão "Acessos ao servidor", acima.';
+            caixa.append(icone, texto);
+            var ref = $('aud-integridade');
+            ref.parentNode.insertBefore(caixa, ref);
+        }
+        caixa.classList.toggle('hidden', !servidor);
+    }
+
     function renderizar() {
+        avisoOrigem();
         preencherFiltros();
         var promVerificar = A.Auditoria.verificar();
         Promise.resolve(promVerificar).then(function (res) { mostrarIntegridade(res, false); });

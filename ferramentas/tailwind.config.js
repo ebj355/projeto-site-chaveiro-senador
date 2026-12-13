@@ -18,6 +18,6 @@ module.exports = {
     ],
     theme: { extend: {
       fontFamily: { titulo: ['Bricolage Grotesque', 'Inter', 'sans-serif'] },
-      colors: { senador: { cofre: '#0e2a1b', verde: '#0b7a3b', chave: '#ffc914', tinta: '#14201a', nevoa: '#f3f6f2' }, blue: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#16a34a', 600: '#15803d', 700: '#166534', 800: '#14532d', 900: '#0f3d22' } },} },
+      colors: { senador: { cofre: '#1a1d1c', verde: '#0b7a3b', chave: '#facc15', tinta: '#14201a', nevoa: '#f3f6f2' }, blue: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#16a34a', 600: '#15803d', 700: '#166534', 800: '#14532d', 900: '#0f3d22' } },} },
     plugins: [],
 };

@@ -246,6 +246,22 @@ footer {
     flex-grow: 0 !important;
 }
 
+#brands-carousel .grid > div {
+    box-sizing: border-box;
+    height: 13rem;
+}
+#brands-carousel .grid > div > .w-24.h-24 {
+    width: 6rem;
+    height: 6rem;
+    flex: 0 0 6rem;
+}
+#brands-carousel .grid > div > .w-24.h-24 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 /* =====================================================================
    7. NOTIFICAÇÕES (criadas pelo JavaScript após enviar o formulário)
    ===================================================================== */
@@ -411,7 +427,13 @@ footer {
     border: none;
 }
 .cartao-servico-todos h4, .cartao-servico-todos p, .cartao-servico-todos .servico-link { color: #fff; }
-.cartao-servico-todos .cartao-servico-icone { background: rgba(255, 255, 255, 0.2); box-shadow: none; }
+.cartao-servico-todos .cartao-servico-icone {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
 .cartao-servico-todos .servico-link { margin-top: 0.4rem; } /* fica logo abaixo do texto, não colado no fim */
 
 /* Setas (somente a partir do tablet; no celular arrasta-se com o dedo) */
@@ -774,8 +796,9 @@ section.bg-gradient-to-b:not(.bg-cover) {
 
 /* Último cartão: consultar outros modelos pelo WhatsApp */
 .marca-chave-cta {
-    justify-content: center;
-    gap: 0.6rem;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    padding: 5.2rem 1.6rem 2rem;
     background: linear-gradient(135deg, #15803d 0%, #14532d 100%);
     border: none;
     color: #e0e7ff;
@@ -784,9 +807,25 @@ section.bg-gradient-to-b:not(.bg-cover) {
 }
 .marca-chave-cta strong { color: #fff; font-size: 1.15rem; }
 .marca-chave-cta .marca-chave-logo { background: rgba(255, 255, 255, 0.18); border: none; color: #fff; font-size: 1.6rem; }
-.marca-chave-cta-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 0.3rem; color: #fff; font-weight: 700; }
+.marca-chave-cta-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 40px;
+    margin-top: 0.4rem;
+    padding: 0 16px;
+    border: 2px solid #facc15;
+    border-radius: 10px;
+    background: #facc15;
+    color: #12351f;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+}
 .marca-chave-cta:hover { box-shadow: 0 14px 28px rgba(21, 128, 61, 0.35); }
-.marca-chave-cta:hover .marca-chave-cta-link { text-decoration: underline; }
+.marca-chave-cta:hover .marca-chave-cta-link { text-decoration: none; }
 
 /* Nenhuma marca encontrada na busca */
 .marca-chave-vazio { grid-column: 1 / -1; text-align: center; color: #4b5563; padding: 1.5rem; }
@@ -850,9 +889,9 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
 
     /* Montadoras: 3 logos por linha, cartões menores */
     #brands-carousel .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
-    #brands-carousel .grid > div { padding: 0.6rem 0.2rem; border-radius: 0.9rem; border-width: 1px; min-width: 0; }
+    #brands-carousel .grid > div { padding: 0.6rem 0.2rem; border-radius: 0.9rem; border-width: 1px; min-width: 0; height: 7.25rem; }
     #brands-carousel .grid > div:hover { transform: none; }
-    #brands-carousel .w-24.h-24 { width: 3.25rem; height: 3.25rem; margin-bottom: 0.35rem; }
+    #brands-carousel .grid > div > .w-24.h-24 { width: 3.25rem; height: 3.25rem; flex: 0 0 3.25rem; margin-bottom: 0.35rem; }
     /* nomes longos (Volkswagen, Mercedes-Benz) quebram a linha em vez de estourar o cartão */
     #brands-carousel h4 { font-size: 0.75rem; line-height: 1.2; letter-spacing: -0.01em; text-align: center; max-width: 100%; overflow-wrap: normal; word-break: keep-all; } /* nomes inteiros, sem quebrar "Volkswagen" no meio */
     #brands-carousel-prev, #brands-carousel-next { width: 2.75rem; height: 2.75rem; } /* 44px: área mínima de toque */
@@ -884,6 +923,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     .grade-marcas.recolhivel .marca-chave:not(.aberto) .marca-chave-foto { display: none; }
     .grade-marcas.recolhivel .marca-chave.aberto .marca-chave-topo { padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
     .marca-chave-logo { width: 44px; height: 44px; border-radius: 12px; }
+    .marca-chave-cta .marca-chave-logo { width: 52px; height: 52px; border-radius: 14px; }
+    .marca-chave-cta { padding: 20px; }
     .marca-chave-logo img { width: 32px; height: 32px; }
     .marca-chave h3 { font-size: 1.05rem; }
     .marca-chave-rotulo { font-size: 0.75rem; letter-spacing: 0.04em; }
@@ -915,7 +956,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     footer .rodape-botao i { width: 28px; height: 28px; }
     footer .flex.flex-wrap.justify-center.gap-3 { flex-direction: column; align-items: stretch; width: 100%; }
     body .parceria-icone { margin-inline: auto; }
-    body .parceria-cta { width: 100%; min-width: 0; }
+    body .parceria-cta { width: min(100%, 300px); }
+    body main .grade-servicos .cartao-servico-resumo { text-align: left; }
 }
 
 /* =====================================================================
@@ -949,30 +991,44 @@ main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de t
     background-image: linear-gradient(180deg, #121413 0%, #232826 50%, #1a1d1c 100%);
 }
 
+.faixa-verde {
+    background: var(--primary-color);
+}
+
 /* Seções com foto de fundo: sombra leve no texto para ele se destacar da imagem */
 .texto-destacado h2, .texto-destacado h3, .texto-destacado > div > div > p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
 
 body .vantagens-sobre {
-    background: #2b302e; /* cinza grafite, da mesma família do cabeçalho e do rodapé */
-    color: #fff;
-    border-top: 1px solid #3a403d;
-    border-bottom: 1px solid #3a403d;
+    background: var(--fundo-secao-alt);
+    color: var(--text-primary);
+    border-top: 1px solid #d1d5db;
+    border-bottom: 1px solid #d1d5db;
 }
 body .vantagens-sobre h2,
-body .vantagens-sobre h3,
-body .vantagens-sobre .text-white {
-    color: #fff;
+body .vantagens-sobre h3 {
+    color: var(--text-primary);
 }
 body .vantagens-sobre .vantagens-sobre-eyebrow,
 body .vantagens-sobre .vantagens-sobre-destaque {
-    color: #facc15;
+    color: #14532d;
 }
 body .vantagens-sobre .vantagens-sobre-intro,
 body .vantagens-sobre .vantagens-sobre-texto {
-    color: #d5d9d7;
+    color: #4b5563;
 }
 body .vantagens-sobre .vantagens-sobre-grade {
-    border-color: #4a514e;
+    border-color: #cbd5e1;
+}
+body .vantagens-sobre-grade .icone-caixa i {
+    display: block;
+    line-height: 1;
+    transform: translate(0.13em, -0.035em);
+}
+body .vantagens-sobre-grade .icone-caixa .ri-award-fill {
+    transform: translate(0.20em, -0.035em);
+}
+body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
+    transform: translate(0.17em, -0.035em);
 }
 
 /* Linha do tempo de serviços (Quem Somos): as três fotos com o mesmo
@@ -985,6 +1041,12 @@ body .vantagens-sobre .vantagens-sobre-grade {
     object-fit: cover;
     border-radius: 1rem;
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+.linha-tempo-divisoria {
+    width: 6px;
+    border-radius: 9999px;
+    background: #15803d;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
 }
 
 /* Chaves codificadas: foto de um carro da marca entre o nome e os modelos */
@@ -1272,7 +1334,11 @@ body .contato-destaque-icone {
     background: #12351f;
     color: #facc15;
 }
-body .contato-destaque-icone i { color: #facc15; }
+body .contato-destaque-icone i {
+    color: #facc15;
+    transform: translateX(0.1em);
+}
+body .contato-destaque-icone .ri-star-fill { transform: translateX(0.04em); }
 body .contato-destaque p {
     min-height: 44px;
     font-size: 0.875rem;
@@ -1311,10 +1377,15 @@ body .parceria-icone {
     color: #facc15;
 }
 body .parceria-cta {
-    min-width: 210px;
-    min-height: 56px;
+    display: flex;
+    width: min(100%, 300px);
+    min-width: 0;
+    min-height: 60px;
+    margin-inline: auto;
+    justify-content: center;
     gap: 10px;
-    padding-inline: 18px;
+    padding-inline: 24px;
+    border-radius: 12px;
     box-shadow: 0 10px 24px rgba(21, 128, 61, 0.22);
 }
 body .parceria-cta .parceria-seta {
@@ -1359,6 +1430,7 @@ body .icone-caixa, body .cartao-servico-icone, body .faq-grupo-icone, body .dica
 body .cartao-servico-icone { background: #facc15; color: #12351f; }
 body .faq-grupo-icone, body .dica-icone { background: #dcfce7; color: #14532d; }
 body .icone-caixa.bg-yellow-400, body .icone-caixa.bg-yellow-400 i { color: #12351f; }
+body .icone-caixa .ri-rocket-fill { transform: translateX(0.15em); }
 
 body .carrossel-seta, body button.rounded-full.absolute { border-radius: 12px; background: #12351f; color: #facc15; }
 body .carrossel-seta:hover, body button.rounded-full.absolute:hover { background: #15803d; color: #fff; }
@@ -1366,9 +1438,16 @@ body .whatsapp-flutuante::before { display: none; }
 
 body .rodape-botao { white-space: nowrap; padding: 10px 16px; }
 
+body main p:not(.text-center) { text-align: justify; }
+body main .text-center p,
+body main p.busca-modelos-resultado,
+body main .mapa-capa p,
+body main .faq-vazio p { text-align: center; }
+body main .nv-topo p.hero-descricao { text-align: justify; }
+
 @media (max-width: 640px) {
     body .parceria-icone { margin-inline: auto; }
-    body .parceria-cta { display: flex; width: 100%; min-width: 0; justify-content: center; }
+    body .parceria-cta { width: min(100%, 300px); }
     footer .rodape-endereco { flex-direction: column; align-items: center; gap: 6px; }
     footer .rodape-endereco span { text-align: center; }
 }

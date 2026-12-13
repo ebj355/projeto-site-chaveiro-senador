@@ -98,6 +98,44 @@
         if (nav) { nav.textContent = qtd > 99 ? '99+' : qtd; nav.classList.toggle('hidden', !qtd); }
     }
 
+    /** Aviso para o administrador quando o último backup é antigo (no modo local os dados ficam só neste navegador). */
+    function avisoBackup() {
+        var tela = $('tela-painel');
+        if (!tela) return;
+        var caixa = $('aviso-backup');
+        var ultimo = null;
+        try { ultimo = localStorage.getItem('adm_ultimo_backup'); } catch (e) { /* sem armazenamento */ }
+        var temDados = A.Dados.historico().length > 0 || A.Dados.patio().length > 0;
+        var dias = ultimo ? Math.floor((Date.now() - new Date(ultimo).getTime()) / 86400000) : null;
+        var precisa = !A.Servidor.ativo && A.Sessao.pode('config.backup') && temDados && (dias === null || dias >= 7);
+        if (!precisa) { if (caixa) caixa.classList.add('hidden'); return; }
+        if (!caixa) {
+            caixa = document.createElement('div');
+            caixa.id = 'aviso-backup';
+            caixa.className = 'aviso-backup';
+            caixa.setAttribute('role', 'status');
+            var icone = document.createElement('i');
+            icone.className = 'ri-save-3-fill';
+            var texto = document.createElement('span');
+            texto.id = 'aviso-backup-texto';
+            var botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'btn btn-secundario btn-pequeno';
+            botao.textContent = 'Fazer backup agora';
+            botao.addEventListener('click', function () {
+                var menu = document.querySelector('[data-tela="config"]');
+                if (menu) menu.click();
+            });
+            caixa.append(icone, texto, botao);
+            tela.insertBefore(caixa, tela.firstChild);
+            window.addEventListener('backup-feito', avisoBackup);
+        }
+        caixa.classList.remove('hidden');
+        $('aviso-backup-texto').textContent = dias === null
+            ? 'Nenhum backup foi baixado ainda. Os dados ficam só neste navegador: se ele for limpo, tudo se perde.'
+            : 'O último backup foi há ' + dias + ' dias. Baixe um novo para não perder os dados deste navegador.';
+    }
+
     /** Redesenha todos os blocos do painel com os dados atuais. */
     function renderizar() {
         var eu = A.Sessao.usuarioAtual();
@@ -176,6 +214,7 @@
             : UI.vazio('ri-pulse-line', 'Sem atividades ainda.');
 
         atualizarContador();
+        avisoBackup();
     }
 
     /** Texto curto com os detalhes mais úteis de um registro de auditoria. */

@@ -72,12 +72,16 @@ const valor = (e, s, c) => R.formatarMoeda(R.calcularValor(d(e), d(s), c));
     verificar('SEG11', 'senha curta recusada', S.validarSenhaForte('abc12', 'joao') !== '', true);
     verificar('SEG12', 'senha só com letras recusada', S.validarSenhaForte('abcdefgh', 'joao') !== '', true);
     verificar('SEG13', 'senha com o login recusada', S.validarSenhaForte('joao2026x', 'joao') !== '', true);
-    verificar('SEG14', 'senha forte aceita', S.validarSenhaForte('Estac2026!', 'joao'), '');
+    verificar('SEG14', 'senha forte aceita', S.validarSenhaForte('Estacao2026!', 'joao'), '');
     verificar('SEG15', 'comparação em tempo constante', [S.iguais('abc', 'abc'), S.iguais('abc', 'abd'), S.iguais('abc', 'abcd')], [true, false, false]);
     verificar('SEG16', 'escape HTML (anti-XSS)', S.esc('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
     verificar('SEG17', 'CSV neutraliza fórmula', S.celulaCSV('=HYPERLINK("http://x")'), '"\'=HYPERLINK(""http://x"")"');
     verificar('SEG18', 'CSV mantém texto normal', S.celulaCSV('Maria Souza'), '"Maria Souza"');
     verificar('SEG19', 'token aleatório com 32 caracteres hex', /^[0-9a-f]{32}$/.test(S.gerarToken(16)), true);
+    let shaFracoBloqueado = false;
+    try { await S.verificarSenha('abc123', { senha: 'sha256i$5000$sal$hash' }); }
+    catch (e) { shaFracoBloqueado = /não é seguro/.test(e.message); }
+    verificar('SEG20', 'hash SHA-256 iterado legado bloqueado no login', shaFracoBloqueado, true);
 
     /* ---------- Auditoria: cadeia de hashes ---------- */
     const cadeia = [];

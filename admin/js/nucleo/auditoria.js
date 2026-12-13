@@ -28,13 +28,74 @@
     var CHAVE_LOCAL = 'chaveiro.auditoria.v2';
     var POR_PAGINA = 40;
 
-    var ROTULOS = {
-        login_sucesso: 'Login',
-        login_falha: 'Login inválido',
-        login_bloqueado: 'Login bloqueado (força bruta)',
-        logout: 'Logout',
-        auditoria_exportada: 'Log de auditoria exportado (CSV)',
-    };
+    // FONTE ÚNICA das ações: [nome no código, nome gravado, texto na tela, gravidade, grupo do filtro].
+    // Para criar uma ação nova, basta acrescentar UMA linha aqui: rótulo, cor da etiqueta,
+    // filtro da tela Auditoria e Painel passam a conhecê-la.
+    // Gravidade: info = rotina · alerta = merece atenção · critico = apaga dados, bloqueia ou nega acesso.
+    var DEFINICOES = [
+        ['LOGIN_OK', 'login_sucesso', 'Login realizado', 'info', 'Acesso e segurança'],
+        ['LOGIN_FALHA', 'login_falha', 'Tentativa de login falhou', 'alerta', 'Acesso e segurança'],
+        ['LOGIN_BLOQUEADO', 'login_bloqueado', 'Login bloqueado', 'critico', 'Acesso e segurança'],
+        ['LOGOUT', 'logout', 'Logout', 'info', 'Acesso e segurança'],
+        ['SESSAO_EXPIRADA', 'sessao_expirada', 'Sessão expirada', 'info', 'Acesso e segurança'],
+        ['ACESSO_NEGADO', 'acesso_negado', 'Acesso negado', 'critico', 'Acesso e segurança'],
+        ['SENHA_ALTERADA', 'senha_alterada', 'Senha alterada', 'alerta', 'Usuários e senhas'],
+        ['SENHA_REDEFINIDA', 'senha_redefinida', 'Senha redefinida', 'alerta', 'Usuários e senhas'],
+        ['USUARIO_CRIADO', 'usuario_criado', 'Usuário criado', 'alerta', 'Usuários e senhas'],
+        ['USUARIO_ATIVADO', 'usuario_ativado', 'Usuário reativado', 'alerta', 'Usuários e senhas'],
+        ['USUARIO_DESATIVADO', 'usuario_desativado', 'Usuário desativado', 'alerta', 'Usuários e senhas'],
+        ['USUARIO_REMOVIDO', 'usuario_removido', 'Usuário removido', 'critico', 'Usuários e senhas'],
+        ['VEICULO_ENTRADA', 'veiculo_entrada', 'Entrada de veículo', 'info', 'Pátio e histórico'],
+        ['VEICULO_SAIDA', 'veiculo_saida', 'Saída e pagamento', 'info', 'Pátio e histórico'],
+        ['VEICULO_EXCLUIDO', 'veiculo_excluido', 'Veículo excluído do pátio', 'critico', 'Pátio e histórico'],
+        ['HISTORICO_EXCLUIDO', 'historico_excluido', 'Saída excluída do histórico', 'critico', 'Pátio e histórico'],
+        ['CONFIG_ALTERADA', 'config_alterada', 'Configurações alteradas', 'alerta', 'Configurações e backup'],
+        ['BACKUP_EXPORTADO', 'backup_exportado', 'Backup exportado', 'alerta', 'Configurações e backup'],
+        ['BACKUP_RESTAURADO', 'backup_restaurado', 'Backup restaurado', 'critico', 'Configurações e backup'],
+        ['EXPORTACAO', 'dados_exportados', 'Dados exportados (CSV)', 'alerta', 'Faturamento e exportações'],
+        ['FATURAMENTO_ABERTO', 'faturamento_aberto', 'Faturamento aberto', 'info', 'Faturamento e exportações'],
+        ['FATURAMENTO_EXPORTADO', 'faturamento_exportado', 'Faturamento exportado (CSV)', 'alerta', 'Faturamento e exportações'],
+        ['AUDITORIA_EXPORTADA', 'auditoria_exportada', 'Auditoria exportada (CSV)', 'alerta', 'Auditoria e sistema'],
+        ['AUDITORIA_VERIFICADA', 'auditoria_verificada', 'Integridade verificada', 'info', 'Auditoria e sistema'],
+        ['SISTEMA_INSTALADO', 'sistema_instalado', 'Sistema instalado', 'info', 'Auditoria e sistema']
+    ];
+
+    var ROTULOS = {};      // nome gravado -> texto em português
+    var GRAVIDADES = {};   // nome gravado -> info | alerta | critico
+    var ACOES = {};        // nome no código -> { rotulo, gravidade } (usado pelo Painel)
+    var PARA_GRAVADO = {}; // 'LOGIN_OK' -> 'login_sucesso'
+    var PARA_CODIGO = {};  // 'login_sucesso' -> 'LOGIN_OK'
+    DEFINICOES.forEach(function (d) {
+        PARA_GRAVADO[d[0]] = d[1];
+        PARA_CODIGO[d[1]] = d[0];
+        ROTULOS[d[1]] = d[2];
+        GRAVIDADES[d[1]] = d[3];
+        ACOES[d[0]] = { rotulo: d[2], gravidade: d[3] };
+    });
+
+    /** Ação em minúsculas: registros antigos podem ter sido gravados em maiúsculas. */
+    function chaveAcao(acao) {
+        return String(acao == null ? '' : acao).toLowerCase();
+    }
+
+    /** "foo_bar" -> "Foo bar": nome cru nunca aparece na tela, mesmo para ação desconhecida. */
+    function humanizar(acao) {
+        var t = String(acao == null ? '' : acao).replace(/_/g, ' ').trim().toLowerCase();
+        return t ? t.charAt(0).toUpperCase() + t.slice(1) : '—';
+    }
+
+    function rotulo(acao) {
+        return ROTULOS[chaveAcao(acao)] || humanizar(acao);
+    }
+
+    function gravidade(acao) {
+        return GRAVIDADES[chaveAcao(acao)] || 'info';
+    }
+
+    /** Opções do filtro da tela: [{valor, rotulo, grupo}] na ordem da tabela. */
+    function acoesParaFiltro() {
+        return DEFINICOES.map(function (d) { return { valor: d[1], rotulo: d[2], grupo: d[4] }; });
+    }
 
     var ORDENACOES = {
         data_desc: ['criado_em', -1],
@@ -92,7 +153,7 @@
             return ler().filter(function (r) {
                 if (de && r.criado_em < de) return false;
                 if (ate && r.criado_em > ate) return false;
-                if (f.acao && r.acao !== f.acao) return false;
+                if (f.acao && chaveAcao(r.acao) !== chaveAcao(f.acao)) return false;
                 if (f.usuario && r.usuario !== f.usuario) return false;
                 return true;
             });
@@ -273,7 +334,7 @@
         var saida = ['Data/Hora', 'Ação', 'Usuário', 'Detalhes', 'IP'].map(celulaCsv).join(';') + '\r\n';
         linhas.forEach(function (r) {
             saida +=
-                [formatarData(r.criado_em), ROTULOS[r.acao] || r.acao, r.usuario, r.detalhes, r.ip].map(celulaCsv).join(';') + '\r\n';
+                [formatarData(r.criado_em), rotulo(r.acao), r.usuario, r.detalhes, r.ip].map(celulaCsv).join(';') + '\r\n';
         });
         return registrar('auditoria_exportada', linhas.length + ' linha(s)').then(function () {
             return {
@@ -293,31 +354,7 @@
     global.Auditoria = {
         configurar: configurar,
         registrar: function (acao, detalhes, usuario) {
-            var mapaAcoes = {
-                SISTEMA_INSTALADO: 'sistema_instalado',
-                LOGIN_OK: 'login_sucesso',
-                LOGIN_FALHA: 'login_falha',
-                LOGIN_BLOQUEADO: 'login_bloqueado',
-                LOGOUT: 'logout',
-                SESSAO_EXPIRADA: 'sessao_expirada',
-                ACESSO_NEGADO: 'acesso_negado',
-                SENHA_ALTERADA: 'senha_alterada',
-                SENHA_REDEFINIDA: 'senha_redefinida',
-                USUARIO_CRIADO: 'usuario_criado',
-                USUARIO_REMOVIDO: 'usuario_removido',
-                USUARIO_ATIVADO: 'usuario_ativado',
-                USUARIO_DESATIVADO: 'usuario_desativado',
-                VEICULO_ENTRADA: 'veiculo_entrada',
-                VEICULO_SAIDA: 'veiculo_saida',
-                VEICULO_EXCLUIDO: 'veiculo_excluido',
-                HISTORICO_EXCLUIDO: 'historico_excluido',
-                CONFIG_ALTERADA: 'config_alterada',
-                BACKUP_EXPORTADO: 'backup_exportado',
-                BACKUP_RESTAURADO: 'backup_restaurado',
-                EXPORTACAO: 'auditoria_exportada',
-                AUDITORIA_VERIFICADA: 'auditoria_verificada'
-            };
-            acao = mapaAcoes[acao] || acao;
+            acao = PARA_GRAVADO[acao] || acao;
             var textoDetalhes = typeof detalhes === 'object' && detalhes !== null
                 ? JSON.stringify(detalhes)
                 : String(detalhes == null ? '' : detalhes);
@@ -332,14 +369,6 @@
             if (repo.servidor) return [];
             try {
                 var linhas = repo.todos ? repo.todos() : [];
-                var mapAcoes = {
-                    login_sucesso: 'LOGIN_OK',
-                    login_falha: 'LOGIN_FALHA',
-                    login_bloqueado: 'LOGIN_BLOQUEADO',
-                    logout: 'LOGOUT',
-                    auditoria_exportada: 'EXPORTACAO',
-                    auditoria_verificada: 'AUDITORIA_VERIFICADA'
-                };
                 return linhas.map(function (r) {
                     var detalhes = r.detalhes;
                     try {
@@ -351,8 +380,8 @@
                         usuario: r.usuario,
                         nome: '',
                         perfil: '',
-                        acao: mapAcoes[r.acao] || r.acao.toUpperCase(),
-                        descricao: ROTULOS[r.acao] || r.acao,
+                        acao: PARA_CODIGO[chaveAcao(r.acao)] || String(r.acao).toUpperCase(),
+                        descricao: rotulo(r.acao),
                         detalhes: detalhes || {},
                         anterior: r.hash_anterior,
                         hash: r.hash
@@ -362,33 +391,16 @@
         },
         ancora: function () { return null; },
         LIMITE: 5000,
-        ACOES: {
-            SISTEMA_INSTALADO: { rotulo: 'Sistema instalado', gravidade: 'info' },
-            LOGIN_OK: { rotulo: 'Login realizado', gravidade: 'info' },
-            LOGIN_FALHA: { rotulo: 'Tentativa de login falhou', gravidade: 'alerta' },
-            LOGIN_BLOQUEADO: { rotulo: 'Login bloqueado', gravidade: 'critico' },
-            LOGOUT: { rotulo: 'Logout', gravidade: 'info' },
-            SESSAO_EXPIRADA: { rotulo: 'Sessão expirada', gravidade: 'info' },
-            ACESSO_NEGADO: { rotulo: 'Acesso negado', gravidade: 'critico' },
-            SENHA_ALTERADA: { rotulo: 'Senha alterada', gravidade: 'alerta' },
-            SENHA_REDEFINIDA: { rotulo: 'Senha redefinida', gravidade: 'alerta' },
-            USUARIO_CRIADO: { rotulo: 'Usuário criado', gravidade: 'alerta' },
-            USUARIO_REMOVIDO: { rotulo: 'Usuário removido', gravidade: 'critico' },
-            VEICULO_ENTRADA: { rotulo: 'Entrada de veículo', gravidade: 'info' },
-            VEICULO_SAIDA: { rotulo: 'Saída e pagamento', gravidade: 'info' },
-            VEICULO_EXCLUIDO: { rotulo: 'Veículo excluído', gravidade: 'critico' },
-            HISTORICO_EXCLUIDO: { rotulo: 'Saída excluída', gravidade: 'critico' },
-            CONFIG_ALTERADA: { rotulo: 'Configurações alteradas', gravidade: 'alerta' },
-            BACKUP_EXPORTADO: { rotulo: 'Backup exportado', gravidade: 'alerta' },
-            BACKUP_RESTAURADO: { rotulo: 'Backup restaurado', gravidade: 'critico' },
-            EXPORTACAO: { rotulo: 'Dados exportados', gravidade: 'alerta' },
-            AUDITORIA_VERIFICADA: { rotulo: 'Integridade verificada', gravidade: 'info' }
-        },
+        ACOES: ACOES,
         consultar: function (f) { if (!repo) configurar({}); return Promise.resolve(repo.consultar(f)); },
         usuarios: function () { if (!repo) configurar({}); return repo.usuarios ? repo.usuarios() : []; },
         exportarCsv: exportarCsv,
-        rotulo: function (acao) { return ROTULOS[acao] || acao; },
-        registrarRotulos: function (extra) { Object.assign(ROTULOS, extra); },
+        rotulo: rotulo,
+        gravidade: gravidade,
+        acoesParaFiltro: acoesParaFiltro,
+        registrarRotulos: function (extra) {
+            Object.keys(extra || {}).forEach(function (k) { ROTULOS[chaveAcao(k)] = extra[k]; });
+        },
         formatarData: formatarData,
         criarRepositorioLocal: criarRepositorioLocal,
         criarRepositorioApi: criarRepositorioApi,

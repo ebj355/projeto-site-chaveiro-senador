@@ -20,8 +20,8 @@
             - Chaves codificadas: um cartão por marca (logo, modelos em
               etiquetas), 4 por linha, com busca por modelo (módulo
               BuscaModelos em site.js) e cartão de consulta pelo WhatsApp
-            - Rodapé: logo, links, endereço, botões discretos "Ligar" e
-              "WhatsApp" (sem números na tela) e link "Área Restrita" do painel
+            - Rodapé: logo, links, endereço e botões discretos "Ligar" e
+              "WhatsApp" (sem números na tela)
             - Botão flutuante de WhatsApp (acompanha a rolagem)
             - Comportamento em assets/js/site.js; estilos extras em assets/css/site.css
         
@@ -29,7 +29,7 @@
             ============================================
         -->
 
-        <link rel="icon" type="image/webp" href="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
+        <link rel="icon" type="image/webp" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
@@ -62,7 +62,7 @@
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-abc.html" />
 
         <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
-        <link rel="preload" as="image" href="imagens/banner/chaveiro-em-santo-andre-banner-principal.webp" fetchpriority="high" />
+        <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a" fetchpriority="high" />
 
         <!-- Remix Icon -->
         <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
@@ -71,12 +71,15 @@
 
         <!-- Estilos: site.min.css (regras próprias) e tailwind.min.css (utilitários gerados por
              ferramentas/tailwind.config.js). Fontes legíveis em assets/css/site.css; gerar com "npm run build". -->
-        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212j" />
+        <link rel="stylesheet" href="assets/css/site.min.css?v=20261212s" />
         <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261212e" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/fonte.css" />
+<link rel="stylesheet" href="assets/css/nova.css?v=6" />
+    <link rel="stylesheet" href="assets/css/paginas.css?v=5" />
+<link rel="stylesheet" href="assets/css/mobile.css?v=20">
 </head>
-    <body>
+    <body class="nv">
         <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
         <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
@@ -113,7 +116,7 @@
                                 class="flex items-center gap-2"
                             >
                                 <img
-                                    src="imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp"
+                                    src="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a"
                                     alt="Chaveiro Senador - Chaveiro em Santo André e região do ABC"
                                     class="h-10 w-auto object-contain"
                                     style="display: block; margin: 0; padding: 0" width="86" height="120" decoding="async" />
@@ -210,10 +213,10 @@
                      Faixa de título da página com a trilha "Início > Serviços".
                      ============================================ -->
                 <section
-                    class="relative w-full h-[260px] sm:h-[400px] md:h-[500px] overflow-hidden bg-cover bg-center"
+                    class="nv-interno relative w-full h-[260px] sm:h-[400px] md:h-[500px] overflow-hidden bg-cover bg-center"
                     style="
                         background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/banner/chaveiro-em-santo-andre-banner-principal.webp&quot;);
+                            url(&quot;imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a&quot;);
                     "
                 >
                     <div class="relative w-full h-full flex items-center">
@@ -241,14 +244,10 @@
                 <section id="services" class="py-14 md:py-24 bg-gray-100">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
-                            <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nossos Serviços de Chaveiro em Santo André</h2>
-                            <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-700 mb-4">
-                                Soluções Completas para Sua Segurança e Conveniência no ABC
-                            </h3>
-                            <p class="text-lg sm:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed text-left">
-                                Como chaveiro em Santo André com 46 anos de experiência, oferecemos uma gama completa de serviços
-                                residenciais, automotivos e comerciais. Atendemos toda a região do ABC incluindo São Bernardo do Campo,
-                                Mauá, Diadema e São Caetano do Sul com equipe altamente qualificada e equipamentos de ponta.
+                            <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6">Nossos Serviços</h2>
+                            <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                                Há 46 anos resolvendo serviços residenciais, automotivos e comerciais com rapidez e qualidade,
+                                em Santo André, São Bernardo do Campo, Mauá, Diadema e São Caetano do Sul.
                             </p>
                         </div>
                         <!-- Catálogo em grade (1 coluna no celular, 2-3 no tablet, 4 no computador).
@@ -257,7 +256,7 @@
                             <article class="cartao-servico" id="abertura-de-portas" aria-label="Abertura de Portas Residencial">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-portas-residencial.webp"
+                                        src="imagens/chaveiro-em-santo-andre-abertura-de-portas-residencial.webp?v=20261212a"
                                         alt="Chaveiro abrindo porta residencial em Santo André sem danos"
                                         loading="lazy" width="592" height="800" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-home-4-fill" aria-hidden="true"></i></span>
@@ -272,13 +271,13 @@
                                             especializado em abertura residencial sem danos à sua propriedade. Atendemos toda a região do
                                             ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Abertura%20de%20Portas%20Residencial." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="chave-codificada" aria-label="Chave Codificada Automotiva">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/galeria/chaveiro-em-santo-andre-chaves-automotivas.webp"
+                                        src="imagens/chaveiro-em-santo-andre-chaves-automotivas.webp?v=20261212a"
                                         alt="Chaves codificadas automotivas e chaves canivete"
                                         loading="lazy" width="800" height="592" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-key-2-fill" aria-hidden="true"></i></span>
@@ -295,13 +294,13 @@
                                             chave com chip. Duplicação de chave canivete e cópia de chave automotiva para todas as marcas.
                                             Atendemos São Bernardo, Mauá, Diadema e São Caetano.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Chave%20Codificada%20Automotiva." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="abertura-de-veiculos" aria-label="Abertura de Veículos">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-veiculos.webp"
+                                        src="imagens/chaveiro-em-santo-andre-abertura-de-veiculos.webp?v=20261212a"
                                         alt="Ilustração de carro sendo destravado com ferramenta própria, sem danificar a porta"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-car-fill" aria-hidden="true"></i></span>
@@ -315,13 +314,13 @@
                                             Chaveiro em Santo André especializado em abertura de veículos e destravamento de carros sem
                                             danos. Técnicos especializados em sistemas automotivos modernos. Atendemos toda a região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Abertura%20de%20Ve%C3%ADculos." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="reparo-de-ignicao" aria-label="Reparo de Ignição">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp"
+                                        src="imagens/chaveiro-em-santo-andre-chave-codificada-automotiva-servicos.webp?v=20261212a"
                                         alt="Reparo de ignição de veículo"
                                         loading="lazy" width="592" height="800" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-steering-2-fill" aria-hidden="true"></i></span>
@@ -335,13 +334,13 @@
                                             Diagnóstico e conserto de sistemas de ignição para veículos de todas as marcas. Equipamentos de
                                             última geração para precisão total.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Reparo%20de%20Igni%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="fechadura-digital" aria-label="Fechadura Digital">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-reparo-de-ignicao.webp"
+                                        src="imagens/chaveiro-em-santo-andre-reparo-de-ignicao.webp?v=20261212a"
                                         alt="Fechadura digital com senha e biometria"
                                         loading="lazy" width="640" height="823" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-fingerprint-fill" aria-hidden="true"></i></span>
@@ -356,13 +355,13 @@
                                             controle de acesso. Manutenção de fechaduras e modernização da segurança da sua casa ou empresa.
                                             Atendemos São Bernardo, Mauá, Diadema e São Caetano.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Fechadura%20Digital." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="troca-de-segredo" aria-label="Troca de Segredo">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-troca-de-segredo-cilindro.webp"
+                                        src="imagens/chaveiro-em-santo-andre-troca-de-segredo-cilindro.webp?v=20261212a"
                                         alt="Cilindro de fechadura em corte, mostrando os pinos do segredo, ao lado da chave"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-lock-unlock-fill" aria-hidden="true"></i></span>
@@ -379,13 +378,13 @@
                                             fechaduras. Renovação da segurança sem substituição completa. Atendemos residências e empresas
                                             em toda a região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Troca%20de%20Segredo." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="instalacao-de-fechaduras" aria-label="Instalação de Fechaduras">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-instalacao-de-fechaduras.webp"
+                                        src="imagens/chaveiro-em-santo-andre-instalacao-de-fechaduras.webp?v=20261212a"
                                         alt="Chaveiro instalando fechadura com maçaneta em porta de madeira"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-door-lock-fill" aria-hidden="true"></i></span>
@@ -400,13 +399,13 @@
                                             sistema sofisticado e seguro. Mantenha seu imóvel seguro! Invista em fechaduras de segurança.
                                             Realizamos conserto, manutenção e instalação de fechaduras em Santo André e região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Instala%C3%A7%C3%A3o%20de%20Fechaduras." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="conserto-de-fechaduras" aria-label="Conserto de Fechaduras">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-conserto-de-fechaduras.webp"
+                                        src="imagens/chaveiro-em-santo-andre-conserto-de-fechaduras.webp?v=20261212a"
                                         alt="Chaveiro consertando fechadura de porta com ferramentas"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-tools-fill" aria-hidden="true"></i></span>
@@ -421,13 +420,13 @@
                                             em manutenção e conserto de fechaduras. A fechadura estragou? Chame o Chaveiro Senador em Santo
                                             André para resolver o problema com qualidade e rapidez.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Conserto%20de%20Fechaduras." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="abertura-de-cofre" aria-label="Abertura de Cofre">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-abertura-de-cofre.webp"
+                                        src="imagens/chaveiro-em-santo-andre-abertura-de-cofre.webp?v=20261212a"
                                         alt="Cofre de aço com fechadura de segredo"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-safe-2-fill" aria-hidden="true"></i></span>
@@ -442,13 +441,13 @@
                                             André e região do ABC, você pode contar com o Chaveiro Senador, que presta serviços
                                             profissionais de abertura de cofres com segurança e precisão.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Abertura%20de%20Cofre." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="servicos-comerciais" aria-label="Serviços Comerciais">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-servicos-comerciais.webp"
+                                        src="imagens/chaveiro-em-santo-andre-servicos-comerciais.webp?v=20261212a"
                                         alt="Fechadura eletrônica com teclado em porta de escritório"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-building-2-fill" aria-hidden="true"></i></span>
@@ -464,13 +463,13 @@
                                             portões (Linear, Garem, Peccinin, Ideal, Controle 4 botões Gold) com garantia. Faturamos com
                                             Nota Fiscal para sua empresa.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Servi%C3%A7os%20Comerciais." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="servicos-residenciais" aria-label="Serviços Residenciais">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-servicos-residenciais.webp"
+                                        src="imagens/chaveiro-em-santo-andre-servicos-residenciais.webp?v=20261212a"
                                         alt="Maçaneta e fechadura de porta residencial"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-home-gear-fill" aria-hidden="true"></i></span>
@@ -486,13 +485,13 @@
                                             fechaduras residenciais, instalação de olho mágico. Proteja sua casa em Santo André e região do
                                             ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Servi%C3%A7os%20Residenciais." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="confeccao-de-chaves" aria-label="Confecção de Chaves">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-confeccao-de-chaves.webp"
+                                        src="imagens/chaveiro-em-santo-andre-confeccao-de-chaves.webp?v=20261212a"
                                         alt="Máquina copiadora cortando chaves automotivas tipo canivete"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-key-fill" aria-hidden="true"></i></span>
@@ -507,13 +506,13 @@
                                             Gorge, MultiPonto Simples, MultiPonto, MultiPonto Plástica e Keso. Cópia de chaves profissionais
                                             em Santo André e região do ABC com qualidade garantida.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Confec%C3%A7%C3%A3o%20de%20Chaves." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="controle-de-portao" aria-label="Controle de Portão">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-controle-de-portao.webp"
+                                        src="imagens/chaveiro-em-santo-andre-controle-de-portao.webp?v=20261212a"
                                         alt="Ilustração de controle remoto de portão enviando sinal para o portão"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-remote-control-fill" aria-hidden="true"></i></span>
@@ -528,13 +527,13 @@
                                             principais marcas: Linear, Garem, Peccinin, Ideal e Controle 4 botões Gold. Serviço com garantia
                                             em Santo André e região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Controle%20de%20Port%C3%A3o." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="olho-magico" aria-label="Instalação de Olho Mágico">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-olho-magico.webp"
+                                        src="imagens/chaveiro-em-santo-andre-olho-magico.webp?v=20261212a"
                                         alt="Ilustração de olho mágico instalado em porta de madeira"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-eye-fill" aria-hidden="true"></i></span>
@@ -548,13 +547,13 @@
                                             Chaveiro em Santo André especializado em instalação de olho mágico para maior segurança
                                             residencial. Instalação profissional e rápida em Santo André e região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Instala%C3%A7%C3%A3o%20de%20Olho%20M%C3%A1gico." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <article class="cartao-servico" id="baterias-e-cadeados" aria-label="Baterias e Cadeados">
                                 <div class="cartao-servico-foto">
                                     <img
-                                        src="imagens/servicos/chaveiro-em-santo-andre-baterias-e-cadeados.webp"
+                                        src="imagens/chaveiro-em-santo-andre-baterias-e-cadeados.webp?v=20261212a"
                                         alt="Cadeado de latão com as chaves"
                                         loading="lazy" width="640" height="480" decoding="async" />
                                     <span class="cartao-servico-icone"><i class="ri-battery-charge-fill" aria-hidden="true"></i></span>
@@ -569,28 +568,18 @@
                                             Mini Bateria 12v, Mini Bateria LR344. Também vendemos cadeados de diversos modelos e tamanhos.
                                             Produtos de qualidade em Santo André e região do ABC.
                                         </p>
-                                    </details>
+                                    <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%3A%20Baterias%20e%20Cadeados." target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> Pedir orçamento</a></details>
                                 </div>
                             </article>
                             <!-- 16º cartão: completa a grade 4 x 4 e chama para o WhatsApp -->
                             <a class="cartao-servico cartao-servico-todos" href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">
                                 <span class="cartao-servico-icone"><i class="ri-whatsapp-fill" aria-hidden="true"></i></span>
-                                <h4>Precisa de outro serviço?</h4>
-                                <p>Conte o que você precisa e receba um orçamento sem compromisso.</p>
+                                <h4>Chame o Chaveiro Senador</h4>
+                                <p>Chave, fechadura ou outro serviço: conte o que precisa e a gente resolve para você.</p>
                                 <span class="servico-link">Pedir orçamento</span>
                             </a>
                         </div>
 
-                        <div class="mt-16 text-center">
-                            <a
-                                href="https://wa.me/5511999776208"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn-s btn-verde"
-                            >
-                                <i class="ri-whatsapp-fill text-3xl" aria-hidden="true"></i>Solicitar Orçamento Gratuito
-                            </a>
-                        </div>
                     </div>
                 </section>
 
@@ -605,7 +594,7 @@
                     class="relative py-12 md:py-20 bg-cover bg-center"
                     style="
                         background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
-                            url(&quot;imagens/logos-carros/fundo/chaveiro-em-santo-andre-fundo-montadoras.webp&quot;);
+                            url(&quot;imagens/chaveiro-em-santo-andre-fundo-montadoras.webp?v=20261212a&quot;);
                     "
                 >
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -647,7 +636,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Toyota"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.webp" width="240" height="171" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-toyota.webp?v=20261212a" width="240" height="171" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Toyota</h4>
                                             </div>
@@ -658,7 +647,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Honda"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.webp" width="240" height="196" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-honda.webp?v=20261212a" width="240" height="196" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Honda</h4>
                                             </div>
@@ -669,7 +658,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Renault"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.webp" width="219" height="240" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-renault.webp?v=20261212a" width="219" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Renault</h4>
                                             </div>
@@ -680,7 +669,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Nissan"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.webp" width="240" height="205" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-nissan.webp?v=20261212a" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Nissan</h4>
                                             </div>
@@ -691,7 +680,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Peugeot"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.webp" width="240" height="193" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-peugeot.webp?v=20261212a" width="240" height="193" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Peugeot</h4>
                                             </div>
@@ -702,7 +691,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Citroën"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.webp" width="240" height="234" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-citroen.webp?v=20261212a" width="240" height="234" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Citroën</h4>
                                             </div>
@@ -718,7 +707,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volkswagen"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.webp" width="200" height="200" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-volkswagen.webp?v=20261212a" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volkswagen</h4>
                                             </div>
@@ -729,7 +718,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Fiat"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.webp" width="240" height="240" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-fiat.webp?v=20261212a" width="240" height="240" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Fiat</h4>
                                             </div>
@@ -740,7 +729,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Chevrolet"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.webp" width="240" height="160" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-chevrolet.webp?v=20261212a" width="240" height="160" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Chevrolet</h4>
                                             </div>
@@ -751,7 +740,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Ford"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.webp" width="240" height="92" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-ford.webp?v=20261212a" width="240" height="92" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Ford</h4>
                                             </div>
@@ -762,7 +751,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Hyundai"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.webp" width="240" height="122" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-hyundai.webp?v=20261212a" width="240" height="122" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Hyundai</h4>
                                             </div>
@@ -773,7 +762,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Kia"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.webp" width="240" height="120" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-kia.webp?v=20261212a" width="240" height="120" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Kia</h4>
                                             </div>
@@ -789,7 +778,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mercedes-Benz"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mercedes.webp" width="240" height="238" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-mercedes.webp?v=20261212a" width="240" height="238" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mercedes-Benz</h4>
                                             </div>
@@ -800,7 +789,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Audi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-audi.webp" width="240" height="168" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-audi.webp?v=20261212a" width="240" height="168" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Audi</h4>
                                             </div>
@@ -811,7 +800,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Mitsubishi"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.webp" width="240" height="205" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-mitsubishi.webp?v=20261212a" width="240" height="205" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Mitsubishi</h4>
                                             </div>
@@ -822,7 +811,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo BMW"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-bmw.webp" width="200" height="200" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-bmw.webp?v=20261212a" width="200" height="200" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">BMW</h4>
                                             </div>
@@ -833,7 +822,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Jeep"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.webp" width="240" height="95" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-jeep.webp?v=20261212a" width="240" height="95" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Jeep</h4>
                                             </div>
@@ -844,7 +833,7 @@
                                                     <img loading="lazy"
                                                         alt="Logo Volvo"
                                                         class="max-w-full max-h-full object-contain"
-                                                        src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.webp" width="240" height="233" decoding="async" />
+                                                        src="imagens/chaveiro-em-santo-andre-logo-volvo.webp?v=20261212a" width="240" height="233" decoding="async" />
                                                 </div>
                                                 <h4 class="text-base font-bold text-gray-900 text-center">Volvo</h4>
                                             </div>
@@ -888,19 +877,15 @@
                 <section id="chaves-codificadas" class="py-14 md:py-24 bg-white">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center max-w-3xl mx-auto mb-10">
-                            <p class="marca-chave-chamada"><i class="ri-key-2-fill" aria-hidden="true"></i> Chave codificada automotiva</p>
-                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">Marcas e modelos atendidos</h2>
-                            <p class="text-lg text-gray-600 leading-relaxed">
-                                Veja abaixo alguns modelos para os quais fazemos chave codificada automotiva. Não encontrou o seu? Consulte
-                                - atendemos muitos outros modelos.
-                            </p>
+                            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">Perdeu a chave do carro ou precisa de uma reserva?</h2>
+                            <p class="text-lg text-gray-600 leading-relaxed">Fazemos e programamos chave codificada em Santo André. Veja se o seu carro é atendido e peça um orçamento pelo WhatsApp.</p>
                         </div>
 
                         <!-- Busca: filtra marcas e destaca o modelo digitado -->
+                        <label for="busca-modelo" class="block text-center text-xl font-bold text-gray-900 mb-3">Seu carro é atendido? Digite o modelo</label>
                         <div class="busca-modelos" data-busca-modelos>
-                            <label for="busca-modelo" class="sr-only">Procure a marca ou o modelo do seu carro</label>
                             <i class="ri-search-line" aria-hidden="true"></i>
-                            <input id="busca-modelo" type="search" placeholder="Procure seu carro (ex.: Onix, HB20, Corolla)" autocomplete="off" />
+                            <input id="busca-modelo" type="search" placeholder="Ex.: Onix, HB20, Corolla" autocomplete="off" />
                             <p class="busca-modelos-resultado" aria-live="polite">19 marcas · 154 modelos</p>
                         </div>
 
@@ -913,201 +898,201 @@
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-caoa-chery.webp" alt="Chery Tiggo 5X" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-caoa-chery.webp?v=20261212a" alt="Chery Tiggo 5X" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="arrizo">Arrizo</li>
-                                    <li data-modelo="qq">QQ</li>
-                                    <li data-modelo="tiggo">Tiggo</li>
+                                    <li data-modelo="arrizo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20CAOA%20Chery%20Arrizo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Arrizo</a></li>
+                                    <li data-modelo="qq"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20CAOA%20Chery%20QQ.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">QQ</a></li>
+                                    <li data-modelo="tiggo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20CAOA%20Chery%20Tiggo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Tiggo</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20CAOA%20Chery%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="chevrolet agile astra camaro celta classic cobalt corsa corvette cruze d10/d20 equinox montana onix / onix plus prisma s10 silverado spin tracker vectra">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-chevrolet.webp" alt="Logo Chevrolet" loading="lazy" width="240" height="160" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-chevrolet.webp?v=20261212a" alt="Logo Chevrolet" loading="lazy" width="240" height="160" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Chevrolet</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-chevrolet.webp" alt="Chevrolet Onix" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-chevrolet.webp?v=20261212a" alt="Chevrolet Onix" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="agile">Agile</li>
-                                    <li data-modelo="astra">Astra</li>
-                                    <li data-modelo="camaro">Camaro</li>
-                                    <li data-modelo="celta">Celta</li>
-                                    <li data-modelo="classic">Classic</li>
-                                    <li data-modelo="cobalt">Cobalt</li>
-                                    <li data-modelo="corsa">Corsa</li>
-                                    <li data-modelo="corvette">Corvette</li>
-                                    <li data-modelo="cruze">Cruze</li>
-                                    <li data-modelo="d10/d20">D10/D20</li>
-                                    <li data-modelo="equinox">Equinox</li>
-                                    <li data-modelo="montana">Montana</li>
-                                    <li data-modelo="onix / onix plus">Onix / Onix Plus</li>
-                                    <li data-modelo="prisma">Prisma</li>
-                                    <li data-modelo="s10">S10</li>
-                                    <li data-modelo="silverado">Silverado</li>
-                                    <li data-modelo="spin">Spin</li>
-                                    <li data-modelo="tracker">Tracker</li>
-                                    <li data-modelo="vectra">Vectra</li>
+                                    <li data-modelo="agile"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Agile.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Agile</a></li>
+                                    <li data-modelo="astra"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Astra.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Astra</a></li>
+                                    <li data-modelo="camaro"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Camaro.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Camaro</a></li>
+                                    <li data-modelo="celta"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Celta.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Celta</a></li>
+                                    <li data-modelo="classic"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Classic.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Classic</a></li>
+                                    <li data-modelo="cobalt"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Cobalt.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Cobalt</a></li>
+                                    <li data-modelo="corsa"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Corsa.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Corsa</a></li>
+                                    <li data-modelo="corvette"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Corvette.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Corvette</a></li>
+                                    <li data-modelo="cruze"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Cruze.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Cruze</a></li>
+                                    <li data-modelo="d10/d20"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20D10/D20.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">D10/D20</a></li>
+                                    <li data-modelo="equinox"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Equinox.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Equinox</a></li>
+                                    <li data-modelo="montana"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Montana.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Montana</a></li>
+                                    <li data-modelo="onix / onix plus"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Onix%20/%20Onix%20Plus.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Onix / Onix Plus</a></li>
+                                    <li data-modelo="prisma"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Prisma.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Prisma</a></li>
+                                    <li data-modelo="s10"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20S10.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">S10</a></li>
+                                    <li data-modelo="silverado"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Silverado.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Silverado</a></li>
+                                    <li data-modelo="spin"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Spin.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Spin</a></li>
+                                    <li data-modelo="tracker"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Tracker.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Tracker</a></li>
+                                    <li data-modelo="vectra"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Chevrolet%20Vectra.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Vectra</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Chevrolet%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="citroen aircross c3 c4 c4 cactus">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-citroen.webp" alt="Logo Citroën" loading="lazy" width="240" height="234" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-citroen.webp?v=20261212a" alt="Logo Citroën" loading="lazy" width="240" height="234" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Citroën</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-citroen.webp" alt="Citroën C3" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-citroen.webp?v=20261212a" alt="Citroën C3" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="aircross">Aircross</li>
-                                    <li data-modelo="c3">C3</li>
-                                    <li data-modelo="c4">C4</li>
-                                    <li data-modelo="c4 cactus">C4 Cactus</li>
+                                    <li data-modelo="aircross"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Citro%C3%ABn%20Aircross.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Aircross</a></li>
+                                    <li data-modelo="c3"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Citro%C3%ABn%20C3.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">C3</a></li>
+                                    <li data-modelo="c4"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Citro%C3%ABn%20C4.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">C4</a></li>
+                                    <li data-modelo="c4 cactus"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Citro%C3%ABn%20C4%20Cactus.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">C4 Cactus</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Citro%C3%ABn%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="fiat argo cronos doblo ducato fiorino idea linea mobi palio punto siena strada toro uno">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-fiat.webp" alt="Logo Fiat" loading="lazy" width="240" height="240" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-fiat.webp?v=20261212a" alt="Logo Fiat" loading="lazy" width="240" height="240" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Fiat</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-fiat.webp" alt="Fiat Argo" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-fiat.webp?v=20261212a" alt="Fiat Argo" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="argo">Argo</li>
-                                    <li data-modelo="cronos">Cronos</li>
-                                    <li data-modelo="doblo">Doblo</li>
-                                    <li data-modelo="ducato">Ducato</li>
-                                    <li data-modelo="fiorino">Fiorino</li>
-                                    <li data-modelo="idea">Idea</li>
-                                    <li data-modelo="linea">Linea</li>
-                                    <li data-modelo="mobi">Mobi</li>
-                                    <li data-modelo="palio">Palio</li>
-                                    <li data-modelo="punto">Punto</li>
-                                    <li data-modelo="siena">Siena</li>
-                                    <li data-modelo="strada">Strada</li>
-                                    <li data-modelo="toro">Toro</li>
-                                    <li data-modelo="uno">Uno</li>
+                                    <li data-modelo="argo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Argo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Argo</a></li>
+                                    <li data-modelo="cronos"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Cronos.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Cronos</a></li>
+                                    <li data-modelo="doblo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Doblo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Doblo</a></li>
+                                    <li data-modelo="ducato"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Ducato.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Ducato</a></li>
+                                    <li data-modelo="fiorino"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Fiorino.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fiorino</a></li>
+                                    <li data-modelo="idea"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Idea.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Idea</a></li>
+                                    <li data-modelo="linea"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Linea.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Linea</a></li>
+                                    <li data-modelo="mobi"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Mobi.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Mobi</a></li>
+                                    <li data-modelo="palio"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Palio.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Palio</a></li>
+                                    <li data-modelo="punto"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Punto.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Punto</a></li>
+                                    <li data-modelo="siena"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Siena.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Siena</a></li>
+                                    <li data-modelo="strada"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Strada.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Strada</a></li>
+                                    <li data-modelo="toro"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Toro.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Toro</a></li>
+                                    <li data-modelo="uno"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Fiat%20Uno.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Uno</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Fiat%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="ford courier ecosport edge f250 f1000 fiesta focus fusion ka ranger">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-ford.webp" alt="Logo Ford" loading="lazy" width="240" height="92" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-ford.webp?v=20261212a" alt="Logo Ford" loading="lazy" width="240" height="92" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Ford</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-ford.webp" alt="Ford Ranger" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-ford.webp?v=20261212a" alt="Ford Ranger" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="courier">Courier</li>
-                                    <li data-modelo="ecosport">EcoSport</li>
-                                    <li data-modelo="edge">Edge</li>
-                                    <li data-modelo="f250">F250</li>
-                                    <li data-modelo="f1000">F1000</li>
-                                    <li data-modelo="fiesta">Fiesta</li>
-                                    <li data-modelo="focus">Focus</li>
-                                    <li data-modelo="fusion">Fusion</li>
-                                    <li data-modelo="ka">Ka</li>
-                                    <li data-modelo="ranger">Ranger</li>
+                                    <li data-modelo="courier"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Courier.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Courier</a></li>
+                                    <li data-modelo="ecosport"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20EcoSport.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">EcoSport</a></li>
+                                    <li data-modelo="edge"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Edge.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Edge</a></li>
+                                    <li data-modelo="f250"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20F250.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">F250</a></li>
+                                    <li data-modelo="f1000"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20F1000.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">F1000</a></li>
+                                    <li data-modelo="fiesta"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Fiesta.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fiesta</a></li>
+                                    <li data-modelo="focus"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Focus.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Focus</a></li>
+                                    <li data-modelo="fusion"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Fusion.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fusion</a></li>
+                                    <li data-modelo="ka"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Ka.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Ka</a></li>
+                                    <li data-modelo="ranger"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Ford%20Ranger.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Ranger</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Ford%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="honda accord city civic cr-v fit hr-v wr-v">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-honda.webp" alt="Logo Honda" loading="lazy" width="240" height="196" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-honda.webp?v=20261212a" alt="Logo Honda" loading="lazy" width="240" height="196" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Honda</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-honda.webp" alt="Honda Civic" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-honda.webp?v=20261212a" alt="Honda Civic" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="accord">Accord</li>
-                                    <li data-modelo="city">City</li>
-                                    <li data-modelo="civic">Civic</li>
-                                    <li data-modelo="cr-v">CR-V</li>
-                                    <li data-modelo="fit">Fit</li>
-                                    <li data-modelo="hr-v">HR-V</li>
-                                    <li data-modelo="wr-v">WR-V</li>
+                                    <li data-modelo="accord"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20Accord.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Accord</a></li>
+                                    <li data-modelo="city"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20City.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">City</a></li>
+                                    <li data-modelo="civic"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20Civic.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Civic</a></li>
+                                    <li data-modelo="cr-v"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20CR-V.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">CR-V</a></li>
+                                    <li data-modelo="fit"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20Fit.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fit</a></li>
+                                    <li data-modelo="hr-v"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20HR-V.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">HR-V</a></li>
+                                    <li data-modelo="wr-v"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Honda%20WR-V.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">WR-V</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Honda%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="hyundai creta elantra hb20 hb20s hr i30 ix35 santa fe tucson veloster vera cruz">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-hyundai.webp" alt="Logo Hyundai" loading="lazy" width="240" height="122" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-hyundai.webp?v=20261212a" alt="Logo Hyundai" loading="lazy" width="240" height="122" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Hyundai</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-hyundai.webp" alt="Hyundai HB20" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-hyundai.webp?v=20261212a" alt="Hyundai HB20" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="creta">Creta</li>
-                                    <li data-modelo="elantra">Elantra</li>
-                                    <li data-modelo="hb20">HB20</li>
-                                    <li data-modelo="hb20s">HB20S</li>
-                                    <li data-modelo="hr">HR</li>
-                                    <li data-modelo="i30">i30</li>
-                                    <li data-modelo="ix35">ix35</li>
-                                    <li data-modelo="santa fe">Santa Fé</li>
-                                    <li data-modelo="tucson">Tucson</li>
-                                    <li data-modelo="veloster">Veloster</li>
-                                    <li data-modelo="vera cruz">Vera Cruz</li>
+                                    <li data-modelo="creta"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Creta.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Creta</a></li>
+                                    <li data-modelo="elantra"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Elantra.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Elantra</a></li>
+                                    <li data-modelo="hb20"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20HB20.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">HB20</a></li>
+                                    <li data-modelo="hb20s"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20HB20S.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">HB20S</a></li>
+                                    <li data-modelo="hr"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20HR.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">HR</a></li>
+                                    <li data-modelo="i30"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20i30.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">i30</a></li>
+                                    <li data-modelo="ix35"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20ix35.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">ix35</a></li>
+                                    <li data-modelo="santa fe"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Santa%20F%C3%A9.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Santa Fé</a></li>
+                                    <li data-modelo="tucson"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Tucson.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Tucson</a></li>
+                                    <li data-modelo="veloster"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Veloster.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Veloster</a></li>
+                                    <li data-modelo="vera cruz"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Hyundai%20Vera%20Cruz.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Vera Cruz</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Hyundai%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="jeep cherokee compass wrangler">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-jeep.webp" alt="Logo Jeep" loading="lazy" width="240" height="95" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-jeep.webp?v=20261212a" alt="Logo Jeep" loading="lazy" width="240" height="95" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Jeep</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-jeep.webp" alt="Jeep Compass" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-jeep.webp?v=20261212a" alt="Jeep Compass" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="cherokee">Cherokee</li>
-                                    <li data-modelo="compass">Compass</li>
-                                    <li data-modelo="wrangler">Wrangler</li>
+                                    <li data-modelo="cherokee"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Jeep%20Cherokee.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Cherokee</a></li>
+                                    <li data-modelo="compass"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Jeep%20Compass.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Compass</a></li>
+                                    <li data-modelo="wrangler"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Jeep%20Wrangler.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Wrangler</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Jeep%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="kia besta carnival cerato k2500 rio sorento sportage">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-kia.webp" alt="Logo Kia" loading="lazy" width="240" height="120" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-kia.webp?v=20261212a" alt="Logo Kia" loading="lazy" width="240" height="120" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Kia</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-kia.webp" alt="Kia Sportage" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-kia.webp?v=20261212a" alt="Kia Sportage" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="besta">Besta</li>
-                                    <li data-modelo="carnival">Carnival</li>
-                                    <li data-modelo="cerato">Cerato</li>
-                                    <li data-modelo="k2500">K2500</li>
-                                    <li data-modelo="rio">Rio</li>
-                                    <li data-modelo="sorento">Sorento</li>
-                                    <li data-modelo="sportage">Sportage</li>
+                                    <li data-modelo="besta"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Besta.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Besta</a></li>
+                                    <li data-modelo="carnival"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Carnival.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Carnival</a></li>
+                                    <li data-modelo="cerato"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Cerato.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Cerato</a></li>
+                                    <li data-modelo="k2500"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20K2500.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">K2500</a></li>
+                                    <li data-modelo="rio"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Rio.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Rio</a></li>
+                                    <li data-modelo="sorento"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Sorento.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Sorento</a></li>
+                                    <li data-modelo="sportage"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Kia%20Sportage.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Sportage</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Kia%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="land rover defender discovery evoque range rover velar">
                                 <div class="marca-chave-topo">
@@ -1117,104 +1102,104 @@
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-land-rover.webp" alt="Land Rover Defender" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-land-rover.webp?v=20261212a" alt="Land Rover Defender" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="defender">Defender</li>
-                                    <li data-modelo="discovery">Discovery</li>
-                                    <li data-modelo="evoque">Evoque</li>
-                                    <li data-modelo="range rover">Range Rover</li>
-                                    <li data-modelo="velar">Velar</li>
+                                    <li data-modelo="defender"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Land%20Rover%20Defender.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Defender</a></li>
+                                    <li data-modelo="discovery"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Land%20Rover%20Discovery.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Discovery</a></li>
+                                    <li data-modelo="evoque"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Land%20Rover%20Evoque.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Evoque</a></li>
+                                    <li data-modelo="range rover"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Land%20Rover%20Range%20Rover.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Range Rover</a></li>
+                                    <li data-modelo="velar"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Land%20Rover%20Velar.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Velar</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Land%20Rover%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="mitsubishi asx eclipse l200 lancer outlander pajero">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-mitsubishi.webp" alt="Logo Mitsubishi" loading="lazy" width="240" height="205" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-mitsubishi.webp?v=20261212a" alt="Logo Mitsubishi" loading="lazy" width="240" height="205" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Mitsubishi</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-mitsubishi.webp" alt="Mitsubishi L200" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-mitsubishi.webp?v=20261212a" alt="Mitsubishi L200" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="asx">ASX</li>
-                                    <li data-modelo="eclipse">Eclipse</li>
-                                    <li data-modelo="l200">L200</li>
-                                    <li data-modelo="lancer">Lancer</li>
-                                    <li data-modelo="outlander">Outlander</li>
-                                    <li data-modelo="pajero">Pajero</li>
+                                    <li data-modelo="asx"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20ASX.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">ASX</a></li>
+                                    <li data-modelo="eclipse"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20Eclipse.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Eclipse</a></li>
+                                    <li data-modelo="l200"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20L200.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">L200</a></li>
+                                    <li data-modelo="lancer"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20Lancer.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Lancer</a></li>
+                                    <li data-modelo="outlander"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20Outlander.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Outlander</a></li>
+                                    <li data-modelo="pajero"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Mitsubishi%20Pajero.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Pajero</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Mitsubishi%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="nissan frontier kicks livina march sentra tiida versa">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-nissan.webp" alt="Logo Nissan" loading="lazy" width="240" height="205" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-nissan.webp?v=20261212a" alt="Logo Nissan" loading="lazy" width="240" height="205" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Nissan</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-nissan.webp" alt="Nissan Kicks" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-nissan.webp?v=20261212a" alt="Nissan Kicks" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="frontier">Frontier</li>
-                                    <li data-modelo="kicks">Kicks</li>
-                                    <li data-modelo="livina">Livina</li>
-                                    <li data-modelo="march">March</li>
-                                    <li data-modelo="sentra">Sentra</li>
-                                    <li data-modelo="tiida">Tiida</li>
-                                    <li data-modelo="versa">Versa</li>
+                                    <li data-modelo="frontier"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Frontier.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Frontier</a></li>
+                                    <li data-modelo="kicks"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Kicks.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Kicks</a></li>
+                                    <li data-modelo="livina"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Livina.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Livina</a></li>
+                                    <li data-modelo="march"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20March.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">March</a></li>
+                                    <li data-modelo="sentra"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Sentra.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Sentra</a></li>
+                                    <li data-modelo="tiida"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Tiida.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Tiida</a></li>
+                                    <li data-modelo="versa"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Nissan%20Versa.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Versa</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Nissan%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="peugeot 206/207 208/307 308/408 2008/3008 boxer hoggar partner">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-peugeot.webp" alt="Logo Peugeot" loading="lazy" width="240" height="193" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-peugeot.webp?v=20261212a" alt="Logo Peugeot" loading="lazy" width="240" height="193" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Peugeot</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-peugeot.webp" alt="Peugeot 208" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-peugeot.webp?v=20261212a" alt="Peugeot 208" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="206/207">206/207</li>
-                                    <li data-modelo="208/307">208/307</li>
-                                    <li data-modelo="308/408">308/408</li>
-                                    <li data-modelo="2008/3008">2008/3008</li>
-                                    <li data-modelo="boxer">Boxer</li>
-                                    <li data-modelo="hoggar">Hoggar</li>
-                                    <li data-modelo="partner">Partner</li>
+                                    <li data-modelo="206/207"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20206/207.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">206/207</a></li>
+                                    <li data-modelo="208/307"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20208/307.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">208/307</a></li>
+                                    <li data-modelo="308/408"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20308/408.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">308/408</a></li>
+                                    <li data-modelo="2008/3008"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%202008/3008.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">2008/3008</a></li>
+                                    <li data-modelo="boxer"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20Boxer.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Boxer</a></li>
+                                    <li data-modelo="hoggar"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20Hoggar.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Hoggar</a></li>
+                                    <li data-modelo="partner"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Peugeot%20Partner.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Partner</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Peugeot%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="renault captur clio duster fluence kangoo kwid logan master megane oroch sandero scenic">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-renault.webp" alt="Logo Renault" loading="lazy" width="219" height="240" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-renault.webp?v=20261212a" alt="Logo Renault" loading="lazy" width="219" height="240" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Renault</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-renault.webp" alt="Renault Kwid" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-renault.webp?v=20261212a" alt="Renault Kwid" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="captur">Captur</li>
-                                    <li data-modelo="clio">Clio</li>
-                                    <li data-modelo="duster">Duster</li>
-                                    <li data-modelo="fluence">Fluence</li>
-                                    <li data-modelo="kangoo">Kangoo</li>
-                                    <li data-modelo="kwid">Kwid</li>
-                                    <li data-modelo="logan">Logan</li>
-                                    <li data-modelo="master">Master</li>
-                                    <li data-modelo="megane">Mégane</li>
-                                    <li data-modelo="oroch">Oroch</li>
-                                    <li data-modelo="sandero">Sandero</li>
-                                    <li data-modelo="scenic">Scénic</li>
+                                    <li data-modelo="captur"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Captur.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Captur</a></li>
+                                    <li data-modelo="clio"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Clio.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Clio</a></li>
+                                    <li data-modelo="duster"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Duster.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Duster</a></li>
+                                    <li data-modelo="fluence"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Fluence.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fluence</a></li>
+                                    <li data-modelo="kangoo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Kangoo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Kangoo</a></li>
+                                    <li data-modelo="kwid"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Kwid.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Kwid</a></li>
+                                    <li data-modelo="logan"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Logan.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Logan</a></li>
+                                    <li data-modelo="master"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Master.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Master</a></li>
+                                    <li data-modelo="megane"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20M%C3%A9gane.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Mégane</a></li>
+                                    <li data-modelo="oroch"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Oroch.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Oroch</a></li>
+                                    <li data-modelo="sandero"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Sandero.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Sandero</a></li>
+                                    <li data-modelo="scenic"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Renault%20Sc%C3%A9nic.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Scénic</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Renault%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="suzuki jimny s-cross swift vitara">
                                 <div class="marca-chave-topo">
@@ -1224,85 +1209,85 @@
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-suzuki.webp" alt="Suzuki Jimny" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-suzuki.webp?v=20261212a" alt="Suzuki Jimny" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="jimny">Jimny</li>
-                                    <li data-modelo="s-cross">S-Cross</li>
-                                    <li data-modelo="swift">Swift</li>
-                                    <li data-modelo="vitara">Vitara</li>
+                                    <li data-modelo="jimny"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Suzuki%20Jimny.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Jimny</a></li>
+                                    <li data-modelo="s-cross"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Suzuki%20S-Cross.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">S-Cross</a></li>
+                                    <li data-modelo="swift"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Suzuki%20Swift.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Swift</a></li>
+                                    <li data-modelo="vitara"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Suzuki%20Vitara.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Vitara</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Suzuki%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="toyota corolla etios fielder hilux rav4 yaris">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-toyota.webp" alt="Logo Toyota" loading="lazy" width="240" height="171" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-toyota.webp?v=20261212a" alt="Logo Toyota" loading="lazy" width="240" height="171" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Toyota</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-toyota.webp" alt="Toyota Corolla" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-toyota.webp?v=20261212a" alt="Toyota Corolla" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="corolla">Corolla</li>
-                                    <li data-modelo="etios">Etios</li>
-                                    <li data-modelo="fielder">Fielder</li>
-                                    <li data-modelo="hilux">Hilux</li>
-                                    <li data-modelo="rav4">RAV4</li>
-                                    <li data-modelo="yaris">Yaris</li>
+                                    <li data-modelo="corolla"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20Corolla.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Corolla</a></li>
+                                    <li data-modelo="etios"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20Etios.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Etios</a></li>
+                                    <li data-modelo="fielder"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20Fielder.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fielder</a></li>
+                                    <li data-modelo="hilux"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20Hilux.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Hilux</a></li>
+                                    <li data-modelo="rav4"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20RAV4.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">RAV4</a></li>
+                                    <li data-modelo="yaris"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Toyota%20Yaris.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Yaris</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Toyota%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="volkswagen amarok crossfox fox gol golf jetta kombi nivus parati passat polo saveiro spacefox t-cross tiguan up virtus voyage">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volkswagen.webp" alt="Logo Volkswagen" loading="lazy" width="200" height="200" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-volkswagen.webp?v=20261212a" alt="Logo Volkswagen" loading="lazy" width="200" height="200" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Volkswagen</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-volkswagen.webp" alt="Volkswagen Voyage" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-volkswagen.webp?v=20261212a" alt="Volkswagen Voyage" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="amarok">Amarok</li>
-                                    <li data-modelo="crossfox">CrossFox</li>
-                                    <li data-modelo="fox">Fox</li>
-                                    <li data-modelo="gol">Gol</li>
-                                    <li data-modelo="golf">Golf</li>
-                                    <li data-modelo="jetta">Jetta</li>
-                                    <li data-modelo="kombi">Kombi</li>
-                                    <li data-modelo="nivus">Nivus</li>
-                                    <li data-modelo="parati">Parati</li>
-                                    <li data-modelo="passat">Passat</li>
-                                    <li data-modelo="polo">Polo</li>
-                                    <li data-modelo="saveiro">Saveiro</li>
-                                    <li data-modelo="spacefox">SpaceFox</li>
-                                    <li data-modelo="t-cross">T-Cross</li>
-                                    <li data-modelo="tiguan">Tiguan</li>
-                                    <li data-modelo="up">Up</li>
-                                    <li data-modelo="virtus">Virtus</li>
-                                    <li data-modelo="voyage">Voyage</li>
+                                    <li data-modelo="amarok"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Amarok.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Amarok</a></li>
+                                    <li data-modelo="crossfox"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20CrossFox.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">CrossFox</a></li>
+                                    <li data-modelo="fox"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Fox.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Fox</a></li>
+                                    <li data-modelo="gol"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Gol.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Gol</a></li>
+                                    <li data-modelo="golf"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Golf.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Golf</a></li>
+                                    <li data-modelo="jetta"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Jetta.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Jetta</a></li>
+                                    <li data-modelo="kombi"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Kombi.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Kombi</a></li>
+                                    <li data-modelo="nivus"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Nivus.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Nivus</a></li>
+                                    <li data-modelo="parati"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Parati.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Parati</a></li>
+                                    <li data-modelo="passat"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Passat.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Passat</a></li>
+                                    <li data-modelo="polo"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Polo.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Polo</a></li>
+                                    <li data-modelo="saveiro"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Saveiro.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Saveiro</a></li>
+                                    <li data-modelo="spacefox"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20SpaceFox.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">SpaceFox</a></li>
+                                    <li data-modelo="t-cross"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20T-Cross.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">T-Cross</a></li>
+                                    <li data-modelo="tiguan"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Tiguan.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Tiguan</a></li>
+                                    <li data-modelo="up"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Up.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Up</a></li>
+                                    <li data-modelo="virtus"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Virtus.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Virtus</a></li>
+                                    <li data-modelo="voyage"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volkswagen%20Voyage.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Voyage</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Volkswagen%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="volvo s60 s90 xc40 xc60">
                                 <div class="marca-chave-topo">
-                                    <span class="marca-chave-logo"><img src="imagens/logos-carros/chaveiro-em-santo-andre-logo-volvo.webp" alt="Logo Volvo" loading="lazy" width="240" height="233" decoding="async" /></span>
+                                    <span class="marca-chave-logo"><img src="imagens/chaveiro-em-santo-andre-logo-volvo.webp?v=20261212a" alt="Logo Volvo" loading="lazy" width="240" height="233" decoding="async" /></span>
                                     <div>
                                         <h3><span class="marca-chave-rotulo">Chave codificada para</span> Volvo</h3>
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-volvo.webp" alt="Volvo XC40" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-volvo.webp?v=20261212a" alt="Volvo XC40" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="s60">S60</li>
-                                    <li data-modelo="s90">S90</li>
-                                    <li data-modelo="xc40">XC40</li>
-                                    <li data-modelo="xc60">XC60</li>
+                                    <li data-modelo="s60"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volvo%20S60.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">S60</a></li>
+                                    <li data-modelo="s90"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volvo%20S90.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">S90</a></li>
+                                    <li data-modelo="xc40"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volvo%20XC40.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">XC40</a></li>
+                                    <li data-modelo="xc60"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Volvo%20XC60.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">XC60</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Volvo%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <article class="marca-chave" data-busca="outras marcas iveco daily jac t40 jac t50 jac t60 jac t80 jac v-260 troller t4">
                                 <div class="marca-chave-topo">
@@ -1312,24 +1297,24 @@
                                     </div>
                                 </div>
                                 <div class="marca-chave-foto">
-                                    <img src="imagens/marcas/chaveiro-em-santo-andre-carro-outras.webp" alt="Troller T4" width="640" height="400" loading="lazy" decoding="async" />
+                                    <img src="imagens/chaveiro-em-santo-andre-carro-outras.webp?v=20261212a" alt="Troller T4" width="640" height="400" loading="lazy" decoding="async" />
                                 </div>
                                 <ul class="marca-chave-modelos">
-                                    <li data-modelo="iveco daily">Iveco Daily</li>
-                                    <li data-modelo="jac t40">JAC T40</li>
-                                    <li data-modelo="jac t50">JAC T50</li>
-                                    <li data-modelo="jac t60">JAC T60</li>
-                                    <li data-modelo="jac t80">JAC T80</li>
-                                    <li data-modelo="jac v-260">JAC V-260</li>
-                                    <li data-modelo="troller t4">Troller T4</li>
+                                    <li data-modelo="iveco daily"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20Iveco%20Daily.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Iveco Daily</a></li>
+                                    <li data-modelo="jac t40"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20JAC%20T40.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">JAC T40</a></li>
+                                    <li data-modelo="jac t50"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20JAC%20T50.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">JAC T50</a></li>
+                                    <li data-modelo="jac t60"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20JAC%20T60.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">JAC T60</a></li>
+                                    <li data-modelo="jac t80"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20JAC%20T80.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">JAC T80</a></li>
+                                    <li data-modelo="jac v-260"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20JAC%20V-260.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">JAC V-260</a></li>
+                                    <li data-modelo="troller t4"><a href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20Outras%20marcas%20Troller%20T4.%20O%20ano%20do%20carro%20%C3%A9%3A%20" target="_blank" rel="noopener noreferrer">Troller T4</a></li>
                                 </ul>
-                            </article>
+                            <a class="pedir-orcamento" href="https://wa.me/5511999776208?text=Ol%C3%A1%21%20N%C3%A3o%20encontrei%20o%20modelo%20do%20meu%20carro%20na%20lista%20da%20Outras%20marcas%20e%20quero%20um%20or%C3%A7amento%20de%20chave%20codificada.%0AModelo%3A%20%0AAno%3A%20" target="_blank" rel="noopener noreferrer">Meu modelo não está aqui</a></article>
 
                             <a class="marca-chave marca-chave-cta" href="https://wa.me/5511999776208?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20de%20chave%20codificada%20para%20o%20meu%20carro." target="_blank" rel="noopener">
                                 <span class="marca-chave-logo"><i class="ri-whatsapp-fill" aria-hidden="true"></i></span>
-                                <strong>Não achou o seu modelo?</strong>
-                                <span>Fazemos chave codificada para muitos outros carros. Mande o modelo e o ano pelo WhatsApp.</span>
-                                <span class="marca-chave-cta-link">Consultar agora</span>
+                                <strong>Seu carro precisa de chave?</strong>
+                                <span class="marca-chave-cta-text">Perdeu ou quer uma reserva? Mande o modelo e o ano e faça seu serviço com a gente.</span>
+                                <span class="marca-chave-cta-link">Pedir orçamento</span>
                             </a>
                         </div>
                     </div>
@@ -1340,8 +1325,7 @@
                 <!-- ============================================
                      RODAPÉ
                      ============================================
-                     Logo, links rápidos, endereço, botões discretos Ligar/WhatsApp
-                     e o link "Área Restrita" para o painel administrativo.
+                     Logo, links rápidos, endereço e botões discretos Ligar/WhatsApp.
                      ============================================ -->
                 <footer class="bg-gray-900 text-white py-8">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1353,9 +1337,9 @@
                                     Chaveiro Residencial, Automotivo e Comercial. Atendemos toda a região do ABC incluindo São Bernardo do
                                     Campo, Mauá, Diadema e São Caetano do Sul.
                                 </p>
-                                <div class="rodape-endereco flex items-start gap-3">
-                                    <i class="ri-map-pin-fill text-blue-500 text-lg mt-1" aria-hidden="true"></i>
-                                    <span class="text-gray-400 text-sm"
+                                <div class="rodape-endereco flex items-center gap-3">
+                                    <i class="ri-map-pin-fill text-blue-500 text-lg leading-none" aria-hidden="true"></i>
+                                    <span class="text-gray-400 text-sm" style="text-align: left"
                                         >Rua Senador Flaquer, 561 - Centro - Santo André - SP<br />CEP: 09010-060</span
                                     >
                                 </div>
@@ -1403,15 +1387,6 @@
                                             href="chaveiro-diadema.html"
                                             class="text-gray-400 hover:text-white transition-colors cursor-pointer text-sm"
                                             >Dicas</a
-                                        >
-                                    </li>
-                                    <!-- Acesso discreto ao painel administrativo (não indexado pelo Google) -->
-                                    <li>
-                                        <a
-                                            href="admin/index.html"
-                                            rel="nofollow"
-                                            class="text-gray-500 hover:text-white transition-colors cursor-pointer text-sm"
-                                            ><i class="ri-lock-2-line" aria-hidden="true"></i> Área Restrita</a
                                         >
                                     </li>
                                 </ul>
@@ -1463,7 +1438,7 @@
 
         <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
-        <script src="assets/js/site.min.js?v=20261212e" defer></script>
+        <script src="assets/js/site.min.js?v=20261212ab" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="tel:+551149942568"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>
             <a class="barra-whats" href="https://wa.me/5511999776208" target="_blank" rel="noopener noreferrer"><i class="ri-whatsapp-fill" aria-hidden="true"></i> WhatsApp</a>

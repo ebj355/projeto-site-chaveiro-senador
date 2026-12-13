@@ -1,0 +1,19 @@
+/* Leva o visual da página inicial (nova.css) às páginas internas. Carregar depois do nova.css. */
+.nv h1 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+
+/* topo: mesmo filtro verde da página inicial e o recorte de dentes de chave */
+.nv .nv-interno { background-image: linear-gradient(rgba(14, 48, 28, .86), rgba(14, 48, 28, .86)), url('../../imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a') !important; }
+.nv .nv-interno::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
+    clip-path: polygon(0 100%, 0 40%, 6% 40%, 9% 100%, 12% 0, 17% 0, 20% 65%, 24% 65%, 27% 15%, 33% 15%, 36% 100%, 41% 30%, 46% 30%, 49% 80%, 53% 80%, 56% 0, 61% 0, 64% 55%, 69% 55%, 72% 100%, 76% 20%, 82% 20%, 85% 70%, 90% 70%, 93% 35%, 100% 35%, 100% 100%); }
+@media (max-width: 639px) { .nv .nv-interno { height: 220px; } }
+
+/* texto dos artigos expandidos */
+.nv .dica-texto, .nv .faq-mais-texto { max-width: 68ch; text-align: justify; }
+.nv main p { text-wrap: pretty; }
+
+/* a seção logo abaixo do topo usa a mesma cor dos dentes, sem emenda */
+.nv .nv-interno + section { background: var(--nevoa) !important; }
+
+/* a seção de baixo cobre 3px do topo: sem linha escura em qualquer zoom */
+.nv .nv-interno + section, .nv .nv-topo + * { position: relative; z-index: 1; margin-top: -3px; }
+.nv .nv-topo + * { background-color: var(--nevoa); }

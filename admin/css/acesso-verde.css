@@ -1,0 +1,125 @@
+/* =====================================================================
+   ACESSO-VERDE.CSS - tela de acesso do painel no verde/amarelo do site
+   Carregado DEPOIS de admin.css e tailwind.min.css, por isso vence os dois.
+   ===================================================================== */
+:root {
+    --ac-verde-900: #14201a;
+    --ac-verde-800: #0f4a2a;
+    --ac-verde-700: #0b7a3b;
+    --ac-verde-600: #16a34a;
+    --ac-amarelo: #facc15;
+    --ac-nevoa: #f3f6f2;
+}
+
+/* ---------- lado esquerdo: foto com filtro verde ---------- */
+/* A foto original continua aparecendo. Uma camada com mistura "color" troca o
+   azul por verde sem esconder a imagem, e uma camada leve escurece para o texto ler bem. */
+.acesso-marca { position: relative; overflow: hidden; isolation: isolate; }
+.acesso-filtro {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: #16a34a;
+    mix-blend-mode: color;
+    opacity: .95;
+}
+.acesso-escuro {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+        radial-gradient(120% 80% at 15% 0%, rgba(250, 204, 21, .12), transparent 55%),
+        linear-gradient(160deg, rgba(5, 38, 20, .38) 0%, rgba(8, 48, 26, .30) 55%, rgba(4, 30, 16, .55) 100%);
+}
+.acesso-marca-conteudo { position: relative; z-index: 2; }
+.acesso-marca-conteudo h2,
+.cartao-acesso h1 {
+    font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+}
+.acesso-logo { filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45)); }
+.acesso-marca h2 {
+    color: var(--ac-amarelo);
+    letter-spacing: -.01em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+}
+.acesso-marca-conteudo > p { color: #d8eadf; }
+.acesso-marca ul { display: grid; gap: .65rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+.acesso-marca li {
+    display: flex; align-items: center; gap: .85rem;
+    padding: .55rem .8rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: .85rem;
+    color: #f3faf5;
+    backdrop-filter: blur(2px);
+}
+.acesso-marca li > i {
+    display: grid; place-items: center; flex: none;
+    width: 2.25rem; height: 2.25rem; line-height: 1;
+    border-radius: .65rem;
+    background: rgba(250, 204, 21, .16);
+    color: var(--ac-amarelo);
+    font-size: 1.1rem;
+}
+
+/* ---------- lado direito: cartão ---------- */
+.acesso-form { background: var(--ac-nevoa); }
+.cartao-acesso { border-top: 4px solid var(--ac-verde-700); }
+.acesso-rodape { color: #5b6b61; }
+
+/* cadeado centralizado (antes ficava deslocado alguns pixels) */
+.icone-acesso {
+    display: grid !important; place-items: center;
+    flex: none; width: 3rem; height: 3rem; padding: 0;
+    border-radius: .9rem;
+    background: linear-gradient(145deg, var(--ac-verde-800), var(--ac-verde-700)) !important;
+    color: var(--ac-amarelo) !important;
+    box-shadow: 0 6px 14px rgba(21, 128, 61, .28);
+}
+.icone-acesso > i { display: block; margin: 0; line-height: 1; font-size: 1.5rem; }
+
+/* campos e botões em verde */
+.cartao-acesso .campo:focus {
+    border-color: var(--ac-verde-700);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, .22);
+}
+.cartao-acesso .btn-primario { background: var(--ac-verde-700); border-color: var(--ac-verde-700); }
+.cartao-acesso .btn-primario:hover:not(:disabled) { background: var(--ac-verde-800); }
+.cartao-acesso .link-voltar { color: var(--ac-verde-800); }
+.cartao-acesso .aviso-azul {
+    background: #e7f7ec; border-color: #b7e4c7; color: #0f3d24;
+}
+
+/* botão do olho (mostrar/ocultar senha) */
+.mostrar-senha {
+    position: absolute; top: 50%; right: .5rem; transform: translateY(-50%);
+    display: grid; place-items: center;
+    width: 2.25rem; height: 2.25rem; padding: 0;
+    border: 0; border-radius: .5rem; background: transparent;
+    color: #5b6b61; cursor: pointer;
+}
+.mostrar-senha:hover { color: var(--ac-verde-700); background: rgba(21, 128, 61, .08); }
+.mostrar-senha:focus-visible { outline: 2px solid var(--ac-verde-700); outline-offset: 1px; }
+.mostrar-senha > i { display: block; line-height: 1; }
+
+@media (max-width: 860px) {
+    .acesso-marca li { padding: .45rem .65rem; }
+}
+
+/* ---------- regras da senha ao vivo ---------- */
+.regras-senha { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .2rem; font-size: .8125rem; color: #5b6b61; }
+.regras-senha li { display: flex; align-items: center; gap: .4rem; }
+.regras-senha li i { font-size: 1rem; line-height: 1; color: #9aa8a0; }
+.regras-senha li.ok { color: #0f5a2c; font-weight: 600; }
+.regras-senha li.ok i { color: var(--ac-verde-700); }
+
+/* ---------- Caps Lock ---------- */
+.aviso-caps { display: flex; align-items: center; gap: .4rem; margin-top: .4rem; font-size: .8125rem; font-weight: 600; color: #854d0e; }
+.aviso-caps i { color: #ca8a04; }
+
+/* ---------- aviso de backup no Painel ---------- */
+.aviso-backup {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+    margin-bottom: 1rem; padding: .75rem 1rem;
+    background: #fffbea; border: 1px solid #fde68a; border-left: 4px solid var(--ac-amarelo);
+    border-radius: .85rem; color: #713f12; font-size: .9rem;
+}
+.aviso-backup > i { font-size: 1.25rem; color: #ca8a04; }
+.aviso-backup > span { flex: 1 1 14rem; }

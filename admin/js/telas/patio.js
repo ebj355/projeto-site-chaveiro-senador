@@ -512,7 +512,7 @@
     /** Monta o comprovante (único conteúdo impresso) e abre o modal. */
     function mostrarComprovante(r) {
         $('comprovante').innerHTML =
-            '<div class="cab"><img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" alt="" class="h-14 mx-auto mb-2">' +
+            '<div class="cab"><img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" class="h-14 mx-auto mb-2">' +
             '<p id="comp-titulo" class="text-lg font-extrabold text-slate-900">Comprovante de Estacionamento</p>' +
             '<p class="text-xs text-slate-500">Chaveiro Senador · Rua Senador Flaquer, 561 - Santo André/SP</p></div>' +
             '<div class="linha-detalhe"><span>Placa</span><span>' + esc(R.formatarPlaca(r.placa)) + '</span></div>' +

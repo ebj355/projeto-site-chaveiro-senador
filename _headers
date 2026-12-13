@@ -1,0 +1,62 @@
+/assets/css/site.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/tailwind.min.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/nova.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/paginas.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/css/mobile.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/site.min.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/nova.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/banner/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/galeria/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/logo-site/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/logos-carros/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/logos-carros/fundo/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/marcas/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/nossa-visao/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/parcerias/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/servicos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/sobre-nos/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/imagens/solicite-seu-orcamento/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/assets/vendor/remixicon/*
+  Cache-Control: public, max-age=2592000
+
+/assets/css/fonte.css
+  Cache-Control: public, max-age=2592000

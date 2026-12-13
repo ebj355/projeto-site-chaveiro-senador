@@ -6,8 +6,9 @@
     Plataforma interna do estacionamento. Perfis:
       - Administrador (dono): tudo
       - Operador (funcionário): Painel, Pátio e Histórico do dia
-    Acesso padrão na primeira vez: usuário admin / senha admin
-    (o painel avisa até a senha ser trocada).
+    Primeiro acesso: usuário admin. NÃO existe senha padrão: você cria a senha
+    no primeiro login (mínimo 12 caracteres, com letras e números).
+    Na hospedagem, o painel também pede o código de instalação.
 
     LAYOUT
       - Menu lateral (computador) / gaveta (celular)
@@ -39,7 +40,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#2c3e50" />
+        <meta name="theme-color" content="#1a1d1c" />
 
         <!-- Não indexar, não seguir links e não guardar cópia em buscadores -->
         <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -55,16 +56,18 @@
         />
 
         <title>Painel Administrativo | Chaveiro Senador</title>
-        <link rel="icon" type="image/webp" href="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp" />
+        <link rel="icon" type="image/webp" href="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
 
         <!-- Ícones (cópia local), fonte Inter e Tailwind gerado: os mesmos do site -->
         <link href="../assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
-        <link rel="stylesheet" href="css/admin.css?v=20261212e" />
+        <link rel="stylesheet" href="css/admin.css?v=20261212g" />
         <!-- Utilitários do Tailwind gerados uma vez (antes vinham da internet a cada acesso) -->
         <link rel="stylesheet" href="../assets/css/tailwind.min.css" />
+        <link rel="stylesheet" href="css/acesso-verde.css?v=20261212f" />
+        <link rel="stylesheet" href="css/aviso-caps.css?v=1" />
 
         <!-- Proteção contra abrir o painel dentro de um iframe (carrega antes de tudo) -->
-        <script src="js/nucleo/seguranca.js?v=20261212g"></script>
+        <script src="js/nucleo/seguranca.js?v=20261212h"></script>
         <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../assets/css/fonte.css" />
 </head>
@@ -75,8 +78,10 @@
              ============================================================= -->
         <div id="tela-acesso" class="acesso so-deslogado">
             <aside class="acesso-marca" aria-hidden="true">
+                <div class="acesso-filtro"></div>
+                <div class="acesso-escuro"></div>
                 <div class="acesso-marca-conteudo">
-                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" alt="" class="acesso-logo" />
+                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" class="acesso-logo" />
                     <h2>Chaveiro Senador</h2>
                     <p>Painel de gestão do estacionamento</p>
                     <ul>
@@ -91,7 +96,7 @@
             <main class="acesso-form">
                 <div class="cartao-acesso">
                     <div class="flex items-center gap-3 mb-6">
-                        <span class="icone-redondo bg-[#2c3e50] text-yellow-300"><i class="ri-lock-2-fill text-xl"></i></span>
+                        <span class="icone-redondo icone-acesso"><i class="ri-lock-2-fill"></i></span>
                         <div>
                             <h1 id="acesso-titulo" class="text-2xl font-bold text-slate-900 leading-tight">Área Restrita</h1>
                             <p class="text-sm text-slate-500">Entre com seu usuário e senha</p>
@@ -100,7 +105,7 @@
 
                     <!-- Login -->
                     <form id="form-login" class="space-y-5" novalidate autocomplete="on">
-                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden"><span>Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (12 ou mais caracteres, letras e números).</span></p>
+                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden"><span>Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (<span data-min-senha>12</span> ou mais caracteres, letras e números).</span></p>
                         <div>
                             <label for="login-usuario" class="rotulo">Usuário</label>
                             <div class="campo-icone">
@@ -115,6 +120,7 @@
                                 <input id="login-senha" class="campo pr-12" type="password" autocomplete="current-password" maxlength="128" />
                                 <button type="button" class="mostrar-senha" data-alvo="login-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button>
                             </div>
+                            <p id="login-caps" class="aviso-caps hidden" role="status"><i class="ri-error-warning-fill"></i> Caps Lock está ligado.</p>
                         </div>
                         <div id="login-codigo-area" class="hidden">
                             <label for="login-codigo" class="rotulo">Código de verificação</label>
@@ -137,11 +143,12 @@
                         </div>
                         <div>
                             <label for="esq-senha" class="rotulo">Nova senha</label>
-                            <input id="esq-senha" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                            <div class="relative"><input id="esq-senha" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="esq-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
+<ul class="regras-senha" data-regras-para="esq-senha" aria-live="polite"></ul>
                         </div>
                         <div>
                             <label for="esq-senha2" class="rotulo">Confirmar nova senha</label>
-                            <input id="esq-senha2" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                            <div class="relative"><input id="esq-senha2" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="esq-senha2" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
                         </div>
                         <p id="esq-erro" class="erro-form hidden" role="alert"></p>
                         <button type="submit" class="btn btn-primario w-full btn-grande">Redefinir senha</button>
@@ -155,12 +162,13 @@
                             <span>Sua senha foi redefinida pelo Administrador. Crie uma senha nova para continuar.</span>
                         </div>
                         <div>
-                            <label for="troca-senha" class="rotulo">Nova senha <span class="dica">(mín. 8, com letras e números)</span></label>
-                            <input id="troca-senha" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                            <label for="troca-senha" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                            <div class="relative"><input id="troca-senha" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="troca-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
+<ul class="regras-senha" data-regras-para="troca-senha" aria-live="polite"></ul>
                         </div>
                         <div>
                             <label for="troca-senha2" class="rotulo">Confirmar nova senha</label>
-                            <input id="troca-senha2" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                            <div class="relative"><input id="troca-senha2" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="troca-senha2" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
                         </div>
                         <p id="troca-erro" class="erro-form hidden" role="alert"></p>
                         <button type="submit" class="btn btn-primario w-full btn-grande"><i class="ri-save-3-fill"></i> Salvar e entrar</button>
@@ -179,7 +187,7 @@
             <!-- ---------- MENU LATERAL ---------- -->
             <aside id="menu-lateral" class="menu-lateral" aria-label="Menu do painel">
                 <a href="#painel" class="menu-marca" data-tela="painel">
-                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp" alt="" />
+                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" />
                     <span>
                         <strong>Chaveiro Senador</strong>
                         <small>Painel Administrativo</small>
@@ -242,13 +250,16 @@
                     <!-- Avisos gerais (senha padrão e sessão perto de expirar) -->
                     <div id="aviso-senha-padrao" class="aviso aviso-amarelo hidden" role="alert">
                         <i class="ri-error-warning-fill"></i>
-                        <div class="flex-1"><strong>Você está usando a senha padrão (admin).</strong> Qualquer pessoa que conheça o sistema consegue entrar. Troque a senha agora.</div>
+                        <div class="flex-1"><strong>Sua conta está com uma senha provisória.</strong> Quem souber essa senha consegue entrar. Crie uma senha só sua agora.</div>
                         <button id="btn-trocar-padrao" class="btn btn-primario btn-pequeno">Trocar senha</button>
                     </div>
-                    <div id="aviso-codigo" class="aviso aviso-amarelo hidden" role="status">
+                    <div id="aviso-codigo" class="aviso aviso-amarelo hidden" role="alert">
                         <i class="ri-key-2-line"></i>
-                        <div class="flex-1">Baixamos o arquivo <strong>codigo-recuperacao-chaveiro.txt</strong>. Guarde-o fora deste computador: é a única forma de redefinir a senha se você esquecer.</div>
-                        <button id="btn-codigo-ok" class="btn btn-primario btn-pequeno">Já guardei</button>
+                        <div class="flex-1">
+                            <strong>Anote agora o seu código de recuperação.</strong> Ele aparece só desta vez e não fica salvo em nenhum arquivo. Escreva no papel e guarde fora deste computador: é a única forma de redefinir a senha se você esquecer.
+                            <p id="codigo-recuperacao-texto" style="margin:.5rem 0 0;font-family:ui-monospace,Consolas,monospace;font-size:1.5rem;font-weight:800;letter-spacing:.12em;user-select:all"></p>
+                        </div>
+                        <button id="btn-codigo-ok" type="button" class="btn btn-primario btn-pequeno">Já guardei</button>
                     </div>
                     <div id="aviso-sessao" class="aviso aviso-azul hidden" role="status">
                         <i class="ri-time-line"></i>
@@ -576,8 +587,9 @@
                                         <input id="usu-login" class="campo" type="text" maxlength="30" autocomplete="off" autocapitalize="none" />
                                     </div>
                                     <div>
-                                        <label for="usu-senha" class="rotulo">Senha inicial * <span class="dica">(mín. 8, letras e números)</span></label>
-                                        <input id="usu-senha" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                                        <label for="usu-senha" class="rotulo">Senha inicial * <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                                        <div class="relative"><input id="usu-senha" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="usu-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
+<ul class="regras-senha" data-regras-para="usu-senha" aria-live="polite"></ul>
                                     </div>
                                     <div>
                                         <label for="usu-perfil" class="rotulo">Perfil *</label>
@@ -864,8 +876,9 @@
                                     <div class="cartao-cabeca"><h3><i class="ri-lock-password-line"></i> Senha do Faturamento</h3></div>
                                     <form id="form-fat-config" class="space-y-3" novalidate>
                                         <div>
-                                            <label for="cfg-fat-nova" class="rotulo">Nova senha exclusiva</label>
+                                            <label for="cfg-fat-nova" class="rotulo">Nova senha exclusiva <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
                                             <input id="cfg-fat-nova" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+<ul class="regras-senha" data-regras-para="cfg-fat-nova" aria-live="polite"></ul>
                                         </div>
                                         <div>
                                             <label for="cfg-fat-confirmar" class="rotulo">Confirmar senha</label>
@@ -993,15 +1006,16 @@
                 <form id="form-conta" class="space-y-4" novalidate>
                     <div>
                         <label for="conta-atual" class="rotulo">Senha atual</label>
-                        <input id="conta-atual" class="campo" type="password" autocomplete="current-password" maxlength="128" />
+                        <div class="relative"><input id="conta-atual" class="campo pr-12" type="password" autocomplete="current-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="conta-atual" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
                     </div>
                     <div>
-                        <label for="conta-nova" class="rotulo">Nova senha <span class="dica">(mín. 8, letras e números)</span></label>
-                        <input id="conta-nova" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                        <label for="conta-nova" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                        <div class="relative"><input id="conta-nova" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="conta-nova" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
+<ul class="regras-senha" data-regras-para="conta-nova" aria-live="polite"></ul>
                     </div>
                     <div>
                         <label for="conta-nova2" class="rotulo">Confirmar nova senha</label>
-                        <input id="conta-nova2" class="campo" type="password" autocomplete="new-password" maxlength="128" />
+                        <div class="relative"><input id="conta-nova2" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="conta-nova2" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
                     </div>
                     <p id="conta-erro" class="erro-form hidden" role="alert"></p>
                     <p id="conta-ultimo" class="dica-campo"></p>
@@ -1036,18 +1050,18 @@
         <script src="js/nucleo/regras-estacionamento.js"></script>
         <script src="js/nucleo/ocr-placa.js?v=20261212e"></script>
         <script src="js/nucleo/armazenamento.js"></script>
-        <script src="js/nucleo/auditoria.js?v=20261212g"></script>
-        <script src="js/nucleo/limitador.js"></script>
-        <script src="js/nucleo/sessao.js?v=20261212g"></script>
+        <script src="js/nucleo/auditoria.js?v=20261212h"></script>
+        <script src="js/nucleo/limitador.js?v=20261212i"></script>
+        <script src="js/nucleo/sessao.js?v=20261212i"></script>
         <script src="js/ui.js?v=20261212e"></script>
-        <script src="js/telas/acesso.js?v=20261212g"></script>
+        <script src="js/telas/acesso.js?v=20261212i"></script>
         <script src="js/telas/painel.js"></script>
         <script src="assets/ocr/tesseract.min.js?v=20261212e"></script>
         <script src="js/telas/patio.js?v=20261212g"></script>
         <script src="js/telas/historico.js?v=20261212g"></script>
         <script src="js/telas/relatorios.js"></script>
         <script src="js/telas/faturamento.js?v=20261212e"></script>
-        <script src="js/telas/auditoria.js"></script>
+        <script src="js/telas/auditoria.js?v=20261212i"></script>
         <script src="js/telas/usuarios.js"></script>
         <script src="js/telas/configuracoes.js?v=20261212e"></script>
         <!-- Scripts das telas Catálogo e Orçamentos (externos para respeitar a CSP) -->
@@ -1056,7 +1070,7 @@
         <script src="js/vendor/qrcode.js"></script>
         <script src="js/nucleo/qr.js?v=20261212e"></script>
         <script src="js/nucleo/servidor.js?v=20261212f"></script>
-        <script src="js/telas/acessos-servidor.js?v=20261212f"></script>
+        <script src="js/telas/acessos-servidor.js?v=20261212g"></script>
         <script src="js/app.js?v=20261212e"></script>
     </body>
 </html>

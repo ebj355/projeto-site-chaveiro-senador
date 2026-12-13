@@ -6,7 +6,11 @@
 - Validar toda entrada no servidor por lista permitida; recalcular preços e totais no servidor.
 - Toda saída de dado externo escapada (`textContent`, nunca `innerHTML` com dado do usuário).
 - CSRF em toda ação que altera dados; login com tentativa registrada antes de conferir a senha.
-- Senha com 12 caracteres ou mais; 2FA no admin.
+- Senha com 12 caracteres ou mais, com letras e números. Vale para usuários, para a senha do Faturamento e para a senha do backup criptografado. O tamanho fica numa constante só (`MIN_SENHA` em `seguranca.js`); nenhum texto de tela escreve o número à mão.
+- 2FA no admin.
+- Código de recuperação (modo local): aparece na tela uma única vez, com 64 bits, e nunca é gravado em arquivo no computador. O hash só é guardado quando o administrador confirma em "Já guardei". Cada código vale uma vez.
+- A recuperação de senha faz o mesmo cálculo de hash mesmo quando o usuário não existe, para o tempo de resposta não revelar quais usuários existem.
+- Backup: pode ser baixado criptografado (AES-GCM 256, chave derivada da senha por PBKDF2). Sem a senha não há como restaurar. Sem criptografia, o arquivo leva o histórico financeiro e os hashes das senhas em texto aberto: guarde-o com cuidado.
 - Log nunca leva senha nem dado pessoal (nome, placa, CPF, telefone).
 - Conferir pacote antes de instalar (data, autor, downloads) e manter o lockfile.
 - Chatbot ou IA no site: avisar o dono antes.
@@ -24,6 +28,8 @@
 6. Restaurar de cópia boa (`php ferramentas/restaurar-backup.php`) e corrigir a causa.
 
 ## Só o dono pode fazer
+- Anotar o código de recuperação mostrado na tela (papel, fora do computador do balcão) e tocar em "Já guardei".
+- Fazer backup pelo menos uma vez por semana; o Painel avisa quando passa de 7 dias. Guardar a senha dos backups criptografados.
 - Ativar o 2FA no servidor e guardar os códigos reserva.
 - Gravar o e-mail de alerta em `chaveiro-dados/email-alerta.txt`.
 - Guardar cópia de `chaveiro-dados/chave-backup.bin` fora da hospedagem.
