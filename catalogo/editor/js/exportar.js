@@ -60,9 +60,9 @@
                 '        // Fotos individuais adicionadas pelo editor têm prioridade absoluta.\n' +
                 "        if (!p.semFoto && p.fotoModo === 'grupo' && p.grupo &&\n" +
                 "            !IMAGENS_OCULTAS['group:' + p.grupo] && IMAGENS_CUSTOM[p.grupo]) {\n" +
-                '          imagemChave = `<img src="${IMAGENS_CUSTOM[p.grupo]}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" alt="${p.nome}" />`;\n' +
+                '          imagemChave = `<img src="${IMAGENS_CUSTOM[p.grupo]}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" alt="${p.nome}" title="${p.nome}" />`;\n' +
                 '        } else if (!p.semFoto && p.foto && !IMAGENS_OCULTAS[p.foto] && IMAGENS_CUSTOM[p.foto]) {\n' +
-                '          imagemChave = `<img src="${IMAGENS_CUSTOM[p.foto]}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" alt="${p.nome}" />`;\n' +
+                '          imagemChave = `<img src="${IMAGENS_CUSTOM[p.foto]}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" alt="${p.nome}" title="${p.nome}" />`;\n' +
                 '        }\n' +
                 '        if (p.semFoto) imagemChave = null;\n';
 
@@ -85,7 +85,7 @@
             var fotoGrupo = /<div class="lock-group__photo" data-grupo="\$\{g\.nome\}">[\s\S]*?<\/div>/;
             if (fotoGrupo.test(out)) {
                 out = out.replace(fotoGrupo, function () {
-                    return '<div class="lock-group__photo" data-grupo="${g.nome}">${(IMAGENS_FECHADURA[g.nome] || IMAGENS_CUSTOM[g.nome]) ? `<img src="${IMAGENS_FECHADURA[g.nome] || IMAGENS_CUSTOM[g.nome]}" alt="${g.nome}">` : cat.icone}</div>';
+                    return '<div class="lock-group__photo" data-grupo="${g.nome}">${(IMAGENS_FECHADURA[g.nome] || IMAGENS_CUSTOM[g.nome]) ? `<img src="${IMAGENS_FECHADURA[g.nome] || IMAGENS_CUSTOM[g.nome]}" alt="${g.nome}" title="${g.nome}">` : cat.icone}</div>';
                 });
             }
         }

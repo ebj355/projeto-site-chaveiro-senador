@@ -11,7 +11,7 @@
     const API = '../api/painel.php';
     const USUARIOS = A.Dados.CHAVES.usuarios;
     const SINCRONIZADAS = ['est_patio', 'est_historico', 'est_config', 'chaveiro_clientes_v1', 'chaveiro_orcamentos_v2',
-        'chaveiro_favoritos_v1', 'adm_auditoria', 'adm_auditoria_ancora', 'adm_senha_faturamento'];
+        'chaveiro_favoritos_v1', 'adm_auditoria', 'adm_auditoria_ancora', 'adm_senha_faturamento', A.Dados.CHAVES.faqDicas];
     const gravarLocal = Storage.prototype.setItem;
     const apagarLocal = Storage.prototype.removeItem;
     const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(raiz.location.hostname);
@@ -171,6 +171,30 @@
             if (s.status === 200) await baixarDados();
             else if (!s.trocarSenha) { sessionStorage.removeItem('adm_sessao'); limpar(); }
             return true;
+        },
+        async salvarFaqDicas(conteudo) {
+            const chave = A.Dados.CHAVES.faqDicas;
+            if (!ativo) {
+                if (!A.Dados.salvar(chave, conteudo)) throw new Error('Não foi possível salvar neste navegador.');
+                return;
+            }
+            const r = await chamar('dados', {
+                chave,
+                valor: JSON.stringify(conteudo),
+                versao: versoes[chave] || 0
+            });
+            if (r.status === 200) {
+                versoes[chave] = r.versao;
+                aplicar(chave, JSON.stringify(conteudo));
+                return;
+            }
+            if (r.status === 409) {
+                versoes[chave] = r.versao;
+                aplicar(chave, r.valor);
+                raiz.dispatchEvent(new Event('dados-restaurados'));
+                throw new Error('O conteúdo foi alterado em outro computador. Recarregue a tela antes de tentar novamente.');
+            }
+            throw new Error(r.erro || 'Não foi possível salvar o conteúdo no servidor.');
         },
         get ativo() { return ativo; }
     };

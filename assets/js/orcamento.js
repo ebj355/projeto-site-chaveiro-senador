@@ -7,14 +7,10 @@
 
     async function carregar() {
         const codigo = new URLSearchParams(location.search).get('c');
-        if (codigo) {
-            const r = await fetch('api/painel.php?acao=orcamento-publico&c=' + encodeURIComponent(codigo), { cache: 'no-store' });
-            if (!r.ok) throw new Error('não encontrado');
-            return (await r.json()).orcamento;
-        }
-        // sem servidor: os itens vêm dentro do próprio link
-        const texto = atob(location.hash.slice(3).replace(/-/g, '+').replace(/_/g, '/'));
-        return JSON.parse(new TextDecoder().decode(Uint8Array.from(texto, (c) => c.charCodeAt(0))));
+        if (!codigo) throw new Error('código ausente');
+        const r = await fetch('api/painel.php?acao=orcamento-publico&c=' + encodeURIComponent(codigo), { cache: 'no-store' });
+        if (!r.ok) throw new Error('não encontrado');
+        return (await r.json()).orcamento;
     }
 
     try {

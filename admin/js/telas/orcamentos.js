@@ -56,6 +56,14 @@
     function brl(n) {
         return 'R$ ' + (Number(n) || 0).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     }
+    function quantidadeSegura(v) {
+        var n = Number(v);
+        return Number.isInteger(n) && n >= 1 && n <= 999 ? n : 1;
+    }
+    function valorSeguro(v) {
+        var n = Number(v);
+        return Number.isFinite(n) && n >= 0 && n <= 100000 ? n : 0;
+    }
     function hojeIso() {
         var d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -319,8 +327,8 @@
         alvo.innerHTML = '<div class="orc-galeria-grade">' + filtrados.map(function (i) {
             var selecionado = rascunho.produtos.find(function (p) { return p.chave === i.chave; });
             var fav = favoritos.produtos.indexOf(i.chave) >= 0;
-            var valor = selecionado ? selecionado.valor : precoCatalogo(i.preco);
-            var qtd = selecionado ? selecionado.qtd : 1;
+            var valor = valorSeguro(selecionado ? selecionado.valor : precoCatalogo(i.preco));
+            var qtd = quantidadeSegura(selecionado ? selecionado.qtd : 1);
             var detalhe = [i.categoria, i.grupo || i.condicao].filter(Boolean).join(' · ');
             return '<article class="orc-produto-card ' + (selecionado ? 'selecionado' : '') + '" data-chave="' + esc(i.chave) + '">' +
                 '<button type="button" class="orc-produto-favorito ' + (fav ? 'ativo' : '') + '" data-prod-fav aria-label="Favoritar produto"><i class="ri-star-' + (fav ? 'fill' : 'line') + '"></i></button>' +
@@ -386,11 +394,13 @@
         var alvo = $('orc-extras');
         if (!rascunho.extras.length) { alvo.innerHTML = '<p class="orc-lista-vazia">Nenhum item extra.</p>'; return; }
         alvo.innerHTML = rascunho.extras.map(function (item, indice) {
+            var qtd = item.qtd = quantidadeSegura(item.qtd);
+            var valor = item.valor = valorSeguro(item.valor);
             return '<div class="orc-extra-item" data-extra="' + indice + '">' +
                 '<input class="campo" data-extra-desc maxlength="160" placeholder="Descrição" value="' + esc(item.descricao) + '" />' +
-                '<input class="campo" data-extra-qtd type="number" min="1" max="999" step="1" value="' + item.qtd + '" aria-label="Quantidade" />' +
-                '<input class="campo" data-extra-valor inputmode="decimal" placeholder="0,00" value="' + String(item.valor).replace('.', ',') + '" aria-label="Valor" />' +
-                '<strong>' + brl(item.qtd * item.valor) + '</strong>' +
+                '<input class="campo" data-extra-qtd type="number" min="1" max="999" step="1" value="' + Number(qtd) + '" aria-label="Quantidade" />' +
+                '<input class="campo" data-extra-valor inputmode="decimal" placeholder="0,00" value="' + String(Number(valor)).replace('.', ',') + '" aria-label="Valor" />' +
+                '<strong>' + brl(Number(qtd) * Number(valor)) + '</strong>' +
                 '<button type="button" class="btn btn-perigo btn-pequeno" data-extra-remover aria-label="Remover"><i class="ri-delete-bin-line"></i></button></div>';
         }).join('');
         alvo.querySelectorAll('[data-extra]').forEach(function (linha) {
@@ -428,9 +438,11 @@
         rascunho.validade = $('orc-validade').value;
         var cliente = rascunho.cliente;
         var linhas = rascunho.produtos.map(function (p) {
-            return '<tr><td>' + esc(p.descricao) + '<small>' + esc(p.categoria) + '</small></td><td>' + p.qtd + '</td><td>' + brl(p.valor) + '</td><td>' + brl(p.qtd * p.valor) + '</td></tr>';
+            var qtd = quantidadeSegura(p.qtd), valor = valorSeguro(p.valor);
+            return '<tr><td>' + esc(p.descricao) + '<small>' + esc(p.categoria) + '</small></td><td>' + Number(qtd) + '</td><td>' + brl(Number(valor)) + '</td><td>' + brl(Number(qtd) * Number(valor)) + '</td></tr>';
         }).concat(rascunho.extras.filter(function (p) { return p.descricao; }).map(function (p) {
-            return '<tr><td>' + esc(p.descricao) + '<small>Item extra</small></td><td>' + p.qtd + '</td><td>' + brl(p.valor) + '</td><td>' + brl(p.qtd * p.valor) + '</td></tr>';
+            var qtd = quantidadeSegura(p.qtd), valor = valorSeguro(p.valor);
+            return '<tr><td>' + esc(p.descricao) + '<small>Item extra</small></td><td>' + Number(qtd) + '</td><td>' + brl(Number(valor)) + '</td><td>' + brl(Number(qtd) * Number(valor)) + '</td></tr>';
         })).join('');
         $('orc-revisao').innerHTML =
             '<div class="orc-revisao-cliente"><strong>' + esc(cliente ? cliente.nome : '') + '</strong>' +
@@ -463,19 +475,12 @@
     function novoCodigo() {
         return Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
     }
-    /** Link público do orçamento: código no servidor, ou os itens (sem dados do cliente) dentro do link. */
+    /** Link público do orçamento usando apenas o código salvo no servidor. */
     function linkOrcamento(o) {
         var Q = window.Admin.QR;
-        if (window.Admin.Servidor.ativo) {
-            if (!o.codigo) { o.codigo = novoCodigo(); gravar(O, orcamentos); }
-            return Q.enderecoPublico('orcamento.html') + '?c=' + o.codigo;
-        }
-        var itens = (o.produtos || []).concat((o.extras || []).filter(function (i) { return i.descricao; })).map(function (i) {
-            return { descricao: i.descricao, qtd: i.qtd, valor: i.valor };
-        });
-        var bytes = new TextEncoder().encode(JSON.stringify({ numero: o.numero, criadoEm: dataLocal(o.criadoEm), validade: o.validade, total: o.total, observacoes: o.observacoes, itens: itens }));
-        var b64 = btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        return Q.enderecoPublico('orcamento.html') + '#d=' + b64;
+        if (!window.Admin.Servidor.ativo) return null;
+        if (!o.codigo) { o.codigo = novoCodigo(); gravar(O, orcamentos); }
+        return Q.enderecoPublico('orcamento.html') + '?c=' + encodeURIComponent(o.codigo);
     }
     function salvarOrcamento() {
         if (!rascunho.cliente) return;
@@ -560,7 +565,9 @@
         alvo.querySelectorAll('.orc-salvo-card').forEach(function (card) {
             var o = orcamentos.find(function (x) { return x.id === card.dataset.id; });
             card.querySelector('[data-acao="qr"]').addEventListener('click', function () {
-                window.Admin.QR.mostrar('Orçamento nº ' + o.numero, linkOrcamento(o), 'O cliente escaneia e vê itens, preços e validade. Funciona com o site publicado.');
+                var link = linkOrcamento(o);
+                if (!link) { aviso('Links seguros de orçamento exigem o painel conectado ao servidor.'); return; }
+                window.Admin.QR.mostrar('Orçamento nº ' + o.numero, link, 'O cliente escaneia e vê itens, preços e validade. Funciona com o site publicado.');
             });
             card.querySelector('[data-acao="editar"]').addEventListener('click', function () { abrirOrcamento(o); });
             card.querySelector('[data-acao="duplicar"]').addEventListener('click', function () { duplicarOrcamento(o); });
@@ -572,6 +579,8 @@
     function imprimirOrcamento(o) {
         var cfg = window.CatalogoAdmin && window.CatalogoAdmin.config();
         var loja = (cfg && cfg.nomeLoja) || 'Chaveiro Senador';
+        var link = linkOrcamento(o);
+        var imagemQR = link ? window.Admin.QR.imagem(link) : null;
         var itens = (o.produtos || []).concat((o.extras || []).filter(function (i) { return i.descricao; }).map(function (i) {
             return { descricao: i.descricao, qtd: i.qtd, valor: i.valor };
         }));
@@ -581,10 +590,11 @@
             '<p><strong>Cliente:</strong> ' + esc(o.cliente ? o.cliente.nome : '') + '<br><strong>Telefone:</strong> ' + esc(o.cliente && o.cliente.telefone ? o.cliente.telefone : 'Não informado') +
             '<br><strong>Validade:</strong> ' + dataBR(o.validade) + '</p><table><thead><tr><th>Item</th><th>Qtd.</th><th>Unitário</th><th>Subtotal</th></tr></thead><tbody>' +
             itens.map(function (i) {
-                return '<tr><td>' + esc(i.descricao) + '</td><td>' + i.qtd + '</td><td>' + brl(i.valor) + '</td><td>' + brl(i.qtd * i.valor) + '</td></tr>';
+                var qtd = quantidadeSegura(i.qtd), valor = valorSeguro(i.valor);
+                return '<tr><td>' + esc(i.descricao) + '</td><td>' + Number(qtd) + '</td><td>' + brl(Number(valor)) + '</td><td>' + brl(Number(qtd) * Number(valor)) + '</td></tr>';
             }).join('') + '</tbody></table><div class="total"><strong>Total: ' + brl(o.total) + '</strong></div>' +
             (o.observacoes ? '<div class="obs"><strong>Observações:</strong><br>' + esc(o.observacoes).replace(/\n/g, '<br>') + '</div>' : '') +
-            (window.Admin.QR.imagem(linkOrcamento(o)) ? '<p style="text-align:center"><img width="150" height="150" alt="QR Code do orçamento" src="' + window.Admin.QR.imagem(linkOrcamento(o)) + '"><br>Escaneie para ver este orçamento no celular</p>' : '') +
+            (imagemQR ? '<p style="text-align:center"><img width="150" height="150" alt="QR Code do orçamento" src="' + imagemQR + '"><br>Escaneie para ver este orçamento no celular</p>' : (!window.Admin.Servidor.ativo ? '<p>QR Code indisponível no modo local. Conecte o painel ao servidor para gerar um link seguro.</p>' : '')) +
             '<script>window.onload=function(){window.print()}<\\/script></body></html>';
         var aba = window.open('', '_blank');
         if (!aba) { aviso('Permita pop-ups para imprimir o orçamento.'); return; }

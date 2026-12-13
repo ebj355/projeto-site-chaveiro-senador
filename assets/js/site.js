@@ -22,6 +22,7 @@
  *   8. BuscaModelos    - busca de marca/modelo nas chaves codificadas;
  *                        no celular as marcas ficam recolhidas (toque abre)
  *   9. FaqBusca        - busca e filtros por assunto da página de FAQ
+ *  10. MapaSobDemanda   - carrega o mapa externo só após solicitação
  *
  * Limpeza (out/2026): o arquivo antigo tinha ~1.800 linhas com sliders,
  * formulários e efeitos que não existem mais nas páginas. Foi reescrito
@@ -72,6 +73,25 @@
             document.body.appendChild(caixa);
 
             setTimeout(function () { if (caixa.parentNode) caixa.remove(); }, 5000);
+        }
+    };
+
+    var MapaSobDemanda = {
+        iniciar: function () {
+            var botao = document.querySelector('[data-carregar-mapa]');
+            var mapa = document.getElementById('mapa-direto');
+            if (!botao || !mapa) return;
+
+            botao.addEventListener('click', function () {
+                var origem = mapa.getAttribute('data-src');
+                if (!origem) {
+                    console.error('O mapa não pode ser carregado: falta o endereço do iframe.');
+                    return;
+                }
+                mapa.src = origem;
+                mapa.hidden = false;
+                botao.remove();
+            });
         }
     };
 
@@ -815,6 +835,7 @@
         Catalogo.iniciar();
         BuscaModelos.iniciar();
         FaqBusca.iniciar();
+        MapaSobDemanda.iniciar();
 
     });
 })();

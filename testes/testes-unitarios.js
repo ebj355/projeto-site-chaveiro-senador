@@ -53,7 +53,7 @@ const valor = (e, s, c) => R.formatarMoeda(R.calcularValor(d(e), d(s), c));
 
     const h1 = await S.hashSenha('Senha123');
     const h2 = await S.hashSenha('Senha123');
-    verificar('SEG03', 'hash usa PBKDF2 com 120.000 iterações', h1.split('$').slice(0, 2), ['pbkdf2', '120000']);
+    verificar('SEG03', 'hash usa PBKDF2 com 600.000 iterações', h1.split('$').slice(0, 2), ['pbkdf2', '600000']);
     verificar('SEG04', 'mesma senha gera hashes diferentes (sal aleatório)', h1 !== h2, true);
     verificar('SEG05', 'senha não aparece no hash', h1.includes('Senha123'), false);
     verificar('SEG06', 'senha correta confere', await S.verificarSenha('Senha123', { senha: h1 }), true);
@@ -64,10 +64,16 @@ const valor = (e, s, c) => R.formatarMoeda(R.calcularValor(d(e), d(s), c));
     const ref = require('crypto').pbkdf2Sync('Senha123', sal, Number(it), 32, 'sha256').toString('hex');
     verificar('SEG08', 'PBKDF2 igual ao do Node (crypto.pbkdf2Sync)', hash, ref);
 
-    // Hash do módulo antigo (SHA-256 x1000) continua aceito para migração
+    // Hash do módulo antigo (SHA-256 x1000) não é mais aceito.
     let antigo = 'sal1:abc123'; for (let i = 0; i < 1000; i++) antigo = S.sha256(antigo + 'sal1');
-    verificar('SEG09', 'aceita hash do módulo antigo', await S.verificarSenha('abc123', { hash: antigo, sal: 'sal1' }), true);
+    verificar('SEG09', 'recusa hash SHA-256 antigo e fraco', await S.verificarSenha('abc123', { hash: antigo, sal: 'sal1' }), false);
     verificar('SEG10', 'hash antigo é marcado para atualização', S.precisaAtualizarHash({ hash: antigo, sal: 'sal1' }), true);
+    const salAntigoPBKDF2 = '0123456789abcdef0123456789abcdef';
+    const hashAntigoPBKDF2 = require('crypto').pbkdf2Sync('Senha123', salAntigoPBKDF2, 120000, 32, 'sha256').toString('hex');
+    const registroAntigoPBKDF2 = 'pbkdf2$120000$' + salAntigoPBKDF2 + '$' + hashAntigoPBKDF2;
+    verificar('SEG21', 'PBKDF2 antigo válido ainda confere para migração', await S.verificarSenha('Senha123', { senha: registroAntigoPBKDF2 }), true);
+    verificar('SEG22', 'PBKDF2 antigo fica marcado para atualização', S.precisaAtualizarHash({ senha: registroAntigoPBKDF2 }), true);
+    verificar('SEG23', 'registro de senha malformado não lança erro nem autentica', await S.verificarSenha('Senha123', { senha: {} }), false);
 
     verificar('SEG11', 'senha curta recusada', S.validarSenhaForte('abc12', 'joao') !== '', true);
     verificar('SEG12', 'senha só com letras recusada', S.validarSenhaForte('abcdefgh', 'joao') !== '', true);
@@ -78,10 +84,7 @@ const valor = (e, s, c) => R.formatarMoeda(R.calcularValor(d(e), d(s), c));
     verificar('SEG17', 'CSV neutraliza fórmula', S.celulaCSV('=HYPERLINK("http://x")'), '"\'=HYPERLINK(""http://x"")"');
     verificar('SEG18', 'CSV mantém texto normal', S.celulaCSV('Maria Souza'), '"Maria Souza"');
     verificar('SEG19', 'token aleatório com 32 caracteres hex', /^[0-9a-f]{32}$/.test(S.gerarToken(16)), true);
-    let shaFracoBloqueado = false;
-    try { await S.verificarSenha('abc123', { senha: 'sha256i$5000$sal$hash' }); }
-    catch (e) { shaFracoBloqueado = /não é seguro/.test(e.message); }
-    verificar('SEG20', 'hash SHA-256 iterado legado bloqueado no login', shaFracoBloqueado, true);
+    verificar('SEG20', 'hash SHA-256 iterado legado bloqueado no login', await S.verificarSenha('abc123', { senha: 'sha256i$5000$sal$hash' }), false);
 
     /* ---------- Auditoria: cadeia de hashes ---------- */
     const cadeia = [];

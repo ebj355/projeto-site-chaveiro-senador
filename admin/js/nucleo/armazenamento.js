@@ -32,7 +32,8 @@
         patio: 'est_patio',
         historico: 'est_historico',
         config: 'est_config',
-        senhaFaturamento: 'adm_senha_faturamento'
+        senhaFaturamento: 'adm_senha_faturamento',
+        faqDicas: 'chaveiro_faq_dicas_v1'
     };
 
     /** Lê uma chave e devolve o valor (ou "padrao" se não existir/estiver corrompida). */

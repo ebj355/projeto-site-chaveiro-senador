@@ -24,7 +24,7 @@
         admin: ['painel', 'patio.ver', 'patio.entrada', 'patio.saida', 'patio.excluir',
                 'historico.ver', 'historico.todas_datas', 'historico.excluir', 'historico.exportar',
                 'usuarios.gerenciar', 'config.alterar', 'config.backup', 'auditoria.ver', 'auditoria.exportar',
-                'relatorios.ver', 'faturamento.ver', 'catalogo.gerenciar', 'orcamento.gerenciar', 'senha.propria'],
+                'relatorios.ver', 'faturamento.ver', 'catalogo.gerenciar', 'conteudo.gerenciar', 'orcamento.gerenciar', 'senha.propria'],
         operador: ['painel', 'patio.ver', 'patio.entrada', 'patio.saida', 'historico.ver', 'orcamento.gerenciar', 'senha.propria']
     };
 

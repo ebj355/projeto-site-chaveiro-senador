@@ -252,6 +252,7 @@ O painel possui rotas por hash:
 | `#auditoria` | Eventos encadeados por hash |
 | `#config` | Configuracoes e dados da empresa |
 | `#catalogo` | Publicacao e edição do catálogo |
+| `#faq-dicas` | Categorias e itens públicos de FAQ e dicas |
 | `#orcamentos` | Clientes e orcamentos |
 
 ### Estrutura JavaScript do painel
@@ -266,6 +267,7 @@ O painel possui rotas por hash:
 - `nucleo/seguranca.js`: proteções do navegador e sessão.
 - `nucleo/servidor.js`: comunicação com `api/painel.php`.
 - `nucleo/sessao.js`: usuário, perfil e expiração.
+- `telas/faq-dicas.js`: CRUD de categorias e itens do FAQ e das dicas.
 - `telas/*.js`: implementação de cada módulo.
 - `ui.js`: elementos, modais, erros e mensagens.
 
@@ -343,10 +345,13 @@ Principais ações:
 | Usuarios | `usuarios` |
 | Dados | `dados`, `seguranca`, `2fa` |
 | Catalogo | `publicar-catalogo` |
+| Conteúdo público | `faq-dicas` (leitura pública); `dados` (gravação autenticada) |
 | Orcamento público | `orcamento-publico` |
 | Estado | `estado` |
 
 Toda ação sensível deve conferir sessão, perfil/permissão, CSRF e dados enviados. O código PHP não deve ser alterado para ajustes meramente visuais.
+
+O limite de corpo para pedidos sem sessão é 64 KB; pedidos autenticados podem ter até 30 MB. Leituras públicas de FAQ, orçamento e estado não iniciam sessão. No histórico, operadores recebem apenas ontem e hoje, inclusive nas respostas de conflito.
 
 `catalogo.php` entrega o catálogo público. `api/ip.php` fornece o endereço utilizado pelo painel.
 
@@ -384,6 +389,7 @@ As chaves mais conhecidas incluem:
 - `chaveiro_clientes_v1`
 - `chaveiro_orcamentos_v2`
 - `chaveiro_favoritos_v1`
+- `chaveiro_faq_dicas_v1`
 
 O `localStorage` não substitui o banco de dados do servidor. Limpar dados do navegador pode remover cadastros ou rascunhos locais.
 
@@ -465,6 +471,14 @@ Testa:
 - extração de texto;
 - estabilidade por leituras consecutivas;
 - imagens sintéticas.
+
+### FAQ e dicas
+
+```powershell
+node testes/faq-dicas.test.js
+```
+
+Valida o formato de categorias, itens e referências antes de publicar conteúdo.
 
 No navegador:
 

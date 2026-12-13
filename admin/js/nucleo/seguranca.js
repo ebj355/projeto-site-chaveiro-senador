@@ -6,10 +6,10 @@
  *
  *   - sha256()            hash SHA-256 em JavaScript puro (funciona em
  *                         file://, http, https e no Node para testes)
- *   - hashSenha()         PBKDF2-SHA256 com sal aleatório e 120.000
+ *   - hashSenha()         PBKDF2-SHA256 com sal aleatório e 600.000
  *                         iteracoes (exige Web Crypto seguro).
- *   - verificarSenha()    compara em tempo constante e aceita o formato
- *                         antigo do módulo de estacionamento (migração)
+ *   - verificarSenha()    compara em tempo constante e recusa formatos
+ *                         antigos de senha fraca
  *   - validarSenhaForte() política mínima de senha
  *   - gerarToken()        identificadores aleatórios criptográficos
  *   - esc()               escapa texto antes de colocar em HTML (anti-XSS)
@@ -29,7 +29,7 @@
 (function (raiz) {
     'use strict';
 
-    var ITERACOES_PBKDF2 = 120000;
+    var ITERACOES_PBKDF2 = 600000;
     /** Tamanho mínimo de qualquer senha do painel. Os textos da tela leem este valor (não escreva o número à mão). */
     var MIN_SENHA = 12;
     var cryptoApi = (typeof crypto !== 'undefined') ? crypto : null;
@@ -109,7 +109,7 @@
     /* -----------------------------------------------------------------
        SENHAS
        Formato gravado: "pbkdf2$<iterações>$<sal>$<hash>"
-                     ou "sha256i$<iterações>$<sal>$<hash>" (legado bloqueado)
+       Formatos SHA-256 iterados antigos não são mais aceitos.
        ----------------------------------------------------------------- */
 
     function webCryptoDisponivel() {
@@ -162,29 +162,30 @@
      * @param {object} usuario precisa ter .senha (formato novo) ou .hash/.sal (formato antigo)
      */
     function verificarSenha(senha, usuario) {
+        if (!usuario || typeof usuario.senha !== 'string') return Promise.resolve(false);
         if (usuario.senha) {
             var p = usuario.senha.split('$');
-            var tipo = p[0], it = parseInt(p[1], 10), sal = p[2], esperado = p[3];
+            var tipo = p[0], it = Number(p[1]), sal = p[2], esperado = p[3];
             if (tipo === 'pbkdf2' && webCryptoDisponivel()) {
+                if (p.length !== 4 || !/^\d+$/.test(p[1]) || !Number.isInteger(it) || it < 120000 || it > 2000000 ||
+                    !/^[0-9a-f]{32}$/i.test(sal) || !/^[0-9a-f]{64}$/i.test(esperado)) return Promise.resolve(false);
                 return pbkdf2(senha, sal, it).then(function (h) { return iguais(h, esperado); });
             }
             if (tipo === 'sha256i') {
-                return Promise.reject(new Error('Este formato de senha não é seguro. Peça ao administrador para redefinir a senha.'));
+                return Promise.resolve(false);
             }
             return Promise.resolve(false);
-        }
-        // Formato antigo do módulo estacionamento.html (SHA-256 x1000 com sal)
-        if (usuario.hash && usuario.sal) {
-            var h = usuario.sal + ':' + senha;
-            for (var i = 0; i < 1000; i++) h = sha256(h + usuario.sal);
-            return Promise.resolve(iguais(h, usuario.hash));
         }
         return Promise.resolve(false);
     }
 
     /** Registro precisa ser recalculado no formato atual? (migração automática no login) */
     function precisaAtualizarHash(usuario) {
-        return !usuario.senha || (usuario.senha.indexOf('pbkdf2$') !== 0 && webCryptoDisponivel());
+        if (!webCryptoDisponivel()) return false;
+        if (!usuario || typeof usuario.senha !== 'string' || !usuario.senha) return true;
+        var partes = usuario.senha.split('$');
+        var iteracoes = partes.length === 4 && /^\d+$/.test(partes[1]) ? Number(partes[1]) : 0;
+        return partes[0] !== 'pbkdf2' || !Number.isInteger(iteracoes) || iteracoes < ITERACOES_PBKDF2;
     }
 
     /**

@@ -292,10 +292,11 @@
             if (filtrando && texto.indexOf(q) < 0) { prev = p.grupo; return; }
             if (lk && !filtrando && (i === 0 || p.grupo !== prev)) {
                 var n = 0; while (ps[i + n] && ps[i + n].grupo === p.grupo) n++;
-                var g = p.grupo || '', fg = fotoGrupo(g);
+                var g = p.grupo || '', fg = fotoGrupo(g), larguraGrupo = Number(S.TAMANHOS_CUSTOM[g]);
+                if (!Number.isFinite(larguraGrupo) || larguraGrupo < 60 || larguraGrupo > 250) larguraGrupo = '';
                 h += '<div class="cx-grupo" data-gi="' + i + '" data-gn="' + n + '" data-g="' + esc(g) + '"><div><div class="cx-foto">' + (fg ? '<img alt="" src="' + esc(fg) + '">' : esc(c.icone)) + '</div></div>' +
                     '<div><div class="cx-campos"><div class="w"><label>Modelo (nome do grupo — renomeia todos os itens dele)</label><input class="campo" data-gf="nome" value="' + esc(g) + '"></div>' +
-                    '<div><label>Largura da foto (60–250 px; vazio = padrão)</label><input class="campo" type="number" min="60" max="250" data-gf="tam" value="' + (S.TAMANHOS_CUSTOM[g] || '') + '"></div></div>' +
+                    '<div><label>Largura da foto (60–250 px; vazio = padrão)</label><input class="campo" type="number" min="60" max="250" data-gf="tam" value="' + larguraGrupo + '"></div></div>' +
                     '<div class="cx-acoes"><button type="button" class="btn btn-secundario btn-pequeno" data-gb="set">Trocar foto do grupo</button><button type="button" class="btn btn-secundario btn-pequeno" data-gb="off">Remover foto</button><button type="button" class="btn btn-secundario btn-pequeno" data-gb="orig">Restaurar original</button><button type="button" class="btn btn-secundario btn-pequeno" data-gb="add">+ item no grupo</button></div></div></div>';
             }
             prev = p.grupo;

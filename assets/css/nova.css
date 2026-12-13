@@ -13,6 +13,9 @@
     background-position: center;
     background-size: cover;
 }
+@media (max-width: 767px) {
+    .nv .nv-topo { background-image: linear-gradient(rgba(14, 48, 28, .84), rgba(14, 48, 28, .84)), url('../../imagens/chaveiro-em-santo-andre-banner-principal-mobile.webp?v=20261213a'); }
+}
 @media (min-width: 1024px) {
     .nv .nv-topo { background-image: linear-gradient(90deg, rgba(14, 48, 28, .92) 0%, rgba(14, 48, 28, .84) 55%, rgba(14, 48, 28, .74) 100%), url('../../imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a'); }
 }

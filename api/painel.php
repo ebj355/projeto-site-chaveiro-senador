@@ -14,9 +14,12 @@ const MAX_PEDIDOS_MIN = 600; // por IP, em qualquer rota (o painel usa poucas po
 const MAX_FALHAS = 5;        // por usuário + IP
 const MAX_FALHAS_IP = 20;    // por IP: atingiu, o IP é barrado
 const MAX_FALHAS_LOGIN = 30; // por usuário, somando todos os IPs
+const MAX_FALHAS_RECUPERAR = 5; // por conta de administrador
 const BLOQUEIO_S = 1800;
 const BLOQUEIO_IP_S = 3600;
 const MAX_CORPO = 30 * 1024 * 1024;
+const MAX_CORPO_SEM_LOGIN = 64 * 1024;
+const MIN_SENHA = 12;
 
 // chave => [quem lê, quem grava]
 const CHAVES = [
@@ -30,6 +33,7 @@ const CHAVES = [
     'adm_auditoria_ancora' => ['admin', 'admin'],
     'adm_senha_faturamento' => ['admin', 'admin'],
     'catalogo' => ['operador', 'admin'],
+    'chaveiro_faq_dicas_v1' => ['admin', 'admin'],
 ];
 
 header('Content-Type: application/json; charset=utf-8');
@@ -195,6 +199,97 @@ function publico(array $u): array
         'ativo' => (bool) $u['ativo'], 'trocarSenha' => (bool) $u['trocar'], 'criadoEm' => $u['criado'], 'ultimoLogin' => $u['ultimo']];
 }
 
+function faq_dicas_href_valido(string $href): bool
+{
+    if ($href === '' || strlen($href) > 2048 || preg_match('/[\x00-\x20]/', $href) || strpos($href, '//') === 0) return false;
+    $esquema = parse_url($href, PHP_URL_SCHEME);
+    return $esquema === null || in_array(strtolower((string) $esquema), ['http', 'https', 'tel', 'mailto'], true);
+}
+
+function faq_dicas_arvore_valida(array $nos, int $profundidade, int &$total): bool
+{
+    if ($profundidade > 24) return false;
+    $tags = ['a', 'b', 'br', 'details', 'div', 'em', 'h5', 'i', 'li', 'ol', 'p', 'span', 'strong', 'summary', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'];
+    foreach ($nos as $no) {
+        $total++;
+        if ($total > 4000 || !is_array($no)) return false;
+        if (array_key_exists('text', $no)) {
+            if (count($no) !== 1 || !is_string($no['text']) || strlen($no['text']) > 25000) return false;
+            continue;
+        }
+        if (count($no) !== 3 || !isset($no['tag'], $no['attrs'], $no['children'])) return false;
+        if (!is_string($no['tag']) || !in_array($no['tag'], $tags, true) || !is_array($no['attrs']) || !is_array($no['children'])) return false;
+        foreach ($no['attrs'] as $nome => $valor) {
+            if ($nome === 'class' && is_string($valor) && preg_match('/^[a-zA-Z0-9 _-]{1,120}$/', $valor)) continue;
+            if ($nome === 'id' && is_string($valor) && preg_match('/^[a-zA-Z0-9_-]{1,80}$/', $valor)) continue;
+            if ($nome === 'href' && $no['tag'] === 'a' && is_string($valor) && faq_dicas_href_valido($valor)) continue;
+            if ($nome === 'target' && $no['tag'] === 'a' && $valor === '_blank') continue;
+            if ($nome === 'open' && $no['tag'] === 'details' && $valor === true) continue;
+            return false;
+        }
+        if (!faq_dicas_arvore_valida($no['children'], $profundidade + 1, $total)) return false;
+    }
+    return true;
+}
+
+function faq_dicas_valido(string $valor): bool
+{
+    if (strlen($valor) > 2 * 1024 * 1024) return false;
+    $dados = json_decode($valor, true);
+    if (!is_array($dados) || ($dados['versao'] ?? null) !== 1) return false;
+    if (!isset($dados['categorias'], $dados['itens']) || !is_array($dados['categorias']) || !is_array($dados['itens'])) return false;
+    if (count($dados['categorias']) > 80 || count($dados['itens']) > 500) return false;
+
+    $ids = [];
+    $categorias = [];
+    $ancoras = [];
+    $temas = ['emergencia', 'automotivo', 'fechaduras', 'atendimento', 'chaves', 'carro', 'seguranca'];
+    foreach ($dados['categorias'] as $categoria) {
+        if (!is_array($categoria)) return false;
+        $id = $categoria['id'] ?? null;
+        $tipo = $categoria['kind'] ?? null;
+        $nome = $categoria['name'] ?? null;
+        $descricao = $categoria['description'] ?? null;
+        $tema = $categoria['theme'] ?? null;
+        $icone = $categoria['icon'] ?? null;
+        $ordem = $categoria['order'] ?? null;
+        if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,60}$/', $id) || isset($ids[$id])) return false;
+        if (!in_array($tipo, ['faq', 'dica'], true) || !is_string($nome) || trim($nome) === '' || strlen($nome) > 80) return false;
+        if (!is_string($descricao) || strlen($descricao) > 300 || !in_array($tema, $temas, true)) return false;
+        if (!is_string($icone) || !preg_match('/^ri-[a-z0-9-]{1,60}$/', $icone) || !is_int($ordem) || $ordem < 0) return false;
+        $ids[$id] = true;
+        $categorias[$id] = $tipo;
+    }
+
+    foreach ($dados['itens'] as $item) {
+        if (!is_array($item)) return false;
+        $id = $item['id'] ?? null;
+        $categoria = $item['categoryId'] ?? null;
+        $titulo = $item['title'] ?? null;
+        $resumo = $item['summary'] ?? null;
+        $corpo = $item['body'] ?? null;
+        $arvore = $item['bodyTree'] ?? null;
+        $ancora = $item['anchor'] ?? null;
+        $ordem = $item['order'] ?? null;
+        if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,60}$/', $id) || isset($ids[$id])) return false;
+        if (!is_string($categoria) || !isset($categorias[$categoria])) return false;
+        if (!is_string($titulo) || trim($titulo) === '' || strlen($titulo) > 160) return false;
+        if (!is_string($resumo) || strlen($resumo) > 500 || !is_string($corpo) || trim($corpo) === '' || strlen($corpo) > 25000) return false;
+        if ($arvore !== null) {
+            if (!is_array($arvore)) return false;
+            $totalNos = 0;
+            if (!faq_dicas_arvore_valida($arvore, 0, $totalNos)) return false;
+        }
+        if (!is_string($ancora) || strlen($ancora) > 60 || ($ancora !== '' && !preg_match('/^faq-[a-zA-Z0-9_-]{1,55}$/', $ancora))) return false;
+        if ($ancora !== '' && ($categorias[$categoria] !== 'faq' || isset($ancoras[$ancora]))) return false;
+        if ($categorias[$categoria] === 'faq' && $resumo !== '') return false;
+        if (!is_int($ordem) || $ordem < 0) return false;
+        $ids[$id] = true;
+        if ($ancora !== '') $ancoras[$ancora] = true;
+    }
+    return true;
+}
+
 /** Código de 6 dígitos (RFC 6238) para o segredo em base32 no passo de 30 s. */
 function totp_codigo(string $segredo, int $passo): string
 {
@@ -240,7 +335,7 @@ function hash_falso(): string
 
 function senha_fraca(string $s, string $login): string
 {
-    if (strlen($s) < 12 || strlen($s) > 128) return 'A senha precisa ter de 12 a 128 caracteres.';
+    if (strlen($s) < MIN_SENHA || strlen($s) > 128) return 'A senha precisa ter de ' . MIN_SENHA . ' a 128 caracteres.';
     // sobra só as letras: "Chaveiro@2026" vira "chaveiro"
     $nucleo = preg_replace('/[^a-z]/', '', strtolower($s));
     if (in_array($nucleo, SENHAS_COMUNS, true) || count(array_unique(str_split($s))) < 6) return 'Essa senha é muito comum. Escolha outra.';
@@ -302,6 +397,24 @@ function por_id(?string $json): ?array
     return $saida;
 }
 
+/** O operador consulta apenas o histórico de ontem e hoje. */
+function historico_operador(string $json): string
+{
+    $lista = json_decode($json, true);
+    if (!is_array($lista)) throw new UnexpectedValueException('Histórico inválido no banco.');
+    $hoje = gmdate('Y-m-d');
+    $ontem = gmdate('Y-m-d', time() - 86400);
+    $recente = [];
+    foreach ($lista as $registro) {
+        if (!is_array($registro)) throw new UnexpectedValueException('Registro inválido no histórico.');
+        $data = substr((string) ($registro['saida'] ?? $registro['entrada'] ?? ''), 0, 10);
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $data) && $data >= $ontem && $data <= $hoje) $recente[] = $registro;
+    }
+    $resultado = json_encode($recente, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($resultado === false) throw new UnexpectedValueException('Não foi possível filtrar o histórico.');
+    return $resultado;
+}
+
 /**
  * O que o operador pode mudar em cada lista, registro por registro (o administrador não passa por aqui).
  * Devolve '' ou o motivo da recusa.
@@ -360,6 +473,54 @@ function registro_invalido(string $chave, array $r): string
     if ($entrada === false || $entrada > time() + 300) return 'Hora de entrada inválida.';
     if ($chave === 'est_patio') return '';
 
+    $pagamento = $r['pagamento'] ?? null;
+    if (!is_string($pagamento) || !in_array($pagamento, ['Dinheiro', 'Cartão', 'Pix'], true)) return 'Forma de pagamento inválida.';
+
+    $tabela = $r['tabela'] ?? null;
+    $camposTabela = ['valorMinimo', 'valorHoraAdicional', 'toleranciaMin'];
+    if (!is_array($tabela) || count($tabela) !== count($camposTabela) ||
+        array_diff(array_keys($tabela), $camposTabela) || array_diff($camposTabela, array_keys($tabela))) {
+        return 'Tabela de preços inválida.';
+    }
+    if (!(is_int($tabela['valorMinimo']) || is_float($tabela['valorMinimo'])) ||
+        !(is_int($tabela['valorHoraAdicional']) || is_float($tabela['valorHoraAdicional'])) ||
+        !is_int($tabela['toleranciaMin']) ||
+        !is_finite((float) $tabela['valorMinimo']) || !is_finite((float) $tabela['valorHoraAdicional']) ||
+        $tabela['valorMinimo'] < 0 || $tabela['valorMinimo'] > 999 ||
+        $tabela['valorHoraAdicional'] < 0 || $tabela['valorHoraAdicional'] > 999 ||
+        $tabela['toleranciaMin'] < 0 || $tabela['toleranciaMin'] > 59) {
+        return 'Tabela de preços inválida.';
+    }
+    $config = json_decode((string) sql("SELECT valor FROM dados WHERE chave = 'est_config'")->fetchColumn(), true);
+    $config = (is_array($config) ? $config : []) + ['valorMinimo' => 5, 'valorHoraAdicional' => 2, 'toleranciaMin' => 0];
+    foreach ($camposTabela as $campo) {
+        if ((float) $tabela[$campo] !== (float) $config[$campo]) return 'A tabela de preços mudou. Atualize o painel e tente novamente.';
+    }
+
+    $valor = $r['valor'] ?? null;
+    if (!(is_int($valor) || is_float($valor)) || !is_finite((float) $valor) || $valor < 0 || $valor > 100000) {
+        return 'Valor da saída inválido.';
+    }
+    if (!is_int($r['minutos'] ?? null) || $r['minutos'] < 0) return 'Permanência inválida.';
+
+    $temRecebido = array_key_exists('valorRecebido', $r);
+    $temTroco = array_key_exists('troco', $r);
+    if ($pagamento === 'Dinheiro') {
+        if ($temRecebido !== $temTroco) return 'Valor recebido e troco devem ser informados juntos.';
+        if ($temRecebido) {
+            $recebido = $r['valorRecebido'];
+            $troco = $r['troco'];
+            if (!(is_int($recebido) || is_float($recebido)) || !(is_int($troco) || is_float($troco)) ||
+                !is_finite((float) $recebido) || !is_finite((float) $troco) ||
+                $recebido < $valor || $recebido > 100000 || $troco < 0 || $troco > 100000 ||
+                abs(round(($recebido - $valor) * 100) / 100 - $troco) > 0.001) {
+                return 'Valor recebido ou troco inválido.';
+            }
+        }
+    } elseif ($temRecebido || $temTroco) {
+        return 'Valor recebido e troco só podem ser informados para pagamento em dinheiro.';
+    }
+
     $noPatio = por_id(sql("SELECT valor FROM dados WHERE chave = 'est_patio'")->fetchColumn() ?: null)[$r['id']] ?? null;
     if (!$noPatio || $noPatio['placa'] !== $r['placa'] || $noPatio['entrada'] !== $r['entrada']) return 'Saída sem entrada correspondente no pátio.';
     $saida = strtotime((string) ($r['saida'] ?? ''));
@@ -406,23 +567,48 @@ function limitar_pedidos(): void
 
 $acao = (string) ($_GET['acao'] ?? '');
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$metodoLeituraPublica = in_array($metodo, ['GET', 'HEAD'], true);
+$rotaPublica = ($acao === 'faq-dicas' && $metodoLeituraPublica) ||
+    (in_array($acao, ['orcamento-publico', 'estado'], true) && $metodoLeituraPublica);
+$rotasSemLogin = ['entrar', 'esqueci', 'redefinir', 'sair'];
 $corpo = [];
-if ($metodo === 'POST') {
-    // Só o próprio painel envia este cabeçalho; outro site não consegue sem permissão CORS (não concedida).
-    if (($_SERVER['HTTP_X_CHAVEIRO'] ?? '') !== '1') responder(403, ['erro' => 'Pedido recusado.']);
-    $origem = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origem !== '' && parse_url($origem, PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
-        responder(403, ['erro' => 'Origem não permitida.']);
-    }
-    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_CORPO) responder(413, ['erro' => 'Arquivo grande demais.']);
-    $corpo = json_decode((string) file_get_contents('php://input'), true);
-    if (!is_array($corpo)) responder(400, ['erro' => 'Pedido inválido.']);
-}
-iniciar_sessao();
+$usuarioAntes = null;
 
 try {
     barrar_ip();
     limitar_pedidos();
+
+    if ($acao === 'faq-dicas' && $metodo === 'HEAD') {
+        http_response_code(204);
+        exit;
+    }
+
+    if (!$rotaPublica) iniciar_sessao();
+
+    if ($metodo === 'POST') {
+        // Só o próprio painel envia este cabeçalho; outro site não consegue sem permissão CORS (não concedida).
+        if (($_SERVER['HTTP_X_CHAVEIRO'] ?? '') !== '1') responder(403, ['erro' => 'Pedido recusado.']);
+        $origem = $_SERVER['HTTP_ORIGIN'] ?? '';
+        if ($origem !== '' && parse_url($origem, PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
+            responder(403, ['erro' => 'Origem não permitida.']);
+        }
+
+        if (!in_array($acao, $rotasSemLogin, true)) $usuarioAntes = exigir_usuario();
+        $limiteCorpo = $usuarioAntes === null ? MAX_CORPO_SEM_LOGIN : MAX_CORPO;
+        if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $limiteCorpo) responder(413, ['erro' => 'Arquivo grande demais.']);
+        $textoCorpo = file_get_contents('php://input', false, null, 0, $limiteCorpo + 1);
+        if ($textoCorpo === false) responder(400, ['erro' => 'Não foi possível ler o pedido.']);
+        if (strlen($textoCorpo) > $limiteCorpo) responder(413, ['erro' => 'Arquivo grande demais.']);
+        $corpo = json_decode($textoCorpo, true);
+        if (!is_array($corpo)) responder(400, ['erro' => 'Pedido inválido.']);
+    }
+
+    if ($acao === 'faq-dicas' && $metodo === 'GET') {
+        $linha = sql('SELECT valor FROM dados WHERE chave = ?', ['chaveiro_faq_dicas_v1'])->fetchColumn();
+        if ($linha === false) responder(200, ['conteudo' => null]);
+        if (!faq_dicas_valido((string) $linha)) responder(500, ['erro' => 'O conteúdo de FAQ e dicas está inválido.']);
+        responder(200, ['conteudo' => json_decode((string) $linha, true)]);
+    }
 
     if ($acao === 'orcamento-publico' && $metodo === 'GET') {
         $codigo = (string) ($_GET['c'] ?? '');
@@ -491,7 +677,7 @@ try {
     if ($acao === 'esqueci' && $metodo === 'POST') {
         clearstatcache();
         if (!sem_usuarios() && !$codigoValido()) {
-            file_put_contents($arqRec, bin2hex(random_bytes(6)) . "\n", LOCK_EX);
+            file_put_contents($arqRec, bin2hex(random_bytes(8)) . "\n", LOCK_EX);
             @chmod($arqRec, 0600);
             registrar('-', 'RECUPERACAO_PEDIDA');
         }
@@ -504,7 +690,10 @@ try {
         $codigo = preg_replace('/[^0-9a-f]/', '', strtolower((string) ($corpo['codigo'] ?? '')));
         if ($login === '' || strlen($login) > 30) responder(400, ['erro' => 'Informe o usuário.']);
         if ($erro = senha_fraca($nova, $login)) responder(422, ['erro' => $erro]);
-        if (!reservar_tentativa('rec:' . $login, [["ip = ? AND login LIKE 'rec:%'", [ip()], MAX_FALHAS]])) {
+        if (!reservar_tentativa('rec:' . $login, [
+            ['ip = ? AND login = ?', [ip(), 'rec:' . $login], MAX_FALHAS],
+            ['login = ?', ['rec:' . $login], MAX_FALHAS_RECUPERAR],
+        ])) {
             responder(429, ['erro' => 'Muitas tentativas. Aguarde 30 minutos.']);
         }
         clearstatcache();
@@ -529,7 +718,7 @@ try {
         responder(200, ['ok' => true]);
     }
 
-    $eu = exigir_usuario();
+    $eu = $usuarioAntes ?? exigir_usuario();
     $admin = $eu['perfil'] === 'admin';
 
     if ($acao === '2fa') {
@@ -600,6 +789,7 @@ try {
         $antes = [];
         foreach (sql('SELECT * FROM usuarios')->fetchAll() as $u) $antes[$u['id']] = $u;
         $ids = [];
+        $logins = [];
         foreach ($lista as $n) {
             $id = (string) ($n['id'] ?? '');
             $login = strtolower(trim((string) ($n['login'] ?? '')));
@@ -608,6 +798,16 @@ try {
                 $pdo->exec('ROLLBACK');
                 responder(422, ['erro' => 'Dados de usuário inválidos.']);
             }
+            if (isset($logins[$login]) && $logins[$login] !== $id) {
+                $pdo->exec('ROLLBACK');
+                responder(409, ['erro' => 'Este login aparece em mais de um usuário.']);
+            }
+            $ocupado = sql('SELECT id FROM usuarios WHERE login = ?', [$login])->fetchColumn();
+            if ($ocupado !== false && (string) $ocupado !== $id) {
+                $pdo->exec('ROLLBACK');
+                responder(409, ['erro' => 'Este login já está sendo usado por outro usuário.']);
+            }
+            $logins[$login] = $id;
             $perfil = ($n['perfil'] ?? '') === 'admin' ? 'admin' : 'operador';
             $ativo = ($n['ativo'] ?? true) === false ? 0 : 1;
             $velho = $antes[$id] ?? null;
@@ -680,7 +880,10 @@ try {
     if ($acao === 'dados' && $metodo === 'GET') {
         $saida = [];
         foreach (sql('SELECT * FROM dados')->fetchAll() as $d) {
-            if (isset(CHAVES[$d['chave']]) && $pode(CHAVES[$d['chave']][0])) $saida[$d['chave']] = ['valor' => $d['valor'], 'versao' => (int) $d['versao']];
+            if (isset(CHAVES[$d['chave']]) && $pode(CHAVES[$d['chave']][0])) {
+                $valor = !$admin && $d['chave'] === 'est_historico' ? historico_operador($d['valor']) : $d['valor'];
+                $saida[$d['chave']] = ['valor' => $valor, 'versao' => (int) $d['versao']];
+            }
         }
         responder(200, ['dados' => (object) $saida]);
     }
@@ -691,13 +894,30 @@ try {
         if (!isset(CHAVES[$chave])) responder(400, ['erro' => 'Chave desconhecida.']);
         if (!$pode(CHAVES[$chave][1])) { registrar($eu['login'], 'ACESSO_NEGADO', $chave); responder(403, ['erro' => 'Sem permissão.']); }
         if (!is_string($valor) || (json_decode($valor) === null && $valor !== 'null')) responder(422, ['erro' => 'Conteúdo inválido.']);
+        if ($chave === 'chaveiro_faq_dicas_v1' && !faq_dicas_valido($valor)) responder(422, ['erro' => 'Categorias e itens inválidos. Confira os campos e tente novamente.']);
         $pdo = banco();
         $pdo->exec('BEGIN IMMEDIATE');
         $atual = sql('SELECT * FROM dados WHERE chave = ?', [$chave])->fetch();
         $versao = $atual ? (int) $atual['versao'] : 0;
         if ((int) ($corpo['versao'] ?? -1) !== $versao) {
             $pdo->exec('ROLLBACK');
-            responder(409, ['erro' => 'Alterado em outro computador.', 'valor' => $atual['valor'] ?? null, 'versao' => $versao]);
+            $valorAtual = $atual['valor'] ?? null;
+            if (!$admin && $chave === 'est_historico' && $valorAtual !== null) $valorAtual = historico_operador($valorAtual);
+            responder(409, ['erro' => 'Alterado em outro computador.', 'valor' => $valorAtual, 'versao' => $versao]);
+        }
+        if (!$admin && $chave === 'est_historico') {
+            $antes = por_id($atual['valor'] ?? null);
+            $depois = por_id($valor);
+            if ($antes === null || $depois === null) {
+                $pdo->exec('ROLLBACK');
+                responder(422, ['erro' => 'Histórico inválido.']);
+            }
+            $completo = $depois + array_diff_key($antes, $depois);
+            $valor = json_encode(array_values($completo), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if ($valor === false) {
+                $pdo->exec('ROLLBACK');
+                responder(422, ['erro' => 'Não foi possível salvar o histórico.']);
+            }
         }
         if (!$admin && ($motivo = regra_operador($chave, $atual['valor'] ?? null, $valor))) {
             $pdo->exec('ROLLBACK');

@@ -24,7 +24,7 @@
     var A = raiz.Admin;
     var UI = A.UI, $ = UI.$;
 
-    var TELAS = ['painel', 'patio', 'historico', 'relatorios', 'faturamento', 'usuarios', 'auditoria', 'config', 'catalogo', 'orcamentos'];
+    var TELAS = ['painel', 'patio', 'historico', 'relatorios', 'faturamento', 'usuarios', 'auditoria', 'config', 'catalogo', 'faq-dicas', 'orcamentos'];
     var AVISO_SESSAO_SEG = 120; // mostra o aviso quando faltam 2 minutos
     var telaAtual = 'painel';
 
@@ -200,7 +200,7 @@
         }
 
         // Cada tela liga os próprios eventos
-        ['acesso', 'patio', 'historico', 'relatorios', 'faturamento', 'auditoria', 'usuarios', 'config', 'catalogo', 'orcamentos'].forEach(function (t) {
+        ['acesso', 'patio', 'historico', 'relatorios', 'faturamento', 'auditoria', 'usuarios', 'config', 'catalogo', 'faq-dicas', 'orcamentos'].forEach(function (t) {
             if (A.Telas[t] && A.Telas[t].iniciar) A.Telas[t].iniciar();
         });
 

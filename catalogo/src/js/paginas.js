@@ -43,7 +43,7 @@ function agruparConsecutivos(produtos) {
 function paginaCapa() {
     return `
     <div class="page cover">
-      <div class="cover__emblem"><img src="${LOGO_CHAVEIRO}" alt="Logo ${esc(CONFIG.nomeLoja)}" /></div>
+      <div class="cover__emblem"><img src="${LOGO_CHAVEIRO}" alt="Logo ${esc(CONFIG.nomeLoja)}" title="Logo ${esc(CONFIG.nomeLoja)}" /></div>
       <h1 class="cover__title">${esc(CONFIG.nomeLoja)}</h1>
       <p class="cover__subtitle">${esc(CONFIG.subtitulo)}</p>
       <span class="cover__hint">Arraste para o lado</span>
@@ -91,7 +91,7 @@ function itemDeFechadura(p) {
     }
     return `
                 <div class="lock-item lock-item--com-foto">
-                  <span class="lock-item__foto"><img src="${foto}" alt="${esc(p.nome)}"></span>
+                  <span class="lock-item__foto"><img src="${foto}" alt="${esc(p.nome)}" title="${esc(p.nome)}"></span>
                   <div class="lock-item__texto">${topo}
                   </div>
                 </div>
@@ -111,7 +111,7 @@ function conteudoFechaduras(cat) {
         <div class="lock-group">
           <p class="lock-group__title">${esc(g.nome)}</p>
           <div class="lock-group__content">
-            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}">` : esc(cat.icone)}</div>
+            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}" title="${esc(g.nome)}">` : esc(cat.icone)}</div>
             <div class="lock-group__items">
               ${g.itens.map(itemDeFechadura).join("")}
             </div>

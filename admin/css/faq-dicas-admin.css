@@ -1,0 +1,156 @@
+.faqd-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    padding: 1.25rem;
+}
+
+.faqd-cabecalho h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.faqd-cabecalho p {
+    margin: .35rem 0 0;
+    color: var(--texto-2);
+}
+
+.faqd-tipos {
+    display: flex;
+    gap: .5rem;
+    margin: 1rem 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.faqd-tipo {
+    min-height: 2.75rem;
+    padding: .6rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--texto-2);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faqd-tipo.ativo {
+    border-bottom-color: var(--primaria);
+    color: var(--primaria-escura);
+}
+
+.faqd-layout {
+    display: grid;
+    grid-template-columns: minmax(17rem, .85fr) minmax(22rem, 1.15fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.faqd-coluna {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.faqd-subcabeca {
+    margin-bottom: 1rem;
+}
+
+.faqd-subcabeca h3 {
+    margin: 0;
+}
+
+.faqd-contador {
+    display: inline-flex;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--primaria-clara);
+    color: var(--primaria-escura);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.faqd-form {
+    display: grid;
+    gap: .85rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borda);
+}
+
+.faqd-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.faqd-lista {
+    display: grid;
+    gap: .65rem;
+    padding-top: 1rem;
+}
+
+.faqd-registro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+    background: var(--superficie);
+}
+
+.faqd-registro-conteudo {
+    min-width: 0;
+}
+
+.faqd-registro-conteudo strong,
+.faqd-registro-conteudo span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.faqd-registro-conteudo span {
+    margin-top: .2rem;
+    color: var(--texto-2);
+    font-size: .88rem;
+    white-space: pre-line;
+}
+
+.faqd-registro-acoes {
+    display: flex;
+    flex: 0 0 auto;
+    gap: .35rem;
+}
+
+.faqd-registro-acoes .btn {
+    min-height: 2.25rem;
+    padding: .35rem .55rem;
+}
+
+.faqd-vazio {
+    padding: .75rem;
+    color: var(--texto-3);
+    text-align: center;
+}
+
+.faqd-corpo {
+    min-height: 9rem;
+    resize: vertical;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+    .faqd-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .faqd-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -178,19 +178,56 @@
 
     /** Confere se o arquivo tem o formato esperado. Retorna '' ou o erro. */
     function validarBackup(b) {
-        if (!b || b.sistema !== 'chaveiro-senador-painel') return 'Este arquivo não é um backup do painel.';
+        if (!b || typeof b !== 'object' || Array.isArray(b) || b.sistema !== 'chaveiro-senador-painel') return 'Este arquivo não é um backup do painel.';
+        if (!Number.isInteger(b.versao) || b.versao < 1) return 'Versão do backup inválida.';
         if (b.versao > VERSAO_BACKUP) return 'Backup feito por uma versão mais nova do painel.';
         if (!Array.isArray(b.usuarios) || !Array.isArray(b.patio) || !Array.isArray(b.historico) || !Array.isArray(b.auditoria)) return 'Backup incompleto ou corrompido.';
-        if (!b.usuarios.some(function (u) { return u.perfil === 'admin' && u.ativo !== false; })) return 'O backup não tem nenhum Administrador ativo.';
         var objetos = function (lista, campos) {
             return Array.isArray(lista) && lista.every(function (x) {
-                return x && typeof x === 'object' && campos.every(function (c) { return typeof x[c] === 'string' && x[c]; });
+                return x && typeof x === 'object' && !Array.isArray(x) && campos.every(function (c) { return typeof x[c] === 'string' && x[c]; });
             });
         };
         if (!objetos(b.usuarios, ['id', 'login']) || !objetos(b.patio, ['placa']) || !objetos(b.historico, ['placa']) ||
             (b.clientes && !objetos(b.clientes, ['id', 'nome'])) || (b.orcamentos && !objetos(b.orcamentos, ['id']))) {
             return 'Backup com registros inválidos. Nada foi alterado.';
         }
+        if (!b.usuarios.some(function (u) { return u.perfil === 'admin' && u.ativo !== false; })) return 'O backup não tem nenhum Administrador ativo.';
+        if (!b.config || typeof b.config !== 'object' || Array.isArray(b.config)) return 'Configurações inválidas no backup.';
+
+        var numeroFinito = function (n) { return typeof n === 'number' && Number.isFinite(n); };
+        var campoNumericoValido = function (obj, campo, inteiro) {
+            return !Object.prototype.hasOwnProperty.call(obj, campo) ||
+                (numeroFinito(obj[campo]) && (!inteiro || Number.isInteger(obj[campo])));
+        };
+        if (!b.historico.every(function (r) {
+            if (!campoNumericoValido(r, 'minutos', true) || !campoNumericoValido(r, 'valor', false) ||
+                !campoNumericoValido(r, 'valorRecebido', false) || !campoNumericoValido(r, 'troco', false)) return false;
+            if (Object.prototype.hasOwnProperty.call(r, 'pagamento') &&
+                !['Dinheiro', 'Cartão', 'Pix'].includes(r.pagamento)) return false;
+            if (!Object.prototype.hasOwnProperty.call(r, 'tabela')) return true;
+            var t = r.tabela;
+            return t && typeof t === 'object' && !Array.isArray(t) &&
+                ['valorMinimo', 'valorHoraAdicional', 'toleranciaMin'].every(function (campo) {
+                    return Object.prototype.hasOwnProperty.call(t, campo);
+                }) &&
+                numeroFinito(t.valorMinimo) && t.valorMinimo >= 0 && t.valorMinimo <= 999 &&
+                numeroFinito(t.valorHoraAdicional) && t.valorHoraAdicional >= 0 && t.valorHoraAdicional <= 999 &&
+                Number.isInteger(t.toleranciaMin) && t.toleranciaMin >= 0 && t.toleranciaMin <= 59;
+        })) return 'Valores inválidos no histórico do backup.';
+
+        var itensValidos = function (itens) {
+            return Array.isArray(itens) && itens.every(function (i) {
+                return i && typeof i === 'object' && !Array.isArray(i) &&
+                    campoNumericoValido(i, 'qtd', true) && campoNumericoValido(i, 'valor', false);
+            });
+        };
+        if (b.orcamentos && !b.orcamentos.every(function (o) {
+            return (!Object.prototype.hasOwnProperty.call(o, 'total') || numeroFinito(o.total)) &&
+                (!Object.prototype.hasOwnProperty.call(o, 'produtos') || itensValidos(o.produtos)) &&
+                (!Object.prototype.hasOwnProperty.call(o, 'extras') || itensValidos(o.extras));
+        })) return 'Valores inválidos nos orçamentos do backup.';
+
+        if (Object.prototype.hasOwnProperty.call(b, 'geradoEm') && typeof b.geradoEm !== 'string') return 'Data do backup inválida.';
         return '';
     }
 

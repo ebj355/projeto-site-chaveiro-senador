@@ -853,6 +853,8 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; }
 </head>
 <body>
 
+
+
   <div class="stage">
 
     <!-- Brilho dourado suave atrás do livro (só decoração) -->
@@ -2238,27 +2240,27 @@ function esc(texto) {
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-/** Monta a tag <img> no formato usado pelo catálogo. */
+/** Monta a tag <img title=""> no formato usado pelo catálogo. */
 function tagImagem(src, estilo, alt) {
-    return `<img src="${src}" style="${estilo}" alt="${esc(alt)}" />`;
+    return `<img src="${src}" style="${estilo}" alt="${esc(alt)}" title="${esc(alt)}" />`;
 }
 
 /**
  * Foto da cópia de chave pelo "tipo" (yale, tetra, gorge...).
  * Tipo desconhecido usa a foto da chave Yale.
  * @param {string} tipo
- * @returns {string} tag <img>
+ * @returns {string} tag <img title="">
  */
 function gerarImagemChave(tipo) {
     const src = IMAGENS_CHAVE[tipo] || IMAGENS_CHAVE.yale;
-    return `<img src="${src}" alt="${esc(tipo)}" style="${ESTILO_COBRIR}">`;
+    return `<img src="${src}" alt="${esc(tipo)}" title="${esc(tipo)}" style="${ESTILO_COBRIR}">`;
 }
 
 /**
  * Foto original (não editada) do produto, conforme a categoria.
  * @param {object} cat categoria
  * @param {object} p   produto
- * @returns {string|null} tag <img> ou null
+ * @returns {string|null} tag <img title=""> ou null
  */
 function fotoNativa(cat, p) {
     // (Ordem "p.tipo && cat.id" de propósito: o texto "cat.id === ... && p.tipo"
@@ -2276,7 +2278,7 @@ function fotoNativa(cat, p) {
  * Foto final de um produto (já aplicando as escolhas feitas no editor).
  * @param {object} cat categoria
  * @param {object} p   produto
- * @returns {string|null} tag <img>, ou null para mostrar o ícone da categoria
+ * @returns {string|null} tag <img title="">, ou null para mostrar o ícone da categoria
  */
 function fotoDoProduto(cat, p) {
     if (p.semFoto) return null;
@@ -2362,7 +2364,7 @@ function agruparConsecutivos(produtos) {
 function paginaCapa() {
     return `
     <div class="page cover">
-      <div class="cover__emblem"><img src="${LOGO_CHAVEIRO}" alt="Logo ${esc(CONFIG.nomeLoja)}" /></div>
+      <div class="cover__emblem"><img src="${LOGO_CHAVEIRO}" alt="Logo ${esc(CONFIG.nomeLoja)}" title="Logo ${esc(CONFIG.nomeLoja)}" /></div>
       <h1 class="cover__title">${esc(CONFIG.nomeLoja)}</h1>
       <p class="cover__subtitle">${esc(CONFIG.subtitulo)}</p>
       <span class="cover__hint">Arraste para o lado</span>
@@ -2410,7 +2412,7 @@ function itemDeFechadura(p) {
     }
     return `
                 <div class="lock-item lock-item--com-foto">
-                  <span class="lock-item__foto"><img src="${foto}" alt="${esc(p.nome)}"></span>
+                  <span class="lock-item__foto"><img src="${foto}" alt="${esc(p.nome)}" title="${esc(p.nome)}"></span>
                   <div class="lock-item__texto">${topo}
                   </div>
                 </div>
@@ -2430,7 +2432,7 @@ function conteudoFechaduras(cat) {
         <div class="lock-group">
           <p class="lock-group__title">${esc(g.nome)}</p>
           <div class="lock-group__content">
-            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}">` : esc(cat.icone)}</div>
+            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}" title="${esc(g.nome)}">` : esc(cat.icone)}</div>
             <div class="lock-group__items">
               ${g.itens.map(itemDeFechadura).join("")}
             </div>

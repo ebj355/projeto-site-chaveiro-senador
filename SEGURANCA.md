@@ -10,6 +10,14 @@
 - 2FA no admin.
 - Código de recuperação (modo local): aparece na tela uma única vez, com 64 bits, e nunca é gravado em arquivo no computador. O hash só é guardado quando o administrador confirma em "Já guardei". Cada código vale uma vez.
 - A recuperação de senha faz o mesmo cálculo de hash mesmo quando o usuário não existe, para o tempo de resposta não revelar quais usuários existem.
+- PBKDF2-SHA256 com 600.000 iterações para novas senhas no navegador. Hashes PBKDF2 antigos ainda válidos são atualizados após login; formatos SHA-256 antigos e fracos não autenticam e exigem redefinição de senha.
+- No PHP, rejeitar corpo maior que 64 KB antes de ler rotas sem sessão; pedidos autenticados têm limite de 30 MB. Rate limit e bloqueio de IP ocorrem antes da leitura do corpo.
+- Não criar sessão nas leituras públicas de FAQ, orçamento público e estado. Orçamento público usa somente `?c=` com código salvo no servidor; fragmentos `#d=` não são aceitos.
+- O operador vê somente o histórico de ontem e hoje. A resposta de conflito de gravação aplica o mesmo filtro. Clientes e orçamentos continuam disponíveis por serem necessários à permissão explícita de gerenciamento.
+- Pagamento no histórico aceita apenas Dinheiro, Cartão ou Pix; recebimento e troco são conferidos, e a tabela de preços é limitada e validada no servidor.
+- O código de recuperação do servidor tem 64 bits e a redefinição é limitada por conta. Login duplicado pertencente a outro ID é recusado.
+- `.htaccess` bloqueia arquivos `.bin`, `.cifrado`, temporários SQLite e `chaveiro-dados/`. `.gitignore` e o script de publicação também excluem esses arquivos e os logs locais.
+- O redirecionamento HTTPS usa o domínio canônico e o estado HTTPS do Apache; não usa `Host` como destino nem `X-Forwarded-Proto` como prova de HTTPS. Só o acesso direto a `localhost`/loopback fica isento para desenvolvimento. Um proxy que termina TLS precisa comunicar o estado HTTPS por configuração confiável do servidor.
 - Backup: pode ser baixado criptografado (AES-GCM 256, chave derivada da senha por PBKDF2). Sem a senha não há como restaurar. Sem criptografia, o arquivo leva o histórico financeiro e os hashes das senhas em texto aberto: guarde-o com cuidado.
 - Log nunca leva senha nem dado pessoal (nome, placa, CPF, telefone).
 - Conferir pacote antes de instalar (data, autor, downloads) e manter o lockfile.

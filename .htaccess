@@ -12,9 +12,13 @@
 # ---------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Deixe HTTP apenas no acesso direto local de desenvolvimento.
+    RewriteCond %{REMOTE_ADDR} ^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$ [NC]
+    RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+    RewriteRule ^ - [L]
+    # Não use cabeçalhos do cliente como destino ou prova de HTTPS.
     RewriteCond %{HTTPS} !=on
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    RewriteRule ^ https://chaveirosenador.com.br%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 # ---------------------------------------------------------------------
@@ -48,10 +52,10 @@ ServerSignature Off
 # ---------------------------------------------------------------------
 # 3. Arquivos que não devem ser baixados por ninguém
 # ---------------------------------------------------------------------
-<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py)$|^package)">
+<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py|bin|cifrado)$|\.(sqlite|sqlite3|db)-(journal|wal|shm)$|^package)">
     Require all denied
 </FilesMatch>
-RedirectMatch 404 /(Claude[^/]*outputs|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git[^/]*|\.trail)(/|$)
+RedirectMatch 404 /(Claude[^/]*outputs|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git[^/]*|\.trail|chaveiro-dados)(/|$)
 Options -Indexes
 
 # ---------------------------------------------------------------------

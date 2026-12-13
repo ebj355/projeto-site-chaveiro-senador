@@ -2,6 +2,8 @@
 
 O painel administrativo agora pode gravar tudo num **banco de dados SQL** em vez do navegador: pátio, histórico de saídas, usuários, configurações e auditoria. Assim, todos os computadores e celulares conectados veem o mesmo pátio, e os dados não se perdem quando alguém limpa o navegador.
 
+> Esta página descreve o servidor Node mantido em `servidor/`. O painel publicado usa a API PHP (`api/painel.php`); os conectores antigos `RepoLocal` e `RepoServidor` não são carregados pelo `admin/index.html`.
+
 | | |
 | --- | --- |
 | Banco | **SQLite 3**: um único arquivo, já embutido no Node.js. Não precisa instalar servidor de banco. |
@@ -76,7 +78,7 @@ flowchart LR
 ```
 
 - **Dois modos, escolhidos sozinhos.** Ao abrir, o painel pergunta `GET /api/saude`. Se o servidor responder, ele usa o **modo servidor**, com os dados no banco. Senão, usa o **modo local**, com os dados no navegador, como antes. Abrir o arquivo direto, o GitHub Pages e a demonstração continuam funcionando.
-- **As telas não mudaram de lógica.** Elas leem pelos atalhos de `Admin.Dados` e gravam por `Admin.Repo`, que existe nas duas versões: `repositorio-local.js` e `repositorio-servidor.js`.
+- **Integração do painel publicado.** As telas usam `Admin.Dados`; o módulo `admin/js/nucleo/servidor.js` sincroniza com `api/painel.php`, e o modo local usa `localStorage`.
 - **O servidor decide.** No modo servidor, o valor da saída é **recalculado no servidor** com a tabela de preços do banco, as permissões são conferidas lá e cada ação é auditada lá. O navegador não consegue forjar um registro.
 - **Código compartilhado.** O cálculo do valor (RN01), a validação da placa (RN02), as permissões, o hash de senha (PBKDF2) e a cadeia da auditoria vêm dos **mesmos arquivos** do painel (`admin/js/nucleo/`). Navegador e servidor nunca discordam.
 - **Vários aparelhos.** A cada 15 segundos o painel pergunta `GET /api/versao`, que devolve o número do último registro de auditoria. Se mudou, alguém gravou algo, e ele recarrega e redesenha.

@@ -78,7 +78,7 @@
         document.querySelectorAll('[data-min-senha]').forEach(function (el) { el.textContent = A.Seguranca.MIN_SENHA; });
     }
 
-    /** Lista "pelo menos 12 caracteres / tem letra / tem número" que marca sozinha enquanto digita. */
+    /** Lista as regras da senha e atualiza o estado enquanto a pessoa digita. */
     function ligarRegrasDeSenha() {
         document.querySelectorAll('[data-regras-para]').forEach(function (lista) {
             var campo = $(lista.dataset.regrasPara);
@@ -198,7 +198,7 @@
             $('btn-esqueci').addEventListener('click', function () {
                 UI.erroForm('esq-erro', '');
                 $('esq-onde').textContent = A.Servidor.ativo
-                    ? 'Criamos o arquivo dados/codigo-recuperacao.txt na hospedagem. Abra-o e copie o código. Vale por 30 minutos.'
+                    ? 'O código está no arquivo chaveiro-dados/codigo-recuperacao.txt, fora da pasta pública da hospedagem. Vale por 30 minutos.'
                     : 'Digite o código de recuperação que você anotou.';
                 if (A.Servidor.ativo) A.Sessao.pedirCodigo();
                 mostrarFormulario('esqueci');

@@ -58,7 +58,7 @@ function esc(texto) {
 
 /** Monta a tag <img> no formato usado pelo catálogo. */
 function tagImagem(src, estilo, alt) {
-    return `<img src="${src}" style="${estilo}" alt="${esc(alt)}" />`;
+    return `<img src="${src}" style="${estilo}" alt="${esc(alt)}" title="${esc(alt)}" />`;
 }
 
 /**
@@ -69,7 +69,7 @@ function tagImagem(src, estilo, alt) {
  */
 function gerarImagemChave(tipo) {
     const src = IMAGENS_CHAVE[tipo] || IMAGENS_CHAVE.yale;
-    return `<img src="${src}" alt="${esc(tipo)}" style="${ESTILO_COBRIR}">`;
+    return `<img src="${src}" alt="${esc(tipo)}" title="${esc(tipo)}" style="${ESTILO_COBRIR}">`;
 }
 
 /**

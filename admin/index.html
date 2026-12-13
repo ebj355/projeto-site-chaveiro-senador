@@ -7,7 +7,7 @@
       - Administrador (dono): tudo
       - Operador (funcionário): Painel, Pátio e Histórico do dia
     Primeiro acesso: usuário admin. NÃO existe senha padrão: você cria a senha
-    no primeiro login (mínimo 12 caracteres, com letras e números).
+    no primeiro login (mínimo definido em seguranca.js, com letras e números).
     Na hospedagem, o painel também pede o código de instalação.
 
     LAYOUT
@@ -61,6 +61,7 @@
         <!-- Ícones (cópia local), fonte Inter e Tailwind gerado: os mesmos do site -->
         <link href="../assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
         <link rel="stylesheet" href="css/admin.css?v=20261212g" />
+        <link rel="stylesheet" href="css/faq-dicas-admin.css?v=20261213a" />
         <!-- Utilitários do Tailwind gerados uma vez (antes vinham da internet a cada acesso) -->
         <link rel="stylesheet" href="../assets/css/tailwind.min.css" />
         <link rel="stylesheet" href="css/acesso-verde.css?v=20261212f" />
@@ -81,7 +82,7 @@
                 <div class="acesso-filtro"></div>
                 <div class="acesso-escuro"></div>
                 <div class="acesso-marca-conteudo">
-                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" class="acesso-logo" />
+                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" class="acesso-logo"  title="" />
                     <h2>Chaveiro Senador</h2>
                     <p>Painel de gestão do estacionamento</p>
                     <ul>
@@ -105,7 +106,7 @@
 
                     <!-- Login -->
                     <form id="form-login" class="space-y-5" novalidate autocomplete="on">
-                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden"><span>Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (<span data-min-senha>12</span> ou mais caracteres, letras e números).</span></p>
+                        <p id="login-primeiro-acesso" class="aviso aviso-azul hidden"><span>Primeiro acesso: usuário <strong>admin</strong> e a senha que você quiser criar (<span data-min-senha></span> ou mais caracteres, letras e números).</span></p>
                         <div>
                             <label for="login-usuario" class="rotulo">Usuário</label>
                             <div class="campo-icone">
@@ -162,7 +163,7 @@
                             <span>Sua senha foi redefinida pelo Administrador. Crie uma senha nova para continuar.</span>
                         </div>
                         <div>
-                            <label for="troca-senha" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                            <label for="troca-senha" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha></span> caracteres, com letras e números)</span></label>
                             <div class="relative"><input id="troca-senha" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="troca-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
 <ul class="regras-senha" data-regras-para="troca-senha" aria-live="polite"></ul>
                         </div>
@@ -187,7 +188,7 @@
             <!-- ---------- MENU LATERAL ---------- -->
             <aside id="menu-lateral" class="menu-lateral" aria-label="Menu do painel">
                 <a href="#painel" class="menu-marca" data-tela="painel">
-                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt="" />
+                    <img src="../imagens/logo-site/chaveiro-e-carimbos-em-santo-andre-logo-901x1264.webp?v=20261212a" alt=""  title="" />
                     <span>
                         <strong>Chaveiro Senador</strong>
                         <small>Painel Administrativo</small>
@@ -208,6 +209,7 @@
                     <button class="menu-item" data-tela="config" data-perm="config.alterar"><i class="ri-settings-3-line"></i><span>Configurações</span></button>
                     <p class="menu-titulo">Conteúdo</p>
                     <button class="menu-item" data-tela="catalogo" data-perm="catalogo.gerenciar"><i class="ri-book-open-line"></i><span>Catálogo</span></button>
+                    <button class="menu-item" data-tela="faq-dicas" data-perm="conteudo.gerenciar"><i class="ri-question-answer-line"></i><span>FAQ e dicas</span></button>
                     <button class="menu-item" data-tela="orcamentos" data-perm="orcamento.gerenciar"><i class="ri-file-list-3-line"></i><span>Orçamentos</span></button>
                 </nav>
 
@@ -587,7 +589,7 @@
                                         <input id="usu-login" class="campo" type="text" maxlength="30" autocomplete="off" autocapitalize="none" />
                                     </div>
                                     <div>
-                                        <label for="usu-senha" class="rotulo">Senha inicial * <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                                        <label for="usu-senha" class="rotulo">Senha inicial * <span class="dica">(mín. <span data-min-senha></span> caracteres, com letras e números)</span></label>
                                         <div class="relative"><input id="usu-senha" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="usu-senha" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
 <ul class="regras-senha" data-regras-para="usu-senha" aria-live="polite"></ul>
                                     </div>
@@ -644,6 +646,93 @@
                             </div>
                             <div id="lista-auditoria"></div>
                             <div class="text-center mt-4"><button id="btn-aud-mais" class="btn btn-secundario hidden">Mostrar mais</button></div>
+                        </div>
+                    </section>
+
+                    <!-- ===================== FAQ E DICAS ===================== -->
+                    <section id="tela-faq-dicas" class="tela hidden">
+                        <div class="cartao faqd-cabecalho">
+                            <div>
+                                <h3><i class="ri-question-answer-line"></i> FAQ e dicas</h3>
+                                <p>Organize categorias e publique perguntas e orientações no site.</p>
+                            </div>
+                            <button id="btn-faqd-importar" class="btn btn-secundario hidden" type="button">
+                                <i class="ri-download-cloud-2-line" aria-hidden="true"></i> Importar conteúdo atual do site
+                            </button>
+                        </div>
+                        <p id="faqd-erro" class="erro-form hidden" role="alert"></p>
+                        <div class="faqd-tipos" role="tablist" aria-label="Tipo de conteúdo">
+                            <button class="faqd-tipo ativo" type="button" role="tab" aria-selected="true" data-faqd-tipo="faq">Perguntas frequentes</button>
+                            <button class="faqd-tipo" type="button" role="tab" aria-selected="false" data-faqd-tipo="dica">Dicas</button>
+                        </div>
+                        <div class="faqd-layout">
+                            <section class="cartao faqd-coluna" aria-labelledby="faqd-categorias-titulo">
+                                <div class="cartao-cabeca faqd-subcabeca">
+                                    <h3 id="faqd-categorias-titulo">Categorias</h3>
+                                    <span id="faqd-qtd-categorias" class="faqd-contador">0</span>
+                                </div>
+                                <form id="form-faqd-categoria" class="faqd-form" novalidate>
+                                    <input id="faqd-categoria-id" type="hidden" />
+                                    <div>
+                                        <label class="rotulo" for="faqd-categoria-nome">Nome da categoria</label>
+                                        <input id="faqd-categoria-nome" class="campo" maxlength="80" required />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="faqd-categoria-descricao">Descrição curta</label>
+                                        <input id="faqd-categoria-descricao" class="campo" maxlength="300" />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="faqd-categoria-tema">Cor do assunto</label>
+                                        <select id="faqd-categoria-tema" class="campo">
+                                            <option value="emergencia">Vermelho</option>
+                                            <option value="automotivo">Azul</option>
+                                            <option value="fechaduras">Verde</option>
+                                            <option value="atendimento">Âmbar</option>
+                                            <option value="chaves">Vermelho escuro</option>
+                                            <option value="carro">Azul escuro</option>
+                                            <option value="seguranca">Roxo</option>
+                                        </select>
+                                    </div>
+                                    <p id="faqd-categoria-erro" class="erro-form hidden" role="alert"></p>
+                                    <div class="faqd-acoes">
+                                        <button class="btn btn-primario" type="submit"><i class="ri-save-3-line" aria-hidden="true"></i> <span id="faqd-categoria-salvar">Adicionar categoria</span></button>
+                                        <button id="btn-faqd-categoria-cancelar" class="btn btn-secundario hidden" type="button">Cancelar edição</button>
+                                    </div>
+                                </form>
+                                <div id="faqd-lista-categorias" class="faqd-lista" aria-live="polite"></div>
+                            </section>
+                            <section class="cartao faqd-coluna" aria-labelledby="faqd-itens-titulo">
+                                <div class="cartao-cabeca faqd-subcabeca">
+                                    <h3 id="faqd-itens-titulo">Itens</h3>
+                                    <span id="faqd-qtd-itens" class="faqd-contador">0</span>
+                                </div>
+                                <form id="form-faqd-item" class="faqd-form" novalidate>
+                                    <input id="faqd-item-id" type="hidden" />
+                                    <div>
+                                        <label class="rotulo" for="faqd-item-categoria">Categoria</label>
+                                        <select id="faqd-item-categoria" class="campo" required></select>
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="faqd-item-titulo">Título</label>
+                                        <input id="faqd-item-titulo" class="campo" maxlength="160" required />
+                                    </div>
+                                    <div id="faqd-resumo-grupo">
+                                        <label class="rotulo" for="faqd-item-resumo">Resumo</label>
+                                        <input id="faqd-item-resumo" class="campo" maxlength="500" />
+                                    </div>
+                                    <div>
+                                        <label class="rotulo" for="faqd-item-corpo">Resposta ou texto da dica</label>
+                                        <textarea id="faqd-item-corpo" class="campo faqd-corpo" rows="6" maxlength="25000" required></textarea>
+                                        <p class="dica-campo">Texto simples. Quebras de linha são mantidas ao publicar.</p>
+                                    </div>
+                                    <p id="faqd-item-erro" class="erro-form hidden" role="alert"></p>
+                                    <div class="faqd-acoes">
+                                        <button class="btn btn-primario" type="submit"><i class="ri-save-3-line" aria-hidden="true"></i> <span id="faqd-item-salvar">Adicionar item</span></button>
+                                        <button id="btn-faqd-item-cancelar" class="btn btn-secundario hidden" type="button">Cancelar edição</button>
+                                    </div>
+                                </form>
+                                <div id="faqd-lista-itens" class="faqd-lista" aria-live="polite"></div>
+                            </section>
                         </div>
                     </section>
 
@@ -876,7 +965,7 @@
                                     <div class="cartao-cabeca"><h3><i class="ri-lock-password-line"></i> Senha do Faturamento</h3></div>
                                     <form id="form-fat-config" class="space-y-3" novalidate>
                                         <div>
-                                            <label for="cfg-fat-nova" class="rotulo">Nova senha exclusiva <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                                            <label for="cfg-fat-nova" class="rotulo">Nova senha exclusiva <span class="dica">(mín. <span data-min-senha></span> caracteres, com letras e números)</span></label>
                                             <input id="cfg-fat-nova" class="campo" type="password" autocomplete="new-password" maxlength="128" />
 <ul class="regras-senha" data-regras-para="cfg-fat-nova" aria-live="polite"></ul>
                                         </div>
@@ -1009,7 +1098,7 @@
                         <div class="relative"><input id="conta-atual" class="campo pr-12" type="password" autocomplete="current-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="conta-atual" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
                     </div>
                     <div>
-                        <label for="conta-nova" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha>12</span> caracteres, com letras e números)</span></label>
+                        <label for="conta-nova" class="rotulo">Nova senha <span class="dica">(mín. <span data-min-senha></span> caracteres, com letras e números)</span></label>
                         <div class="relative"><input id="conta-nova" class="campo pr-12" type="password" autocomplete="new-password" maxlength="128" /><button type="button" class="mostrar-senha" data-alvo="conta-nova" aria-label="Mostrar senha"><i class="ri-eye-line text-lg"></i></button></div>
 <ul class="regras-senha" data-regras-para="conta-nova" aria-live="polite"></ul>
                     </div>
@@ -1066,6 +1155,8 @@
         <script src="js/telas/configuracoes.js?v=20261212e"></script>
         <!-- Scripts das telas Catálogo e Orçamentos (externos para respeitar a CSP) -->
         <script src="js/telas/catalogo.js?v=20261212e"></script>
+        <script src="../assets/js/faq-dicas-dados.js?v=20261213a"></script>
+        <script src="js/telas/faq-dicas.js?v=20261213a"></script>
         <script src="js/telas/orcamentos.js?v=20261212e"></script>
         <script src="js/vendor/qrcode.js"></script>
         <script src="js/nucleo/qr.js?v=20261212e"></script>

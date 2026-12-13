@@ -10,7 +10,11 @@ node_modules/
 # Bancos de dados e cópias de segurança locais
 *.db
 *.sqlite
+*.sqlite-*
 *.bak
+*.bin
+*.cifrado
+*.log
 _backup*/
 
 # Arquivos do sistema
@@ -23,3 +27,4 @@ chaveiro-dados/
 __pycache__/
 /graft/
 Claude outputs/
+.claude/settings.local.json

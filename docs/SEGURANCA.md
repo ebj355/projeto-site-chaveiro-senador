@@ -11,10 +11,10 @@ Este documento lista **todas** as medidas de segurança aplicadas no código do 
 | Medida | Como funciona | Onde no código |
 | --- | --- | --- |
 | Usuário padrão **admin / admin** | Criado automaticamente quando não existe nenhum usuário (pedido do dono). Enquanto a senha padrão estiver em uso, um aviso amarelo aparece em todas as telas com o botão **Trocar senha**. **Risco:** qualquer pessoa que conheça o padrão entra até a senha ser trocada — troque no primeiro uso. | `sessao.js` → `garantirAdminPadrao`, `app.js` |
-| Hash de senha forte | **PBKDF2-SHA256, 120.000 iterações, sal aleatório de 16 bytes** por usuário (Web Crypto). Formato gravado: `pbkdf2$120000$<sal>$<hash>`. A senha nunca é gravada. | `nucleo/seguranca.js` → `hashSenha` |
+| Hash de senha forte | **PBKDF2-SHA256, 600.000 iterações, sal aleatório de 16 bytes** por usuário (Web Crypto). Formato gravado: `pbkdf2$600000$<sal>$<hash>`. A senha nunca é gravada. | `nucleo/seguranca.js` → `hashSenha` |
 | Comparação em tempo constante | A conferência do hash não "sai mais cedo" no primeiro caractere diferente. | `seguranca.js` → `iguais` |
-| Migração automática | Contas criadas no módulo antigo (SHA-256 x1000) são aceitas e convertidas para PBKDF2 no próximo login. | `seguranca.js` → `verificarSenha`, `sessao.js` → `entrar` |
-| Política de senha | Mínimo 8 caracteres, letras **e** números, não pode conter o login, recusa senhas comuns (`12345678`, `senha123`…). | `seguranca.js` → `validarSenhaForte` |
+| Migração automática | Hashes PBKDF2 antigos ainda válidos são aceitos e atualizados no próximo login. SHA-256 iterado antigo não autentica e exige redefinição de senha. | `seguranca.js` → `verificarSenha`, `sessao.js` → `entrar` |
+| Política de senha | Mínimo 12 caracteres, letras **e** números, não pode conter o login, recusa senhas comuns (`12345678`, `senha123`…). | `seguranca.js` → `validarSenhaForte` |
 | Troca obrigatória | Senha criada ou redefinida pelo Administrador obriga o funcionário a criar a própria senha no próximo login. | `telas/acesso.js` → `form-troca` |
 | Trocar a própria senha | Exige a senha atual; a nova deve ser diferente. Mostra a data do login anterior (ajuda a perceber uso indevido). | `telas/acesso.js` → `form-conta` |
 
@@ -39,7 +39,7 @@ Este documento lista **todas** as medidas de segurança aplicadas no código do 
 | Desativar em vez de apagar | Usuário desativado não entra, mas o histórico e a auditoria dele continuam. | `telas/usuarios.js` |
 | Botão Voltar após sair | Ao voltar pelo histórico do navegador a página reavalia a sessão e mostra o login. | `app.js` (`pageshow`) |
 
-**Perfis:** `admin` (tudo) e `operador` (pátio e histórico do dia). A tabela completa está em `sessao.js` → `PERMISSOES`.
+**Perfis:** `admin` (tudo) e `operador` (pátio e histórico de ontem e hoje). A tabela completa está em `sessao.js` → `PERMISSOES`.
 
 ## 4. Auditoria
 
