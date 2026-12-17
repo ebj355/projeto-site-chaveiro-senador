@@ -20,6 +20,10 @@
     # Não use cabeçalhos do cliente como destino ou prova de HTTPS.
     RewriteCond %{HTTPS} !=on
     RewriteRule ^ https://chaveirosenador.com.br%{REQUEST_URI} [L,R=301]
+    RewriteRule ^(index\.html)?$ https://chaveirosenador.com.br/chaveiro-em-santo-andre.html [R=301,L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/imagens/$1.webp -f
+    RewriteRule ^imagens/(.+)\.(jpe?g|png)$ /imagens/$1.webp [R=301,L]
 </IfModule>
 
 # 2. Cabeçalhos de segurança

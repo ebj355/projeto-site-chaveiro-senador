@@ -1,7 +1,0 @@
-# Painel: cabeçalhos pelo servidor (a mesma CSP que vai na página, mais frame-ancestors)
-<IfModule mod_headers.c>
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DXuNrykb5Yg+oMMQwZM1GGXtMu3ckC4vSfiqOBK2tTI=' 'sha256-doWMsXE7Gw2/dn1bnvxmVSmE2MB3Xl36Pp68k3c++Y8='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-    Header always set Cache-Control "no-store"
-    Header always set Referrer-Policy "no-referrer"
-    Header always set X-Robots-Tag "noindex, nofollow"
-</IfModule>

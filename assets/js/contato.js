@@ -1,8 +1,7 @@
-/* Contato: o telefone, o WhatsApp e o e-mail NÃO existem neste arquivo nem nas páginas. */
 (function () {
     'use strict';
 
-    var SERVIDOR = new URL('../../contato.php', document.currentScript.src).href; // vale em qualquer endereço
+    var SERVIDOR = new URL('../../contato.php', document.currentScript.src).href;
 
     function avisar() {
         var p = document.createElement('p');
@@ -21,7 +20,6 @@
         if (tipo !== 'ligar' && tipo !== 'whats' && tipo !== 'email') return;
         evento.preventDefault();
 
-        // Em nova aba, abre já no clique para o navegador não bloquear como pop-up
         var novaAba = a.getAttribute('target') === '_blank';
         var aba = novaAba ? window.open('', '_blank') : null;
         if (aba) aba.opener = null;

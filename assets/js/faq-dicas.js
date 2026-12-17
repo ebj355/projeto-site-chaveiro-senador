@@ -1,7 +1,4 @@
-/**
- * Dicas e dúvidas: busca e filtros por assunto na página unificada.
- * As páginas antigas continuam disponíveis como fonte de importação do painel.
- */
+
 (function () {
     'use strict';
 

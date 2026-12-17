@@ -1,4 +1,3 @@
-/* Entrada dos blocos ao rolar nas páginas de montadora. Sem JavaScript ou com "reduzir movimento", tudo já fica visível. */
 (() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observador = new IntersectionObserver((entradas) => {

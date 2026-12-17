@@ -1,4 +1,3 @@
-// Só serve a página "sem internet". Não guarda o site nem o painel em cache.
 const CACHE = 'offline-v4';
 const ARQUIVOS = ['/offline.html', '/assets/css/erro.css', '/assets/js/emergencia.js', '/assets/fonts/inter.woff2', '/assets/fonts/bricolage.woff2',
     '/imagens/chaveiro-e-carimbos-em-santo-andre-logo-header-2x.webp', '/imagens/chaveiro-e-carimbos-em-santo-andre-logo-media.webp'];

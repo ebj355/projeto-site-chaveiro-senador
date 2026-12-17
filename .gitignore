@@ -28,3 +28,10 @@ __pycache__/
 /graft/
 Claude outputs/
 .claude/settings.local.json
+
+# Fora do GitHub Pages (so o site estatico vai pro ar)
+/admin/
+/api/
+/ferramentas/
+/servidor/
+/testes/

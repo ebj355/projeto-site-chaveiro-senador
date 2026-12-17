@@ -9,7 +9,6 @@
 .cx-mig ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 auto;padding:0 1.25rem;max-width:68rem}
 .cx-mig li+li::before{content:"/";margin-right:.4rem;color:#8a948b}
 .cx-r{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-/* topo */
 .cx-hero{background:var(--verde);color:#fff;padding:2.75rem 0 3.25rem}
 .cx-hero a{color:#fff}
 .cx-hero-grid{display:grid;gap:2rem;align-items:center}
@@ -28,7 +27,6 @@
 .cx-foto img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:1rem;display:block}
 .cx-foto figcaption{position:absolute;left:.75rem;bottom:.75rem;background:var(--amar);color:var(--tinta);padding:.5rem .9rem;border-radius:.5rem;font-size:.85rem;font-weight:600}
 .cx-foto figcaption b{font-size:1.3rem;margin-right:.25rem}
-/* seções */
 .cx-sec{padding:3.25rem 0}
 .cx-claro{background:var(--papel)}
 .cx-creme{background:var(--creme)}
@@ -38,14 +36,12 @@
 .cx-2{display:grid;gap:2.5rem;align-items:center}
 .cx-fim{margin-top:1.75rem!important}
 .cx-fim a{font-weight:700}
-/* modelos */
 .cx-rows{margin-top:1.75rem;border-bottom:2px solid var(--verde)}
 .cx-row{display:grid;gap:.75rem 2rem;align-items:center;padding:1.75rem 0;border-top:2px solid var(--verde)}
 .cx-row h3{font-size:clamp(2.25rem,6vw,3.4rem);color:var(--verde)}
 .cx-row p{margin:0;max-width:34rem}
 .cx-link{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:0 1.15rem;border:2px solid var(--verde2);border-radius:.6rem;color:var(--verde2)!important;font-weight:700;text-decoration:none;white-space:nowrap;justify-self:start}
 .cx-link:hover{background:var(--verde2);color:#fff!important}
-/* quantas chaves */
 .cx-perg{font-weight:800;color:var(--verde);margin:0 0 .75rem!important}
 .cx-degs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;align-items:end}
 .cx-deg{display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;padding:1.25rem 1rem;border-radius:1rem 1rem 0 0;color:var(--verde);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
@@ -62,7 +58,6 @@
 .cx-res{display:none;margin-top:1rem;background:var(--verde);border-radius:.9rem;padding:1.25rem 1.4rem}
 .cx-res p{color:#fff;text-align:left;font-weight:600;margin-bottom:1rem}
 .cx-esc:has(#n2:checked) .cx-p2,.cx-esc:has(#n1:checked) .cx-p1,.cx-esc:has(#n0:checked) .cx-p0{display:block}
-/* chip */
 .cx-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1rem}
 .cx-pills label{min-height:3rem;display:inline-flex;align-items:center;padding:0 1.25rem;border:2px solid var(--verde);border-radius:.6rem;background:#f7f8f8;color:var(--verde);font-weight:700;cursor:pointer}
 .cx-chip:has(#cp0:checked) label[for=cp0],.cx-chip:has(#cp1:checked) label[for=cp1]{background:var(--verde);color:var(--amar)}
@@ -71,7 +66,6 @@
 .cx-chip:has(#cp0:checked) .cx-cap0{display:block;color:var(--verm)!important}
 .cx-chip:has(#cp1:checked) .cx-cap1{display:block}
 .cx-chip:has(#cp0:checked) .cx-fim-ok,.cx-chip:has(#cp1:checked) .cx-fim-nao{display:none}
-/* dicas */
 .cx-escuro{background:var(--verde)}
 .cx-escuro h2{color:#fff}
 .cx-escuro p{color:#e3ece4}
@@ -81,18 +75,15 @@
 .cx-passos li::before{content:counter(p);display:block;font:800 3rem/1 Montserrat,Inter,sans-serif;color:var(--amar)}
 .cx-passos h3{margin:.75rem 0 .5rem;font-size:1.25rem;color:#fff}
 .cx-passos p{margin:0;text-align:left}
-/* faq */
 .cx-faq details{border-bottom:1px solid var(--linha);padding:.25rem 0}
 .cx-faq summary{cursor:pointer;font-weight:700;padding:1rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
 .cx-faq summary::after{content:"+";font-size:1.5rem;line-height:1}
 .cx-faq details[open] summary::after{content:"\2013"}
 .cx-faq summary::-webkit-details-marker{display:none}
 .cx-faq details p{padding-bottom:1rem;margin:0}
-/* outros */
 .cx-outros{display:grid;gap:1rem}
 .cx-outros a{display:block;background:#f7f8f8;border-radius:.9rem;overflow:hidden;text-decoration:none;font-weight:700;text-align:center;padding-bottom:1rem}
 .cx-outros img{width:100%;height:auto;display:block;margin-bottom:.75rem}
-/* fecho */
 .cx-fecho{background:var(--verde);color:#fff;text-align:center;padding:3.5rem 0}
 .cx-fecho h2{font-size:clamp(1.7rem,3.8vw,2.4rem);margin-bottom:.75rem;color:#fff}
 .cx-fecho p{margin:0 auto 1.5rem;color:#e3ece4}
@@ -115,7 +106,6 @@
 @media(max-width:640px){.cx-btn{padding:0 1rem;font-size:.98rem;width:100%}.cx-res .cx-btn{width:100%}}
 .cx .cx-fecho p{text-align:center}
 
-/* ===== modelo das páginas de montadora: visual e movimento ===== */
 .cx{--suave:cubic-bezier(.2,.7,.2,1)}
 .cx .cx-mig{border-bottom:3px solid var(--amar);padding:.6rem 0}
 .cx .cx-mig ol{align-items:center}
@@ -126,12 +116,10 @@
 .cx-btn{touch-action:manipulation;box-shadow:0 4px 0 #0004;transition:transform .2s var(--suave),box-shadow .2s var(--suave),filter .2s}
 .cx-btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 #0004;filter:brightness(1.07)}
 .cx-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0004}
-/* topo: ondas do sinal da chave atrás da foto */
 .cx-hero{position:relative;overflow:hidden;isolation:isolate}
 .cx-foto::before,.cx-foto::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid var(--amar);translate:-50% -50%;opacity:.12}
 .cx-foto::after{width:145%;opacity:.07}
 .cx-foto img{aspect-ratio:640/330;border:4px solid #fff;box-shadow:0 30px 50px -25px #000a}
-/* selo dos 46 anos e botões iguais aos das páginas Chevrolet e Volkswagen */
 .cx-foto figcaption{left:auto;right:-.25rem;bottom:-2rem;width:7.5rem;height:7.5rem;padding:.5rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1;font-size:.82rem;font-weight:800;background:var(--amar);color:var(--verde);border:3px double var(--verde);outline:6px solid var(--amar);rotate:-9deg}
 .cx-foto figcaption b{font:800 2.6rem/1 Montserrat,Inter,sans-serif;margin:0}
 .cx .cx-hero .cx-acao .cx-btn{min-height:3.25rem;padding:0 1.5rem;border-radius:.75rem;font-size:1rem;font-weight:700;background:var(--verde2);color:#fff!important;box-shadow:inset 0 -3px #0003}
@@ -147,10 +135,8 @@
 @keyframes cx-chega{from{scale:.92;opacity:0}}
 @keyframes cx-selo{from{scale:1.8;rotate:20deg;opacity:0}}
 @keyframes cx-onda{from{scale:.55;opacity:.6}to{scale:1.1;opacity:0}}
-/* entrada ao rolar (montadora.js) */
 .cx [data-rv]{opacity:0;translate:0 28px}
 .cx [data-rv].visto{opacity:1;translate:0 0;transition:opacity .6s var(--suave) var(--atraso,0s),translate .6s var(--suave) var(--atraso,0s),transform .25s var(--suave),box-shadow .25s var(--suave),background-color .25s}
-/* modelos: a linha acende ao passar o mouse */
 .cx-row{padding-inline:1rem;transition:background-color .25s,color .25s}
 .cx-row h3{transition:translate .3s var(--suave),color .25s}
 @media(hover:hover){
@@ -159,13 +145,11 @@
 .cx .cx-row:hover p{color:#fff}
 .cx-row:hover .cx-link{background:var(--amar);border-color:var(--amar);color:var(--tinta)!important}
 }
-/* quantas chaves: as colunas crescem */
 .cx-deg{transform-origin:bottom}
 .cx-esc [data-rv].visto,.cx-degs.visto .cx-deg{animation:cx-cresce .7s var(--suave) both}
 .cx-degs.visto .cx-d2{animation-delay:.12s}.cx-degs.visto .cx-d3{animation-delay:.24s}
 @keyframes cx-cresce{from{scale:1 0}}
 .cx-res{animation:cx-sobe .35s var(--suave)}
-/* chip: fluxo da chave até o motor */
 .cx-chip{align-items:center}
 .cx-fluxo{list-style:none;margin:0;padding:1.75rem 1.25rem;display:grid;gap:2.5rem;background:var(--verde);border-radius:1.25rem}
 .cx-fluxo .cx-no{position:relative;display:flex;align-items:center;gap:1rem;margin:0;padding:1rem 1.25rem;border-radius:.9rem;background:#f7f8f8;color:var(--verde);font-weight:800;line-height:1.25}
@@ -180,9 +164,7 @@
 @keyframes cx-treme{25%{translate:-8px 0}50%{translate:6px 0}75%{translate:-3px 0}}
 .cx-pills label{transition:background-color .2s,color .2s,transform .2s var(--suave)}
 .cx-pills label:active{transform:scale(.96)}
-/* dicas */
 .cx-passos li{border:1px solid #ffffff1f;transition:transform .25s var(--suave),background-color .25s}
-/* perguntas */
 .cx-faq{interpolate-size:allow-keywords}
 .cx-faq details{background:#f7f8f8;border:1px solid var(--linha);border-radius:.8rem;margin-bottom:.6rem;padding:0 1.25rem;transition:border-color .2s,box-shadow .2s}
 .cx-faq details[open]{border-color:var(--verde2);box-shadow:0 14px 28px -20px #12351f99}
@@ -191,7 +173,6 @@
 .cx-faq details[open] summary::after{rotate:180deg}
 .cx-faq details::details-content{height:0;overflow:clip;transition:height .3s var(--suave),content-visibility .3s allow-discrete}
 .cx-faq details[open]::details-content{height:auto}
-/* outros serviços */
 .cx-outros a{border:1px solid var(--linha)}
 .cx-outros img{margin-bottom:0;aspect-ratio:4/3;object-fit:cover;transition:transform .6s var(--suave)}
 .cx-outros a{overflow:hidden}
@@ -207,12 +188,10 @@
 @media(prefers-reduced-motion:reduce){.cx *,.cx *::before,.cx *::after,.cx *::details-content{animation:none!important;transition:none!important}.cx [data-rv]{opacity:1;translate:none}}
 .cx .cx-marca .cx-in>p{max-width:44rem}
 .cx-marca .cx-btn{margin-top:.5rem}
-/* foto do topo igual à das outras montadoras: sem moldura, ondas ou zoom */
 .cx-foto img{border:0;border-radius:1.25rem;box-shadow:none;animation:none}
 .cx-foto::before,.cx-foto::after{content:none}
 .cx-foto figcaption{right:.75rem;outline-width:6px}
 
-/* ===== redesenho: marca, modelos e quantas chaves ===== */
 .cx .cx-marca-grid{display:grid;gap:2rem;align-items:center}
 .cx .cx-marca-grid img{display:block;width:100%;height:auto;border-radius:1.1rem}
 .cx .cx-rows{display:grid;gap:1.25rem;border:0;margin-top:2rem}

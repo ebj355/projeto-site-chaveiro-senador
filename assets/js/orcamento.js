@@ -1,4 +1,3 @@
-/** Página pública do orçamento aberto pelo QR Code. Só escreve texto (nunca HTML). */
 (async function () {
     'use strict';
     const $ = (id) => document.getElementById(id);

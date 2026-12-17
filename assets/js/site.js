@@ -1,8 +1,6 @@
-/* ---- SITE.JS - COMPORTAMENTO DAS PÁGINAS PÚBLICAS DO CHAVEIRO SENADOR ---- */
 (function () {
     'use strict';
 
-    /* ---- NOTIFICAÇÃO ---- */
     var Notificacao = {
 
         mostrar: function (mensagem, tipo) {
@@ -55,7 +53,6 @@
         }
     };
 
-    /* ---- MENU MOBILE ---- */
     var MenuMobile = {
         iniciar: function () {
             this.botao = document.getElementById('mobile-menu-button');
@@ -87,7 +84,6 @@
                 if (e.key === 'Escape' && self.estaAberto()) self.fechar();
             });
 
-            // Ao voltar para a largura de desktop (>= 1024px) o menu mobile some
             var redimensionamentoMenu = null;
             window.addEventListener('resize', function () {
                 if (redimensionamentoMenu) cancelAnimationFrame(redimensionamentoMenu);
@@ -98,19 +94,17 @@
             }, { passive: true });
         },
 
-        /** O painel do menu mobile está aberto? */
         estaAberto: function () {
             var h = this.painel.style.maxHeight;
             return !!h && h !== '0px' && h !== '0';
         },
 
-        /** Abre o menu mobile e trava a rolagem da página por trás. */
         abrir: function () {
             this.painel.style.maxHeight = this.painel.scrollHeight + 'px';
             if (this.iconeAbrir) this.iconeAbrir.classList.add('hidden');
             if (this.iconeFechar) this.iconeFechar.classList.remove('hidden');
             this.botao.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden'; // trava a rolagem por trás do menu
+            document.body.style.overflow = 'hidden';
         },
 
         fechar: function () {
@@ -122,11 +116,9 @@
         }
     };
 
-    /* ---- CARROSSEL DE MARCAS ---- */
     var CarrosselMarcas = {
         INTERVALO_MS: 6000,
 
-        /** Configura o carrossel de marcas: largura das páginas, setas, bolinhas e pausa no mouse. */
         iniciar: function () {
             this.faixa = document.getElementById('brands-carousel');
             this.moldura = document.getElementById('brands-carousel-wrapper');
@@ -150,7 +142,6 @@
                 bolinha.addEventListener('click', function () { self.irPara(i); self.reiniciarTimer(); });
             });
 
-            // Avanço automático desligado para quem pediu menos movimento
             this.reduzirMovimento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
             this.visivel = true;
 
@@ -162,14 +153,12 @@
                 observer.observe(this.moldura);
             }
 
-            // Pausa com o mouse em cima, com o foco do teclado ou ao tocar
             ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
                 self.moldura.addEventListener(ev, function () { self.pararTimer(); }, { passive: true });
             });
             ['mouseleave', 'focusout'].forEach(function (ev) {
                 self.moldura.addEventListener(ev, function () { self.reiniciarTimer(); });
             });
-            // Arrastar com o dedo troca de grupo
             var inicio = null;
             this.moldura.addEventListener('touchstart', function (e) { inicio = e.touches[0]; }, { passive: true });
             this.moldura.addEventListener('touchend', function (e) {
@@ -178,7 +167,6 @@
                 inicio = null;
                 if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { self.irPara(self.atual + (dx < 0 ? 1 : -1)); self.reiniciarTimer(); }
             }, { passive: true });
-            // Não gira enquanto a aba está escondida
             document.addEventListener('visibilitychange', function () {
                 document.hidden ? self.pararTimer() : self.reiniciarTimer();
             });
@@ -187,7 +175,6 @@
             this.reiniciarTimer();
         },
 
-        /** Mostra a página "indice" (dá a volta no início/fim). */
         irPara: function (indice) {
             this.atual = (indice + this.total) % this.total;
             this.faixa.style.transform = 'translateX(' + (-this.atual * (100 / this.total)) + '%)';
@@ -198,7 +185,7 @@
                 bolinha.classList.toggle('active', ativo);
                 bolinha.classList.toggle('bg-blue-600', ativo);
                 bolinha.classList.toggle('bg-gray-300', !ativo);
-                bolinha.style.width = ativo ? '2rem' : '0.75rem'; // bolinha ativa vira "pílula"
+                bolinha.style.width = ativo ? '2rem' : '0.75rem';
                 bolinha.style.height = '0.75rem';
                 bolinha.setAttribute('aria-current', ativo ? 'true' : 'false');
             });
@@ -209,7 +196,6 @@
             this.timer = null;
         },
 
-        /** Recomeça a contagem do avanço automático (6 s), se permitido. */
         reiniciarTimer: function () {
             var self = this;
             this.pararTimer();
@@ -218,11 +204,9 @@
         }
     };
 
-    /* ---- FORMULÁRIO DE CONTATO ---- */
     var Formulario = {
         LIMITE_MENSAGEM: 500,
 
-        /** Liga máscara de telefone, contador de caracteres e envio do formulário de contato. */
         iniciar: function () {
             var form = document.getElementById('cta-contact-form');
             if (!form) return;
@@ -232,14 +216,12 @@
             var contador = document.getElementById('cta-charCount');
             var self = this;
 
-            // Máscara do telefone: (11) 99999-9999 ou (11) 9999-9999
             if (telefone) {
                 telefone.addEventListener('input', function () {
                     telefone.value = self.mascararTelefone(telefone.value);
                 });
             }
 
-            // Contador de caracteres que muda de cor perto do limite
             if (mensagem && contador) {
                 mensagem.addEventListener('input', function () {
                     self.atualizarContador(mensagem, contador);
@@ -249,7 +231,6 @@
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
                 var dados = new FormData(form);
-                // Nunca confiar no que foi digitado: limpa e limita cada campo
                 var campos = {
                     nome: self.limpar(dados.get('name'), 80, false),
                     telefone: self.limpar(dados.get('phone'), 20, false),
@@ -266,7 +247,6 @@
 
                 var botao = form.querySelector('[type="submit"]');
                 if (botao) botao.disabled = true;
-                // O site não envia sozinho: abre o programa de e-mail com a mensagem pronta
                 self.enviarPorEmail(campos).then(function () {
                     Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
                     form.reset();
@@ -279,7 +259,6 @@
             });
         },
 
-        /* Higieniza um campo do formulário: remove caracteres de controle (que poderiam quebrar o e-mail montado), espaços nas pontas e corta no tamanho máximo. */
         limpar: function (valor, max, aceitaLinhas) {
             var texto = String(valor == null ? '' : valor);
             texto = aceitaLinhas
@@ -288,7 +267,6 @@
             return texto.trim().slice(0, max);
         },
 
-        /** Formata apenas os dígitos digitados no padrão de telefone brasileiro. */
         mascararTelefone: function (valor) {
             var d = valor.replace(/\D/g, '').slice(0, 11);
             if (d.length <= 2) return d.length ? '(' + d : '';
@@ -297,14 +275,12 @@
             return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
         },
 
-        /** Mostra quantos caracteres foram digitados e muda a cor perto do limite. */
         atualizarContador: function (campo, contador) {
             var n = campo.value.length;
             contador.textContent = n;
             contador.style.color = n > 450 ? '#dc3545' : (n > 400 ? '#ffc107' : '#6c757d');
         },
 
-        /** Retorna a mensagem de erro do primeiro campo inválido, ou '' se tudo ok. */
         validar: function (c) {
             if (c.nome.length < 3 || !/[A-Za-zÀ-ÿ]/.test(c.nome)) return 'Informe seu nome completo.';
             if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Informe um e-mail válido.';
@@ -314,14 +290,12 @@
             return '';
         },
 
-        /** O serviço precisa ser uma das opções da lista (não um valor inventado). */
         servicoValido: function (valor) {
             var opcoes = document.querySelectorAll('#cta-service option');
             for (var i = 0; i < opcoes.length; i++) if (opcoes[i].value && opcoes[i].value === valor) return true;
             return false;
         },
 
-        /** Monta o e-mail e abre o programa de e-mail do visitante (tudo codificado com encodeURIComponent). */
         enviarPorEmail: function (c) {
             var corpo = 'Olá,\n\nRecebemos um novo contato através do site:\n\n' +
                 'Nome: ' + c.nome + '\n' +
@@ -338,17 +312,14 @@
         }
     };
 
-    /* ---- PERGUNTAS ---- */
     var Perguntas = {
-        /** Liga o clique de cada pergunta: abre uma resposta por vez e gira a seta. */
         iniciar: function () {
             var perguntas = document.querySelectorAll('.faq-question');
             if (!perguntas.length) return;
 
             perguntas.forEach(function (pergunta, i) {
-                pergunta.setAttribute('type', 'button'); // não envia formulário por engano
+                pergunta.setAttribute('type', 'button');
                 pergunta.setAttribute('aria-expanded', 'false');
-                // Liga a pergunta à resposta para leitores de tela
                 var resp = pergunta.nextElementSibling;
                 if (resp && resp.classList.contains('faq-answer')) {
                     if (!resp.id) resp.id = 'resposta-' + (i + 1);
@@ -374,7 +345,6 @@
         }
     };
 
-    /* ---- FAQ: BUSCA E FILTROS POR ASSUNTO ---- */
     var FaqBusca = {
         iniciar: function () {
             var campo = document.getElementById('faq-busca');
@@ -386,11 +356,9 @@
             var contagem = document.getElementById('faq-contagem');
             var assunto = 'todas';
 
-            /** Minúsculas e sem acentos, para "fechadura" achar "Fechadúra". */
             var normalizar = function (t) {
                 return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
             };
-            // Texto de cada item calculado uma vez só
             var textos = itens.map(function (item) { return normalizar(item.textContent); });
 
             var aplicar = function () {
@@ -428,14 +396,12 @@
         }
     };
 
-    /* ---- CARROSSÉIS DE SERVIÇOS ---- */
     var Carrosseis = {
         iniciar: function () {
             var self = this;
             document.querySelectorAll('[data-carrossel]').forEach(function (raiz) { self.montar(raiz); });
         },
 
-        /** Prepara um carrossel: setas, bolinhas, teclado, avanço automático e #endereço. */
         montar: function (raiz) {
             var trilho = raiz.querySelector('[data-carrossel-trilho]');
             var anterior = raiz.querySelector('[data-carrossel-anterior]');
@@ -444,38 +410,32 @@
             if (!trilho) return;
 
             var cartoes = function () { return Array.prototype.slice.call(trilho.children); };
-            /** Quantos cartões cabem na largura visível. */
             var porPagina = function () {
                 var c = cartoes()[0];
                 return c ? Math.max(1, Math.round(trilho.clientWidth / c.getBoundingClientRect().width)) : 1;
             };
-            /** Distância entre o início de um cartão e o do seguinte (largura + espaço). */
             var passo = function () {
                 var c = cartoes();
                 return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : trilho.clientWidth;
             };
             var maximo = function () { return Math.max(0, trilho.scrollWidth - trilho.clientWidth); };
-            /** Quantas "páginas" existem: a última página sempre encosta no fim da faixa. */
             var totalPaginas = function () {
                 var n = cartoes().length, pp = porPagina();
                 return n <= pp ? 1 : Math.ceil((n - pp) / pp) + 1;
             };
-            /** Página atual, calculada pela posição real da rolagem. */
             var paginaAtual = function () {
                 var total = totalPaginas();
                 if (trilho.scrollLeft >= maximo() - 4) return total - 1;
                 var p = Math.round(trilho.scrollLeft / (porPagina() * passo()));
                 return Math.min(Math.max(p, 0), total - 1);
             };
-            /** Rola suavemente até a página n (dá a volta no início/fim). */
             var irParaPagina = function (n) {
                 var total = totalPaginas();
-                n = (n + total) % total; // dá a volta no fim
+                n = (n + total) % total;
                 var esquerda = n === total - 1 ? maximo() : n * porPagina() * passo();
                 trilho.scrollTo({ left: esquerda, behavior: 'smooth' });
             };
 
-            // Bolinhas: refeitas quando muda o número de páginas (ex.: girar o celular)
             var desenharPontos = function () {
                 if (!pontos) return;
                 var total = totalPaginas();
@@ -496,10 +456,9 @@
                 });
             };
 
-            /** Desabilita as setas no início/fim (exceto com avanço automático). */
             var atualizarSetas = function () {
                 var max = trilho.scrollWidth - trilho.clientWidth - 2;
-                var auto = raiz.hasAttribute('data-autoplay'); // com avanço automático as setas dão a volta
+                var auto = raiz.hasAttribute('data-autoplay');
                 if (anterior) anterior.disabled = !auto && trilho.scrollLeft <= 2;
                 if (proximo) proximo.disabled = !auto && trilho.scrollLeft >= max;
             };
@@ -507,7 +466,6 @@
             if (anterior) anterior.addEventListener('click', function () { irParaPagina(paginaAtual() - 1); reiniciar(); });
             if (proximo) proximo.addEventListener('click', function () { irParaPagina(paginaAtual() + 1); reiniciar(); });
 
-            // Teclado: setas esquerda/direita com o foco no carrossel
             trilho.addEventListener('keydown', function (e) {
                 if (e.key === 'ArrowRight') { e.preventDefault(); irParaPagina(paginaAtual() + 1); }
                 if (e.key === 'ArrowLeft') { e.preventDefault(); irParaPagina(paginaAtual() - 1); }
@@ -528,7 +486,6 @@
                 });
             }, { passive: true });
 
-            // Avanço automático (só se pedido e se o usuário não preferir menos movimento)
             var intervalo = parseInt(raiz.getAttribute('data-autoplay'), 10);
             var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var visivel = !('IntersectionObserver' in window);
@@ -537,7 +494,6 @@
                 if (timer) clearInterval(timer);
                 timer = null;
             }
-            /** Recomeça o avanço automático, se ativado e se o usuário não pediu menos movimento. */
             function reiniciar() {
                 parar();
                 if (!intervalo || reduzir || pausado || !visivel || document.hidden) return;
@@ -572,7 +528,6 @@
                 observador.observe(raiz);
             }
 
-            // Endereço com #servico: rola até o cartão e abre os detalhes
             var abrirDoEndereco = function () {
                 var id = decodeURIComponent((location.hash || '').slice(1));
                 var alvo = id && document.getElementById(id);
@@ -593,12 +548,10 @@
         }
     };
 
-    /* ---- CATÁLOGO EM GRADE ---- */
     var Catalogo = {
         iniciar: function () {
             var grade = document.querySelector('.grade-servicos');
             if (!grade) return;
-            /** Abre o cartão indicado no endereço (#servico): rola, abre os detalhes e destaca. */
             var abrir = function () {
                 var id = decodeURIComponent((location.hash || '').slice(1));
                 var alvo = id && document.getElementById(id);
@@ -614,7 +567,6 @@
         }
     };
 
-    /* ---- BUSCA DE MODELOS - CHAVES CODIFICADAS ---- */
     var BuscaModelos = {
         iniciar: function () {
             var caixa = document.querySelector('[data-busca-modelos]');
@@ -625,19 +577,16 @@
             var cartoes = Array.prototype.slice.call(grade.querySelectorAll('.marca-chave[data-busca]'));
             var textoInicial = resultado.textContent;
 
-            // Aviso "nada encontrado" (criado uma vez e escondido)
             var vazio = document.createElement('p');
             vazio.className = 'marca-chave-vazio';
             vazio.hidden = true;
             vazio.textContent = 'Não encontramos esse modelo na lista, mas provavelmente fazemos a chave. Consulte pelo WhatsApp.';
             grade.insertBefore(vazio, grade.querySelector('.marca-chave-cta'));
 
-            /** Remove acentos e passa para minúsculas ("Mégane" -> "megane"). */
             var normalizar = function (t) {
                 return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
             };
 
-            /** Aplica o filtro digitado aos cartões e às etiquetas. */
             var filtrar = function () {
                 var termo = normalizar(campo.value);
                 var marcas = 0, modelos = 0;
@@ -658,18 +607,15 @@
                     (modelos ? ' · ' + modelos + (modelos === 1 ? ' modelo encontrado' : ' modelos encontrados') : '');
             };
 
-            /* ---- Marcas recolhíveis no celular ---- */
             var celular = window.matchMedia ? window.matchMedia('(max-width: 639px)') : { matches: false };
             grade.classList.add('recolhivel');
 
-            /** Abre/fecha uma marca e atualiza o aria-expanded. */
             var definirAberto = function (cartao, aberto) {
                 cartao.classList.toggle('aberto', aberto);
                 var topo = cartao.querySelector('.marca-chave-topo');
                 if (topo && celular.matches) topo.setAttribute('aria-expanded', aberto ? 'true' : 'false');
             };
 
-            /** No celular o cabeçalho vira botão; no computador volta ao normal. */
             var prepararTopos = function () {
                 cartoes.forEach(function (c) {
                     var topo = c.querySelector('.marca-chave-topo');
@@ -699,7 +645,6 @@
             prepararTopos();
             if (celular.addEventListener) celular.addEventListener('change', prepararTopos);
 
-            /** Depois de filtrar: marcas encontradas abrem; busca vazia recolhe tudo. */
             var abrirEncontradas = function () {
                 var termo = normalizar(campo.value);
                 cartoes.forEach(function (c) { definirAberto(c, !!termo && !c.classList.contains('oculto')); });
@@ -712,8 +657,6 @@
         }
     };
 
-    /* ---- INICIALIZAÇÃO ---- */
-    // Os números de "46 anos", "5 cidades" etc. contam até o valor quando aparecem na tela
     function contarNumeros() {
         var numeros = document.querySelectorAll('.sobre-numeros strong');
         if (!numeros.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -733,7 +676,6 @@
         numeros.forEach(function (n) { observador.observe(n); });
     }
 
-    // Linha do tempo dos serviços: cada item entra do seu lado e a linha verde acompanha a rolagem
     function animarLinhaTempo() {
         var bloco = document.querySelector('.linha-zigzag');
         if (!bloco || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -760,8 +702,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
-        // Garante lazy-loading nas páginas que ainda não tenham o atributo.
-        // Imagens críticas com fetchpriority="high" permanecem prioritárias.
         document.querySelectorAll('img').forEach(function (imagem) {
             imagem.decoding = 'async';
             if (!imagem.hasAttribute('loading') && !imagem.hasAttribute('fetchpriority')) {
@@ -780,7 +720,6 @@
         MapaSobDemanda.iniciar();
         contarNumeros();
         animarLinhaTempo();
-        // Sem internet, mostra a página offline.html em vez do erro do navegador
         if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js');
 
     });

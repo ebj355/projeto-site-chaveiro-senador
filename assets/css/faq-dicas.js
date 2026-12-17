@@ -1,8 +1,4 @@
-/**
- * FAQ e Dicas: busca, filtro por assunto e abrir/fechar.
- * Usado por chaveiro-maua.html (FAQ) e chaveiro-diadema.html (Dicas).
- * Sem a busca e os filtros a página continua funcionando: tudo abre e fecha sozinho.
- */
+
 (function () {
     'use strict';
 
@@ -24,7 +20,6 @@
     var plural = raiz.getAttribute('data-pg-plural') || 'itens';
     var categoria = 'todas';
 
-    /** Minúsculas e sem acento, para "chave codificada" achar "Chave Codificada". */
     function normalizar(texto) {
         texto = (texto || '').toLowerCase();
         if (texto.normalize) texto = texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -33,9 +28,7 @@
 
     itens.forEach(function (item) { item.pgTexto = normalizar(item.textContent); });
 
-    /** Mostra só o que combina com o assunto escolhido e com o que foi digitado. */
     function aplicar() {
-        // Palavras com 5 letras ou mais perdem a última (singular/plural, feminino/masculino): "trancada" acha "trancado".
         var termos = normalizar(campo ? campo.value : '').split(/\s+/).filter(Boolean).map(function (termo) {
             return termo.length > 4 ? termo.slice(0, -1) : termo;
         });
@@ -63,7 +56,6 @@
         if (vazio) vazio.hidden = visiveis !== 0;
         todas.forEach(function (botao) { botao.hidden = categoria === 'todas' && !termos.length; });
 
-        // Achou só uma pergunta? Já abre a resposta.
         if (exclusivo && termos.length && visiveis === 1 && ultimo && ultimo.tagName === 'DETAILS') {
             ultimo.open = true;
         }
@@ -79,7 +71,6 @@
         aplicar();
     }
 
-    // Clicar no assunto mostra só ele; clicar de novo volta a mostrar tudo.
     chips.forEach(function (chip) {
         chip.addEventListener('click', function () {
             var quer = chip.getAttribute('data-pg-chip');
@@ -104,7 +95,6 @@
         });
     });
 
-    // FAQ: abrir uma pergunta fecha a que estava aberta.
     if (exclusivo) {
         itens.forEach(function (item) {
             if (item.tagName !== 'DETAILS') return;
@@ -115,7 +105,6 @@
         });
     }
 
-    // Link direto para uma pergunta (ex.: chaveiro-maua.html#faq-3)
     var alvo = location.hash && document.getElementById(location.hash.slice(1));
     if (alvo && alvo.hasAttribute('data-pg-item')) {
         if (alvo.tagName === 'DETAILS') alvo.open = true;

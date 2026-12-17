@@ -2,15 +2,12 @@
 <html lang="pt-BR">
     <head>
         <meta charset="UTF-8" />
-        <!-- PÁGINA QUEM SOMOS - SOBRE A EMPRESA -->
 
         <link rel="icon" type="image/webp" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-        <!-- SEO Meta Tags -->
         <meta name="theme-color" content="#1a1d1c" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-perto-de-mim-santo-andre.html" />
@@ -25,7 +22,6 @@
             name="description"
             content="Conheça o Chaveiro e Carimbos Senador, na Rua Senador Flaquer, em Santo André: serviços residenciais, automotivos e comerciais."
         />
-        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
         <meta name="geo.position" content="-23.6628;-46.5324" />
         <meta name="geo.region" content="BR-SP" />
         <meta name="geo.placename" content="Santo André" />
@@ -34,15 +30,11 @@
         <meta name="author" content="Chaveiro e Carimbos Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-perto-de-mim-santo-andre.html" />
 
-        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
         <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a" fetchpriority="high" />
 
-        <!-- Remix Icon -->
         <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
-        <!-- Google Fonts -->
 
-        <!-- Estilos: site.min.css?v=1g e tailwind.min.css?v=1g (utilitários gerados por -->
         <link rel="stylesheet" href="assets/css/site.min.css?v=20261214ig" />
         <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261213ag" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -51,12 +43,11 @@
     <link rel="stylesheet" href="assets/css/paginas.css?v=6" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=20261217">
 <link rel="stylesheet" href="assets/css/justificado.css?v=40">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Locksmith", "name": "Chaveiro e Carimbos Senador", "url": "https://chaveirosenador.com.br/chaveiro-perto-de-mim-santo-andre.html", "telephone": "+55-11-4994-2568", "address": {"@type": "PostalAddress", "streetAddress": "Rua Senador Flaquer, 561", "addressLocality": "Santo André", "addressRegion": "SP", "postalCode": "09010-060", "addressCountry": "BR"}, "openingHours": ["Mo-Fr 08:00-22:00", "Sa 08:00-16:00"]}</script>
 </head>
     <body class="nv">
-        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
         <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
-            <!-- HEADER FIXO -->
             <header
                 class="menu-header fixed top-0 left-0 right-0 z-50 w-full"
                 style="
@@ -70,7 +61,6 @@
             >
                 <div class="w-full h-full px-4 sm:px-6 lg:px-8" style="max-width: 100%; margin: 0 auto; height: 100%">
                     <div class="flex items-center justify-between h-full w-full" style="height: 100%; align-items: center">
-                        <!-- Logo e nome (link para a página inicial) -->
                         <div
                             class="flex items-center gap-2 flex-shrink-0 min-w-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
@@ -92,7 +82,6 @@
                                 >
                             </a>
                         </div>
-                        <!-- Navegação principal (somente desktop) -->
                         <nav
                             class="hidden lg:flex items-center gap-3 xl:gap-4 flex-1 justify-center px-2"
                             aria-label="Navegação principal"
@@ -130,12 +119,10 @@
                                 >Contato</a
                             >
                         </nav>
-                        <!-- Ações à direita -->
                         <div
                             class="flex items-center gap-2 lg:gap-3 flex-shrink-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
                         >
-                            <!-- Botão do menu mobile (controlado por assets/js/site.js) -->
                             <button
                                 id="mobile-menu-button"
                                 type="button"
@@ -150,7 +137,6 @@
                     </div>
                 </div>
             </header>
-            <!-- Menu mobile suspenso: abre abaixo do header (max-height animado pelo JS) -->
             <div
                 id="mobile-menu"
                 class="lg:hidden fixed top-16 left-0 right-0 bg-[#1a1d1c] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
@@ -190,9 +176,7 @@
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
-                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
                 <main id="conteudo" tabindex="-1">
-                <!-- BANNER "SOBRE NÓS" -->
                 <section
                     class="nv-interno relative w-full h-[260px] sm:h-[400px] md:h-[500px] overflow-hidden bg-cover bg-center"
                     style="
@@ -206,19 +190,15 @@
                                 <h1 class="text-[2rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 sm:mb-4">Quem Somos</h1>
                                 <p class="text-base sm:text-xl md:text-2xl text-white/90">O <strong>chaveiro perto de você em Santo André</strong>, há 46 anos na Rua Senador Flaquer, 561.</p>
                             </div>
-                            <!-- Linha Laranja Vertical Separadora -->
                             <div class="absolute right-0 top-0 bottom-0 w-1 bg-yellow-400 z-20"></div>
                         </div>
                     </div>
                 </section>
 
-                <!-- APRESENTAÇÃO DA EMPRESA -->
                 <section class="cor-claro py-10 md:py-16 bg-white">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
-                            <!-- Coluna Esquerda - Texto -->
                             <div class="space-y-8 relative sobre-texto">
-                                <!-- Background com chaves (opcional, pode usar uma imagem de fundo) -->
                                 <div class="space-y-6">
                                     <p class="text-yellow-800 font-bold text-sm uppercase tracking-wider">SOBRE NÓS</p>
                                     <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight uppercase">CHAVEIRO RESIDENCIAL E AUTOMOTIVO EM SANTO ANDRÉ</h2>
@@ -239,9 +219,7 @@
                                 </div>
                             </div>
 
-                            <!-- Coluna Direita - Imagem e Caixas -->
                             <div class="relative">
-                                <!-- Foto Principal do Profissional -->
                                 <div class="relative h-64 sm:h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl mb-8">
                                     <img loading="lazy"
                                         alt="Loja do Chaveiro e Carimbos Senador em Santo André"
@@ -249,9 +227,7 @@
                                         src="imagens/loja-chaveiro-senador-santo-andre.webp?v=20261212a" width="800" height="600" decoding="async" />
                                 </div>
 
-                                <!-- Caixas de Visão e Valores - Sobrepostas na Imagem -->
                                 <div class="visao-valores grid grid-cols-1 md:grid-cols-2 gap-6 -mt-16 md:-mt-20 relative z-10 px-4">
-                                    <!-- Caixa Visão -->
                                     <div class="bg-white rounded-2xl p-6 shadow-xl border-2 border-gray-100">
                                         <div class="flex items-center gap-3 mb-4">
                                             <div class="w-12 h-12 bg-yellow-400 icone-caixa flex items-center justify-center">
@@ -262,7 +238,6 @@
                                         <p class="text-gray-700 leading-relaxed text-left">Ser lembrado em Santo André e no ABC como o chaveiro que resolve bem e deixa o cliente satisfeito.</p>
                                     </div>
 
-                                    <!-- Caixa Valores -->
                                     <div class="bg-white rounded-2xl p-6 shadow-xl border-2 border-gray-100">
                                         <div class="flex items-center gap-3 mb-4">
                                             <div class="w-12 h-12 bg-yellow-400 icone-caixa flex items-center justify-center">
@@ -278,23 +253,19 @@
                     </div>
                 </section>
 
-                <!-- LINHA DO TEMPO DE SERVIÇOS -->
                 <section class="cor-menta py-14 md:py-24 bg-gray-100">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="mt-20">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-gray-900 text-center mb-10 md:mb-16">Serviços de chaveiro em Santo André</h2>
 
                             <div class="linha-zigzag relative max-w-5xl mx-auto">
-                                <!-- Linha Vertical Conectando os Serviços -->
                                 <div
                                     class="absolute left-1/2 transform -translate-x-1/2 h-full hidden md:block linha-tempo-divisoria"
                                     style="top: 0; height: calc(100% - 80px)"
                                 ></div>
 
-                                <!-- Serviço 1: Chaveiro -->
                                 <div class="relative mb-16 md:mb-20">
                                     <div class="flex flex-col md:flex-row items-center gap-8">
-                                        <!-- Imagem à Esquerda -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end relative">
                                             <div class="relative z-30 w-full max-w-md">
                                                 <img
@@ -303,13 +274,11 @@
                                                     src="imagens/fachada-chaveiro-senador-santo-andre.webp?v=20261212a"
                                                     width="595" height="664" loading="lazy" decoding="async" />
                                             </div>
-                                            <!-- Nó Circular -->
                                             <div
                                                 class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow-lg hidden md:block z-10"
                                                 style="top: 50%"
                                             ></div>
                                         </div>
-                                        <!-- Texto à Direita -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Chaveiro</h3>
@@ -319,17 +288,14 @@
                                     </div>
                                 </div>
 
-                                <!-- Serviço 2: Afiação -->
                                 <div class="relative mb-16 md:mb-20">
                                     <div class="flex flex-col md:flex-row items-center gap-8">
-                                        <!-- Texto à Esquerda -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end order-2 md:order-1">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Afiação</h3>
                                                 <p class="text-lg text-gray-700 leading-relaxed text-left">Afiamos facas de cozinha, tesouras, alicates e ferramentas de jardinagem.</p>
                                             </div>
                                         </div>
-                                        <!-- Imagem à Direita -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start relative order-1 md:order-2">
                                             <div class="relative z-30 w-full max-w-md">
                                                 <img
@@ -338,7 +304,6 @@
                                                     src="imagens/afiacao-de-faca-santo-andre.webp?v=20261212a"
                                                     width="640" height="480" loading="lazy" decoding="async" />
                                             </div>
-                                            <!-- Nó Circular -->
                                             <div
                                                 class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow-lg hidden md:block z-10"
                                                 style="top: 50%"
@@ -347,10 +312,8 @@
                                     </div>
                                 </div>
 
-                                <!-- Serviço 3: Confecção de Carimbos -->
                                 <div class="relative mb-16 md:mb-20">
                                     <div class="flex flex-col md:flex-row items-center gap-8">
-                                        <!-- Imagem à Esquerda -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-end relative">
                                             <div class="relative z-30 w-full max-w-md">
                                                 <img
@@ -359,13 +322,11 @@
                                                     src="imagens/carimbos-santo-andre.webp?v=20261212a"
                                                     width="800" height="592" loading="lazy" decoding="async" />
                                             </div>
-                                            <!-- Nó Circular -->
                                             <div
                                                 class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-600 rounded-full border-4 border-white shadow-lg hidden md:block z-10"
                                                 style="top: 50%"
                                             ></div>
                                         </div>
-                                        <!-- Texto à Direita -->
                                         <div class="w-full md:w-1/2 flex justify-center md:justify-start">
                                             <div class="max-w-md">
                                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Confecção de Carimbos</h3>
@@ -388,7 +349,6 @@
                     </div>
                 </section>
 
-                <!-- POR QUE ESCOLHER O CHAVEIRO SENADOR -->
                 <section class="cor-claro areas" aria-labelledby="areas-titulo"><h2 id="areas-titulo">Bairros atendidos em Santo André</h2><div class="areas-busca" role="search" hidden><input type="search" aria-label="Pesquisar bairro" placeholder="Digite o seu bairro" autocomplete="off"><button type="button" aria-controls="lista-bairros">Ver todos os bairros</button><p aria-live="polite"></p></div><ul id="lista-bairros"><li><a href="chaveiro-jardim-santo-andre.html">Bairro Jardim</a></li><li><a href="chaveiro-bangu-santo-andre.html">Bangu</a></li><li><a href="chaveiro-campestre-santo-andre.html">Campestre</a></li><li><a href="chaveiro-casa-branca-santo-andre.html">Casa Branca</a></li><li><a href="chaveiro-cata-preta-santo-andre.html">Cata Preta</a></li><li><a href="chaveiro-centreville-santo-andre.html">Centreville</a></li><li><a href="chaveiro-centro-santo-andre.html">Centro</a></li><li><a href="chaveiro-cidade-recreio-da-borda-do-campo-santo-andre.html">Cidade Recreio da Borda do Campo</a></li><li><a href="chaveiro-cidade-sao-jorge-santo-andre.html">Cidade São Jorge</a></li><li><a href="chaveiro-condominio-maracana-santo-andre.html">Condomínio Maracanã</a></li><li><a href="chaveiro-jardim-aclimacao-santo-andre.html">Jardim Aclimação</a></li><li><a href="chaveiro-jardim-alvorada-santo-andre.html">Jardim Alvorada</a></li><li><a href="chaveiro-jardim-alzira-franco-santo-andre.html">Jardim Alzira Franco</a></li><li><a href="chaveiro-jardim-ana-maria-santo-andre.html">Jardim Ana Maria</a></li><li><a href="chaveiro-jardim-bela-vista-santo-andre.html">Jardim Bela Vista</a></li><li><a href="chaveiro-jardim-bom-pastor-santo-andre.html">Jardim Bom Pastor</a></li><li><a href="chaveiro-jardim-cristiane-santo-andre.html">Jardim Cristiane</a></li><li><a href="chaveiro-jardim-das-maravilhas-santo-andre.html">Jardim das Maravilhas</a></li><li><a href="chaveiro-jardim-do-estadio-santo-andre.html">Jardim do Estádio</a></li><li><a href="chaveiro-jardim-guarara-santo-andre.html">Jardim Guarará</a></li><li><a href="chaveiro-jardim-ipanema-santo-andre.html">Jardim Ipanema</a></li><li><a href="chaveiro-jardim-irene-santo-andre.html">Jardim Irene</a></li><li><a href="chaveiro-jardim-itapoan-santo-andre.html">Jardim Itapoan</a></li><li><a href="chaveiro-jardim-jamaica-santo-andre.html">Jardim Jamaica</a></li><li><a href="chaveiro-jardim-las-vegas-santo-andre.html">Jardim Las Vegas</a></li><li><a href="chaveiro-jardim-marek-santo-andre.html">Jardim Marek</a></li><li><a href="chaveiro-jardim-milena-santo-andre.html">Jardim Milena</a></li><li><a href="chaveiro-jardim-ocara-santo-andre.html">Jardim Ocara</a></li><li><a href="chaveiro-jardim-oriental-santo-andre.html">Jardim Oriental</a></li><li><a href="chaveiro-jardim-paraiso-santo-andre.html">Jardim Paraíso</a></li><li><a href="chaveiro-jardim-rina-santo-andre.html">Jardim Rina</a></li><li><a href="chaveiro-jardim-riviera-santo-andre.html">Jardim Riviera</a></li><li><a href="chaveiro-jardim-santa-cristina-santo-andre.html">Jardim Santa Cristina</a></li><li><a href="chaveiro-jardim-santo-alberto-santo-andre.html">Jardim Santo Alberto</a></li><li><a href="chaveiro-jardim-santo-andre-santo-andre.html">Jardim Santo André</a></li><li><a href="chaveiro-jardim-santo-antonio-santo-andre.html">Jardim Santo Antônio</a></li><li><a href="chaveiro-jardim-stella-santo-andre.html">Jardim Stella</a></li><li><a href="chaveiro-jardim-telles-de-menezes-santo-andre.html">Jardim Telles de Menezes</a></li><li><a href="chaveiro-jardim-utinga-santo-andre.html">Jardim Utinga</a></li><li><a href="chaveiro-jardim-vila-rica-santo-andre.html">Jardim Vila Rica</a></li><li><a href="chaveiro-paraiso-santo-andre.html">Paraíso</a></li><li><a href="chaveiro-paranapiacaba-santo-andre.html">Paranapiacaba</a></li><li><a href="chaveiro-parque-bandeirante-santo-andre.html">Parque Bandeirante</a></li><li><a href="chaveiro-parque-capuava-santo-andre.html">Parque Capuava</a></li><li><a href="chaveiro-parque-das-nacoes-santo-andre.html">Parque das Nações</a></li><li><a href="chaveiro-parque-erasmo-assuncao-santo-andre.html">Parque Erasmo Assunção</a></li><li><a href="chaveiro-parque-gerassi-santo-andre.html">Parque Gerassi</a></li><li><a href="chaveiro-parque-industriario-santo-andre.html">Parque Industriário</a></li><li><a href="chaveiro-parque-jacatuba-santo-andre.html">Parque Jaçatuba</a></li><li><a href="chaveiro-parque-joao-ramalho-santo-andre.html">Parque João Ramalho</a></li><li><a href="chaveiro-parque-marajoara-santo-andre.html">Parque Marajoara</a></li><li><a href="chaveiro-parque-miami-santo-andre.html">Parque Miami</a></li><li><a href="chaveiro-parque-novo-oratorio-santo-andre.html">Parque Novo Oratório</a></li><li><a href="chaveiro-parque-oratorio-santo-andre.html">Parque Oratório</a></li><li><a href="chaveiro-pinheirinho-santo-andre.html">Pinheirinho</a></li><li><a href="chaveiro-santa-maria-santo-andre.html">Santa Maria</a></li><li><a href="chaveiro-santa-teresinha-santo-andre.html">Santa Teresinha</a></li><li><a href="chaveiro-silveira-santo-andre.html">Silveira</a></li><li><a href="chaveiro-sitio-dos-vianas-santo-andre.html">Sítio dos Vianas</a></li><li><a href="chaveiro-utinga-santo-andre.html">Utinga</a></li><li><a href="chaveiro-varzea-do-tamanduatei-santo-andre.html">Várzea do Tamanduateí</a></li><li><a href="chaveiro-vila-alice-santo-andre.html">Vila Alice</a></li><li><a href="chaveiro-vila-alpina-santo-andre.html">Vila Alpina</a></li><li><a href="chaveiro-vila-alto-de-santo-andre-santo-andre.html">Vila Alto de Santo André</a></li><li><a href="chaveiro-vila-alzira-santo-andre.html">Vila Alzira</a></li><li><a href="chaveiro-vila-america-santo-andre.html">Vila América</a></li><li><a href="chaveiro-vila-apiai-santo-andre.html">Vila Apiaí</a></li><li><a href="chaveiro-vila-aquilino-santo-andre.html">Vila Aquilino</a></li><li><a href="chaveiro-vila-assuncao-santo-andre.html">Vila Assunção</a></li><li><a href="chaveiro-vila-bastos-santo-andre.html">Vila Bastos</a></li><li><a href="chaveiro-vila-bela-vista-santo-andre.html">Vila Bela Vista</a></li><li><a href="chaveiro-vila-boa-vista-santo-andre.html">Vila Boa Vista</a></li><li><a href="chaveiro-vila-camilopolis-santo-andre.html">Vila Camilópolis</a></li><li><a href="chaveiro-vila-cecilia-maria-santo-andre.html">Vila Cecília Maria</a></li><li><a href="chaveiro-vila-clarice-santo-andre.html">Vila Clarice</a></li><li><a href="chaveiro-vila-curuca-santo-andre.html">Vila Curuçá</a></li><li><a href="chaveiro-vila-dora-santo-andre.html">Vila Dora</a></li><li><a href="chaveiro-vila-eldizia-santo-andre.html">Vila Eldízia</a></li><li><a href="chaveiro-vila-floresta-santo-andre.html">Vila Floresta</a></li><li><a href="chaveiro-vila-francisco-matarazzo-santo-andre.html">Vila Francisco Matarazzo</a></li><li><a href="chaveiro-vila-gilda-santo-andre.html">Vila Gilda</a></li><li><a href="chaveiro-vila-guaraciaba-santo-andre.html">Vila Guaraciaba</a></li><li><a href="chaveiro-vila-guarani-santo-andre.html">Vila Guarani</a></li><li><a href="chaveiro-vila-guarara-santo-andre.html">Vila Guarará</a></li><li><a href="chaveiro-vila-guiomar-santo-andre.html">Vila Guiomar</a></li><li><a href="chaveiro-vila-helena-santo-andre.html">Vila Helena</a></li><li><a href="chaveiro-vila-homero-thon-santo-andre.html">Vila Homero Thon</a></li><li><a href="chaveiro-vila-humaita-santo-andre.html">Vila Humaitá</a></li><li><a href="chaveiro-vila-joao-ramalho-santo-andre.html">Vila João Ramalho</a></li><li><a href="chaveiro-vila-junqueira-santo-andre.html">Vila Junqueira</a></li><li><a href="chaveiro-vila-leopoldina-santo-andre.html">Vila Leopoldina</a></li><li><a href="chaveiro-vila-linda-santo-andre.html">Vila Linda</a></li><li><a href="chaveiro-vila-lucinda-santo-andre.html">Vila Lucinda</a></li><li><a href="chaveiro-vila-lutecia-santo-andre.html">Vila Lutécia</a></li><li><a href="chaveiro-vila-luzita-santo-andre.html">Vila Luzita</a></li><li><a href="chaveiro-vila-marina-santo-andre.html">Vila Marina</a></li><li><a href="chaveiro-vila-mazzei-santo-andre.html">Vila Mazzei</a></li><li><a href="chaveiro-vila-metalurgica-santo-andre.html">Vila Metalúrgica</a></li><li><a href="chaveiro-vila-palmares-santo-andre.html">Vila Palmares</a></li><li><a href="chaveiro-vila-pires-santo-andre.html">Vila Pires</a></li><li><a href="chaveiro-vila-principe-de-gales-santo-andre.html">Vila Príncipe de Gales</a></li><li><a href="chaveiro-vila-progresso-santo-andre.html">Vila Progresso</a></li><li><a href="chaveiro-vila-sacadura-cabral-santo-andre.html">Vila Sacadura Cabral</a></li><li><a href="chaveiro-vila-santa-teresa-santo-andre.html">Vila Santa Teresa</a></li><li><a href="chaveiro-vila-sao-pedro-santo-andre.html">Vila São Pedro</a></li><li><a href="chaveiro-vila-scarpelli-santo-andre.html">Vila Scarpelli</a></li><li><a href="chaveiro-vila-suica-santo-andre.html">Vila Suíça</a></li><li><a href="chaveiro-vila-tibirica-santo-andre.html">Vila Tibiriçá</a></li><li><a href="chaveiro-vila-valparaiso-santo-andre.html">Vila Valparaíso</a></li><li><a href="chaveiro-vila-vitoria-santo-andre.html">Vila Vitória</a></li></ul></section>
 <section class="faixa-verde porque">
                     <style>
@@ -491,7 +451,6 @@
             
 </main>
 
-                <!-- RODAPÉ -->
                 <footer class="rodape-novo">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="rn-grid">
@@ -522,7 +481,6 @@
                             </div>
                             <div class="rn-col">
                                 <h3 class="rn-titulo">Contato</h3>
-                                <!-- Botões de contato: Ligar e WhatsApp, sem expor os números na tela -->
                                 <div class="rn-botoes">
                                     <a href="#" data-c="ligar" class="rodape-botao rodape-botao-ligar" aria-label="Ligar agora para o Chaveiro e Carimbos Senador">
                                         <i class="ri-phone-fill" aria-hidden="true"></i>Ligar agora
@@ -541,14 +499,12 @@
             </div>
         </div>
 
-        <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
         <aside aria-label="Atendimento pelo WhatsApp">
             <a href="#" data-c="whats" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
                 <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
             </a>
         </aside>
 
-        <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
         <script src="assets/js/site.min.js?v=20261214j" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">

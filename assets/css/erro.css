@@ -1,4 +1,3 @@
-/* Páginas 404, 500 e sem internet, com as cores e fontes do site */
 @font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap; src: url('../fonts/bricolage.woff2') format('woff2'); }
 
@@ -14,12 +13,10 @@ main { position: relative; flex: 1; display: flex; flex-direction: column; align
 h1 { margin: 0 0 12px; color: var(--chave); font: 800 clamp(2rem, 7vw, 3.25rem)/1.05 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
 p { max-width: 30rem; margin: 0 auto; text-wrap: pretty; }
 
-/* Mascote sobre o círculo amarelo, como no topo do site */
 .mascote { position: relative; flex: none; width: min(13rem, 55vw); aspect-ratio: 1; }
 .mascote::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: var(--chave); }
 .mascote img { position: absolute; bottom: 0; left: 50%; width: auto; height: 108%; transform: translateX(-50%); }
 
-/* Recorte de dentes de chave */
 main::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
     clip-path: polygon(0 100%, 0 40%, 6% 40%, 9% 100%, 12% 0, 17% 0, 20% 65%, 24% 65%, 27% 15%, 33% 15%, 36% 100%, 41% 30%, 46% 30%, 49% 80%, 53% 80%, 56% 0, 61% 0, 64% 55%, 69% 55%, 72% 100%, 76% 20%, 82% 20%, 85% 70%, 90% 70%, 93% 35%, 100% 35%, 100% 100%); }
 footer { background: var(--nevoa); color: var(--tinta); padding: 14px 24px 20px; text-align: center; font-size: .9rem; font-weight: 600; }
@@ -36,7 +33,6 @@ footer { background: var(--nevoa); color: var(--tinta); padding: 14px 24px 20px;
     .mascote { width: 22rem; }
 }
 
-/* ===== 404 e 500: fechadura no lugar do zero, selo e atalhos ===== */
 :root { --fundo: #12351f; }
 body[class] header { border-bottom: 3px solid var(--chave); }
 body[class] main { overflow: hidden; flex-wrap: wrap; align-content: center; padding-bottom: 72px; isolation: isolate; }

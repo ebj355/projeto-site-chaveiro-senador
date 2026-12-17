@@ -1,20 +1,14 @@
-/* Textos corridos justificados em todo o site */
 p,li,dd{text-align:justify!important;-webkit-hyphens:auto;hyphens:auto}
-/* textos curtos sob título centralizado: centralizados, sem esticar as palavras */
 .text-center p,p.text-center,.fim p,.pg-vazio p,.pg-final p{text-align:center!important;text-wrap:pretty;-webkit-hyphens:manual;hyphens:manual}
-/* textos curtos de selo, menu e destaques continuam como estavam */
 nav li,.nv-tipos li,.selo,.rn-copy,.contato-destaques p{text-align:center!important;-webkit-hyphens:manual;hyphens:manual}
 nav li{text-align:left!important}
-/* cartão-botão "Ver meu modelo" no carrossel de montadoras */
 #brands a.cartao-modelo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1.5rem .5rem;border-radius:1rem;background:#facc15;color:#14201a;font-weight:800;line-height:1.25;text-align:center;text-decoration:none;box-shadow:0 10px 15px -3px rgba(0,0,0,.25);transition:transform .3s}
 #brands a.cartao-modelo i{display:flex;align-items:center;justify-content:center;width:4rem;height:4rem;border-radius:50%;background:#12351f;color:#fff;font-size:2rem}
 #brands a.cartao-modelo:hover{transform:translateY(-.5rem)}
 #brands a.cartao-modelo:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:1023px){#brands a.cartao-modelo{grid-column:1/-1;flex-direction:row;padding:.75rem}#brands a.cartao-modelo i{width:2.5rem;height:2.5rem;font-size:1.25rem}}
 @media(min-width:1024px){#brands .grid.gap-6:has(.cartao-modelo){grid-template-columns:repeat(7,minmax(0,1fr));gap:.75rem}#brands .grid.gap-6:has(.cartao-modelo)>div{padding-inline:.5rem}}
-/* texto de abertura alinhado à esquerda */
 p.txt-esq.txt-esq{text-align:left!important;-webkit-hyphens:manual;hyphens:manual}
-/* selos abrem por cima, sem esticar o cartão nem a foto (só com a foto ao lado) */
 @media(min-width:1024px){
 #about .shadow-2xl.grid{overflow:visible}
 #about .shadow-2xl.grid>.relative{overflow:hidden;border-radius:1.5rem 0 0 1.5rem}
@@ -23,7 +17,6 @@ p.txt-esq.txt-esq{text-align:left!important;-webkit-hyphens:manual;hyphens:manua
 #about .itens-confianca details[open]{z-index:30}
 #about .itens-confianca details>p{position:absolute;left:0;right:0;top:calc(100% - .5rem);z-index:20;margin:0;padding:.75rem 1rem 1rem;background:#fff;border:1px solid #15803d;border-radius:0 0 1rem 1rem;box-shadow:0 12px 24px rgba(0,0,0,.18)}
 }
-/* populares x alto padrão: faixa clara logo depois das montadoras */
 .faixas-secao{background:#f7f8f8;padding:3rem 1rem}
 .faixas-carro{display:grid;grid-template-columns:1fr 1fr;max-width:72rem;margin:0 auto}
 .faixas-carro>div{padding:0 2.5rem;color:#14201a}
@@ -31,7 +24,6 @@ p.txt-esq.txt-esq{text-align:left!important;-webkit-hyphens:manual;hyphens:manua
 .faixas-carro h3{margin:0 0 .75rem;padding-top:.75rem;border-top:4px solid #facc15;font-size:1.35rem;font-weight:800;color:#12351f}
 .faixas-carro p{margin:0;font-size:1.05rem;line-height:1.75;color:#374151;text-align:left!important;-webkit-hyphens:manual;hyphens:manual}
 @media(max-width:767px){.faixas-carro{grid-template-columns:1fr;gap:2rem}.faixas-carro>div{padding:0}.faixas-carro>div+div{border-left:0}}
-/* lista de bairros atendidos */
 .areas{padding:3rem 1.25rem;background:#f7f8f8;text-align:center}
 .areas h2{margin:0 0 1.5rem;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:#12351f}
 .areas ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem;max-width:64rem;margin:0 auto;padding:0;list-style:none}
@@ -52,12 +44,10 @@ p.txt-esq.txt-esq{text-align:left!important;-webkit-hyphens:manual;hyphens:manua
 .mais-bairro .bloco img{object-fit:contain;background:#fff}
 .areas p a{display:inline-block;height:auto;padding:.7rem 1.25rem}
 
-/* texto de abertura das páginas de bairro */
 .sv .abre-bairro p{font-size:1.125rem;line-height:1.75;max-width:none;margin:0 0 14px}
 .sv .abre-bairro p:last-child{margin-bottom:0}
 .sv .abre-bairro + .faixa{padding-top:0}
 
-/* "Como pedir": mesmo visual da página de chaveiro automotivo */
 .sv section:has(ol.passos) h2.titulo{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.08;color:#14211b;margin:0 0 1.25rem}
 .sv section:has(ol.passos) h2.titulo span{color:#15803d}
 .sv ol.passos{grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;align-items:start}
@@ -68,10 +58,8 @@ p.txt-esq.txt-esq{text-align:left!important;-webkit-hyphens:manual;hyphens:manua
 @media (max-width:999px){.sv section:has(ol.passos) .duas{grid-template-columns:1fr}}
 @media (max-width:759px){.sv ol.passos{grid-template-columns:1fr;gap:1.25rem}}
 
-/* "Ver todos os bairros" centralizado: a regra de justificar parágrafos o jogava para a esquerda */
 body main .sv .areas p{text-align:center!important}
 
-/* páginas de bairro: fundos alternados com as cores da marca */
 .sv:has(.abre-bairro) .abre-bairro{background:#f7f8f8!important}
 .sv:has(.abre-bairro) .abre-bairro + .faixa{background:#e4efe7!important;padding-top:3.5rem;padding-bottom:3.5rem}
 .sv:has(.abre-bairro) .mais-bairro{background:#fbfcfb!important}
@@ -86,7 +74,6 @@ body main .sv .areas p{text-align:center!important}
 .sv:has(.abre-bairro) .perguntas details{background:#fff}
 .sv:has(.abre-bairro) .areas{background:#e4efe7!important}
 
-/* fundos alternados com as cores da marca (mesma paleta das páginas de bairro) */
 body main section.cor-claro{background:#f7f8f8!important}
 body main section.cor-menta{background:#e4efe7!important}
 body main section.cor-amarelo{background:#e4efe7!important}
@@ -99,13 +86,11 @@ body main .sv .ver-servicos{text-align:center!important;margin:2rem 0 0}
 body main .sv .ver-servicos a{display:inline-block;padding:.85rem 1.75rem;border-radius:.75rem;background:#12351f;color:#fff;font-weight:700;text-decoration:none}
 body main .sv .ver-servicos a:hover,body main .sv .ver-servicos a:focus-visible{background:#facc15;color:#12351f}
 
-/* 3 servicos + cartao "ver mais" */
 body main .sv .outros:has(>a.mais),body main .cx .cx-outros{grid-template-columns:repeat(4,1fr)}
 body main .outros a.mais,body main .cx-outros a.mais{display:flex;align-items:center;justify-content:center;text-align:center;padding:1.25rem;border-radius:1rem;border:0;background:#12351f;color:#ffcc14;font-weight:800;font-size:1.1rem;line-height:1.4}
 @media(max-width:700px){body main .sv .outros:has(>a.mais),body main .cx .cx-outros{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){body main .cx .cx-outros a:not(.mais){line-height:1.3;padding-bottom:.75rem}body main .cx .cx-outros img{margin-bottom:.75rem}}
 
-/* modelos das paginas de montadora */
 body main .sv ul.modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1rem;list-style:none;padding:0;margin:1.75rem 0 0}
 body main .sv ul.modelos li{margin:0;padding:0}
 body main .sv ul.modelos a{display:block;height:100%;padding:1.1rem 1.25rem;border-radius:1rem;background:#12351f;color:#facc15;font-weight:800;font-size:1.15rem;line-height:1.25;text-align:left;text-decoration:none}

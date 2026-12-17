@@ -2,15 +2,12 @@
 <html lang="pt-BR">
     <head>
         <meta charset="UTF-8" />
-        <!-- PÁGINA BAIRRO - VILA FLORESTA -->
 
         <link rel="icon" type="image/webp" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-        <!-- SEO Meta Tags -->
         <meta name="theme-color" content="#1a1d1c" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-vila-floresta-santo-andre.html" />
@@ -25,7 +22,6 @@
             name="description"
             content="Chaveiro na Vila Floresta: chave codificada, chave perdida de carro e cópia de chaves. Loja no Centro de Santo André. Chame no WhatsApp."
         />
-        <!-- Localização da loja para buscadores (SEO local): mesmas coordenadas do JSON-LD da página inicial -->
         <meta name="geo.position" content="-23.6628;-46.5324" />
         <meta name="geo.region" content="BR-SP" />
         <meta name="geo.placename" content="Santo André" />
@@ -33,16 +29,12 @@
         <meta name="author" content="Chaveiro e Carimbos Senador" />
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-vila-floresta-santo-andre.html" />
 
-        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
         <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a" fetchpriority="high" />
 
-        <!-- Remix Icon -->
         <link href="assets/vendor/remixicon/remixicon-site.css" rel="stylesheet" />
 
-        <!-- Google Fonts -->
         <link rel="preconnect" href="https://www.google.com" />
 
-        <!-- Estilos: site.min.css?v=1g e tailwind.min.css?v=1g (utilitários gerados por -->
         <link rel="stylesheet" href="assets/css/site.min.css?v=20261214ig" />
         <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261213ag" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -56,10 +48,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Chaveiro na Vila Floresta, Santo André", "serviceType": "Chaveiro", "areaServed": "Vila Floresta, Santo André", "provider": {"@type": "Locksmith", "name": "Chaveiro e Carimbos Senador", "telephone": "+55-11-4994-2568", "address": {"@type": "PostalAddress", "streetAddress": "Rua Senador Flaquer, 561", "addressLocality": "Santo André", "addressRegion": "SP", "addressCountry": "BR"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://chaveirosenador.com.br/chaveiro-em-santo-andre.html"}, {"@type": "ListItem", "position": 2, "name": "Vila Floresta", "item": "https://chaveirosenador.com.br/chaveiro-vila-floresta-santo-andre.html"}]}</script>
 </head>
     <body class="nv">
-        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
         <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
         <div id="root">
-            <!-- HEADER FIXO -->
             <header
                 class="menu-header fixed top-0 left-0 right-0 z-50 w-full"
                 style="
@@ -73,7 +63,6 @@
             >
                 <div class="w-full h-full px-4 sm:px-6 lg:px-8" style="max-width: 100%; margin: 0 auto; height: 100%">
                     <div class="flex items-center justify-between h-full w-full" style="height: 100%; align-items: center">
-                        <!-- Logo e nome (link para a página inicial) -->
                         <div
                             class="flex items-center gap-2 flex-shrink-0 min-w-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
@@ -95,7 +84,6 @@
                                 >
                             </a>
                         </div>
-                        <!-- Navegação principal (somente desktop) -->
                         <nav
                             class="hidden lg:flex items-center gap-3 xl:gap-4 flex-1 justify-center px-2"
                             aria-label="Navegação principal"
@@ -132,12 +120,10 @@
                                 >Contato</a
                             >
                         </nav>
-                        <!-- Ações à direita -->
                         <div
                             class="flex items-center gap-2 lg:gap-3 flex-shrink-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
                         >
-                            <!-- Botão do menu mobile (controlado por assets/js/site.js) -->
                             <button
                                 id="mobile-menu-button"
                                 type="button"
@@ -152,7 +138,6 @@
                     </div>
                 </div>
             </header>
-            <!-- Menu mobile suspenso: abre abaixo do header (max-height animado pelo JS) -->
             <div
                 id="mobile-menu"
                 class="lg:hidden fixed top-16 left-0 right-0 bg-[#1a1d1c] shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
@@ -191,7 +176,6 @@
                 </nav>
             </div>
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
-                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
                 <main id="conteudo" tabindex="-1">
 <article class="sv"><div class="migalha" role="navigation" aria-label="Você está em"><ol><li><a href="chaveiro-em-santo-andre.html">Início</a></li><li aria-current="page">Vila Floresta</li></ol></div>
 <div class="topo"><div class="dentro">
@@ -210,8 +194,8 @@
 </div><p class="ver-servicos"><a href="servicos-de-chaveiro-santo-andre.html">Ver todos os serviços</a></p></div></section>
 <section class="faixa quadro"><div class="dentro"><h2 class="titulo">Como pedir <span>o serviço</span></h2><p class="sub">São 46 anos de chaveiro, com loja na Rua Senador Flaquer. Você conta o caso e combina o valor antes de o serviço começar.</p><ol class="passos"><li>Chame no WhatsApp ou ligue.</li><li>Diga o que aconteceu e em que rua está.</li><li>Combine o atendimento e o valor antes de começar.</li></ol></div></section>
 <section class="faixa artigo mais-bairro"><div class="dentro"><h2 class="titulo">Antes de chamar o chaveiro na Vila Floresta</h2>
-<div class="bloco"><img src="imagens/chave-de-moto-santo-andre.png" alt="Chave codificada na Vila Floresta" loading="lazy" width="640" height="480"><div><h3>Como funciona a chave codificada</h3><p>Além do corte, a chave leva um chip que o carro precisa reconhecer. Uma cópia só no metal pode girar e mesmo assim não dar partida. Por isso o atendimento depende de marca, modelo e ano do veículo.</p><ul><li>Separe o documento do veículo</li><li>Traga a chave que ainda funciona</li><li>Procure o cartão com o código, se o carro veio com um</li></ul><p><a href="chave-codificada-santo-andre.html">Saiba mais sobre chave codificada</a></p></div></div>
-<div class="bloco"><img src="imagens/chave-com-chip-santo-andre.png" alt="Chave perdida de carro na Vila Floresta" loading="lazy" width="640" height="480"><div><h3>Perdi a única chave do carro</h3><p>Sem nenhuma chave, o trabalho começa pela identificação do veículo e do dono. Depois vem o corte e, nos modelos com chip, a programação. Quanto mais exatos o modelo e o ano, melhor a resposta.</p><ul><li>Tenha documento do veículo e seu</li><li>Informe onde o carro está parado</li><li>Diga se o carro tem alarme ou botão de partida</li></ul><p><a href="chave-perdida-de-carro-santo-andre.html">Saiba mais sobre chave perdida de carro</a></p></div></div>
+<div class="bloco"><img src="imagens/chave-de-moto-santo-andre.webp" alt="Chave codificada na Vila Floresta" loading="lazy" width="640" height="480"><div><h3>Como funciona a chave codificada</h3><p>Além do corte, a chave leva um chip que o carro precisa reconhecer. Uma cópia só no metal pode girar e mesmo assim não dar partida. Por isso o atendimento depende de marca, modelo e ano do veículo.</p><ul><li>Separe o documento do veículo</li><li>Traga a chave que ainda funciona</li><li>Procure o cartão com o código, se o carro veio com um</li></ul><p><a href="chave-codificada-santo-andre.html">Saiba mais sobre chave codificada</a></p></div></div>
+<div class="bloco"><img src="imagens/chave-com-chip-santo-andre.webp" alt="Chave perdida de carro na Vila Floresta" loading="lazy" width="640" height="480"><div><h3>Perdi a única chave do carro</h3><p>Sem nenhuma chave, o trabalho começa pela identificação do veículo e do dono. Depois vem o corte e, nos modelos com chip, a programação. Quanto mais exatos o modelo e o ano, melhor a resposta.</p><ul><li>Tenha documento do veículo e seu</li><li>Informe onde o carro está parado</li><li>Diga se o carro tem alarme ou botão de partida</li></ul><p><a href="chave-perdida-de-carro-santo-andre.html">Saiba mais sobre chave perdida de carro</a></p></div></div>
 <div class="bloco"><img src="imagens/copia-de-chaves-santo-andre.webp" alt="Cópia de chaves na Vila Floresta" loading="lazy" width="640" height="480"><div><h3>Cópia de chaves sem voltar para ajustar</h3><p>A cópia sai do desenho da chave que você traz. Se ela já está gasta, o desgaste vai junto para a nova. Por isso vale copiar da chave mais inteira da casa, aquela que abre sem precisar de jeitinho.</p><ul><li>Leve a chave que funciona melhor</li><li>Diga de qual porta ou cadeado ela é</li><li>Teste a cópia na fechadura assim que chegar</li></ul><p><a href="copia-de-chaves-santo-andre.html">Saiba mais sobre cópia de chaves</a></p></div></div>
 </div></section>
 
@@ -223,7 +207,6 @@
 </article>
 </main>
 
-                <!-- RODAPÉ -->
                 <footer class="rodape-novo">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="rn-grid">
@@ -272,14 +255,12 @@
             </div>
         </div>
 
-        <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
         <aside aria-label="Atendimento pelo WhatsApp">
             <a href="#" data-c="whats" target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Fale conosco pelo WhatsApp">
                 <i class="ri-whatsapp-fill" aria-hidden="true"></i><span>Fale conosco</span>
             </a>
         </aside>
 
-        <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
 
         <script src="assets/js/site.min.js?v=20261214j" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">

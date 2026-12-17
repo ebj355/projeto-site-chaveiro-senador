@@ -1,5 +1,0 @@
-/* Entrada do Tailwind: base (reset), componentes e utilitários.
-   O resultado minificado vai para assets/css/tailwind.min.css. */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;

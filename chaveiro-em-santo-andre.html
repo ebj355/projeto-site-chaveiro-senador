@@ -2,15 +2,12 @@
 <html lang="pt-BR">
     <head>
         <meta charset="UTF-8" />
-        <!-- PÁGINA PRINCIPAL - CHAVEIRO SENADOR -->
 
         <link rel="icon" type="image/webp" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-pequena.webp?v=20261212a" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <!-- Segurança: só carrega scripts do próprio site; fontes do Google e o mapa do Google como exceções -->
         <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-        <!-- SEO Meta Tags - Otimizadas para busca local em Santo André e ABC -->
         <meta name="theme-color" content="#1a1d1c" />
         <meta property="og:locale" content="pt_BR" />
         <title>Chaveiro em Santo André | Chaveiro e Carimbos Senador</title>
@@ -26,13 +23,11 @@
         <link rel="canonical" href="https://chaveirosenador.com.br/chaveiro-em-santo-andre.html" />
         <meta name="last-modified" content="2024-01-15" />
 
-        <!-- Geo Tags for Local SEO -->
         <meta name="geo.position" content="-23.6628;-46.5324" />
         <meta name="geo.region" content="BR-SP" />
         <meta name="geo.placename" content="Santo André" />
         <meta name="ICBM" content="-23.6628, -46.5324" />
 
-        <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://chaveirosenador.com.br/chaveiro-em-santo-andre.html" />
         <meta property="og:title" content="Chaveiro em Santo André | Chaveiro e Carimbos Senador" />
@@ -43,7 +38,6 @@
         <meta property="og:image" content="https://chaveirosenador.com.br/og-image.jpg" />
         <meta property="og:image:alt" content="Chaveiro e Carimbos Senador, serviços de chaveiro e carimbos em Santo André" />
 
-        <!-- Twitter -->
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://chaveirosenador.com.br/chaveiro-em-santo-andre.html" />
         <meta property="twitter:title" content="Chaveiro em Santo André | Chaveiro e Carimbos Senador - Serviços Profissionais no ABC" />
@@ -54,7 +48,6 @@
         <meta property="twitter:image" content="https://chaveirosenador.com.br/og-image.jpg" />
         <meta name="twitter:image:alt" content="Chaveiro e Carimbos Senador, serviços de chaveiro e carimbos em Santo André" />
 
-        <!-- Structured Data - LocalBusiness Schema -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -103,7 +96,6 @@
             }
         </script>
 
-        <!-- Structured Data - FAQPage Schema -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -137,19 +129,15 @@
             }
         </script>
 
-        <!-- A foto do topo é a maior coisa da tela: o navegador começa a baixá-la antes -->
         
-        <!-- Recursos críticos da primeira tela -->
         <link rel="preload" as="image" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-media-mobile.webp?v=20261213a" imagesrcset="imagens/chaveiro-e-carimbos-em-santo-andre-logo-media-mobile.webp?v=20261213a 1x, imagens/chaveiro-e-carimbos-em-santo-andre-logo-media-mobile-2x.webp?v=20261213a 2x" media="(max-width: 767px)" fetchpriority="high" />
         <link rel="preload" as="image" href="imagens/chaveiro-e-carimbos-em-santo-andre-logo-media.webp?v=20261212a" media="(min-width: 768px)" fetchpriority="high" />
         <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal-mobile.webp?v=20261213a" media="(max-width: 767px)" fetchpriority="high" />
         <link rel="preload" as="image" href="imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a" media="(min-width: 768px)" fetchpriority="high" />
 
-        <!-- Folhas de estilo locais agrupadas por ferramentas/build.mjs na ordem definida em folhasHome. -->
         <link rel="stylesheet" href="assets/css/home.min.css?v=20261215ag" />
         <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-/* Itens clicáveis da seção Sobre */
 .itens-confianca { align-items: start; }
 .itens-confianca details { border-radius: 1.5rem; border: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
 .itens-confianca details:hover, .itens-confianca details[open] { border-color: #0b7a3b; box-shadow: 0 8px 20px -12px rgb(14 42 27 / .5); }
@@ -159,27 +147,21 @@
 .itens-confianca details[open] summary > i:last-child { transform: rotate(180deg); }
 .itens-confianca p { margin: 0; padding: 0 1rem .875rem; text-align: center; }
 .itens-confianca a { display: flex; width: 100%; margin-top: .75rem; padding: .5rem .75rem; line-height: 1.25; text-align: center; white-space: normal; text-decoration: none; }
-/* abertura e fechamento suaves */
 .itens-confianca details { interpolate-size: allow-keywords; }
 .itens-confianca details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .35s ease, opacity .25s ease, content-visibility .35s allow-discrete; }
 .itens-confianca details[open]::details-content { block-size: auto; opacity: 1; }
 .itens-confianca details[open] p { animation: confianca-surge .35s ease both; }
 @keyframes confianca-surge { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .itens-confianca details::details-content { transition: none; } }
-/* Celular e tela reduzida: mascote inteiro, abaixo do cabeçalho */
 @media (max-width: 1023px) {
-  /* mascote do tamanho do círculo, para não ser cortado pelo cabeçalho */
   #home .nv-mascote img { height: 108% !important; }
 }
 </style>
 <link rel="stylesheet" href="assets/css/justificado.css?v=40">
 </head>
     <body class="nv">
-        <!-- Atalho para quem navega pelo teclado ou leitor de tela -->
         <a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
-        <!-- Container Principal do Site -->
         <div id="root">
-            <!-- HEADER FIXO -->
             <header
                 class="menu-header fixed top-0 left-0 right-0 z-50 w-full"
                 style="
@@ -193,7 +175,6 @@
             >
                 <div class="w-full h-full px-4 sm:px-6 lg:px-8" style="max-width: 100%; margin: 0 auto; height: 100%">
                     <div class="flex items-center justify-between h-full w-full" style="height: 100%; align-items: center">
-                        <!-- Logo e nome (link para a página inicial) -->
                         <div
                             class="flex items-center gap-2 flex-shrink-0 min-w-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
@@ -217,7 +198,6 @@
                                 >
                             </a>
                         </div>
-                        <!-- Navegação principal (somente desktop) -->
                         <nav
                             class="hidden lg:flex items-center gap-3 xl:gap-4 flex-1 justify-center px-2"
                             aria-label="Navegação principal"
@@ -255,12 +235,10 @@
                                 >Contato</a
                             >
                         </nav>
-                        <!-- Ações à direita -->
                         <div
                             class="flex items-center gap-2 lg:gap-3 flex-shrink-0"
                             style="height: 100%; align-items: center; margin: 0; padding: 0"
                         >
-                            <!-- Botão do menu mobile (controlado por assets/js/site.js) -->
                             <button
                                 id="mobile-menu-button"
                                 type="button"
@@ -275,7 +253,6 @@
                     </div>
                 </div>
             </header>
-            <!-- Menu mobile suspenso: abre abaixo do header (max-height animado pelo JS) -->
             <div
                 id="mobile-menu"
                 class="lg:hidden fixed top-16 left-0 right-0 bg-senador-cofre shadow-lg z-[60] max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
@@ -314,11 +291,8 @@
                     >
                 </nav>
             </div>
-            <!-- Container Principal do Conteúdo (com padding-top para compensar header fixo) -->
             <div class="min-h-screen bg-white" style="padding-top: 64px; margin-top: 0">
-                <!-- Conteúdo principal da página (o link "Pular para o conteúdo" leva até aqui) -->
                 <main id="conteudo" tabindex="-1">
-                <!-- HERO SECTION - BANNER PRINCIPAL -->
                 <section id="home" class="nv-topo relative isolate overflow-hidden bg-senador-cofre">
                     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-20 lg:pt-16 lg:pb-28 grid gap-6 lg:gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] items-center">
                         <div class="order-2 lg:order-1 text-center lg:text-left">
@@ -361,7 +335,6 @@
                     </div>
                 </section>
 
-                <!-- SEÇÃO SOBRE NÓS -->
                 <section id="about" class="cor-menta py-14 md:py-24 bg-white">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-2xl">
@@ -418,7 +391,6 @@
 </div>
 </section>
 
-                <!-- SEÇÃO DE SERVIÇOS -->
                 <section id="services" class="cor-claro py-14 md:py-24 bg-gray-100">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
@@ -430,7 +402,6 @@
                                 Chaveiro com atendimento em todo o ABC, dedicado a entregar um serviço de confiança e excelência para quem mora em São Bernardo do Campo, Mauá, Diadema e São Caetano do Sul.
                             </p>
                         </div>
-                        <!-- Carrossel de serviços: arraste no celular ou use as setas. Comportamento em assets/js/site.js (Carrosseis) -->
                         <div class="carrossel" data-carrossel data-autoplay="6000">
                             <button
                                 type="button"
@@ -604,7 +575,6 @@
                     </div>
                 </section>
 
-                <!-- SEÇÃO DE MARCAS/MONTADORAS -->
                 <section
                     id="brands"
                     class="relative py-12 md:py-20 bg-cover bg-center texto-destacado"
@@ -619,9 +589,7 @@
                             <h3 class="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-4">Atendemos as Maiores Montadoras</h3>
                             <p class="text-lg sm:text-xl text-white max-w-3xl mx-auto text-left">Do popular nacional ao alto padrão. Fazemos e programamos <strong>chave codificada</strong> em Santo André e em todo o ABC. Escolha a montadora do seu carro.</p>
                         </div>
-                        <!-- px-11 no celular (setas de 40px), px-16 a partir de 640px -->
                         <div class="relative px-11 sm:px-16">
-                            <!-- Seta Esquerda -->
                             <button
                                 id="brands-carousel-prev"
                                 class="absolute left-0 lg:-left-8 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all hover:scale-110"
@@ -629,7 +597,6 @@
                             >
                                 <i class="ri-arrow-left-s-line text-2xl" aria-hidden="true"></i>
                             </button>
-                            <!-- Seta Direita -->
                             <button
                                 id="brands-carousel-next"
                                 class="absolute right-0 lg:-right-8 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-all hover:scale-110"
@@ -639,7 +606,6 @@
                             </button>
                             <div id="brands-carousel-wrapper" class="overflow-hidden">
                                 <div id="brands-carousel" class="flex transition-transform duration-500 ease-in-out" style="width: 300%">
-                                    <!-- Slide 1 -->
                                     <div class="w-1/3 flex-shrink-0">
                                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
                                             <div
@@ -711,7 +677,6 @@
                                         <a class="cartao-modelo" href="chaveiro-automotivo-santo-andre.html#brands"><i class="ri-search-line" aria-hidden="true"></i><span>Ver meu modelo</span></a>
 </div>
                                     </div>
-                                    <!-- Slide 2 -->
                                     <div class="w-1/3 flex-shrink-0">
                                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
                                             <div
@@ -783,7 +748,6 @@
                                         <a class="cartao-modelo" href="chaveiro-automotivo-santo-andre.html#brands"><i class="ri-search-line" aria-hidden="true"></i><span>Ver meu modelo</span></a>
 </div>
                                     </div>
-                                    <!-- Slide 3 -->
                                     <div class="w-1/3 flex-shrink-0">
                                         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-8">
                                             <div
@@ -885,7 +849,6 @@
 </div>
 </section>
 
-                <!-- SEÇÃO DE PARCERIAS -->
                 <section id="partnerships" class="py-14 md:py-24 bg-gradient-to-b from-white to-gray-50">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-2xl">
@@ -934,12 +897,10 @@
                     </div>
                 </section>
 
-                <!-- SEÇÃO DE LOCALIZAÇÃO -->
                 <section
                     id="location"
                     class="py-12 md:py-20 faixa-escura"
                 >
-                    <!-- Fundo liso em verde-escuro (sem foto) para o endereço e o mapa ficarem fáceis de ler -->
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="text-center mb-10 md:mb-16">
                             <h2 class="text-[1.75rem] sm:text-4xl md:text-5xl font-bold text-white mb-4">Onde fica o chaveiro em Santo André</h2>
@@ -976,7 +937,6 @@
 
             </main>
 
-                <!-- FOOTER - RODAPÉ -->
                 <footer class="rodape-novo">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="rn-grid">
@@ -1025,7 +985,6 @@
             </div>
         </div>
 
-        <!-- Botão flutuante do WhatsApp: acompanha a rolagem em todas as páginas (estilo em assets/css/site.css) -->
         <aside aria-label="Atendimento pelo WhatsApp">
             <a
                 href="#" data-c="whats"
@@ -1038,7 +997,6 @@
             </a>
         </aside>
 
-        <!-- Comportamento da página (menu mobile, carrossel, formulário, FAQ): assets/js/site.js -->
         <script src="assets/js/site.min.js?v=20261214j" defer></script>
         <script src="assets/js/nova.js?v=1" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
