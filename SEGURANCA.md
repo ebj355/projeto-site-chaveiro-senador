@@ -43,3 +43,5 @@
 - Guardar cópia de `chaveiro-dados/chave-backup.bin` fora da hospedagem.
 - Não enviar ZIPs nem `_backup*` para a hospedagem.
 - Configurar DNS e HTTPS e conferir os cabeçalhos no servidor real.
+
+Testes para fazer com o site no ar: ver [SEGURANCA-TESTES-NO-AR.md](SEGURANCA-TESTES-NO-AR.md).

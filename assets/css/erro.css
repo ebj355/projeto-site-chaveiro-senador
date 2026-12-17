@@ -1,0 +1,64 @@
+/* Páginas 404, 500 e sem internet, com as cores e fontes do site */
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap; src: url('../fonts/bricolage.woff2') format('woff2'); }
+
+:root { --verde: #0b7a3b; --fundo: #0e301c; --grafite: #1a1d1c; --chave: #ffc914; --tinta: #14201a; --nevoa: #f3f6f2; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--fundo); color: #fff; font: 1.05rem/1.6 'Inter', system-ui, sans-serif; }
+a:focus-visible { outline: 3px solid var(--chave); outline-offset: 3px; }
+
+header { background: var(--grafite); padding: 12px 24px; }
+header a { display: inline-flex; align-items: center; gap: 12px; color: #fff; font: 700 1.15rem 'Bricolage Grotesque', 'Inter', sans-serif; text-decoration: none; }
+
+main { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 32px 24px 56px; text-align: center; }
+h1 { margin: 0 0 12px; color: var(--chave); font: 800 clamp(2rem, 7vw, 3.25rem)/1.05 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+p { max-width: 30rem; margin: 0 auto; text-wrap: pretty; }
+
+/* Mascote sobre o círculo amarelo, como no topo do site */
+.mascote { position: relative; flex: none; width: min(13rem, 55vw); aspect-ratio: 1; }
+.mascote::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: var(--chave); }
+.mascote img { position: absolute; bottom: 0; left: 50%; width: auto; height: 108%; transform: translateX(-50%); }
+
+/* Recorte de dentes de chave */
+main::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--nevoa);
+    clip-path: polygon(0 100%, 0 40%, 6% 40%, 9% 100%, 12% 0, 17% 0, 20% 65%, 24% 65%, 27% 15%, 33% 15%, 36% 100%, 41% 30%, 46% 30%, 49% 80%, 53% 80%, 56% 0, 61% 0, 64% 55%, 69% 55%, 72% 100%, 76% 20%, 82% 20%, 85% 70%, 90% 70%, 93% 35%, 100% 35%, 100% 100%); }
+footer { background: var(--nevoa); color: var(--tinta); padding: 14px 24px 20px; text-align: center; font-size: .9rem; font-weight: 600; }
+
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.acoes a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border: 2px solid var(--chave); border-radius: 12px; color: var(--chave); font-weight: 700; text-decoration: none; }
+.acoes .principal { background: var(--chave); color: var(--tinta); }
+.acoes .whats { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+@media (min-width: 800px) {
+    main { flex-direction: row; gap: 64px; text-align: left; }
+    p { margin: 0; }
+    .acoes { justify-content: flex-start; }
+    .mascote { width: 22rem; }
+}
+
+/* ===== 404 e 500: fechadura no lugar do zero, selo e atalhos ===== */
+:root { --fundo: #12351f; }
+body[class] header { border-bottom: 3px solid var(--chave); }
+body[class] main { overflow: hidden; flex-wrap: wrap; align-content: center; padding-bottom: 72px; isolation: isolate; }
+body[class] h1 { color: #fff; }
+.codigo { display: flex; align-items: center; justify-content: center; gap: .08em; margin: 0 0 8px; color: var(--chave); font: 800 clamp(5.5rem, 22vw, 10rem)/1 'Bricolage Grotesque', 'Inter', sans-serif; max-width: none; }
+.codigo svg { width: .8em; height: .8em; }
+.chave { transform-origin: 50px 50px; }
+.e404 .chave { animation: gira 3.2s ease-in-out infinite; }
+.e500 .chave { animation: emperra 2.2s ease-in-out infinite; }
+@keyframes gira { 0%, 15%, 100% { transform: rotate(0); } 40%, 55% { transform: rotate(90deg); } 70% { transform: rotate(0); } }
+@keyframes emperra { 0%, 40%, 100% { transform: rotate(0); } 48% { transform: rotate(24deg); } 56% { transform: rotate(-4deg); } 64% { transform: rotate(22deg); } 72% { transform: rotate(0); } }
+body[class] .mascote::after { content: ''; position: absolute; inset: -12%; z-index: -1; border-radius: 50%; border: 2px solid var(--chave); opacity: .18; box-shadow: 0 0 0 28px #ffc9140d; }
+body[class] .mascote img { z-index: 1; }
+.selo { position: absolute; z-index: 2; right: -6%; bottom: 0; width: 6.5rem; height: 6.5rem; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--chave); color: var(--fundo); border: 3px double var(--fundo); outline: 6px solid var(--chave); rotate: -9deg; text-align: center; line-height: 1; font-size: .75rem; font-weight: 800; }
+.selo b { font: 800 2.2rem/1 'Bricolage Grotesque', 'Inter', sans-serif; }
+body[class] .acoes a { border: 0; background: var(--chave); color: var(--tinta); box-shadow: inset 0 -3px #0003; transition: transform .2s, filter .2s; }
+body[class] .acoes .principal { background: #f7f8f8; }
+body[class] .acoes .whats { background: #15803d; color: #fff; }
+body[class] .acoes a:hover, .atalhos a:hover { transform: translateY(-3px); filter: brightness(1.08); }
+.atalhos { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.atalhos a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 1px solid #ffffff40; border-radius: 999px; background: #ffffff14; color: #fff; font-weight: 700; text-decoration: none; transition: transform .2s, filter .2s; }
+body[class] main > div { animation: sobe .6s ease both; }
+@keyframes sobe { from { translate: 0 18px; opacity: 0; } }
+@media (min-width: 800px) { .codigo { justify-content: flex-start; } body[class] main { column-gap: 88px; } body[class] .mascote { width: 20rem; } }
+@media (prefers-reduced-motion: reduce) { body[class] *, body[class] *::before { animation: none !important; transition: none !important; } }

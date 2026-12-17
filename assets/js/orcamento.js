@@ -9,7 +9,7 @@
         const codigo = new URLSearchParams(location.search).get('c');
         if (!codigo) throw new Error('código ausente');
         const r = await fetch('api/painel.php?acao=orcamento-publico&c=' + encodeURIComponent(codigo), { cache: 'no-store' });
-        if (!r.ok) throw new Error('não encontrado');
+        if (!r.ok) throw new Error(r.status === 410 ? 'venceu' : 'não encontrado');
         return (await r.json()).orcamento;
     }
 
@@ -35,6 +35,6 @@
         $('orcamento').hidden = false;
         $('estado').hidden = true;
     } catch (e) {
-        $('estado').textContent = 'Orçamento não encontrado. Peça um novo link pelo (11) 4994-2568.';
+        $('estado').textContent = (e.message === 'venceu' ? 'Este orçamento venceu.' : 'Orçamento não encontrado.') + ' Peça um novo link ao Chaveiro e Carimbos Senador.';
     }
 })();

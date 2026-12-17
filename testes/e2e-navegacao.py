@@ -33,8 +33,7 @@ PAGINAS = {  # arquivo -> (nome no menu, H1 esperado)
     'chaveiro-santo-andre': ('Quem Somos', 'Sobre Nós'),
     'chaveiro-abc': ('Nossos Serviços', 'Nossos Serviços'),
     'chaveiro-sao-bernardo-do-campo': ('Contato', 'Fale Conosco'),
-    'chaveiro-maua': ('FAQ', 'Perguntas Frequentes'),
-    'chaveiro-diadema': ('Dicas', 'Dicas'),
+    'dicas-e-duvidas-chaveiro-santo-andre': ('Dicas e Dúvidas', 'Dicas e Dúvidas'),
 }
 TEL = 'tel:+551149942568'
 WPP = '5511999776208'
@@ -112,9 +111,10 @@ with sync_playwright() as p:
             if not pg.url.split('#')[0].endswith(d.split('#')[0]) or PAGINAS.get(alvo, ('', '~'))[1] not in h1(pg):
                 erros.append(f'{d} -> {pg.url} / H1 "{h1(pg)}"')
         chk('NAV-02', f'{nome}: os {len(destinos)} links do menu superior abrem a página certa', destinos and not erros, erros)
-        faltam = [x for x in ('chaveiro-maua.html', 'chaveiro-diadema.html') if x not in destinos]
+        esperados = [f'{pagina}.html' for pagina in PAGINAS]
+        faltam = [x for x in esperados if x not in destinos]
         if n == 'chaveiro-em-santo-andre':
-            chk('NAV-02b', 'Menu superior dá acesso a todas as 6 páginas (FAQ e Dicas incluídas)', not faltam, f'faltam no menu: {faltam}')
+            chk('NAV-02b', 'Menu superior dá acesso às 5 páginas públicas, incluindo Dicas e Dúvidas', not faltam, f'faltam no menu: {faltam}')
         # Logo
         pg.goto(url(n)); pg.wait_for_timeout(200)
         pg.locator('header a[href="chaveiro-em-santo-andre.html"]').first.click(); pg.wait_for_load_state('load')
@@ -128,7 +128,7 @@ with sync_playwright() as p:
             pg.goto(url(n)); pg.wait_for_timeout(150)
             pg.locator(f'footer a[href="{d}"]').first.click(); pg.wait_for_load_state('load')
             if not pg.url.endswith(d): erros.append(d)
-        chk('NAV-05', f'{nome}: links rápidos do rodapé ({len(hrefs)}) abrem as páginas certas', len(hrefs) == 6 and not erros, f'{hrefs} {erros}')
+        chk('NAV-05', f'{nome}: links rápidos do rodapé ({len(hrefs)}) abrem as páginas certas', len(hrefs) == 5 and not erros, f'{hrefs} {erros}')
         # Página atual indicada no menu
         pg.goto(url(n)); pg.wait_for_timeout(200)
         atual = pg.locator(f'header nav a[href="{n}.html"][aria-current="page"]')
@@ -142,7 +142,7 @@ with sync_playwright() as p:
 
     # Botão voltar
     pg = abrir(ctx, 'chaveiro-em-santo-andre')
-    pg.locator('header nav a[href="chaveiro-abc.html"]').click(); pg.wait_for_load_state('load')
+    pg.locator('header nav a[href="servicos-de-chaveiro-santo-andre.html"]').click(); pg.wait_for_load_state('load')
     pg.go_back(); pg.wait_for_load_state('load')
     chk('NAV-09', 'Botão Voltar do navegador retorna à página anterior', pg.url.endswith('chaveiro-em-santo-andre.html'), pg.url)
     # Saiba mais dos 6 serviços da home
@@ -178,7 +178,7 @@ with sync_playwright() as p:
                 with open(caminho, encoding='utf-8') as f:
                     if f'id="{ancora}"' not in f.read(): quebrados.append(f'{n}: {h} (âncora inexistente)')
         pg.close()
-    chk('NAV-08', f'Nenhum link interno quebrado (arquivos e âncoras) nas 6 páginas', not quebrados, quebrados)
+    chk('NAV-08', f'Nenhum link interno quebrado (arquivos e âncoras) nas {len(PAGINAS)} páginas públicas', not quebrados, quebrados)
     chk('NAV-14', 'Links que abrem nova aba usam rel="noopener"', not sem_noopener, sem_noopener)
     # Distância em cliques a partir da home
     dist, fila = {'chaveiro-em-santo-andre': 0}, ['chaveiro-em-santo-andre']
@@ -313,19 +313,20 @@ with sync_playwright() as p:
     chk('SRV-10', 'Carrossel de serviços responde às setas do teclado', pg.evaluate(trilho + '.scrollLeft') > s2)
     pg.close()
 
-    for n in ('chaveiro-maua', 'chaveiro-diadema'):
-        pg = abrir(ctx, n, 300)
-        q = pg.locator('.faq-question'); total = q.count(); erros = []
-        for i in range(total):
-            q.nth(i).click(); pg.wait_for_timeout(60)
-            abertas = pg.locator('.faq-answer:visible').count()
-            if not (abertas == 1 and q.nth(i).get_attribute('aria-expanded') == 'true'): erros.append(i + 1)
-        chk('FAQ-01', f'{PAGINAS[n][0]}: as {total} perguntas abrem a resposta, uma de cada vez (aria-expanded)', total > 0 and not erros, erros)
-        q.nth(total - 1).click(); pg.wait_for_timeout(60)
-        chk('FAQ-02', f'{PAGINAS[n][0]}: clicar de novo na pergunta aberta fecha a resposta', pg.locator('.faq-answer:visible').count() == 0)
-        q.nth(0).focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(60)
-        chk('FAQ-03', f'{PAGINAS[n][0]}: pergunta abre pelo teclado (Tab + Enter)', pg.locator('.faq-answer:visible').count() == 1)
-        pg.close()
+    pg = abrir(ctx, 'dicas-e-duvidas-chaveiro-santo-andre', 300)
+    artigos = pg.locator('[data-pg-item]'); cartoes = pg.locator('[data-pg-card]')
+    chk('FAQ-01', 'Dicas e Dúvidas: 32 artigos e cartões vinculados', artigos.count() == 32 and cartoes.count() == 32)
+    pg.locator('[data-pg-chip="carro"]').click(); pg.wait_for_timeout(100)
+    chk('FAQ-02', 'Filtro Carro mostra oito artigos e oito cartões', pg.locator('[data-pg-item]:visible').count() == 8 and pg.locator('[data-pg-card]:visible').count() == 8)
+    pg.fill('[data-pg-busca]', 'interferência')
+    chk('FAQ-03', 'Busca combina com o filtro e reduz o resultado a um artigo', pg.locator('[data-pg-item]:visible').count() == 1 and pg.locator('[data-pg-card]:visible').count() == 1)
+    pg.locator('[data-pg-card]:visible').first.click(); pg.wait_for_timeout(100)
+    chk('FAQ-04', 'Cartão abre o artigo correspondente pela âncora', pg.url.endswith('#chave-de-presenca-praticidade-e-cuidados'))
+    pg.locator('.pg-artigo:visible .pg-voltar').click(); pg.wait_for_timeout(100)
+    chk('FAQ-05', 'Artigo oferece retorno aos cartões', pg.url.endswith('#cartoes'))
+    pg.locator('.pg-contagem-linha [data-pg-limpar]').click()
+    chk('FAQ-06', 'Limpar busca e filtro restaura os 32 artigos', pg.locator('[data-pg-item]:visible').count() == 32 and pg.locator('[data-pg-card]:visible').count() == 32)
+    pg.close()
     ctx.close()
 
     # ================================================================ 5. RESPONSIVIDADE / CELULAR
@@ -347,7 +348,7 @@ with sync_playwright() as p:
         chk('RSP-01', f'{largura}px: nenhuma página rola para o lado', not lateral, lateral)
         chk('RSP-02', f'{largura}px: menu certo para a tela ({"hambúrguer" if largura < 1024 else "menu completo"})', not menu_errado, menu_errado)
         if largura >= 1024:
-            chk('RSP-06', f'{largura}px: os 6 itens do menu do topo cabem inteiros, sem cortar nem encostar no logo', not cortados, cortados)
+            chk('RSP-06', f'{largura}px: os 5 itens do menu do topo cabem inteiros, sem cortar nem encostar no logo', not cortados, cortados)
         ctx.close()
 
     ctx = novo_contexto(nav, 375, 800, is_mobile=True, has_touch=True)
@@ -439,8 +440,13 @@ with sync_playwright() as p:
         if n == 'chaveiro-em-santo-andre':
             tipos = re.findall(r'"@type"\s*:\s*"(\w+)"', ' '.join(meta['ld']))
             chk('SEO-05', 'Início: dados estruturados (JSON-LD) válidos de empresa local', validos == len(meta['ld']) and any(t in ('Locksmith', 'LocalBusiness') for t in tipos), tipos)
+        if n == 'dicas-e-duvidas-chaveiro-santo-andre':
+            faq = next((json.loads(bloco) for bloco in meta['ld'] if '"FAQPage"' in bloco), {})
+            nomes = [item.get('name', '') for item in faq.get('mainEntity', [])]
+            chk('SEO-11', 'Dicas e Dúvidas: JSON-LD inclui os novos tópicos de chave codificada e orçamento',
+                'Como funciona uma chave automotiva codificada?' in nomes and 'O que informar antes de pedir um orçamento?' in nomes, nomes)
         pg.close()
-    chk('SEO-06', 'Títulos e descrições diferentes em cada página', len(set(titulos.values())) == 6 and len(set(descricoes.values())) == 6)
+    chk('SEO-06', 'Títulos e descrições diferentes em cada página', len(set(titulos.values())) == len(PAGINAS) and len(set(descricoes.values())) == len(PAGINAS))
     chk('SEO-08', 'Arquivos robots.txt e sitemap.xml na raiz do site', all(os.path.exists(os.path.join(RAIZ, f)) for f in ('robots.txt', 'sitemap.xml')),
         [f for f in ('robots.txt', 'sitemap.xml') if not os.path.exists(os.path.join(RAIZ, f))], aviso=True)
     faltando = set()
@@ -480,8 +486,13 @@ with sync_playwright() as p:
 
     # ================================================================ 9. ÁREA RESTRITA E RODAPÉ
     pg = abrir(ctx, 'chaveiro-em-santo-andre', 300)
-    pg.locator('footer a[href="admin/index.html"]').click(); pg.wait_for_load_state('load'); pg.wait_for_timeout(1200)
-    chk('ADM-01', 'Link "Área Restrita" do rodapé abre a tela de login do painel', pg.url.endswith('admin/index.html') and pg.locator('input[type=password]').first.is_visible())
+    admin_link = pg.locator('footer a[href="admin/index.html"]')
+    if admin_link.count() == 1:
+        admin_link.click(); pg.wait_for_load_state('load'); pg.wait_for_timeout(1200)
+        admin_ok = pg.url.endswith('admin/index.html') and pg.locator('input[type=password]').first.is_visible()
+    else:
+        admin_ok = False
+    chk('ADM-01', 'Link "Área Restrita" do rodapé abre a tela de login do painel', admin_ok, 'link ausente ou duplicado' if not admin_ok else '')
     ano = time.localtime().tm_year
     pg.goto(url('chaveiro-em-santo-andre')); pg.wait_for_timeout(200)
     chk('ROD-01', f'Rodapé com o ano atual no copyright (© {ano})', f'© {ano}' in pg.inner_text('footer'), re.findall(r'© \d{4}', pg.inner_text('footer')))
@@ -498,16 +509,16 @@ with sync_playwright() as p:
         with pg.expect_navigation(wait_until='load'):
             pg.locator(f'.mobile-menu-link[href="{destino}"]').tap()
         pg.wait_for_timeout(300)
-    menu('chaveiro-abc.html'); pg.fill('#busca-modelo', 'onix'); pg.wait_for_timeout(200)
+    menu('servicos-de-chaveiro-santo-andre.html'); pg.fill('#busca-modelo', 'onix'); pg.wait_for_timeout(200)
     tarefas.append(('TAR-02', 'Descobrir se fazem chave do Onix', 2, 'Chevrolet' in pg.inner_text('.grade-marcas')))
-    menu('chaveiro-sao-bernardo-do-campo.html')
+    menu('telefone-whatsapp-chaveiro-santo-andre.html')
     tarefas.append(('TAR-03', 'Achar endereço e horário de sábado', 2, 'Sábado' in pg.inner_text('body')))
     tarefas.append(('TAR-04', 'Pedir orçamento pelo formulário', 2, pg.locator('#cta-contact-form').count() == 1))
-    faq_no_menu = pg.locator('.mobile-menu-link[href="chaveiro-maua.html"]').count() > 0
-    tarefas.append(('TAR-05', 'Abrir o FAQ (perguntas frequentes)', 2, faq_no_menu))
+    dicas_no_menu = pg.locator('.mobile-menu-link[href="chave-quebrou-porta-travou-santo-andre.html"]').count() > 0
+    tarefas.append(('TAR-05', 'Abrir Dicas e Dúvidas', 2, dicas_no_menu))
     for cid, desc, toques, ok in tarefas:
         chk(cid, f'Percurso "{desc}" possível em {toques} toques pelo menu do celular', ok,
-            'FAQ e Dicas não estão no menu: só pelo rodapé, no fim da página' if cid == 'TAR-05' else '')
+            'Dicas e Dúvidas não está no menu principal' if cid == 'TAR-05' else '')
     pg.close(); ctx.close()
     nav.close()
 

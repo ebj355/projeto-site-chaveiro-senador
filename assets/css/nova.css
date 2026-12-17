@@ -41,7 +41,7 @@
 
 /* seções */
 .nv #about, .nv #partnerships { background: var(--nevoa); }
-.nv #services, .nv #gallery { background: #fff; }
+.nv #services, .nv #gallery { background: #f7f8f8; }
 .nv #location { background: var(--primary-color); }
 .nv #services .cartao-servico { border-radius: 1.25rem; overflow: hidden; border: 1px solid #dfe7e0; }
 .nv #services .cartao-servico-foto { aspect-ratio: 4 / 3; height: auto; }
@@ -166,3 +166,12 @@
     .nv .nv-topo .hero-acoes { margin-top: 1rem; }
     .nv .nv-topo p + p { font-size: .9375rem; }
 }
+
+/* card de marcas igual ao card de serviços: ícone branco com WhatsApp verde */
+.nv #chaves-codificadas .marca-chave-cta .marca-chave-logo { background: #f7f8f8; border-color: #fff; color: #128c4a; }
+.nv #chaves-codificadas .marca-chave-cta strong { font-family: Montserrat, system-ui, sans-serif; font-weight: 800; }
+
+/* destaque do cartão da montadora ao clicar no logo */
+.marca-chave:target{outline:4px solid #f59e0b;outline-offset:6px;box-shadow:0 0 0 10px rgba(245,158,11,.25),0 18px 40px rgba(0,0,0,.18);scroll-margin-top:28vh;animation:marca-pulsa 1.2s ease-out 2}
+@keyframes marca-pulsa{50%{outline-color:#16a34a}}
+@media (prefers-reduced-motion:reduce){.marca-chave:target{animation:none}}

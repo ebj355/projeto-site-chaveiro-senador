@@ -1,40 +1,6 @@
-/**
- * =====================================================================
- * SITE.CSS - ESTILOS PRÓPRIOS DO SITE CHAVEIRO SENADOR
- * =====================================================================
- *
- * O visual do site é feito quase todo com classes utilitárias do
- * Tailwind CSS (carregado via CDN em cada página). Este arquivo guarda
- * apenas o que o Tailwind não cobre:
- *
- *   1. Reset e variáveis de cor (tokens usados no site e no painel admin)
- *   2. Base (body, html, foco acessível)
- *   3. Header fixo (cabeçalho azul-escuro #12351f de 64px)
- *   4. Menus (<nav>) do header e do menu mobile
- *   5. Rodapé
- *   6. Carrossel de marcas/montadoras
- *   7. Notificações (avisos do formulário de contato)
- *   8. Carrossel de serviços (home) e cartões de serviço
- *   9. Botão flutuante do WhatsApp
- *  10. Acessibilidade: movimento reduzido
- *  11. Fundo cinza claro (menos cansativo que o branco)
- *  12. Botões de contato (rodapé e cartões), sem mostrar os números
- *  13. Catálogo de serviços em grade, 4 por linha (chaveiro-abc.html)
- *  14. Chaves codificadas: marcas, modelos e busca (chaveiro-abc.html)
- *  15. Celular primeiro (mobile-first): ajustes para telas pequenas
- *  16. Atalho de teclado, faixas escuras, fotos padronizadas e carros
- *  17. Perguntas frequentes: busca, filtros, blocos e dicas
- *
- * Limpeza (out/2026): o arquivo antigo tinha 683 regras, das quais só
- * 28 eram aplicadas em alguma página. As demais (sliders antigos,
- * formulários que não existem mais, animações sem uso) foram removidas.
- * A versão anterior continua no histórico do Git.
- * =====================================================================
- */
+/* ---- SITE.CSS - ESTILOS PRÓPRIOS DO SITE CHAVEIRO SENADOR ---- */
 
-/* =====================================================================
-   1. RESET E VARIÁVEIS
-   ===================================================================== */
+/* ---- RESET E VARIÁVEIS ---- */
 
 /* Reset simples: zera margens e usa box-sizing previsível */
 * {
@@ -73,9 +39,7 @@
     }
 }
 
-/* =====================================================================
-   2. BASE
-   ===================================================================== */
+/* ---- BASE ---- */
 
 /* Rolagem suave ao clicar em links internos (#secao) */
 html {
@@ -84,7 +48,7 @@ html {
 
 body {
     font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #ffffff;
+    background: #f7f8f8;
     color: var(--text-primary);
     line-height: 1.7;
     min-height: 100vh;
@@ -100,12 +64,7 @@ select:focus-visible {
     outline-offset: 2px;
 }
 
-/* =====================================================================
-   3. HEADER FIXO
-   ---------------------------------------------------------------------
-   O header usa a classe .menu-header. As regras com !important garantem
-   altura fixa de 64px e fundo sólido, mesmo com as classes do Tailwind.
-   ===================================================================== */
+/* ---- HEADER FIXO ---- */
 header.menu-header {
     background: #1a1d1c !important;
     backdrop-filter: none !important;
@@ -132,12 +91,7 @@ header.menu-header .flex {
     align-items: center !important;
 }
 
-/* =====================================================================
-   4. MENUS (<nav>)
-   ---------------------------------------------------------------------
-   Aplica-se ao menu do header (desktop) e ao menu suspenso do celular.
-   O efeito "brilho" passa da esquerda para a direita no hover.
-   ===================================================================== */
+/* ---- MENUS ---- */
 nav {
     background: rgba(18, 53, 31, 0.96);
     backdrop-filter: blur(20px);
@@ -211,9 +165,7 @@ nav a:hover {
     }
 }
 
-/* =====================================================================
-   5. RODAPÉ
-   ===================================================================== */
+/* ---- RODAPÉ ---- */
 footer {
     background: linear-gradient(#1a1d1c, #1a1d1c); /* imagem vence o bg-gray-900; cor do fim da .faixa-escura */
     color: white;
@@ -221,12 +173,91 @@ footer {
     text-align: center;
 }
 
-/* =====================================================================
-   6. CARROSSEL DE MARCAS (chaveiro-em-santo-andre.html e chaveiro-abc.html)
-   ---------------------------------------------------------------------
-   3 "páginas" de logos lado a lado (300% de largura). O JavaScript
-   (assets/js/site.js) desloca a faixa com translateX.
-   ===================================================================== */
+footer.rodape-novo {
+    background: #1b1b1b;
+    border-top: 4px solid #facc15;
+    color: #fff;
+    padding: 56px 0 24px;
+}
+footer.rodape-novo .rn-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+@media (min-width: 640px) {
+    footer.rodape-novo .rn-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+    footer.rodape-novo .rn-grid { grid-template-columns: 1.6fr 1fr 1.2fr 1fr; gap: 40px; }
+}
+footer.rodape-novo .rn-col,
+footer.rodape-novo .rn-col * { text-align: left !important; }
+footer.rodape-novo .rn-titulo {
+    position: relative;
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+footer.rodape-novo .rn-titulo::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: #facc15;
+    content: "";
+}
+footer.rodape-novo .rn-texto {
+    margin: 0;
+    color: #a3a3a3;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+footer.rodape-novo .rn-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+footer.rodape-novo .rn-links a {
+    color: #a3a3a3;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color .2s, padding-left .2s;
+}
+footer.rodape-novo .rn-links a:hover { padding-left: 4px; color: #facc15; }
+footer.rodape-novo .rn-endereco {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #a3a3a3;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+footer.rodape-novo .rn-endereco i {
+    flex-shrink: 0;
+    color: #22c55e;
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+footer.rodape-novo .rn-botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+footer.rodape-novo .rn-copy {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #8a8a8a;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ---- CARROSSEL DE MARCAS ---- */
 #brands-carousel-wrapper {
     overflow: hidden !important;
     width: 100% !important;
@@ -241,6 +272,7 @@ footer {
 }
 
 #brands-carousel > div {
+    padding: 0 12px; /* separa uma página da outra */
     width: 33.333% !important;
     flex-shrink: 0 !important;
     flex-grow: 0 !important;
@@ -262,9 +294,7 @@ footer {
     object-fit: contain;
 }
 
-/* =====================================================================
-   7. NOTIFICAÇÕES (criadas pelo JavaScript após enviar o formulário)
-   ===================================================================== */
+/* ---- NOTIFICAÇÕES ---- */
 .notification {
     position: fixed;
     top: 80px;          /* abaixo do header fixo */
@@ -312,14 +342,7 @@ footer {
     to   { transform: translateX(0);    opacity: 1; }
 }
 
-/* =====================================================================
-   8. CARROSSEL DE SERVIÇOS (home) E CARTÕES DE SERVIÇO
-   ---------------------------------------------------------------------
-   Faixa horizontal com rolagem por "encaixe" (scroll-snap): no celular
-   arrasta com o dedo; no computador usa as setas. Cartões visíveis:
-   1 (celular), 2 (tablet), 3 (computador). JS: assets/js/site.js.
-   Os estilos .cartao-servico também valem para a grade do catálogo (seção 13).
-   ===================================================================== */
+/* ---- CARROSSEL DE SERVIÇOS E CARTÕES DE SERVIÇO ---- */
 .carrossel {
     position: relative;
     padding: 0 4px;
@@ -330,9 +353,7 @@ footer {
     gap: 1.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    /* Sem "scroll-behavior: smooth" aqui: o encaixe animado durante o carregamento
-       conta como rolagem e o navegador deixa de medir o LCP. As setas já pedem
-       rolagem suave pelo JS (scrollTo com behavior: 'smooth'). */
+    /* Sem "scroll-behavior: smooth" aqui: o encaixe animado durante o carregamento conta como rolagem e o navegador deixa de medir o LCP. */
     padding: 8px 4px 24px;
     scrollbar-width: none;           /* esconde a barra de rolagem (Firefox) */
 }
@@ -345,7 +366,7 @@ footer {
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: #f7f8f8;
     border-radius: 1.25rem;
     overflow: hidden;
     box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
@@ -409,7 +430,7 @@ footer {
 }
 .servico-link:hover { text-decoration: underline; }
 
-/* "Ver detalhes" (catálogo chaveiro-abc.html): texto completo continua na página (SEO) */
+/* "Ver detalhes" (catálogo servicos-de-chaveiro-santo-andre.html): texto completo continua na página (SEO) */
 .servico-detalhes { margin-top: auto; font-size: 0.92rem; color: #374151; }
 .servico-detalhes summary { cursor: pointer; font-weight: 700; color: #15803d; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
 .servico-detalhes summary::-webkit-details-marker { display: none; }
@@ -447,7 +468,7 @@ footer {
     border-radius: 9999px;
     align-items: center;
     justify-content: center;
-    background: #fff;
+    background: #f7f8f8;
     color: #1f2937;
     font-size: 1.75rem;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
@@ -466,9 +487,7 @@ footer {
 .carrossel-pontos button { width: 10px; height: 10px; border-radius: 9999px; background: #cbd5e1; transition: background-color 0.3s, transform 0.3s, width 0.3s; position: relative; }
 .carrossel-pontos button.ativo { width: 28px; background: #15803d; }
 
-/* =====================================================================
-   9. BOTÃO FLUTUANTE DO WHATSAPP (todas as páginas)
-   ===================================================================== */
+/* ---- BOTÃO FLUTUANTE DO WHATSAPP ---- */
 .whatsapp-flutuante {
     position: fixed;
     right: 20px;
@@ -506,7 +525,7 @@ footer {
     position: absolute;
     right: 72px;
     white-space: nowrap;
-    background: #fff;
+    background: #f7f8f8;
     color: #111827;
     font-size: 0.9rem;
     font-weight: 600;
@@ -519,9 +538,7 @@ footer {
 }
 .whatsapp-flutuante:hover span, .whatsapp-flutuante:focus-visible span { opacity: 1; }
 
-/* =====================================================================
-   10. ACESSIBILIDADE: usuários que pedem menos movimento no sistema
-   ===================================================================== */
+/* ---- ACESSIBILIDADE: usuários que pedem menos movimento no sistema ---- */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -536,13 +553,7 @@ footer {
 /* Cartão aberto pelo link "Saiba mais" da home: brilho azul por 2,5 s */
 .cartao-servico.destaque { box-shadow: 0 0 0 4px #15803d, 0 18px 35px rgba(21, 128, 61, 0.25); }
 
-/* =====================================================================
-   11. FUNDO CINZA CLARO (menos cansativo que o branco puro)
-   ---------------------------------------------------------------------
-   As seções usam classes do Tailwind (bg-white, bg-gray-100, degradês).
-   Aqui elas passam para tons de cinza claro; cartões, formulários e
-   menus continuam brancos para manter o contraste e a leitura.
-   ===================================================================== */
+/* ---- FUNDO CINZA CLARO ---- */
 :root {
     --fundo-pagina: #eef1f5;   /* fundo geral */
     --fundo-secao: #f2f4f7;    /* seções que eram brancas */
@@ -567,13 +578,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
     background-image: linear-gradient(to bottom, var(--fundo-secao), var(--fundo-secao-alt)) !important;
 }
 
-/* =====================================================================
-   12. BOTÕES DE CONTATO (rodapé e cartões), SEM MOSTRAR OS NÚMEROS
-   ---------------------------------------------------------------------
-   Rodapé: pílulas preenchidas (azul = Ligar, verde = WhatsApp) com o
-   ícone dentro de um círculo claro. Chamam atenção pela cor, sem
-   brilho ou animação exagerada; ao passar o mouse sobem levemente.
-   ===================================================================== */
+/* ---- BOTÕES DE CONTATO, SEM MOSTRAR OS NÚMEROS ---- */
 .rodape-botao {
     display: inline-flex;
     align-items: center;
@@ -606,12 +611,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 .rodape-botao-ligar { background: linear-gradient(135deg, #16a34a 0%, #166534 100%); }
 .rodape-botao-whatsapp { background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); }
 
-/* ---------------------------------------------------------------------
-   Botões de contato dos cartões (página de contato e seção
-   "Conveniência e Acessibilidade"): ícone em círculo, título, uma
-   linha de apoio e seta. Nenhum número aparece; o link já disca ou
-   abre a conversa. .botoes-contato-compacto = versão menor.
-   --------------------------------------------------------------------- */
+/* Botões de contato dos cartões */
 .botoes-contato { display: grid; gap: 0.85rem; }
 .botao-contato {
     display: flex;
@@ -656,13 +656,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 .botoes-contato-compacto .botao-contato-texto small { font-size: 0.78rem; }
 .botoes-contato-compacto { max-width: 360px; } /* empilhados: cabem bem na coluna estreita */
 
-/* =====================================================================
-   13. CATÁLOGO DE SERVIÇOS EM GRADE (chaveiro-abc.html)
-   ---------------------------------------------------------------------
-   1 coluna no celular, 2 a partir de 640px, 3 a partir de 768px e
-   4 por linha no computador (a partir de 1024px). O 16º cartão
-   (.cartao-servico-todos) chama para o WhatsApp e completa a grade.
-   ===================================================================== */
+/* ---- CATÁLOGO DE SERVIÇOS EM GRADE ---- */
 .grade-servicos {
     display: grid;
     grid-template-columns: 1fr;
@@ -680,14 +674,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 }
 .grade-servicos .cartao-servico { scroll-margin-top: 90px; } /* não fica escondido sob o header fixo */
 
-/* =====================================================================
-   14. CHAVES CODIFICADAS: MARCAS E MODELOS (chaveiro-abc.html)
-   ---------------------------------------------------------------------
-   Cartões brancos por marca (logo, nome, quantidade e modelos em
-   etiquetas), 4 por linha no computador. A busca (.busca-modelos)
-   esconde as marcas sem resultado (.oculto) e destaca o modelo
-   encontrado (.achou). JS: módulo BuscaModelos em assets/js/site.js.
-   ===================================================================== */
+/* ---- CHAVES CODIFICADAS: MARCAS E MODELOS ---- */
 .marca-chave-chamada {
     display: inline-flex;
     align-items: center;
@@ -718,7 +705,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
     padding: 13px 18px 13px 48px;
     border: 1px solid #d1d5db;
     border-radius: 9999px;
-    background: #fff;
+    background: #f7f8f8;
     font-size: 1rem;
     color: #111827;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
@@ -743,7 +730,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
     flex-direction: column;
     gap: 1rem;
     padding: 1.25rem;
-    background: #fff;
+    background: #f7f8f8;
     border: 1px solid #e5e7eb;
     border-radius: 1rem;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
@@ -780,18 +767,11 @@ section.bg-gradient-to-b:not(.bg-cover) {
     color: #6b7280;
 }
 
-/* Modelos em etiquetas */
-.marca-chave-modelos { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
-.marca-chave-modelos li {
-    padding: 4px 10px;
-    border-radius: 9999px;
-    background: #f1f5f9;
-    color: #334155;
-    font-size: 0.8rem;
-    font-weight: 500;
-    line-height: 1.4;
-    transition: background 0.2s, color 0.2s;
-}
+/* Modelos em lista alinhada, duas colunas */
+.marca-chave-modelos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-content: start; list-style: none; padding: 0; }
+.marca-chave-modelos li { display: flex; align-items: center; gap: 8px; padding: 6px; border-bottom: 1px solid #eef2f7; border-radius: 6px; color: #1e293b; font-size: 0.9rem; font-weight: 500; line-height: 1.35; transition: background 0.2s, color 0.2s; }
+.marca-chave-modelos li::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #15803d; }
+.marca-chave-modelos li.achou::before { background: #facc15; }
 .marca-chave-modelos li.achou { background: #15803d; color: #fff; }
 
 /* Último cartão: consultar outros modelos pelo WhatsApp */
@@ -830,16 +810,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 /* Nenhuma marca encontrada na busca */
 .marca-chave-vazio { grid-column: 1 / -1; text-align: center; color: #4b5563; padding: 1.5rem; }
 
-/* =====================================================================
-   15. CELULAR PRIMEIRO (MOBILE-FIRST)
-   ---------------------------------------------------------------------
-   As páginas usam classes do Tailwind já pensadas para o celular
-   (ex.: "text-[1.75rem] sm:text-4xl md:text-5xl", "py-14 md:py-24",
-   "text-left md:text-justify"): o tamanho sem prefixo é o do celular e
-   os prefixos sm/md/lg só AUMENTAM em telas maiores.
-   Aqui ficam os componentes que precisam de um layout próprio em
-   tela pequena. Pontos de quebra: 640px (sm), 768px (md), 1024px (lg).
-   ===================================================================== */
+/* ---- CELULAR PRIMEIRO ---- */
 
 /* Áreas de toque de pelo menos 44px (recomendação de acessibilidade) */
 .servico-detalhes summary { min-height: 44px; padding: 0.4rem 0; }
@@ -851,8 +822,7 @@ section.bg-gradient-to-b:not(.bg-cover) {
 .carrossel-pontos button::after { content: ''; position: absolute; inset: -16px -4px; }
 /* Logo do cabeçalho: área de toque mínima de 44x44 */
 header a[aria-label$="página inicial"] { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
-/* Links rápidos do rodapé: alvo de toque de 44px em qualquer tela
-   (tablets também são tocados com o dedo); o texto continua pequeno */
+/* Links rápidos do rodapé: alvo de toque de 44px em qualquer tela (tablets também são tocados com o dedo); o texto continua pequeno */
 footer ul.grid { row-gap: 0; }
 footer ul.grid a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
 
@@ -871,8 +841,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
 
 /* ---------------- até 639px: celular ---------------- */
 @media (max-width: 639px) {
-    /* Catálogo: cartão horizontal (foto à esquerda, texto à direita).
-       16 cartões ocupam ~1/3 da altura que ocupavam empilhados. */
+    /* Catálogo: cartão horizontal (foto à esquerda, texto à direita). 16 cartões ocupam ~1/3 da altura que ocupavam empilhados. */
     .grade-servicos { gap: 0.85rem; }
     .grade-servicos .cartao-servico { flex-direction: row; border-radius: 1rem; }
     .grade-servicos .cartao-servico:hover { transform: none; }
@@ -905,8 +874,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     #gallery .group .p-6 { padding: 0.6rem; }
     #gallery .rounded-2xl { border-radius: 0.85rem; }
 
-    /* Chaves codificadas: marcas recolhidas; toque no nome para ver os modelos.
-       Só vale quando o JS ativou o recurso (.grade-marcas.recolhivel). */
+    /* Chaves codificadas: marcas recolhidas; toque no nome para ver os modelos. */
     .grade-marcas { gap: 0.75rem; }
     .marca-chave { padding: 0.9rem 1rem; gap: 0.75rem; }
     .grade-marcas.recolhivel .marca-chave-topo { cursor: pointer; padding-bottom: 0; border-bottom: none; -webkit-tap-highlight-color: transparent; }
@@ -928,7 +896,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     .marca-chave-logo img { width: 32px; height: 32px; }
     .marca-chave h3 { font-size: 1.05rem; }
     .marca-chave-rotulo { font-size: 0.75rem; letter-spacing: 0.04em; }
-    .marca-chave-modelos li { font-size: 0.85rem; padding: 5px 11px; }
+    .marca-chave-modelos li { font-size: 0.9rem; }
     .busca-modelos { margin-bottom: 1.5rem; }
 
     /* Botões de contato: ocupam a largura toda */
@@ -960,12 +928,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
     body main .grade-servicos .cartao-servico-resumo { text-align: left; }
 }
 
-/* =====================================================================
-   16. ATALHO DE TECLADO, FAIXAS ESCURAS, FOTOS PADRONIZADAS E CARROS
-   ---------------------------------------------------------------------
-   Regras escritas no padrão celular primeiro: o valor sem @media é o
-   do celular e os @media (min-width) só ajustam telas maiores.
-   ===================================================================== */
+/* ---- ATALHO DE TECLADO, FAIXAS ESCURAS, FOTOS PADRONIZADAS E CARROS ---- */
 
 /* "Pular para o conteúdo": invisível até receber o foco do teclado */
 .pular-conteudo {
@@ -984,8 +947,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; } /* sem hifenização: ela partia n
 .pular-conteudo:focus { transform: translateY(0); }
 main:focus { outline: none; } /* o foco vai para o <main> só para o leitor de tela começar dali */
 
-/* Faixas escuras com texto (Quem Somos): fundo liso em azul-escuro, sem
-   foto atrás, para o texto ficar fácil de ler */
+/* Faixas escuras com texto (Quem Somos): fundo liso em azul-escuro, sem foto atrás, para o texto ficar fácil de ler */
 .faixa-escura {
     background-color: #1f2d3a;
     background-image: linear-gradient(180deg, #121413 0%, #232826 50%, #1a1d1c 100%);
@@ -1031,8 +993,7 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
     transform: translate(0.17em, -0.035em);
 }
 
-/* Linha do tempo de serviços (Quem Somos): as três fotos com o mesmo
-   tamanho, recortadas no centro */
+/* Linha do tempo de serviços (Quem Somos): as três fotos com o mesmo tamanho, recortadas no centro */
 .foto-linha-tempo {
     display: block;
     width: 100%;
@@ -1064,22 +1025,12 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
     border-radius: 0;
 }
 
-
-
-
 /* Formulário: 16px evita o zoom automático do iPhone ao tocar no campo */
 #cta-contact-form input,
 #cta-contact-form select,
 #cta-contact-form textarea { font-size: 16px; }
 
-
-/* =====================================================================
-   17. PERGUNTAS FREQUENTES (chaveiro-maua.html)
-   ---------------------------------------------------------------------
-   Busca no topo, filtros por assunto, perguntas agrupadas em blocos,
-   resumo curto com a explicação completa recolhida, botões de WhatsApp
-   nas dúvidas de emergência e "pílulas" de dicas. Celular primeiro.
-   ===================================================================== */
+/* ---- PERGUNTAS FREQUENTES ---- */
 .faq-busca {
     position: relative;
     margin-bottom: 1rem;
@@ -1100,7 +1051,7 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
     font-size: 16px; /* evita o zoom automático do iPhone */
     border: 2px solid #e5e7eb;
     border-radius: 9999px;
-    background: #fff;
+    background: #f7f8f8;
     color: #111827;
     box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 }
@@ -1124,7 +1075,7 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
     padding: 0 1rem;
     border-radius: 9999px;
     border: 2px solid #e5e7eb;
-    background: #fff;
+    background: #f7f8f8;
     color: #374151;
     font-weight: 600;
     font-size: 0.9rem;
@@ -1157,7 +1108,7 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
 
 /* Cada pergunta */
 .faq-item {
-    background: #fff;
+    background: #f7f8f8;
     border: 2px solid #f3f4f6;
     border-radius: 1rem;
     overflow: hidden;
@@ -1238,7 +1189,7 @@ body .vantagens-sobre-grade .icone-caixa .ri-calendar-check-fill {
     gap: 0.8rem;
     align-items: flex-start;
     padding: 1rem;
-    background: #fff;
+    background: #f7f8f8;
     border-radius: 1rem;
     border-left: 4px solid #facc15;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
@@ -1282,10 +1233,7 @@ section:not(#home) {
     }
 }
 
-
-/* =====================================================================
-   ACABAMENTO: títulos, toque e botões do topo
-   ===================================================================== */
+/* ---- ACABAMENTO: títulos, toque e botões do topo ---- */
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 a, button, summary, input, select, textarea { touch-action: manipulation; }
@@ -1353,9 +1301,7 @@ body .contato-destaque p {
 .botao-contato-ligar, .botao-contato-whatsapp { background: #15803d; }
 .botao-contato-ligar { background: #14532d; }
 
-/* =====================================================================
-   BOTÕES E ÍCONES: um único padrão no site inteiro
-   ===================================================================== */
+/* ---- BOTÕES E ÍCONES: um único padrão no site inteiro ---- */
 body .btn-s, body .hero-botao, body .rodape-botao, body .botao-contato, body .faq-cta, body .barra-contato a, body form button[type="submit"] {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     min-height: 52px; padding: 10px 24px; border-radius: 12px; border: 0;
@@ -1413,7 +1359,7 @@ body .botao-contato-icone i,
 body .rodape-botao i,
 body .hero-botao i.ri-phone-fill,
 body .btn-s i.ri-phone-fill { color: #14201a !important; }
-/* WhatsApp: ícone branco nos botões verdes (antes ficava preto); no link de texto herda a cor do texto */
+/* WhatsApp: ícone branco nos botões verdes; no link de texto herda a cor */
 body .hero-botao-whats i,
 body .btn-s.btn-verde i,
 body .rodape-botao-whatsapp i,
@@ -1438,12 +1384,12 @@ body .whatsapp-flutuante::before { display: none; }
 
 body .rodape-botao { white-space: nowrap; padding: 10px 16px; }
 
-body main p:not(.text-center) { text-align: justify; }
+body main p:not(.text-center) { text-align: left; }
 body main .text-center p,
 body main p.busca-modelos-resultado,
 body main .mapa-capa p,
 body main .faq-vazio p { text-align: center; }
-body main .nv-topo p.hero-descricao { text-align: justify; }
+body main .nv-topo p.hero-descricao { text-align: left; }
 
 @media (max-width: 640px) {
     body .parceria-icone { margin-inline: auto; }
@@ -1468,7 +1414,7 @@ body main .nv-topo p.hero-descricao { text-align: justify; }
 .urgente { margin: 0 0 32px; padding: 20px; border-radius: 18px; background: #12351f; }
 .urgente h2 { margin: 0 0 12px; color: #fff; font-size: 1.25rem; font-weight: 800; }
 .urgente-lista { display: grid; gap: 10px; }
-.urgente a { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #fff; color: #12351f; text-decoration: none; }
+.urgente a { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: #f7f8f8; color: #12351f; text-decoration: none; }
 .urgente a i { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #facc15; font-size: 1.4rem; }
 .urgente a span { font-weight: 800; line-height: 1.25; }
 .urgente a small { color: #15803d; font-weight: 700; }
@@ -1477,7 +1423,7 @@ body main .nv-topo p.hero-descricao { text-align: justify; }
 .dicas-grade { display: grid; gap: 16px; margin-top: 16px; align-items: start; }
 @media (min-width: 700px) { .dicas-grade { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .dicas-grade { grid-template-columns: repeat(3, 1fr); } }
-.dica { padding: 20px; border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; }
+.dica { padding: 20px; border: 1px solid #e5e7eb; border-radius: 16px; background: #f7f8f8; }
 .dica[hidden] { display: none; }
 .dica-topo { display: flex; align-items: center; gap: 10px; color: #15803d; font-weight: 700; font-size: 0.9rem; }
 .dica-topo i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #dcfce7; font-size: 1.4rem; }
@@ -1510,3 +1456,63 @@ i.ri-whatsapp-fill::before {
     content: "" !important; display: block; width: 1.15em; height: 1.15em; background-color: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* Ícone do WhatsApp no cartão "Precisa de outro serviço?": claro sobre o verde */
+body .cartao-servico-todos .cartao-servico-icone { background: #f7f8f8 !important; }
+body .cartao-servico-todos .cartao-servico-icone i { background: none !important; color: #128c4a !important; }
+
+/* Selos de confiança e Visão/Valores: ícone animado em sequência, brilho e resposta ao mouse */
+@keyframes selo-pulo { 0%, 70%, 100% { transform: none; } 76% { transform: translateY(-8px) rotate(-6deg) scale(1.08); } 84% { transform: translateY(0) rotate(4deg); } 90% { transform: translateY(-3px); } }
+@keyframes selo-brilho { 0%, 65% { background-position: 220% 0; } 90%, 100% { background-position: -120% 0; } }
+body .contato-destaque-icone, body .visao-valores .icone-caixa {
+    background-image: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    animation: selo-pulo 4.5s ease-in-out infinite, selo-brilho 4.5s ease-in-out infinite;
+}
+body .contato-destaque:nth-child(2) .contato-destaque-icone, body .visao-valores > div:nth-child(2) .icone-caixa { animation-delay: 0.35s; }
+body .contato-destaque:nth-child(3) .contato-destaque-icone { animation-delay: 0.7s; }
+body .contato-destaque, body .visao-valores > div { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+body .contato-destaque:hover, body .visao-valores > div:hover { translate: 0 -6px; }
+body .visao-valores > div:hover { border-color: #facc15; }
+@media (prefers-reduced-motion: reduce) {
+    body .contato-destaque-icone, body .visao-valores .icone-caixa { animation: none; }
+    body .contato-destaque, body .visao-valores > div { transition: none; }
+    body .contato-destaque:hover, body .visao-valores > div:hover { translate: none; }
+}
+
+/* Cartões de números (46 anos, 5 cidades, horário) */
+body .sobre-numeros li { transition: translate 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+body .sobre-numeros li:hover { translate: 0 -6px; border-color: #15803d; box-shadow: 0 10px 24px rgba(18, 53, 31, 0.14); }
+@media (prefers-reduced-motion: reduce) {
+    body .sobre-numeros li { transition: none; }
+    body .sobre-numeros li:hover { translate: none; }
+}
+
+/* Tipos de empresa atendidos: surgem e sobem um de cada vez */
+@keyframes parceiro-vez { 0%, 16%, 100% { transform: none; background: #ecfdf3; } 8% { transform: translateY(-6px) scale(1.05); background: #fde68a; } }
+@keyframes parceiro-entra { from { opacity: 0; translate: 0 14px; } }
+body .tipos-parceiros { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
+body .tipos-parceiros li { --i: 0; display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 9999px; background: #ecfdf3; color: #12351f; font-weight: 600; font-size: 0.95rem;
+    animation: parceiro-entra 0.6s ease calc(var(--i) * 0.12s) both, parceiro-vez 7s ease-in-out calc(1s + var(--i) * 1s) infinite; }
+body .tipos-parceiros li i { color: #15803d; font-size: 1.25rem; }
+body .tipos-parceiros li:nth-child(2) { --i: 1; }
+body .tipos-parceiros li:nth-child(3) { --i: 2; }
+body .tipos-parceiros li:nth-child(4) { --i: 3; }
+body .tipos-parceiros li:nth-child(5) { --i: 4; }
+body .tipos-parceiros li:nth-child(6) { --i: 5; }
+body .tipos-parceiros li:nth-child(7) { --i: 6; }
+@media (prefers-reduced-motion: reduce) { body .tipos-parceiros li { animation: none; } }
+
+/* Linha do tempo dos serviços */
+body .linha-tempo-divisoria { transform-origin: top; }
+body .linha-zigzag.animada > .relative > div > div { opacity: 0; translate: 0 32px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+body .linha-zigzag.animada > .relative > div > div:last-child { transition-delay: 0.15s; }
+@media (min-width: 768px) {
+    body .linha-zigzag.animada > .relative > div > div:first-child { translate: -56px 0; }
+    body .linha-zigzag.animada > .relative > div > div:last-child { translate: 56px 0; }
+}
+body .linha-zigzag.animada > .relative.entrou > div > div { opacity: 1; translate: 0 0; }
+body .foto-linha-tempo { transition: scale 0.4s ease, box-shadow 0.4s ease; }
+body .foto-linha-tempo:hover { scale: 1.05; box-shadow: 0 18px 36px rgba(18, 53, 31, 0.28); }
+@media (prefers-reduced-motion: reduce) { body .foto-linha-tempo { transition: none; } body .foto-linha-tempo:hover { scale: 1; } }

@@ -117,7 +117,6 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 │   └── marcas/fontes-veiculos.json
 ├── catalogo.php                   Entrada pública do catálogo
 ├── orcamento.html                 Visualizacao pública de orçamento
-├── politica-de-privacidade.html   Informacoes de privacidade
 ├── sitemap.xml                    Mapa de URLs para buscadores
 ├── robots.txt                     Instrucoes para crawlers
 ├── package.json                   Build e dependencias do site
@@ -136,14 +135,14 @@ Arquivos `node_modules/`, backups, bancos locais, pasta `chaveiro-dados/`, `graf
 |---|---|
 | `index.html` | Redirecionamento para a página principal. |
 | `chaveiro-em-santo-andre.html` | Página principal, com redesign atual em Bricolage Grotesque/Inter. |
-| `chaveiro-santo-andre.html` | Quem somos e história da empresa. |
-| `chaveiro-abc.html` | Serviços e busca de modelos de veículos. |
-| `chaveiro-maua.html` | Perguntas frequentes. |
-| `chaveiro-diadema.html` | Dicas e filtros por assunto. |
-| `chaveiro-sao-bernardo-do-campo.html` | Contato, formulário e localização. |
+| `chaveiro-perto-de-mim-santo-andre.html` | Quem somos e história da empresa. |
+| `servicos-de-chaveiro-santo-andre.html` | Serviços e busca de modelos de veículos. |
+| `chave-quebrou-porta-travou-santo-andre.html` | Artigos, respostas, busca e filtros por assunto. |
+| `telefone-whatsapp-chaveiro-santo-andre.html` | Contato, formulário e localização. |
 | `orcamento.html` | Página pública de visualização de orçamento. |
 | `catalogo.php` | Entrega/roteamento público do catálogo. |
-| `politica-de-privacidade.html` | Política de privacidade e tratamento de dados. |
+
+`chaveiro-maua.html` e `chaveiro-diadema.html` permanecem como fontes para a importação de conteúdo do painel. O `.htaccess` redireciona acessos públicos para a página unificada; as duas fontes não aparecem no sitemap.
 
 O arquivo principal mantém o título público **Chaveiro em Santo André** e os textos institucionais existentes. Ajustes visuais devem continuar a partir da implementação atual, sem substituir o design inteiro.
 

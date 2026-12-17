@@ -1,0 +1,57 @@
+/* Chaveiro automotivo e páginas de serviço */
+.au{--v:#12351f;--vv:#0a1c11;--a:#facc15;color:#14201a}
+.au .d{max-width:76rem;margin:0 auto;padding:0 1.25rem}
+.au h1,.au h2,.au h3{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
+.au h1{font-size:clamp(2.3rem,6vw,4.6rem);text-transform:uppercase;margin:0 0 1.25rem}
+.au h1 span,.au .t span{color:var(--a)}
+.au .t{font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:0 0 1.5rem}
+.au .clara .t span{color:#15803d}
+.au-hero{display:flex;align-items:center;min-height:36rem;padding:4rem 0;color:#fff;background:linear-gradient(90deg,#0a1c11 30%,rgba(10,28,17,.75) 55%,rgba(10,28,17,.2)),var(--f) right center/cover var(--vv)}
+.au-hero p{max-width:34rem;font-size:1.15rem;color:#dbe7df}
+.au-migalha{font-size:.85rem;margin-bottom:1.5rem;color:#b9ccc0}.au-migalha a{color:#fff;text-decoration:underline}
+.au-bts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.au-b{display:inline-flex;align-items:center;gap:.5rem;min-height:3.25rem;padding:0 1.75rem;font-weight:800;text-decoration:none;background:var(--a);color:var(--v)}
+.au-b+.au-b{background:#15803d;color:#fff}
+.au-b:hover{filter:brightness(1.08)}
+.au-faixa{background:var(--a);color:var(--v)}
+.au-faixa ul{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none}
+.au-faixa li{padding:1.4rem 1.25rem;font-size:.9rem;border-left:1px solid rgba(18,53,31,.25)}.au-faixa li:first-child{border:0}
+.au-faixa b{display:block;font:800 1.05rem Montserrat,sans-serif;text-transform:uppercase}
+.au .clara{background:#f7f8f8;padding:5rem 0}
+.au .escura{background:var(--v);color:#fff;padding:5rem 0}
+.au-meio{display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:center}
+.au-meio img{width:100%;height:30rem;object-fit:cover}
+.au-meio.inv img{order:2}
+.au-meio p{margin-top:.9rem}
+.au-meio ul{margin-top:1rem;padding-left:1.2rem;list-style:square}.au-meio li{margin:.4rem 0}
+.au-grade{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:21rem;gap:4px;margin:0;padding:0;list-style:none}
+.au-grade li{grid-column:span 4}
+.au-grade li:nth-child(1),.au-grade li:nth-child(4){grid-column:span 8}
+.au-grade a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;overflow:hidden;padding:1.5rem;color:#fff;text-decoration:none;background:#14291c}
+.au-grade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.au-grade a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(5,14,8,.95) 80%)}
+.au-grade a:hover img,.au-grade a:focus-visible img{transform:scale(1.05)}
+.au-grade h3,.au-grade p,.au-grade em{position:relative;z-index:1}
+.au-grade h3{font-size:1.15rem;text-transform:uppercase;margin:0 0 .35rem}
+.au-grade p{font-size:.92rem;color:#d5e2d8;margin:0 0 .75rem}
+.au-grade em{align-self:flex-start;font-style:normal;font-weight:800;font-size:.8rem;text-transform:uppercase;color:var(--a);border-bottom:2px solid var(--a)}
+.au-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin:0;padding:0;list-style:none;counter-reset:p}
+.au-passos li{counter-increment:p;border-top:4px solid var(--a);padding-top:1rem}
+.au-passos li::before{content:counter(p);display:block;font:800 2.5rem Montserrat,sans-serif;color:#15803d}
+.au details{border-bottom:1px solid #cfd9d2;padding:1rem 0}
+.au summary{cursor:pointer;font-weight:700}.au summary h3{display:inline;font-size:1.05rem}
+.au details p{margin-top:.6rem}
+.au .fim{text-align:center}.au .fim .au-bts{justify-content:center}
+.au a:focus-visible,.au summary:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+@media (max-width:56rem){
+.au-meio,.au-passos,.au-faixa ul{grid-template-columns:1fr}
+.au-meio{gap:2rem}.au-meio.inv img{order:0}.au-meio img{height:18rem}
+.au-faixa li{border-left:0}
+.au-grade{grid-auto-rows:18rem}.au-grade li,.au-grade li:nth-child(n){grid-column:1/-1}
+.au-hero{background:linear-gradient(rgba(10,28,17,.82),rgba(10,28,17,.82)),var(--f) center/cover var(--vv);min-height:0}
+}
+@media (prefers-reduced-motion:reduce){.au-grade img{transition:none}}
+.au-grade.tres li:nth-child(n){grid-column:span 4}
+@media (max-width:56rem){.au-grade.tres li:nth-child(n){grid-column:1/-1}}
+
+@media(max-width:767px){.nv-interno.au-banner{height:auto!important;padding:2rem 0 3rem}}

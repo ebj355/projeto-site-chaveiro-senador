@@ -1,6 +1,6 @@
 /**
- * FAQ e Dicas: busca, filtro por assunto, conteúdo publicado e abrir/fechar.
- * Usado por chaveiro-maua.html (FAQ) e chaveiro-diadema.html (Dicas).
+ * Dicas e dúvidas: busca e filtros por assunto na página unificada.
+ * As páginas antigas continuam disponíveis como fonte de importação do painel.
  */
 (function () {
     'use strict';
@@ -190,6 +190,8 @@
                 var doTexto = termos.every(function (termo) { return normalizar(item.textContent).indexOf(termo) !== -1; });
                 var mostrar = daCategoria && doTexto;
                 item.hidden = !mostrar;
+                var cartao = raiz.querySelector('[data-pg-card="' + item.id + '"]');
+                if (cartao) cartao.hidden = !mostrar;
                 if (mostrar) { visiveis++; ultimo = item; }
             });
 
@@ -235,7 +237,10 @@
                 var quer = chip.getAttribute('data-pg-chip');
                 escolher(quer === categoriaSelecionada ? 'todas' : quer);
                 if (categoriaSelecionada !== 'todas' && resultados && window.innerWidth < 1024) {
-                    resultados.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    resultados.scrollIntoView({
+                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
                 }
             } else if (limpar) {
                 if (campo) campo.value = '';
@@ -266,6 +271,8 @@
     }
 
     iniciarInteracoes();
+    if (raiz.hasAttribute('data-pg-estatico')) return;
+
     var endpoint = 'api/painel.php?acao=faq-dicas';
     fetch(endpoint, { method: 'HEAD', cache: 'no-store' })
         .then(function (sonda) {

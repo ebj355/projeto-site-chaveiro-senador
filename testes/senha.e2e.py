@@ -27,11 +27,11 @@ try:
         p.goto(f'http://127.0.0.1:{PORTA}/admin/index.html'); p.wait_for_timeout(1500)
         baixados = []
         p.on('download', lambda d: baixados.append(pathlib.Path(d.path()).read_text()))
-        ultimo = lambda: re.search(r'[0-9A-Z]{4}(-[0-9A-Z]{4}){2}', baixados[-1]).group(0) if baixados else ''
+        na_tela = lambda: p.inner_text('#codigo-recuperacao-texto').strip()
         entrar(p, 'Primeira#Senha1')
-        codigo = ultimo()
-        checar('código de recuperação é baixado em arquivo', p.is_visible('#aviso-codigo') and codigo != '')
-        checar('código não aparece na tela', codigo != '' and codigo not in p.inner_text('body'))
+        codigo = na_tela()
+        checar('código de recuperação aparece na tela', p.is_visible('#aviso-codigo') and codigo != '')
+        checar('código nunca vira arquivo', not baixados)
         checar('código não é guardado em texto puro', codigo.replace('-', '') not in p.evaluate('JSON.stringify(localStorage)'))
         p.click('#btn-codigo-ok'); p.click('#btn-sair'); p.wait_for_timeout(600)
         redefinir(p, 'AAAA-AAAA-AAAA', 'Outra#Senha22')
@@ -41,7 +41,7 @@ try:
         checar('código certo volta ao login', p.is_visible('#login-senha'))
         entrar(p, 'Primeira#Senha1'); checar('senha antiga não entra', p.is_visible('#login-senha'))
         entrar(p, 'Outra#Senha22'); checar('senha nova entra', p.is_visible('#btn-sair'))
-        checar('código usado gera outro', p.is_visible('#aviso-codigo') and len(baixados) == 2 and ultimo() != codigo)
+        checar('código usado gera outro', p.is_visible('#aviso-codigo') and na_tela() != codigo and not baixados)
         checar('sem erros de script', not erros)
 finally:
     srv.terminate()

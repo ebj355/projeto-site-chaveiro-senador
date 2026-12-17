@@ -3,18 +3,20 @@
 TESTES DO SITE PÚBLICO (navegador real)
 =====================================================================
 Executar:  python testes/e2e-site.py   (requer Playwright)
-Confere em todas as páginas: sem erros de JavaScript, sem rolagem
+confere em todas as páginas: sem erros de JavaScript, sem rolagem
 lateral no celular (320 e 360px), layout mobile-first (títulos,
 espaçamentos, catálogo e marcas no celular), menu mobile, carrossel de marcas,
-acordeão do FAQ/Dicas, formulário de contato e link da Área Restrita.
+busca e filtros de Dicas e Dúvidas, formulário de contato e link da Área Restrita.
 =====================================================================
 """
 import os, sys
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGINAS = ['chaveiro-em-santo-andre', 'chaveiro-santo-andre', 'chaveiro-abc', 'chaveiro-sao-bernardo-do-campo', 'chaveiro-maua', 'chaveiro-diadema']
+PAGINAS = ['chaveiro-em-santo-andre', 'chaveiro-santo-andre', 'chaveiro-abc', 'chaveiro-sao-bernardo-do-campo', 'dicas-e-duvidas-chaveiro-santo-andre']
 res = []
+verde_home = None
+verde_botao_site = None
 def chk(cid, desc, cond):
     res.append(bool(cond)); print(('OK    ' if cond else 'FALHA ') + cid.ljust(6) + ' ' + desc, flush=True)
 
@@ -70,6 +72,22 @@ with sync_playwright() as p:
                 chk('TEL', f'{n} botões de contato "Ligar agora" e "WhatsApp" (sem número)', pg.locator('a.botao-contato[href^="tel:"]').count() + pg.locator('a.botao-contato[href*="wa.me"]').count() == esperado)
             chk('ROD', f'{n} rodapé com botões discretos e sem números', pg.locator('footer .rodape-botao').count() == 2 and '99977' not in pg.inner_text('footer') and '4994' not in pg.inner_text('footer'))
             chk('ADM', f'{n} link Área Restrita aponta para admin/', pg.locator('a[href="admin/index.html"]').count() == 1)
+            if largura == 1280:
+                colunas = pg.locator('footer.rodape-novo .rn-grid > .rn-col')
+                titulos = [colunas.nth(i).locator('.rn-titulo').inner_text().strip() for i in range(colunas.count())]
+                chk('FOOT', f'{n} rodapé segue o padrão de Quem Somos', titulos == ['Chaveiro Senador', 'Links Rápidos', 'Endereço', 'Contato'])
+                if n == 'chaveiro-em-santo-andre':
+                    verde_home = pg.locator('.nv .hero-botao-whats').evaluate("e=>getComputedStyle(e).backgroundColor")
+                    verde_botao_site = pg.locator('.btn-verde').first.evaluate("e=>getComputedStyle(e).backgroundColor")
+                if n == 'dicas-e-duvidas-chaveiro-santo-andre':
+                    verde_dicas = pg.locator('.pg-final').evaluate("e=>getComputedStyle(e).backgroundColor")
+                    chk('COR', 'Dicas e Dúvidas usa o verde principal da Home', verde_home is not None and verde_dicas == verde_home)
+                    botoes = pg.locator('.pg-final-acoes a')
+                    rotulos = [botoes.nth(i).evaluate("e=>e.textContent.trim().replace(/\\s+/g,' ')") for i in range(botoes.count())]
+                    classes = [botoes.nth(i).get_attribute('class') for i in range(botoes.count())]
+                    verde_cta = botoes.nth(0).evaluate("e=>getComputedStyle(e).backgroundColor") if botoes.count() == 2 else None
+                    amarelo_cta = botoes.nth(1).evaluate("e=>getComputedStyle(e).backgroundColor") if botoes.count() == 2 else None
+                    chk('CTA', 'Dicas e Dúvidas usa os textos e estilos de botão do site', len(classes) == 2 and rotulos == ['Chamar no WhatsApp', 'Ligar agora'] and classes == ['btn-s btn-verde', 'btn-s btn-amarelo'] and all(botoes.nth(i).is_visible() for i in range(2)) and verde_cta == verde_botao_site and amarelo_cta == 'rgb(250, 204, 21)')
             if n in ('chaveiro-em-santo-andre', 'chaveiro-abc') and largura == 1280:
                 pg.click('#brands-carousel-next'); pg.wait_for_timeout(700)
                 chk('CARR', f'{n} carrossel avança', 'translateX(-33' in pg.evaluate("document.getElementById('brands-carousel').style.transform"))
@@ -86,7 +104,7 @@ with sync_playwright() as p:
                     pg.click('#services [data-carrossel-proximo]'); pg.wait_for_timeout(900)
                     chk('CARR', 'home: seta avança o carrossel de serviços', pg.evaluate("document.querySelector('#services [data-carrossel-trilho]').scrollLeft") > antes)
                     pg.click('#chave-codificada .servico-link'); pg.wait_for_timeout(1500)
-                    chk('CARR', '"Saiba mais" abre o serviço no catálogo com detalhes abertos', pg.url.endswith('chaveiro-abc.html#chave-codificada') and pg.evaluate("document.querySelector('#chave-codificada details').open"))
+                    chk('CARR', '"Saiba mais" abre o serviço no catálogo com detalhes abertos', pg.url.endswith('servicos-de-chaveiro-santo-andre.html#chave-codificada') and pg.evaluate("document.querySelector('#chave-codificada details').open"))
                     pg.goto('file://' + os.path.join(RAIZ, n + '.html')); pg.wait_for_timeout(800)
             if n == 'chaveiro-abc':
                 chk('GRADE', 'catálogo: 15 serviços + cartão de orçamento em grade (sem carrossel)', pg.locator('.grade-servicos .cartao-servico[id]').count() == 15 and pg.locator('.grade-servicos .cartao-servico-todos').count() == 1 and pg.locator('[data-carrossel]').count() == 0)
@@ -104,9 +122,12 @@ with sync_playwright() as p:
                 pg.fill('#busca-modelo', ''); pg.wait_for_timeout(200)
                 chk('CHAVE', f'{largura}px limpar a busca mostra todas as marcas', pg.locator('.marca-chave[data-busca]:visible').count() == 19)
                 chk('CARR', 'catálogo: cada cartão tem foto', pg.evaluate("[...document.querySelectorAll('.cartao-servico .cartao-servico-foto img')].filter(i=>i.complete&&i.naturalWidth>0).length") >= 1)
-            if n in ('chaveiro-maua', 'chaveiro-diadema'):
-                pg.locator('.faq-question').first.click(); pg.wait_for_timeout(150)
-                chk('FAQ', f'{n} acordeão abre a resposta', pg.locator('.faq-answer').first.is_visible())
+            if n == 'dicas-e-duvidas-chaveiro-santo-andre':
+                chk('FAQ', 'rótulos de assunto ocultos nos cartões', pg.locator('.pg-cartoes-grade .pg-etiqueta:visible').count() == 0)
+                pg.locator('[data-pg-chip="carro"]').click(); pg.wait_for_timeout(100)
+                chk('FAQ', f'{n} filtro mostra os oito artigos de carro', pg.locator('[data-pg-item]:visible').count() == 8)
+                pg.fill('[data-pg-busca]', 'interferência')
+                chk('FAQ', f'{n} busca reduz os artigos filtrados', pg.locator('[data-pg-item]:visible').count() == 1 and pg.locator('[data-pg-card]:visible').count() == 1)
             if n == 'chaveiro-sao-bernardo-do-campo' and largura == 1280:  # formulário só na página de contato
                 pg.fill('#cta-phone', '11999776208')
                 chk('FORM', f'{n} máscara de telefone', pg.input_value('#cta-phone') == '(11) 99977-6208')

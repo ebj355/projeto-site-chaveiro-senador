@@ -104,6 +104,10 @@ function registrar(string $usuario, string $acao, string $detalhe = ''): void
 {
     $l = ['quando' => gmdate('c'), 'usuario' => substr($usuario, 0, 30), 'ip' => ip(),
         'navegador' => substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160), 'acao' => $acao, 'detalhe' => substr($detalhe, 0, 300)];
+    // recusas repetidas do mesmo endereço entram uma vez por minuto: não dá para encher o banco
+    if (in_array($acao, ['IP_BARRADO', 'IP_NAO_AUTORIZADO', 'ACESSO_SEM_LOGIN'], true)
+        && sql('SELECT 1 FROM (SELECT quando, ip, acao FROM registro ORDER BY rowid DESC LIMIT 200) WHERE acao = ? AND ip = ? AND quando > ?',
+            [$acao, $l['ip'], gmdate('c', time() - 60)])->fetchColumn()) return;
     $pdo = banco();
     $pdo->exec('BEGIN IMMEDIATE');
     $anterior = (string) sql('SELECT hash FROM registro ORDER BY rowid DESC LIMIT 1')->fetchColumn();
@@ -615,6 +619,9 @@ try {
         $lista = json_decode((string) sql("SELECT valor FROM dados WHERE chave = 'chaveiro_orcamentos_v2'")->fetchColumn(), true);
         foreach (preg_match('/^[a-f0-9]{32}$/', $codigo) && is_array($lista) ? $lista : [] as $o) {
             if (!hash_equals((string) ($o['codigo'] ?? ''), $codigo)) continue;
+            // o link vale até a validade do orçamento (sem validade: 30 dias depois de criado)
+            $limite = !empty($o['validade']) ? (string) $o['validade'] : date('Y-m-d', strtotime(substr((string) ($o['criadoEm'] ?? ''), 0, 10) . ' +30 days'));
+            if (date('Y-m-d') > $limite) responder(410, ['erro' => 'Este orçamento venceu. Peça um novo ao Chaveiro Senador.']);
             // só o que o cliente precisa ver: nenhum dado pessoal sai daqui
             $item = static fn (array $i): array => ['descricao' => (string) ($i['descricao'] ?? ''), 'categoria' => (string) ($i['categoria'] ?? ''), 'qtd' => $i['qtd'] ?? 1, 'valor' => $i['valor'] ?? 0];
             responder(200, ['orcamento' => ['numero' => $o['numero'] ?? 0, 'criadoEm' => $o['criadoEm'] ?? '', 'validade' => $o['validade'] ?? '',

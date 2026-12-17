@@ -1,5 +1,7 @@
 # Segurança do Painel Administrativo — Chaveiro Senador
 
+> **Documento antigo.** As regras que valem hoje estão em [`SEGURANCA.md`](../SEGURANCA.md), na raiz. Trechos abaixo (usuário admin/admin, servidor Node) não se aplicam mais.
+
 Este documento lista **todas** as medidas de segurança aplicadas no código do painel (`admin/`) e no site público, onde cada uma está no código, como testar, e o que ainda **não** é protegido.
 
 > **Resumo honesto:** o painel funciona de dois jeitos. **Sem servidor** (modo local) ele roda 100% no navegador: impede que um funcionário sem senha use o sistema, não guarda senhas legíveis, registra quem fez o quê e detecta adulteração da auditoria, mas **não** impede que alguém com acesso ao computador e conhecimento técnico (DevTools) leia ou apague os dados do navegador. **Com o servidor** (`npm run servidor`) os dados ficam num banco SQL, e login, permissões, cálculo dos valores e auditoria passam a ser aplicados pelo servidor (seção 6).

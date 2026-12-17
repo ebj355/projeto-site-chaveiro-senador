@@ -73,7 +73,8 @@ try:
         agora = dt.datetime.now(dt.timezone.utc)
         iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%S.000Z')
         carro = {'id': 'v1abc', 'nome': 'Fulano', 'placa': 'ABC1D23', 'entrada': iso(agora - dt.timedelta(minutes=90)), 'modelo': '', 'chave': '', 'registradoPor': 'Funcionario Um'}
-        saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um'}
+        saida = {**carro, 'saida': iso(agora), 'minutos': 90, 'valor': 7, 'pagamento': 'Pix', 'recebidoPor': 'Funcionario Um',
+                 'tabela': {'valorMinimo': 5, 'valorHoraAdicional': 2, 'toleranciaMin': 0}}
         checar('operador registra entrada', gravar(o, 'est_patio', [carro]) == 200)
         checar('envio repetido do mesmo veículo é recusado', gravar(o, 'est_patio', [carro, {**carro, 'id': 'v2rep'}]) == 403)
         checar('operador não altera veículo do pátio', gravar(o, 'est_patio', [{**carro, 'placa': 'XXX0000'}]) == 403)
@@ -85,7 +86,8 @@ try:
         checar('operador registra saída', gravar(o, 'est_historico', [saida]) == 200)
         checar('e então libera a vaga', gravar(o, 'est_patio', []) == 200)
         checar('operador não altera o histórico', gravar(o, 'est_historico', [{**saida, 'valor': 1}]) == 403)
-        checar('operador não apaga o histórico', gravar(o, 'est_historico', []) == 403)
+        gravar(o, 'est_historico', [])  # o servidor devolve o que faltar
+        checar('operador não apaga o histórico', saida['id'] in api(a, 'dados')['dados']['est_historico']['valor'])
         v = api(o, 'dados')['dados']['chaveiro_clientes_v1']
         lista = json.loads(v['valor'])
         checar('operador não apaga vários clientes de uma vez', len(lista) >= 2 and gravar(o, 'chaveiro_clientes_v1', []) == 403)

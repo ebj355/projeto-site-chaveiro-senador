@@ -36,7 +36,8 @@ echo Branch: %BRANCH%
 echo.
 
 rem Prepara tudo, menos segredos, bancos, backups e pastas temporarias.
-git add -A -- . ":(exclude)**/node_modules/**" ":(exclude)**/.env" ":(exclude)**/.env.*" ":(exclude)**/*.db" ":(exclude)**/*.sqlite" ":(exclude)**/*.sqlite-*" ":(exclude)**/*.bin" ":(exclude)**/*.cifrado" ":(exclude)**/*.log" ":(exclude)**/*.bak" ":(exclude)**/chaveiro-dados/**" ":(exclude)chaveiro-dados/**" ":(exclude).claude/settings.local.json" ":(exclude)backup-*.zip" ":(exclude)_backup-*/**" > "%LOG%" 2>&1
+rem As exclusoes (segredos, bancos, backups) ficam no .gitignore
+git add -A -- . > "%LOG%" 2>&1
 if errorlevel 1 goto ERRO_ADD
 
 git diff --cached --quiet

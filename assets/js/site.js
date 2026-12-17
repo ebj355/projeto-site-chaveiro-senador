@@ -1,51 +1,11 @@
-/**
- * =====================================================================
- * SITE.JS - COMPORTAMENTO DAS PÁGINAS PÚBLICAS DO CHAVEIRO SENADOR
- * =====================================================================
- *
- * Carregado no fim de todas as páginas públicas:
- *   chaveiro-em-santo-andre.html (início), chaveiro-santo-andre.html
- *   (quem somos), chaveiro-abc.html (serviços), chaveiro-sao-bernardo-
- *   do-campo.html (contato), chaveiro-maua.html (FAQ) e
- *   chaveiro-diadema.html (dicas). Cada módulo abaixo verifica
- * se os elementos que ele usa existem na página; se não existirem,
- * ele simplesmente não faz nada.
- *
- * Módulos:
- *   1. MenuMobile      - abre/fecha o menu "hambúrguer" no celular
- *   2. CarrosselMarcas - carrossel de logos das montadoras
- *   3. Formulario      - máscara de telefone, contador e envio por e-mail
- *   4. Perguntas       - acordeão das páginas FAQ e Dicas
- *   5. Notificacao     - aviso flutuante após enviar o formulário
- *   6. Carrosseis      - carrossel de serviços da home ([data-carrossel])
- *   7. Catalogo        - abre o serviço do endereço (#servico) na grade
- *   8. BuscaModelos    - busca de marca/modelo nas chaves codificadas;
- *                        no celular as marcas ficam recolhidas (toque abre)
- *   9. FaqBusca        - busca e filtros por assunto da página de FAQ
- *  10. MapaSobDemanda   - carrega o mapa externo só após solicitação
- *
- * Limpeza (out/2026): o arquivo antigo tinha ~1.800 linhas com sliders,
- * formulários e efeitos que não existem mais nas páginas. Foi reescrito
- * mantendo só o que é usado. A versão anterior está no histórico do Git.
- * =====================================================================
- */
+/* ---- SITE.JS - COMPORTAMENTO DAS PÁGINAS PÚBLICAS DO CHAVEIRO SENADOR ---- */
 (function () {
     'use strict';
 
-    /* =================================================================
-       5. NOTIFICAÇÃO
-       -----------------------------------------------------------------
-       Mostra um aviso no canto da tela por 5 segundos.
-       Usa textContent (e não innerHTML) para que nenhum texto vindo de
-       formulário possa injetar HTML/JavaScript na página.
-       ================================================================= */
+    /* ---- NOTIFICAÇÃO ---- */
     var Notificacao = {
-        /**
-         * @param {string} mensagem texto do aviso
-         * @param {'success'|'error'|'info'} tipo cor do aviso
-         */
+
         mostrar: function (mensagem, tipo) {
-            // Só um aviso por vez
             var anterior = document.querySelector('.notification');
             if (anterior) anterior.remove();
 
@@ -95,13 +55,7 @@
         }
     };
 
-    /* =================================================================
-       1. MENU MOBILE
-       -----------------------------------------------------------------
-       Elementos: #mobile-menu-button (botão), #mobile-menu (painel),
-       #menu-icon / #close-icon (ícones que alternam) e .mobile-menu-link.
-       O painel abre animando max-height de 0 até a altura do conteúdo.
-       ================================================================= */
+    /* ---- MENU MOBILE ---- */
     var MenuMobile = {
         iniciar: function () {
             this.botao = document.getElementById('mobile-menu-button');
@@ -114,25 +68,21 @@
             this.botao.setAttribute('aria-expanded', 'false');
             this.botao.setAttribute('aria-controls', 'mobile-menu');
 
-            // Clique no hambúrguer abre/fecha
             this.botao.addEventListener('click', function (e) {
                 e.stopPropagation();
                 self.estaAberto() ? self.fechar() : self.abrir();
             });
 
-            // Clique em um link do menu fecha o painel
             document.querySelectorAll('.mobile-menu-link').forEach(function (link) {
                 link.addEventListener('click', function () { self.fechar(); });
             });
 
-            // Clique fora do menu fecha o painel
             document.addEventListener('click', function (e) {
                 if (self.estaAberto() && !self.painel.contains(e.target) && !self.botao.contains(e.target)) {
                     self.fechar();
                 }
             });
 
-            // Tecla Esc fecha o painel
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape' && self.estaAberto()) self.fechar();
             });
@@ -172,16 +122,7 @@
         }
     };
 
-    /* =================================================================
-       2. CARROSSEL DE MARCAS
-       -----------------------------------------------------------------
-       Elementos: #brands-carousel-wrapper (moldura), #brands-carousel
-       (faixa com 3 páginas), #brands-carousel-prev / -next (setas) e
-       .brand-indicator (bolinhas). Avança sozinho a cada 6 segundos e
-       pausa com o mouse em cima, com o foco do teclado, ao tocar e com a
-       aba do navegador escondida. Quem pediu "menos movimento" no sistema
-       não tem avanço automático (só as setas e as bolinhas).
-       ================================================================= */
+    /* ---- CARROSSEL DE MARCAS ---- */
     var CarrosselMarcas = {
         INTERVALO_MS: 6000,
 
@@ -228,6 +169,15 @@
             ['mouseleave', 'focusout'].forEach(function (ev) {
                 self.moldura.addEventListener(ev, function () { self.reiniciarTimer(); });
             });
+            // Arrastar com o dedo troca de grupo
+            var inicio = null;
+            this.moldura.addEventListener('touchstart', function (e) { inicio = e.touches[0]; }, { passive: true });
+            this.moldura.addEventListener('touchend', function (e) {
+                if (!inicio) return;
+                var dx = e.changedTouches[0].clientX - inicio.clientX, dy = e.changedTouches[0].clientY - inicio.clientY;
+                inicio = null;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { self.irPara(self.atual + (dx < 0 ? 1 : -1)); self.reiniciarTimer(); }
+            }, { passive: true });
             // Não gira enquanto a aba está escondida
             document.addEventListener('visibilitychange', function () {
                 document.hidden ? self.pararTimer() : self.reiniciarTimer();
@@ -254,7 +204,6 @@
             });
         },
 
-        /** Para o avanço automático do carrossel de marcas. */
         pararTimer: function () {
             if (this.timer) clearInterval(this.timer);
             this.timer = null;
@@ -269,16 +218,8 @@
         }
     };
 
-    /* =================================================================
-       3. FORMULÁRIO DE CONTATO (chaveiro-em-santo-andre.html e chaveiro-sao-bernardo-do-campo.html)
-       -----------------------------------------------------------------
-       Elementos: #cta-contact-form e os campos #cta-name, #cta-email,
-       #cta-phone, #cta-service, #cta-message, #cta-charCount.
-       Ao enviar, abre o programa de e-mail do visitante já preenchido
-       (mailto:). Não há servidor recebendo os dados.
-       ================================================================= */
+    /* ---- FORMULÁRIO DE CONTATO ---- */
     var Formulario = {
-        EMAIL_DESTINO: 'chaveirosenadorltda@outlook.com',
         LIMITE_MENSAGEM: 500,
 
         /** Liga máscara de telefone, contador de caracteres e envio do formulário de contato. */
@@ -323,19 +264,22 @@
                     return;
                 }
 
-                self.enviarPorEmail(campos);
+                var botao = form.querySelector('[type="submit"]');
+                if (botao) botao.disabled = true;
                 // O site não envia sozinho: abre o programa de e-mail com a mensagem pronta
-                Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
-                form.reset();
-                if (contador) self.atualizarContador({ value: '' }, contador);
+                self.enviarPorEmail(campos).then(function () {
+                    Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
+                    form.reset();
+                    if (contador) self.atualizarContador({ value: '' }, contador);
+                }).catch(function () {
+                    Notificacao.mostrar('Não foi possível abrir o e-mail agora. Tente de novo em instantes.', 'error');
+                }).then(function () {
+                    if (botao) botao.disabled = false;
+                });
             });
         },
 
-        /**
-         * Higieniza um campo do formulário: remove caracteres de controle
-         * (que poderiam quebrar o e-mail montado), espaços nas pontas e
-         * corta no tamanho máximo. Só a mensagem pode ter quebra de linha.
-         */
+        /* Higieniza um campo do formulário: remove caracteres de controle (que poderiam quebrar o e-mail montado), espaços nas pontas e corta no tamanho máximo. */
         limpar: function (valor, max, aceitaLinhas) {
             var texto = String(valor == null ? '' : valor);
             texto = aceitaLinhas
@@ -385,18 +329,16 @@
                 (c.email ? 'E-mail: ' + c.email + '\n' : '') +
                 (c.servico ? 'Serviço Desejado: ' + document.querySelector('#cta-service option[value="' + c.servico + '"]').textContent + '\n' : '') +
                 'Mensagem: ' + c.mensagem + '\n\n---\nEste email foi enviado automaticamente pelo site.';
-            window.location.href = 'mailto:' + this.EMAIL_DESTINO +
-                '?subject=' + encodeURIComponent('Novo Contato - Chaveiro Senador') +
-                '&body=' + encodeURIComponent(corpo);
+            var dados = new URLSearchParams({ subject: 'Novo Contato - Chaveiro e Carimbos Senador', body: corpo });
+            return fetch('contato.php', {
+                method: 'POST', headers: { 'X-Contato': '1' }, cache: 'no-store',
+                body: new URLSearchParams({ c: 'email', t: dados.toString() })
+            }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('falha')); })
+              .then(function (d) { window.location.href = d.url; });
         }
     };
 
-    /* =================================================================
-       4. PERGUNTAS (acordeão das páginas FAQ e Dicas)
-       -----------------------------------------------------------------
-       Cada .faq-question é um botão; a resposta é o elemento logo
-       depois dele (.faq-answer). Abre uma por vez e gira a seta.
-       ================================================================= */
+    /* ---- PERGUNTAS ---- */
     var Perguntas = {
         /** Liga o clique de cada pergunta: abre uma resposta por vez e gira a seta. */
         iniciar: function () {
@@ -417,12 +359,10 @@
                     var resposta = pergunta.nextElementSibling;
                     var estavaAberta = resposta && !resposta.classList.contains('hidden');
 
-                    // Fecha todas
                     document.querySelectorAll('.faq-answer').forEach(function (r) { r.classList.add('hidden'); });
                     document.querySelectorAll('.faq-icon').forEach(function (i) { i.classList.remove('rotate-180'); });
                     perguntas.forEach(function (p) { p.setAttribute('aria-expanded', 'false'); });
 
-                    // Abre a clicada (se estava fechada)
                     if (resposta && !estavaAberta) {
                         resposta.classList.remove('hidden');
                         var icone = pergunta.querySelector('.faq-icon');
@@ -434,15 +374,7 @@
         }
     };
 
-    /* =================================================================
-       9. FAQ: BUSCA E FILTROS POR ASSUNTO (chaveiro-maua.html)
-       -----------------------------------------------------------------
-       Filtra as perguntas enquanto a pessoa digita (procura na pergunta
-       e na resposta, sem diferenciar acentos) e pelos botões de assunto.
-       Esconde os blocos que ficam vazios e mostra um convite para o
-       WhatsApp quando nada é encontrado. O texto digitado só é comparado,
-       nunca inserido na página como HTML.
-       ================================================================= */
+    /* ---- FAQ: BUSCA E FILTROS POR ASSUNTO ---- */
     var FaqBusca = {
         iniciar: function () {
             var campo = document.getElementById('faq-busca');
@@ -496,17 +428,7 @@
         }
     };
 
-    /* =================================================================
-       6. CARROSSÉIS DE SERVIÇOS ([data-carrossel])
-       -----------------------------------------------------------------
-       A rolagem é do próprio navegador (CSS scroll-snap), então funciona
-       arrastando no celular. Este módulo só adiciona:
-         - setas que avançam/voltam uma "página" de cartões
-         - bolinhas de posição (uma por página)
-         - avanço automático opcional (data-autoplay="ms"), que pausa
-           com o mouse em cima, ao tocar ou com foco do teclado
-         - abrir direto no cartão do endereço (ex.: #chave-codificada)
-       ================================================================= */
+    /* ---- CARROSSÉIS DE SERVIÇOS ---- */
     var Carrosseis = {
         iniciar: function () {
             var self = this;
@@ -521,7 +443,6 @@
             var pontos = raiz.querySelector('[data-carrossel-pontos]');
             if (!trilho) return;
 
-            /** Cartões do carrossel (filhos da faixa). */
             var cartoes = function () { return Array.prototype.slice.call(trilho.children); };
             /** Quantos cartões cabem na largura visível. */
             var porPagina = function () {
@@ -533,7 +454,6 @@
                 var c = cartoes();
                 return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : trilho.clientWidth;
             };
-            /** Rolagem máxima da faixa. */
             var maximo = function () { return Math.max(0, trilho.scrollWidth - trilho.clientWidth); };
             /** Quantas "páginas" existem: a última página sempre encosta no fim da faixa. */
             var totalPaginas = function () {
@@ -673,12 +593,7 @@
         }
     };
 
-    /* =================================================================
-       7. CATÁLOGO EM GRADE (chaveiro-abc.html)
-       -----------------------------------------------------------------
-       Quando a página abre com #servico no endereço (link "Saiba mais"
-       da home), rola até o cartão, abre "Ver detalhes" e o destaca.
-       ================================================================= */
+    /* ---- CATÁLOGO EM GRADE ---- */
     var Catalogo = {
         iniciar: function () {
             var grade = document.querySelector('.grade-servicos');
@@ -699,23 +614,7 @@
         }
     };
 
-    /* =================================================================
-       8. BUSCA DE MODELOS - CHAVES CODIFICADAS (chaveiro-abc.html)
-       -----------------------------------------------------------------
-       Ao digitar no campo #busca-modelo:
-         - esconde as marcas que não têm o texto no nome nem nos modelos
-         - destaca (classe .achou) as etiquetas dos modelos encontrados
-         - atualiza o contador e mostra um aviso quando nada é encontrado
-       A comparação ignora acentos e maiúsculas: o HTML já traz o texto
-       normalizado em data-busca (cartão) e data-modelo (etiqueta).
-       O cartão de WhatsApp (.marca-chave-cta) fica sempre visível.
-
-       Celular (até 639px): para a lista não ficar enorme, cada marca
-       mostra só o cabeçalho; tocar nele (ou Enter/Espaço no teclado)
-       abre os modelos (.aberto). Ao buscar, as marcas encontradas
-       abrem sozinhas. A classe .recolhivel na grade liga esse visual
-       no CSS (seção 15); sem JavaScript tudo fica aberto.
-       ================================================================= */
+    /* ---- BUSCA DE MODELOS - CHAVES CODIFICADAS ---- */
     var BuscaModelos = {
         iniciar: function () {
             var caixa = document.querySelector('[data-busca-modelos]');
@@ -807,16 +706,59 @@
             };
 
             campo.addEventListener('input', function () { filtrar(); abrirEncontradas(); });
-            // Esc limpa a busca
             campo.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') { campo.value = ''; filtrar(); abrirEncontradas(); }
             });
         }
     };
 
-    /* =================================================================
-       INICIALIZAÇÃO
-       ================================================================= */
+    /* ---- INICIALIZAÇÃO ---- */
+    // Os números de "46 anos", "5 cidades" etc. contam até o valor quando aparecem na tela
+    function contarNumeros() {
+        var numeros = document.querySelectorAll('.sobre-numeros strong');
+        if (!numeros.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+                if (!entrada.isIntersecting) return;
+                observador.unobserve(entrada.target);
+                var alvo = entrada.target, texto = alvo.textContent, inicio = null;
+                requestAnimationFrame(function passo(agora) {
+                    if (inicio === null) inicio = agora;
+                    var p = Math.min((agora - inicio) / 1400, 1), suave = 1 - Math.pow(1 - p, 3);
+                    alvo.textContent = texto.replace(/\d+/g, function (n) { return Math.round(n * suave); });
+                    if (p < 1) requestAnimationFrame(passo);
+                });
+            });
+        }, { threshold: 0.6 });
+        numeros.forEach(function (n) { observador.observe(n); });
+    }
+
+    // Linha do tempo dos serviços: cada item entra do seu lado e a linha verde acompanha a rolagem
+    function animarLinhaTempo() {
+        var bloco = document.querySelector('.linha-zigzag');
+        if (!bloco || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (entrada) {
+                if (!entrada.isIntersecting) return;
+                entrada.target.classList.add('entrou');
+                observador.unobserve(entrada.target);
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        bloco.querySelectorAll(':scope > .relative').forEach(function (item) { observador.observe(item); });
+        bloco.classList.add('animada');
+        var linha = bloco.querySelector('.linha-tempo-divisoria'), agendado = false;
+        if (!linha) return;
+        function crescer() {
+            agendado = false;
+            var r = bloco.getBoundingClientRect();
+            linha.style.scale = '1 ' + Math.max(0, Math.min(1, (window.innerHeight * 0.75 - r.top) / r.height));
+        }
+        window.addEventListener('scroll', function () {
+            if (!agendado) { agendado = true; requestAnimationFrame(crescer); }
+        }, { passive: true });
+        crescer();
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
         // Garante lazy-loading nas páginas que ainda não tenham o atributo.
         // Imagens críticas com fetchpriority="high" permanecem prioritárias.
@@ -836,6 +778,10 @@
         BuscaModelos.iniciar();
         FaqBusca.iniciar();
         MapaSobDemanda.iniciar();
+        contarNumeros();
+        animarLinhaTempo();
+        // Sem internet, mostra a página offline.html em vez do erro do navegador
+        if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js');
 
     });
 })();

@@ -89,6 +89,7 @@ try:
         p.evaluate("() => { localStorage.chaveiro_favoritos_v1 = JSON.stringify({clientes:['a'], produtos:[]}); }")
         with p.expect_download() as d:
             p.evaluate("() => document.getElementById('btn-backup-exportar').click()")
+            p.get_by_role('button', name='Baixar backup', exact=True).click()  # janela da senha do arquivo (opcional)
         arq = pathlib.Path(tempfile.mkdtemp()) / 'b.json'; d.value.save_as(arq)
         bk = json.loads(arq.read_text(encoding='utf-8'))
         checar('backup inclui clientes', len(bk.get('clientes') or []) == 2)

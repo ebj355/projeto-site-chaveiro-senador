@@ -8,7 +8,7 @@
 @media (max-width: 639px) { .nv .nv-interno { height: 220px; } }
 
 /* texto dos artigos expandidos */
-.nv .dica-texto, .nv .faq-mais-texto { max-width: 68ch; text-align: justify; }
+.nv .dica-texto, .nv .faq-mais-texto { max-width: 68ch; text-align: left; }
 .nv main p { text-wrap: pretty; }
 
 /* a seção logo abaixo do topo usa a mesma cor dos dentes, sem emenda */
