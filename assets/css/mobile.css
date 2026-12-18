@@ -191,3 +191,8 @@ body h1, body h2, body h3, body h4, body .font-titulo, body .menu-header span.fo
 }
 
 .menu-header span.font-bold{white-space:normal!important;line-height:1.15!important;max-width:11.5rem;font-size:1.125rem}@media (max-width:399px){body .menu-header span.font-bold{font-size:1rem;max-width:9.5rem}}@media (min-width:1024px){body .menu-header span.font-bold{font-size:1.125rem;max-width:11rem}body .menu-header nav{gap:.25rem;min-width:0}body .menu-header nav a{font-size:1rem;padding-left:.5rem;padding-right:.5rem;margin:0;min-width:0}}
+
+/* Celular: sem rodapé (o botão de ligar e o WhatsApp já ficam na tela). Aparece só no PC. */
+@media (max-width: 767px) {
+  footer.rodape-novo { display: none !important; }
+}

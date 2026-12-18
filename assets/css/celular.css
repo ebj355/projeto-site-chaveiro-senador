@@ -1,0 +1,25 @@
+/* Só celular (até 767px): fotos menores e textos longos recolhidos com "Ler mais". No PC nada muda. */
+.ler-mais-mob{display:none}
+@media (max-width:767px){
+  /* fotos: menos altura (antes ~262px de 4:3) */
+  body .sv .foto-topo img{aspect-ratio:16/9}
+  body .sv .bloco img,body .sv .outros img,body .sv .pg-visual img,body .sv .porque-foto img,body .sv figure img{aspect-ratio:2/1}
+  body .sv .galeria img{height:6.5rem}
+  body .cx-foto img{aspect-ratio:2/1}
+  body .sv .outros img{margin-bottom:.4rem}
+  /* Dicas e Dúvidas: ilustração decorativa dos artigos some no celular; cartões com foto baixa */
+  body .pg-artigo-grade{display:block}
+  body .pg-artigo-grade .pg-visual{display:block;width:100%;height:7.5rem;overflow:hidden;border-radius:.75rem;margin-bottom:.75rem}
+  body .pg-artigo-grade .pg-visual img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+  body .pg-artigos:not(:has(.pg-artigo:target)){display:none}
+  body .pg-artigos .pg-artigo:not(:target){display:none}
+  body .pg-cartoes-grade.resumo-mob{max-height:26rem}
+  body .pg-cartoes-grade.resumo-mob.aberto{max-height:none}
+  body .pg-artigo-card .cartao-servico-foto{height:7.5rem;aspect-ratio:auto}
+  body .pg-artigo-card .cartao-servico-foto img{height:100%;width:100%;object-fit:cover}
+  /* textos longos recolhidos */
+  .resumo-mob{max-height:13.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .resumo-mob.aberto{max-height:none;-webkit-mask-image:none;mask-image:none}
+  .ler-mais-mob{display:block;margin:-.4rem auto 1rem;padding:.55rem 1.6rem;border:2px solid #15803d;border-radius:999px;background:#fff;color:#15803d;font:700 .95rem/1.2 inherit;cursor:pointer}
+  .ler-mais-mob:active{background:#15803d;color:#fff}
+}

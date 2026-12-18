@@ -250,14 +250,14 @@ footer.rodape-novo .rn-copy {
 
 #brands-carousel {
     display: flex !important;
-    width: 300% !important;
+    width: 400% !important;
     transition: transform 0.5s ease-in-out !important;
     position: relative !important;
 }
 
 #brands-carousel > div {
     padding: 0 12px;
-    width: 33.333% !important;
+    width: 25% !important;
     flex-shrink: 0 !important;
     flex-grow: 0 !important;
 }
