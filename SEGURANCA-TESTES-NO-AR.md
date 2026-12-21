@@ -73,3 +73,5 @@ Lista criada em 15/12/2026, depois da auditoria. Tudo aqui depende do servidor (
 - [ ] `og-image.jpg` não existe (aparece nas redes sociais sem imagem)
 - [ ] O painel ainda aponta para `orcamento.html`, que foi apagado
 - [ ] Repetir esta lista depois de qualquer mudança em login, permissões ou hospedagem
+
+Lista de pendências mantida em [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md).

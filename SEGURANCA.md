@@ -45,3 +45,5 @@
 - Configurar DNS e HTTPS e conferir os cabeçalhos no servidor real.
 
 Testes para fazer com o site no ar: ver [SEGURANCA-TESTES-NO-AR.md](SEGURANCA-TESTES-NO-AR.md).
+
+Pendências de teste com o site no ar: ver [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md) e [docs/CLOUDFLARE-BLINDAGEM.md](docs/CLOUDFLARE-BLINDAGEM.md).

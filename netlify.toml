@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp *.html robots.txt sitemap.xml og-image.jpg sw.js _headers dist/ && cp -r assets imagens dist/"
+  publish = "dist"

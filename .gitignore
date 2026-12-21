@@ -35,3 +35,6 @@ Claude outputs/
 /ferramentas/
 /servidor/
 /testes/
+
+# Pasta gerada para a hospedagem estática
+/dist/
