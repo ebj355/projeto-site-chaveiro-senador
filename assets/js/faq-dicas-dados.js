@@ -76,6 +76,7 @@
             if (item.bodyTree !== null && !arvoreValida(item.bodyTree, 0, { total: 0 })) return false;
             if (typeof item.anchor !== 'string' || item.anchor.length > 60 || (item.anchor && !/^faq-[a-zA-Z0-9_-]{1,55}$/.test(item.anchor))) return false;
             if (item.anchor && (categorias[item.categoryId] !== 'faq' || ancoras[item.anchor])) return false;
+            if (item.image !== undefined && item.image !== null && (typeof item.image !== 'object' || typeof item.image.src !== 'string' || !/^(imagens\/[a-zA-Z0-9._-]{1,120}\.(webp|jpg|jpeg|png|avif)|data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]{20,420000})$/i.test(item.image.src) || typeof item.image.alt !== 'string' || item.image.alt.length > 200)) return false;
             if (!Number.isInteger(item.order) || item.order < 0) return false;
             if (categorias[item.categoryId] === 'faq' && item.summary) return false;
             ids[item.id] = true;

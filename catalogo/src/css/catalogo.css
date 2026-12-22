@@ -353,7 +353,7 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; }
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
   overflow:hidden;
 }
-.lock-group__photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.lock-group__photo img{ width:100%; height:100%; object-fit:contain; display:block; }
 /* Largura/enquadramento de cada grupo ([data-grupo]): ver ajustes-fotos.css, seção 2 */
 .lock-group__items{
   flex:1; min-width:0;
@@ -391,7 +391,7 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; }
   background:#fff;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
 }
-.lock-item__foto img{ width:100%; height:100%; object-fit:cover; display:block; }
+.lock-item__foto img{ width:100%; height:100%; object-fit:contain; display:block; }
 .lock-item--com-foto{ flex-direction:row; align-items:center; gap:10px; }
 .lock-item--com-foto .lock-item__texto{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
 .lock-item__price{
@@ -678,3 +678,6 @@ button{ font-family:inherit; cursor:pointer; border:none; background:none; }
 @keyframes catalogo-spin{
   to{ transform: rotate(360deg); }
 }
+
+/* ícones próprios das categorias */
+.cs-ico{display:inline-block;width:1em;height:1em;vertical-align:-.125em;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}

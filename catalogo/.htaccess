@@ -1,0 +1,2 @@
+# Só a pasta dist/ pode ser aberta pela internet; o resto é ferramenta de edição
+RedirectMatch 404 ^/catalogo/(?!dist/)

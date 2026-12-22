@@ -17,6 +17,7 @@ O repositório combina páginas HTML estáticas, CSS gerado com Tailwind/esbuild
 - [API PHP](#api-ph)
 - [Dados e armazenamento](#dados-e-armazenamento)
 - [OCR de placas](#ocr-de-placas)
+- [Mudanças recentes do painel](#mudancas-recentes-do-painel-dezembro2026)
 - [SEO e publicação](#seo-e-publicacao)
 - [Testes](#testes)
 - [Segurança e operação](#seguranca-e-operacao)
@@ -121,7 +122,7 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 ├── robots.txt                     Instrucoes para crawlers
 ├── package.json                   Build e dependencias do site
 ├── package-lock.json              Versoes instaladas
-├── abrir-site-local.bat           Servidor Python local no Windows
+├── 1 - ABRIR SITE LOCAL.bat           Servidor Python local no Windows
 ├── SEGURANCA.md                   Regras obrigatorias do projeto
 ├── CLAUDE.md                      Instrucao curta para ferramentas de IA
 └── graft/                         Mapa tecnico gerado pelo Trail
@@ -153,7 +154,7 @@ O arquivo principal mantém o título público **Chaveiro em Santo André** e os
 Execute:
 
 ```bat
-abrir-site-local.bat
+1 - ABRIR SITE LOCAL.bat
 ```
 
 O script inicia um servidor Python na porta `4177`, limitado a `127.0.0.1`, aguarda a página principal ficar disponível e abre o navegador. Para encerrar, feche a janela minimizada do servidor.
@@ -251,7 +252,7 @@ O painel possui rotas por hash:
 | `#auditoria` | Eventos encadeados por hash |
 | `#config` | Configuracoes e dados da empresa |
 | `#catalogo` | Publicacao e edição do catálogo |
-| `#faq-dicas` | Categorias e itens públicos de FAQ e dicas |
+| `#faq-dicas` | Dicas e Dúvidas do site: categorias com ícone e cor, posts com foto, busca e páginas |
 | `#orcamentos` | Clientes e orcamentos |
 
 ### Estrutura JavaScript do painel
@@ -394,30 +395,60 @@ O `localStorage` não substitui o banco de dados do servidor. Limpar dados do na
 
 ## OCR de placas
 
-O painel usa OCR totalmente local no navegador para ler placas pela câmera.
+O painel lê placas totalmente no navegador (Tesseract.js local, sem enviar imagens a serviços externos).
 
-Requisitos:
+Requisitos: HTTPS em publicação ou `localhost`, permissão de câmera e os arquivos de `admin/assets/ocr/`.
 
-- HTTPS em publicação ou `localhost`;
-- permissão de câmera;
-- navegador compatível;
-- arquivos em `admin/assets/ocr/`.
+### Como a leitura funciona
 
-O OCR:
+1. **Detector** (`ocr-localizar.js`): a cada quadro de vídeo reduz a imagem, acha a região com cara de placa (bordas verticais das letras) e estima a inclinação do texto.
+2. **Fila dos melhores quadros** (`ocr-quadros.js`): mede a nitidez de cada recorte e guarda os melhores. Uma placa visível por frações de segundo não se perde enquanto o OCR está ocupado.
+3. **Leitor** (`patio.js`): pega sempre o recorte mais nítido ainda não lido, corrige a rotação, estica o contraste e lê. Se falhar, tenta a imagem binarizada e invertida.
+4. **Tipo da placa pela cor**: faixa azul no topo indica Mercosul (5º caractere é letra); sem faixa, modelo antigo (5º é número).
+5. **Confirmação por pontos** (`ocr-placa.js`, `LeitorPorVotos`): precisa de 2 pontos. Cada quadro diferente que lê a mesma placa vale 1; um quadro nítido com duas leituras independentes concordando vale 2. Um único quadro borrado nunca registra sozinho.
+6. **Fidelidade dos caracteres**: o sistema só registra sozinho quando o OCR leu exatamente os 7 caracteres. Se foi preciso trocar um caractere parecido (I/1, O/0, S/5, B/8), ele não grava: preenche o campo e pede conferência.
 
-- aceita formatos antigo e Mercosul;
-- exige leitura estável por três vezes;
-- usa confiança mínima configurada no módulo;
-- não envia imagens a serviços externos;
-- pode preencher a placa na tela de nova entrada.
+### Foto da placa
 
-Arquivos principais:
+O botão "Tirar foto da placa" (tela do pátio) abre a câmera do celular e lê a foto com todos os métodos. O resultado vai para o campo de entrada para conferência.
 
-- `admin/js/nucleo/ocr-placa.js`
-- `admin/js/nucleo/regras-estacionamento.js`
-- `admin/assets/ocr/`
-- `testes/ocr-placa.test.js`
-- `testes/ocr-browser.html`
+### Testes de captura
+
+- `testes/ocr-tolerante.test.js`: correção por posição, tipo Mercosul/antiga, votação entre quadros e localizador.
+- `testes/ocr-placa.test.js` e `testes/ocr-browser.html`: formatos e imagens sintéticas no navegador.
+- Bancada de laboratório (fora do projeto): imagens sintéticas com ângulo, inclinação, tremor, desfoque, pouca luz, reflexo, ruído e placa visível em 1 a 4 quadros. Resultado indicativo, não substitui teste com placas reais.
+
+### Limites conhecidos
+
+Leitura de carro em movimento rápido e placas vistas por um único quadro borrado continuam difíceis no navegador. A recomendação é câmera fixa no ponto onde o carro para, boa luz à noite e, se necessário, um leitor dedicado (ALPR) enviando para o painel. A página isolada da câmera 24 h ainda será construída.
+
+Arquivos principais: `admin/js/nucleo/ocr-placa.js`, `ocr-localizar.js`, `ocr-quadros.js`, `regras-estacionamento.js`, `admin/js/telas/patio.js`, `admin/assets/ocr/`.
+
+## Mudanças recentes do painel (dezembro/2026)
+
+- **Linguagem simples**: menus renomeados (Início, Carros no pátio, Carros que já saíram, Dinheiro e contas, Funcionários e acessos, Auditoria, Configurações, Catálogo de produtos, Dicas e Dúvidas do site) e botão "Letras maiores".
+- **Login**: a tela de login não "pisca" mais ao recarregar (fica oculta até a sessão ser conferida).
+- **Usuários**: só o administrador cria cargos e outros administradores; ninguém se remove sozinho; remover ou rebaixar outro administrador exige a senha de quem faz a ação (também validado no servidor). Escolher telas por operador ainda está pendente.
+- **Pátio**: só o administrador corrige uma placa, com senha. Saída por busca da placa (ou do final) + Enter.
+- **Dinheiro e contas**: gráficos de linha e barra comparando meses; contas fixas (água, luz, telefone...) lançáveis para calcular a "sobra real". Contabilidade completa e leitura de cupom fiscal ainda estão pendentes.
+- **Dinheiro e contas**: além das contas fixas, dá para lançar uma conta avulsa (tipo de gasto, valor, data) e ler o total/data de um cupom fiscal pela foto (leitura feita no próprio aparelho); gráfico "Para onde foi o dinheiro" e exportação CSV. Regras testadas em `testes/contas.test.js`.
+- **Dois ou mais pátios**: os locais definidos em Configurações > Vagas aparecem como "Em qual pátio ele ficou" na entrada, no filtro da lista e no resumo (vagas ocupadas por pátio). Com um só local, nada muda.
+- **Carro e moto**: em Configurações > Vagas, "Aceitar também motos" liga a escolha Carro/Moto na entrada do pátio (a lista de modelos muda). Modelo e cor são campos separados, com busca em lista fixa (cor só aceita as da lista).
+- **Publicar Dicas e Dúvidas**: com servidor, salvar já publica. Sem servidor, o botão "Publicar no site" baixa `faq-dicas-publicado.json`; enviar para `assets/js/` do site (o site lê esse arquivo quando não há servidor).
+- **Configurações**: "Restaurar padrão" exige a senha; o backup inclui Dicas e Dúvidas, catálogo e despesas.
+- **Catálogo**: fotos sem corte (`contain`), imagem "Sem foto" quando falta, criar/excluir categorias e produtos com confirmação e desfazer, busca de produto em todo o catálogo (barra no topo, com foto e preço). O catálogo do QR Code (`catalogo.php`) entrega sempre a versão publicada mais recente, sem cache, e recarrega ao voltar à aba; em modo servidor, cada alteração no painel é publicada automaticamente.
+- **Dicas e Dúvidas**: tudo num só lugar, separado por categorias (com ícone e cor, lista de categorias prontas, subir/descer, editar, excluir). Posts com foto (envio com redução automática), busca e páginas 1, 2, 3. Importa sozinho os 30 posts da página pública e recupera as fotos. **Ainda falta** o botão "Publicar no site": hoje as edições ficam no painel e não alteram a página pública (`chave-quebrou-porta-travou-santo-andre.html`, que é HTML estático).
+- **Segurança**: senha mínima de 15 caracteres (sem regra de letras/números, com lista de senhas comuns); reconhecimento de aparelho novo no login (aviso ao administrador, com opção de bloquear); código de recuperação pode ser baixado como arquivo; documento `docs/RECUPERACAO-E-ATAQUES.md`.
+- **Backup**: sempre criptografado (AES-256, senha forte digitada duas vezes); arquivo `.zip` com conferência de integridade; agendamento automático (sempre com senha); a cópia feita antes de restaurar também é criptografada. No modo servidor, os backups usam `chave-backup.bin` (guarde uma cópia fora da hospedagem).
+- **Vagas e mensalistas**: vários locais de estacionamento, cada um com vagas totais e vagas reservadas a mensalistas (`config.locais`); o mensalista escolhe o pátio e o limite é conferido por pátio.
+- **Tabela de preços**: totalmente configurável (faixa principal e bloco sempre visíveis; tempo grátis, tolerância, faixas curtas, bloco começado e máximo por dia entram por botões "+").
+- **Acessos**: categorias de acesso (Configurações) e escolha dos menus e ações por pessoa (Funcionários e acessos). A senha de um operador é redefinida por qualquer administrador (obriga a trocar no próximo login); a de um administrador só ele mesmo recupera, com o código de recuperação. Os acessos são aplicados no navegador; no modo servidor valem também as regras do PHP.
+- **Auditoria**: paginação 1, 2, 3, limpeza automática por tamanho (com âncora para a cadeia continuar válida) e arquivo CSV dos registros antigos. O aviso de integridade só fica na tela quando há problema.
+- **Relatórios**: "Análise dos carros" (tempo de permanência, quem pagou o mínimo, quem passou de 1 h, cancelamentos, dias da semana e horas de pico). Cancelamentos só são registrados a partir de dezembro/2026.
+- **Aparência**: tema claro/escuro/automático (Minhas preferências), letras maiores, ícones próprios de Dicas e Dúvidas (`assets/css/icones-cs.css`, gerados por `scripts/gerar-icones-cs.py`).
+- **Modo câmera 24 h**: `admin/index.html?camera=1#patio` abre o pátio em tela cheia, liga a leitura automática e mantém a tela acordada. Exige login normal (a sessão cai a cada 8 h).
+- **Pendências**: página isolada da câmera com perfil restrito; captura por foto com zoom dentro do painel; medir a leitura de placa em pouca luz; contabilidade completa e leitura de cupom fiscal; refazer Catálogo e Orçamento para quem tem pouca prática; remover o login de desenvolvimento `admin/admin` antes de publicar o painel.
+
 
 ## SEO e publicação
 

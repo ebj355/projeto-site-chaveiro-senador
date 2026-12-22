@@ -9,7 +9,12 @@ header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 // "sandbox": a página não alcança o login nem os dados do painel
-header("Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-forms allow-downloads; frame-ancestors 'self'");
+header("Content-Security-Policy: sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'");
+header('Referrer-Policy: no-referrer');
+header('X-Frame-Options: SAMEORIGIN');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
+header('Cross-Origin-Resource-Policy: same-origin');
+header('X-Robots-Tag: noindex');
 readfile($candidatos[0]);
 // quem deixou a página aberta recebe a versão nova ao voltar para ela
 echo '<script>(function(){var t=Date.now();document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-t>60000)location.reload();});})();</script>';

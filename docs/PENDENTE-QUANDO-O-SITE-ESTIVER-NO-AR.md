@@ -3,6 +3,9 @@
 Anotado em 21/12/2026. Nada abaixo foi testado, porque o site ainda não está no ar. Quando publicar, peça ao Claude: "faça os testes de docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md". Marque cada item ao concluir.
 
 ## Ainda sem testar
+- [ ] `api/ip.php` deve dar 403 (só `api/painel.php` responde); `/api/` não lista arquivos e responde com `Cache-Control: no-store`.
+- [ ] Hospedagem: `chaveiro-dados/` deve ficar numa pasta FORA da pasta pública (o `.htaccess` é só a segunda barreira).
+- [ ] Antes de publicar o painel: remover o atalho `admin/admin` de desenvolvimento (`admin/js/nucleo/sessao.js`, bloco marcado DESENVOLVIMENTO).
 - [ ] Os caminhos da lista 1 de `SEGURANCA-TESTES-NO-AR.md` devem dar 403 ou 404 (`/.git/config`, `/chaveiro-dados/...`, `/servidor/...`, `/SEGURANCA.md`, `/package.json`, `/_backup*`).
 - [ ] Cabeçalhos reais nas páginas: HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy (securityheaders.com). No Netlify vêm do `_headers`; no Apache, do `.htaccess`.
 - [ ] HTTPS: `http://` e `www.` redirecionam para `https://chaveirosenador.com.br`; nota A ou melhor no ssllabs.com.

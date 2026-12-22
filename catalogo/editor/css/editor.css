@@ -164,7 +164,7 @@ main{ max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
   display:flex; align-items:center; justify-content:center;
   cursor:pointer; position:relative; border:1px dashed var(--border);
 }
-.photo-box img{ width:100%; height:100%; object-fit:cover; display:block; }
+.photo-box img{ width:100%; height:100%; object-fit:contain; display:block; }
 .photo-box .ph-label{ font-size:10.5px; color:var(--text-dim); text-align:center; padding:4px; }
 .photo-box:hover{ border-color: var(--brass); }
 .photo-box.hidden{ display:none; }

@@ -30,7 +30,7 @@ const P = require('./lib/projeto.js');
 
 /* Arquivos de código do catálogo, na ordem em que entram no <script> */
 const CSS_DO_CATALOGO = ['src/css/catalogo.css', 'src/css/ajustes-fotos.css'];
-const JS_DO_CATALOGO = ['src/js/fotos.js', 'src/js/paginas.js', 'src/js/livro.js', 'src/js/menu.js'];
+const JS_DO_CATALOGO = ['src/js/fotos.js', 'src/js/icones-cs.js', 'src/js/paginas.js', 'src/js/livro.js', 'src/js/menu.js'];
 
 /**
  * Escreve "const NOME = {...};" com uma foto por linha

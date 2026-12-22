@@ -8,6 +8,7 @@
     var Dados = window.FaqDicasDados;
     var tipo = raiz.hasAttribute('data-pg-exclusivo') ? 'faq' : 'dica';
     var TAGS = ['a', 'b', 'br', 'details', 'div', 'em', 'h5', 'i', 'li', 'ol', 'p', 'span', 'strong', 'summary', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'];
+    var LEGADO_ICONES = { 'ri-alarm-warning-fill': 'ri-cs-sirene', 'ri-car-fill': 'ri-cs-carro', 'ri-shield-keyhole-fill': 'ri-cs-fechadura-porta', 'ri-store-2-fill': 'ri-cs-orcamento', 'ri-key-2-line': 'ri-cs-chave', 'ri-car-line': 'ri-cs-chave-codificada', 'ri-shield-check-line': 'ri-cs-cofre' };
     var categoriaSelecionada = 'todas';
     var aplicarFiltros = null;
     var abrirAncora = null;
@@ -79,7 +80,7 @@
             botao.setAttribute('data-pg-chip', categoria.id);
             botao.setAttribute('aria-pressed', 'false');
             var icone = elemento('span', 'pg-cat-ico');
-            var iconeI = elemento('i', categoria.icon);
+            var iconeI = elemento('i', LEGADO_ICONES[categoria.icon] || categoria.icon);
             iconeI.setAttribute('aria-hidden', 'true');
             icone.appendChild(iconeI);
             var rotuloCategoria = elemento('span', 'pg-cat-txt');
@@ -96,7 +97,7 @@
             grupo.setAttribute('aria-labelledby', 'g-' + categoria.id);
             var topo = elemento('div', 'pg-grupo-tit');
             var iconeTopo = elemento('span', 'pg-grupo-ico');
-            var iconeTopoI = elemento('i', categoria.icon);
+            var iconeTopoI = elemento('i', LEGADO_ICONES[categoria.icon] || categoria.icon);
             iconeTopoI.setAttribute('aria-hidden', 'true');
             iconeTopo.appendChild(iconeTopoI);
             var nomeTopo = elemento('div');
@@ -275,6 +276,11 @@
         .then(function (sonda) {
             if (sonda.status !== 204) return null;
             return fetch(endpoint, { cache: 'no-store' });
+        }, function () { return null; })
+        .then(function (resposta) {
+            if (resposta) return resposta;
+            // Sem servidor: usa o arquivo enviado pelo botão "Publicar no site" do painel (se existir).
+            return fetch('assets/js/faq-dicas-publicado.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? { ok: true, json: function () { return r.json().then(function (c) { return { conteudo: c }; }); } } : null; }, function () { return null; });
         })
         .then(function (resposta) {
             if (!resposta) return null;

@@ -61,7 +61,7 @@ function paginaIndice() {
       <div class="index-list">
         ${CATEGORIAS.map((cat, i) => `
           <button class="index-item" data-goto="${i + 2}">
-            <span class="index-item__icon">${esc(cat.icone)}</span>
+            <span class="index-item__icon">${iconeCat(cat.icone)}</span>
             <span class="index-item__label">${esc(cat.nome)}</span>
             <span class="index-item__page">pág. ${i + 3}</span>
           </button>
@@ -111,7 +111,7 @@ function conteudoFechaduras(cat) {
         <div class="lock-group">
           <p class="lock-group__title">${esc(g.nome)}</p>
           <div class="lock-group__content">
-            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}" title="${esc(g.nome)}">` : esc(cat.icone)}</div>
+            <div class="lock-group__photo" data-grupo="${esc(g.nome)}"${estiloTamanho}>${foto ? `<img src="${foto}" alt="${esc(g.nome)}" title="${esc(g.nome)}">` : iconeCat(cat.icone)}</div>
             <div class="lock-group__items">
               ${g.itens.map(itemDeFechadura).join("")}
             </div>
@@ -128,7 +128,7 @@ function cartaoDeProduto(cat, p) {
     return `
           <div class="product">
             <div class="product__icon" data-cat="${esc(cat.id)}"${dataFoto}>
-              ${fotoDoProduto(cat, p) || esc(cat.icone)}
+              ${fotoDoProduto(cat, p) || iconeCat(cat.icone)}
             </div>
             <div class="product__body">
               <p class="product__name">${esc(p.nome)}</p>
@@ -182,7 +182,7 @@ function paginaCategoria(cat) {
         : conteudoProdutos(Object.assign({}, cat, { produtos }));
     return `
       <div class="page">
-        <span class="tag"><span class="page__icon">${esc(cat.icone)}</span> ${esc(cat.nome)}</span>
+        <span class="tag"><span class="page__icon">${iconeCat(cat.icone)}</span> ${esc(cat.nome)}</span>
         <p class="page__desc">${esc(cat.descricao)}</p>
         <div class="products">
           ${conteudo}
