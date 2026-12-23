@@ -1,0 +1,2 @@
+# Falso positivo: lista de senhas fracas usada em teste para provar que o sistema as recusa (não é segredo).
+a673b63fa499f1c2a596799f6a920141a39e471e:testes/medios.e2e.py:generic-api-key:45
