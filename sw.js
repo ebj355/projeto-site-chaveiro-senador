@@ -1,3 +1,4 @@
+// Service worker do site: guarda uma página "sem internet" e alguns arquivos básicos; se a rede cair ao abrir uma página, mostra a offline.html.
 const CACHE = 'offline-v4';
 const ARQUIVOS = ['/offline.html', '/assets/css/erro.css', '/assets/js/emergencia.js', '/assets/fonts/inter.woff2', '/assets/fonts/bricolage.woff2',
     '/imagens/chaveiro-e-carimbos-em-santo-andre-logo-header-2x.webp', '/imagens/chaveiro-e-carimbos-em-santo-andre-logo-media.webp'];

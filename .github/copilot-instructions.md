@@ -1,9 +1,9 @@
-# Regras para IA neste projeto (Chaveiro Senador)
+# Regras do projeto (Chaveiro Senador)
 - Antes de mexer, leia SEGURANCA.md e a seção "Convenções de manutenção" do README.md.
 - O visual já foi redesenhado e está bom: continue a partir dele, nunca refaça do zero.
 - Visual: assets/css/nova.css e assets/css/site.css. Animações: assets/js/nova.js.
 - Não use nada de fora: sem CDN, bibliotecas, fontes, ícones ou imagens externas.
-- Não instale pacote novo (npm install). Não adicione chatbot ou IA ao site.
+- Não instale pacote novo (npm install). Não adicione chatbot ao site.
 - Não mexa em admin, api, backend nem PHP. Não rode comando que apague dados.
 - Nunca use innerHTML com dado externo ou digitado pelo usuário. Use textContent.
 - Não crie arquivos soltos na raiz (como tokens.css).
@@ -11,4 +11,3 @@
 - Mantenha cores, estilo e animações atuais. Faça um ajuste pequeno por vez.
 - Mantenha foco visível e textos alternativos nas imagens.
 - Se usar classe Tailwind nova, rode "npm run build" no final.
-- Skills de design para consultar: hallmark, frontend-design, impeccable, color-expert, make-interfaces-feel-better, motion-patterns, frontend-a11y, seo. Ficam em C:\Users\Recuperacao\.claude\skills\NOME\SKILL.md.

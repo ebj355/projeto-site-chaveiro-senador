@@ -124,7 +124,7 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 ├── package-lock.json              Versoes instaladas
 ├── 1 - ABRIR SITE LOCAL.bat           Servidor Python local no Windows
 ├── SEGURANCA.md                   Regras obrigatorias do projeto
-├── CLAUDE.md                      Instrucao curta para ferramentas de IA
+├── CLAUDE.md                      Instrucao curta: manda ler SEGURANCA.md antes de mexer no codigo
 └── graft/                         Mapa tecnico gerado pelo Trail
 ```
 

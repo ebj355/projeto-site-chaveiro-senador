@@ -1,3 +1,4 @@
+// Página inicial nova: faz as seções aparecerem com um pequeno atraso ao rolar (não anima se a pessoa pediu menos movimento).
 (() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observador = new IntersectionObserver((entradas) => {

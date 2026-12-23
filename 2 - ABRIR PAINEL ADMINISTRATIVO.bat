@@ -13,6 +13,6 @@ if not defined PYTHON_CMD (
     pause
     exit /b 1
 )
-start "Chaveiro Senador - servidor local" /min /D "%~dp0" %PYTHON_CMD% -m http.server 4177 --bind 127.0.0.1
+start "Chaveiro Senador - servidor local" /min /D "%~dp0" %PYTHON_CMD% servidor-local.py 4177
 timeout /t 2 /nobreak >nul
 start "" "http://127.0.0.1:4177/admin/index.html"

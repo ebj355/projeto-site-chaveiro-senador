@@ -1,3 +1,4 @@
+/* Texto justificado nos parágrafos e listas do site, com exceções para o que deve ficar centralizado ou à esquerda. */
 p,li,dd{text-align:justify!important;-webkit-hyphens:auto;hyphens:auto}
 .text-center p,p.text-center,.fim p,.pg-vazio p,.pg-final p{text-align:center!important;text-wrap:pretty;-webkit-hyphens:manual;hyphens:manual}
 nav li,.nv-tipos li,.selo,.rn-copy,.contato-destaques p{text-align:center!important;-webkit-hyphens:manual;hyphens:manual}

@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST'
 }
 
 // Telefone e e-mail ficam em chaveiro-dados (bloqueada pelo .htaccess)
-$dados = getenv('CHAVEIRO_DADOS') ?: __DIR__ . '/chaveiro-dados';
+// Preferência: variável CHAVEIRO_DADOS; depois a pasta fora da raiz pública (a mesma do painel); por último a antiga, dentro da raiz.
+$dados = getenv('CHAVEIRO_DADOS') ?: (is_file(dirname(__DIR__) . '/chaveiro-dados/contato-config.php') ? dirname(__DIR__) . '/chaveiro-dados' : __DIR__ . '/chaveiro-dados');
+// Função ip_real(): descobre o IP do visitante (confia no cabeçalho do Cloudflare só quando o pedido veio do Cloudflare).
 require __DIR__ . '/api/ip.php';
 
 // Limite por visitante: 30 cliques a cada 10 minutos
@@ -28,7 +30,15 @@ if (!is_file($dados . '/contato-config.php') || (!is_dir($pasta) && !@mkdir($pas
 $ip = ip_real((string)($_SERVER['REMOTE_ADDR'] ?? ''), (string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''));
 // Apaga de vez em quando os controles de visitantes antigos (mais de 1 hora)
 if (random_int(1, 200) === 1) foreach (glob($pasta . '/*') ?: [] as $velho) if (is_file($velho) && filemtime($velho) < time() - 3600) @unlink($velho);
-$f = fopen($pasta . '/' . hash('sha256', $ip), 'c+');
+// IPv6: um visitante recebe um bloco /64 inteiro, então o controle é por bloco (senão cada endereço geraria um arquivo)
+$bin = @inet_pton($ip);
+$visitante = ($bin !== false && strlen($bin) === 16) ? bin2hex(substr($bin, 0, 8)) : $ip;
+// Contador do visitante: um arquivo com o começo da janela de 10 minutos e o número de cliques, travado com flock para dois pedidos juntos não se atropelarem.
+$f = fopen($pasta . '/' . hash('sha256', $visitante), 'c+');
+if ($f === false) {
+    http_response_code(503);
+    exit;
+}
 flock($f, LOCK_EX);
 [$inicio, $vezes] = array_map('intval', explode(' ', (string)stream_get_contents($f)) + [1 => '0']);
 if (time() - $inicio >= 600) [$inicio, $vezes] = [time(), 0];
@@ -40,8 +50,10 @@ if ($vezes > 30) {
     http_response_code(429);
     exit;
 }
+// Telefone, WhatsApp e e-mail reais (ficam fora da página, na pasta de dados).
 $cfg = require $dados . '/contato-config.php';
 
+// Tipo do clique (ligar, whats ou email) e o texto extra que o botão manda (limitado a 8000 caracteres).
 $tipo  = (string)($_POST['c'] ?? '');
 $extra = substr((string)($_POST['t'] ?? ''), 0, 8000);
 

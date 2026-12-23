@@ -1,3 +1,5 @@
+// Página de dicas e perguntas: monta o conteúdo a partir do JSON publicado (ou do que o painel entrega), com busca, filtros e abertura pelo endereço.
+// Todo texto entra por textContent (nunca innerHTML).
 
 (function () {
     'use strict';
@@ -13,11 +15,13 @@
     var aplicarFiltros = null;
     var abrirAncora = null;
 
+    // Escreve um texto no elemento, de forma segura.
     function texto(elemento, valor) {
         elemento.textContent = valor || '';
         return elemento;
     }
 
+    // Cria um elemento com classe e texto.
     function elemento(tag, classe, valor) {
         var el = document.createElement(tag);
         if (classe) el.className = classe;
@@ -25,6 +29,7 @@
         return el;
     }
 
+    // Monta o corpo de um post (parágrafos, listas e links permitidos).
     function montarCorpo(container, item) {
         if (item.bodyTree) {
             function montarNos(nos, pai) {
@@ -55,6 +60,7 @@
         container.appendChild(elemento('p', '', item.body));
     }
 
+    // Monta a página inteira (assuntos, posts e fotos).
     function montarConteudo(conteudo) {
         if (!Dados || !Dados.validar(conteudo)) return false;
         var abertas = {};
@@ -160,6 +166,7 @@
         return true;
     }
 
+    // Liga a busca, os filtros e a abertura por âncora.
     function iniciarInteracoes() {
         var campo = raiz.querySelector('[data-pg-busca]');
         var contagem = raiz.querySelector('[data-pg-contagem]');

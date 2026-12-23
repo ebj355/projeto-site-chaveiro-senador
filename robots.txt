@@ -1,6 +1,15 @@
+# Chaveiro Senador - Santo André
 User-agent: *
+Allow: /
 Disallow: /admin/
 Disallow: /api/
-Allow: /
+Disallow: /catalogo.php
+Disallow: /catalogo/
+Disallow: /contato.php
+Disallow: /chaveiro-dados/
+Disallow: /servidor/
+Disallow: /testes/
+Disallow: /scripts/
+Disallow: /docs/
 
 Sitemap: https://chaveirosenador.com.br/sitemap.xml

@@ -1,8 +1,10 @@
+// Botões de ligar, WhatsApp e e-mail: o telefone e o e-mail não ficam escritos na página; o clique pede o link ao contato.php (que confere o pedido) e abre o resultado.
 (function () {
     'use strict';
 
     var SERVIDOR = new URL('../../contato.php', document.currentScript.src).href;
 
+    // Mostra um aviso na tela quando não foi possível abrir o contato.
     function avisar() {
         var p = document.createElement('p');
         p.setAttribute('role', 'alert');

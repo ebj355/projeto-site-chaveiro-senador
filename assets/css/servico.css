@@ -1,3 +1,4 @@
+/* Páginas de serviço (classe .sv): faixas, cartões, passos, perguntas e botões. */
 .sv{--cofre:#12351f;--verde:#0b7a3b;--latao:#facc15;--aco:#eef1ef;--tinta:#17211b;color:var(--tinta);line-height:1.65;background:#f7f8f8}
 .sv h1,.sv h2,.sv h3{font-family:'Montserrat','Inter',system-ui,sans-serif;text-wrap:balance;margin:0}
 .sv p{margin:0}

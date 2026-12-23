@@ -1,9 +1,12 @@
+// Página pública do orçamento: lê o código do endereço (?c=), busca o orçamento no servidor e mostra itens, total e validade.
+// Todo texto entra pela propriedade textContent, nunca como HTML.
 (async function () {
     'use strict';
     const $ = (id) => document.getElementById(id);
     const reais = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
     const data = (v) => (v ? new Date(v.length === 10 ? v + 'T12:00:00' : v).toLocaleDateString('pt-BR') : '—');
 
+    // Busca o orçamento pelo código; erro 410 significa orçamento vencido.
     async function carregar() {
         const codigo = new URLSearchParams(location.search).get('c');
         if (!codigo) throw new Error('código ausente');

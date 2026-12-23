@@ -1,3 +1,4 @@
+/* Página pública do orçamento (orcamento.html). */
 body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f4; color: #16221a; }
 main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
 header { background: #14532d; color: #fff; border-radius: 14px; padding: 1rem 1.25rem; border-bottom: 5px solid #facc15; }

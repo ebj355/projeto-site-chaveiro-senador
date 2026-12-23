@@ -7,6 +7,9 @@
     # Deixe HTTP apenas no acesso direto local de desenvolvimento.
     RewriteCond %{REMOTE_ADDR} ^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$ [NC]
     RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+    # atrás de um proxy na própria máquina o pedido de fora também vem de 127.0.0.1 (e traz estes cabeçalhos): não vale a isenção
+    RewriteCond %{HTTP:X-Forwarded-For} ^$
+    RewriteCond %{HTTP:CF-Connecting-IP} ^$
     RewriteRule ^ - [L]
     # Mantém as fontes antigas para o importador do painel; acessos públicos seguem para a página unificada.
     RewriteCond %{HTTP_REFERER} !^https?://(www\.)?chaveirosenador\.com\.br/admin/ [NC]
@@ -33,6 +36,12 @@
     # Não deixa outro site abrir estas páginas dentro de um quadro (clickjacking)
     Header always set Content-Security-Policy "frame-ancestors 'none'"
     Header always set X-Frame-Options "DENY"
+    # catalogo.php define o próprio CSP (com "sandbox") e X-Frame-Options: o "always set" acima SOBRESCREVERIA os dele,
+    # então para este arquivo os dois globais são retirados e valem os do PHP.
+    <Files "catalogo.php">
+        Header always unset Content-Security-Policy
+        Header always unset X-Frame-Options
+    </Files>
     # Não deixa o navegador "adivinhar" o tipo do arquivo
     Header always set X-Content-Type-Options "nosniff"
     # Envia só o domínio (e não a página) ao clicar em links externos
@@ -48,12 +57,13 @@ ServerSignature Off
 # O nome das versões no HTML muda quando CSS, JS ou fontes são atualizados.
 <IfModule mod_headers.c>
     <FilesMatch "\.(css|js|woff2|webp|png|jpe?g|svg)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
+        # painel e API nunca ficam em cache de longa duração (uma correção de segurança precisa chegar na hora)
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} !~ m#^/(admin|api)/#"
     </FilesMatch>
 </IfModule>
 
 # 3. Arquivos que não devem ser baixados por ninguém
-<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py|bin|cifrado)$|\.(sqlite|sqlite3|db)-(journal|wal|shm)$|^package)">
+<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py|bin|cifrado)$|\.(sqlite|sqlite3|db)-(journal|wal|shm)$|^(codigo-instalacao|codigo-recuperacao|liberar-acesso|email-alerta|registro-ancora)\.txt$|^package)">
     Require all denied
 </FilesMatch>
 RedirectMatch 404 /(Claude[^/]*outputs|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git[^/]*|\.trail|chaveiro-dados|servidor|scripts|docs)(/|$)

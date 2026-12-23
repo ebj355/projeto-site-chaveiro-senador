@@ -1,6 +1,6 @@
 # Pendente: testes que só dá para fazer com o site no ar
 
-Anotado em 21/12/2026. Nada abaixo foi testado, porque o site ainda não está no ar. Quando publicar, peça ao Claude: "faça os testes de docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md". Marque cada item ao concluir.
+Anotado em 21/12/2026. Nada abaixo foi testado, porque o site ainda não está no ar. Quando publicar, faça os testes desta lista. Marque cada item ao concluir.
 
 ## Ainda sem testar
 - [ ] `api/ip.php` deve dar 403 (só `api/painel.php` responde); `/api/` não lista arquivos e responde com `Cache-Control: no-store`.

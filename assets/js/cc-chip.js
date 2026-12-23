@@ -1,3 +1,4 @@
+// Páginas de chave codificada: dois quadros de clicar e ver (chave só cortada contra chave programada, e a escada dos casos).
 (function(){
   var sec=document.querySelector('.cc-chip');
   if(!sec)return;

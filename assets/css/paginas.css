@@ -1,3 +1,4 @@
+/* Cabeçalho das páginas internas do site (classe .nv-interno). */
 .nv h1 { font-family: 'Bricolage Grotesque', 'Inter', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
 
 .nv .nv-interno { background-image: linear-gradient(rgba(14, 48, 28, .86), rgba(14, 48, 28, .86)), url('../../imagens/chaveiro-em-santo-andre-banner-principal.webp?v=20261212a') !important; }

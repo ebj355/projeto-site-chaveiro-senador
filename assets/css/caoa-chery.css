@@ -1,3 +1,4 @@
+/* Páginas de chave codificada por montadora (classe .cx). */
 .cx{--verde:#12351f;--verde2:#15803d;--amar:#facc15;--tinta:#1a1d1c;--papel:#f3f6f1;--creme:#e4efe7;--linha:#d5ddd3;--verm:#b91c1c;color:var(--tinta);font-family:Inter,system-ui,sans-serif;font-size:1.0625rem;line-height:1.65}
 .cx *{box-sizing:border-box}
 .cx h1,.cx h2,.cx h3{margin:0;font-family:Montserrat,Inter,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;font-weight:800;text-wrap:balance}

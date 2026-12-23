@@ -1,2 +1,3 @@
-# Só a pasta dist/ pode ser aberta pela internet; o resto é ferramenta de edição
-RedirectMatch 404 ^/catalogo/(?!dist/)
+# Nada desta pasta é aberto pela internet: o catálogo público sai por /catalogo.php (só IPs autorizados)
+# e o painel lê os arquivos-modelo por api/painel.php?acao=catalogo-arquivo (só administrador logado).
+RedirectMatch 404 ^/catalogo/

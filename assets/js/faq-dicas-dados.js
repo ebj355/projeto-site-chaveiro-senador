@@ -1,3 +1,4 @@
+// Validação do conteúdo de dicas e perguntas (categorias, posts, links e texto). Usada pelo painel e pelo site, e nos testes em Node.
 (function (raiz, factory) {
     'use strict';
     var api = factory();
@@ -10,6 +11,7 @@
     var TAGS = ['a', 'b', 'br', 'details', 'div', 'em', 'h5', 'i', 'li', 'ol', 'p', 'span', 'strong', 'summary', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'ul'];
     var ID = /^[a-zA-Z0-9_-]{1,60}$/;
 
+    // Aceita só link http, https, tel ou mailto (ou caminho do próprio site); começar com // é recusado.
     function urlSegura(valor) {
         try {
             if (valor.indexOf('//') === 0) return false;
@@ -19,6 +21,7 @@
         }
     }
 
+    // Confere a árvore de blocos do post (profundidade, tamanho e tipos permitidos).
     function arvoreValida(nos, profundidade, contador) {
         if (!Array.isArray(nos) || profundidade > 24) return false;
         for (var n = 0; n < nos.length; n++) {
@@ -46,6 +49,7 @@
         return true;
     }
 
+    // Confere o conteúdo inteiro e diz se pode ser usado.
     function validar(conteudo) {
         if (!conteudo || conteudo.versao !== 1 || !Array.isArray(conteudo.categorias) || !Array.isArray(conteudo.itens)) return false;
         if (conteudo.categorias.length > 80 || conteudo.itens.length > 500) return false;

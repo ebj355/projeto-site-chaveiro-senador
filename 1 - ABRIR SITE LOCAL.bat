@@ -16,7 +16,7 @@ if not defined PYTHON_CMD (
     exit /b 1
 )
 
-start "Chaveiro Senador - servidor local" /min /D "%~dp0" %PYTHON_CMD% -m http.server 4177 --bind 127.0.0.1
+start "Chaveiro Senador - servidor local" /min /D "%~dp0" %PYTHON_CMD% servidor-local.py 4177
 powershell -NoProfile -Command "$u='http://127.0.0.1:4177/chaveiro-em-santo-andre.html'; for($i=0;$i -lt 20;$i++){try{$r=Invoke-WebRequest -UseBasicParsing -Uri $u -TimeoutSec 1; if($r.StatusCode -eq 200){exit 0}}catch{}; Start-Sleep -Milliseconds 500}; exit 1"
 if errorlevel 1 (
     echo O servidor local nao iniciou. Verifique se a porta 4177 esta livre.

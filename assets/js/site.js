@@ -1,6 +1,9 @@
+// Script principal do site público: aviso na tela, menu do celular, carrosséis, formulário de contato, perguntas frequentes, busca de modelos e animações de entrada.
+// Cada bloco abaixo cuida de uma parte da página e só age se os elementos dela existirem.
 (function () {
     'use strict';
 
+    // Aviso rápido na tela (toast) para erros e confirmações.
     var Notificacao = {
 
         mostrar: function (mensagem, tipo) {
@@ -34,6 +37,7 @@
         }
     };
 
+    // Mapa do Google: só carrega quando a pessoa clica no botão (a página abre mais rápido).
     var MapaSobDemanda = {
         iniciar: function () {
             var botao = document.querySelector('[data-carregar-mapa]');
@@ -53,6 +57,7 @@
         }
     };
 
+    // Menu do celular: abre e fecha, troca o ícone e fecha com Esc ou ao tocar fora.
     var MenuMobile = {
         iniciar: function () {
             this.botao = document.getElementById('mobile-menu-button');
@@ -116,6 +121,7 @@
         }
     };
 
+    // Carrossel automático das marcas de carro: anda sozinho e para quando a pessoa interage.
     var CarrosselMarcas = {
         INTERVALO_MS: 6000,
 
@@ -204,6 +210,7 @@
         }
     };
 
+    // Formulário de contato da página inicial: limpa e confere os campos, mostra o contador de letras e envia pelo contato.php (que devolve o link de e-mail).
     var Formulario = {
         LIMITE_MENSAGEM: 500,
 
@@ -312,6 +319,7 @@
         }
     };
 
+    // Perguntas frequentes em sanfona: abre uma resposta por vez e mantém os atributos de acessibilidade.
     var Perguntas = {
         iniciar: function () {
             var perguntas = document.querySelectorAll('.faq-question');
@@ -345,6 +353,7 @@
         }
     };
 
+    // Busca e filtros das perguntas frequentes.
     var FaqBusca = {
         iniciar: function () {
             var campo = document.getElementById('faq-busca');
@@ -396,6 +405,7 @@
         }
     };
 
+    // Carrosséis de cartões (rolagem, setas e pontos de página; pausam quando a pessoa toca).
     var Carrosseis = {
         iniciar: function () {
             var self = this;
@@ -548,6 +558,7 @@
         }
     };
 
+    // Catálogo de serviços: abre o cartão indicado no endereço (#nome).
     var Catalogo = {
         iniciar: function () {
             var grade = document.querySelector('.grade-servicos');
@@ -567,6 +578,7 @@
         }
     };
 
+    // Busca de modelos de carro na página de chave codificada.
     var BuscaModelos = {
         iniciar: function () {
             var caixa = document.querySelector('[data-busca-modelos]');
@@ -657,6 +669,7 @@
         }
     };
 
+    // Números da página "sobre": contam de zero até o valor quando aparecem na tela.
     function contarNumeros() {
         var numeros = document.querySelectorAll('.sobre-numeros strong');
         if (!numeros.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -676,6 +689,7 @@
         numeros.forEach(function (n) { observador.observe(n); });
     }
 
+    // Linha do tempo em zigue-zague: cada etapa aparece quando chega na tela.
     function animarLinhaTempo() {
         var bloco = document.querySelector('.linha-zigzag');
         if (!bloco || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

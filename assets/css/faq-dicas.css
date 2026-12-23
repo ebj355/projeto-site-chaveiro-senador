@@ -1,3 +1,4 @@
+/* Visual das páginas de Dicas e Perguntas (classe .pg): assuntos, busca, posts e fotos. */
 .pg { --tinta: #1a1d1c; --texto: #374151; --suave: #6b7280; --linha: #e5e7eb; --amarelo: #facc15; font-family: inherit; color: var(--texto); }
 .pg *, .pg *::before, .pg *::after { box-sizing: border-box; }
 .pg [hidden] { display: none !important; }

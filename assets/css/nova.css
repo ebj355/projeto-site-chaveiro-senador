@@ -1,3 +1,4 @@
+/* Página inicial nova (classe .nv): seções, cartões, botões e animações de entrada. */
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/bricolage.woff2') format('woff2'); }
 
 .nv { --verde: #0b7a3b; --cofre: #1a1d1c; --chave: #ffc914; --tinta: #14201a; --nevoa: #f3f6f2; --suave: cubic-bezier(.2, .7, .2, 1); color: var(--tinta); }

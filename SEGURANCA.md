@@ -6,22 +6,30 @@
 - Validar toda entrada no servidor por lista permitida; recalcular preços e totais no servidor.
 - Toda saída de dado externo escapada (`textContent`, nunca `innerHTML` com dado do usuário).
 - CSRF em toda ação que altera dados; login com tentativa registrada antes de conferir a senha.
-- Senha com 12 caracteres ou mais, com letras e números. Vale para usuários, para a senha do Faturamento e para a senha do backup criptografado. O tamanho fica numa constante só (`MIN_SENHA` em `seguranca.js`); nenhum texto de tela escreve o número à mão.
-- 2FA no admin.
+- Senha com no mínimo `MIN_SENHA` caracteres (hoje 15), com letras E números, sem sequência (123456…, abcdef…, qwerty…) nem bloco repetido, e no máximo 72 (o bcrypt do servidor só lê 72 bytes). A mesma regra roda no navegador (`seguranca.js`, `validarSenhaForte`) e no servidor (`senha_fraca` em `painel.php`): mexeu em uma, mexa na outra. Vale para usuários, para a senha do Faturamento e para a senha do backup criptografado. O tamanho fica numa constante só (`MIN_SENHA` em `seguranca.js`, e `MIN_SENHA` em `painel.php`); nenhum texto de tela escreve o número à mão.
+- 2FA no admin: opcional hoje. Ligar antes de publicar (ver checklist).
 - Código de recuperação (modo local): aparece na tela uma única vez, com 64 bits, e nunca é gravado em arquivo no computador. O hash só é guardado quando o administrador confirma em "Já guardei". Cada código vale uma vez.
 - A recuperação de senha faz o mesmo cálculo de hash mesmo quando o usuário não existe, para o tempo de resposta não revelar quais usuários existem.
 - PBKDF2-SHA256 com 600.000 iterações para novas senhas no navegador. Hashes PBKDF2 antigos ainda válidos são atualizados após login; formatos SHA-256 antigos e fracos não autenticam e exigem redefinição de senha.
 - No PHP, rejeitar corpo maior que 64 KB antes de ler rotas sem sessão; pedidos autenticados têm limite de 30 MB. Rate limit e bloqueio de IP ocorrem antes da leitura do corpo.
 - Não criar sessão nas leituras públicas de FAQ, orçamento público e estado. Orçamento público usa somente `?c=` com código salvo no servidor; fragmentos `#d=` não são aceitos.
-- O operador vê somente o histórico de ontem e hoje. A resposta de conflito de gravação aplica o mesmo filtro. Clientes e orçamentos continuam disponíveis por serem necessários à permissão explícita de gerenciamento.
+- O operador vê somente o histórico de ontem e hoje, pelo dia de São Paulo (fuso `America/Sao_Paulo`, não UTC). A resposta de conflito de gravação aplica o mesmo filtro. Clientes e orçamentos continuam disponíveis por serem necessários à permissão explícita de gerenciamento.
+- Dinheiro e contas (duas áreas): vendas do chaveiro ficam em `chaveiro_vendas_v1` (o operador registra; lê só ontem e hoje; só o administrador estorna). O servidor confere cada venda nova ou alterada (campos permitidos, valor 0,01 a 100.000 com 2 casas, forma Dinheiro/Cartão/Pix, data válida, itens somando o total, troco, orçamento existente com o mesmo total, uma venda ativa por orçamento, estorno nunca desfeito) e confere o objeto `chaveiro_despesas_v1` (listas, valores, datas, áreas, tamanhos). Venda não é apagada: é estornada. Auditoria desses eventos grava só código, área e valor, nunca nome de cliente, placa ou telefone.
+- Orçamento já pago, com venda ativa, não pode ser editado nem apagado pelo operador (o servidor recusa); só o administrador, depois de estornar o pagamento. O QR/link público de orçamento fica desativado na tela enquanto a página `orcamento.html` não existir no site (a constante `PAGINA_PUBLICA_PRONTA` em `orcamentos.js` liga de novo).
+- Rota `evento` do servidor: no máximo 8 eventos a cada 10 s e 60 por hora por usuário; o texto livre é limpo e limitado a 120 caracteres. Sessão do PHP só é aberta quando o navegador já traz o cookie (ou no login, depois da senha conferida).
+- Envio ao servidor que falhou (rede caiu): a cópia local NÃO é apagada ao fechar a aba (`adm_pendente`); no próximo login o painel guarda uma cópia (`adm_pendente_copia`, não vai para o backup) e avisa para conferir. O bloqueio de tentativas de login também fica na sessão do navegador (`adm_bloq_mem`), então vale mesmo com o armazenamento cheio.
 - Pagamento no histórico aceita apenas Dinheiro, Cartão ou Pix; recebimento e troco são conferidos, e a tabela de preços é limitada e validada no servidor.
 - O código de recuperação do servidor tem 64 bits e a redefinição é limitada por conta. Login duplicado pertencente a outro ID é recusado.
-- `.htaccess` bloqueia arquivos `.bin`, `.cifrado`, temporários SQLite e `chaveiro-dados/`. `.gitignore` e o script de publicação também excluem esses arquivos e os logs locais.
+- `servidor-local.py` (só desenvolvimento) não entrega `SEGURANCA.md`, `package*.json`, `_headers`, `netlify.toml` nem `catalogo/dist/` (só os dois arquivos que a tela Catálogo abre) e manda CSP, `X-Frame-Options`, `nosniff` e `Referrer-Policy` iguais aos do `.htaccess`. `.htaccess` bloqueia arquivos `.bin`, `.cifrado`, temporários SQLite e `chaveiro-dados/`. `.gitignore` e o script de publicação também excluem esses arquivos e os logs locais.
 - O redirecionamento HTTPS usa o domínio canônico e o estado HTTPS do Apache; não usa `Host` como destino nem `X-Forwarded-Proto` como prova de HTTPS. Só o acesso direto a `localhost`/loopback fica isento para desenvolvimento. Um proxy que termina TLS precisa comunicar o estado HTTPS por configuração confiável do servidor.
-- Backup: pode ser baixado criptografado (AES-GCM 256, chave derivada da senha por PBKDF2). Sem a senha não há como restaurar. Sem criptografia, o arquivo leva o histórico financeiro e os hashes das senhas em texto aberto: guarde-o com cuidado.
+- Backup: o painel baixa sempre criptografado (AES-GCM 256, chave derivada da senha por PBKDF2 com 200.000 iterações; as senhas de login usam 600.000). Sem a senha não há como restaurar. O `manifesto.txt` dentro do zip fica em texto (login de quem gerou e contagens, sem dado de cliente). Ao restaurar, as vendas são conferidas pelas mesmas regras do servidor e um backup que traga administrador que não existe hoje só é aceito com a senha de quem restaura. Um zip não criptografado só vale se alguém o forjar ou for de versão antiga: trate com desconfiança.
 - Log nunca leva senha nem dado pessoal (nome, placa, CPF, telefone).
+- Auditoria: o registro que vale é o do servidor (cadeia com HMAC + âncora `registro-ancora.txt`, tela Segurança). O registro da tela Auditoria é do navegador: quem usa o computador pode apagá-lo. No modo local (sem PHP) não existe proteção de servidor; usar só para desenvolvimento.
+- O atalho `admin/admin` só existe em localhost e está marcado "ATALHO DE DESENVOLVIMENTO" em `admin/js/nucleo/sessao.js`: remover antes de publicar.
+- Criar ou promover administrador exige a senha de quem faz a mudança (servidor e tela).
+- Câmera do Pátio e Modo 24 h (`?camera=1`): a câmera desliga ao sair, ao expirar a sessão e ao sair do Pátio, e não religa atrás da tela de login. No Modo 24 h a inatividade só é renovada enquanto a câmera está lendo e o usuário pode cadastrar entradas; o limite máximo de 8 h da sessão nunca é estendido (a tela mostra até que horas a sessão vale). Use um usuário próprio para o computador da câmera.
 - Conferir pacote antes de instalar (data, autor, downloads) e manter o lockfile.
-- Chatbot ou IA no site: avisar o dono antes.
+- Chatbot ou atendimento automático no site: avisar o dono antes.
 
 ## Guarda e exclusão de dados (LGPD)
 - O sistema não apaga dado sozinho. Uma vez por ano, o dono revisa clientes, veículos e orçamentos e exclui o que não precisa mais guardar.
@@ -47,3 +55,15 @@
 Testes para fazer com o site no ar: ver [SEGURANCA-TESTES-NO-AR.md](SEGURANCA-TESTES-NO-AR.md).
 
 Pendências de teste com o site no ar: ver [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md) e [docs/CLOUDFLARE-BLINDAGEM.md](docs/CLOUDFLARE-BLINDAGEM.md).
+
+## Antes de publicar (checklist)
+1. Remover o atalho `admin/admin` (3 trechos marcados "ATALHO DE DESENVOLVIMENTO" em `admin/js/nucleo/sessao.js`).
+2. Pasta de dados fora da raiz pública (`chaveiro-dados/` ao lado de `public_html`, ou `CHAVEIRO_DADOS`). Mover `contato-config.php` para lá; `contato.php` já procura primeiro a pasta de fora.
+3. Definir `CHAVEIRO_CHAVE_REGISTRO` (32+ caracteres) no servidor, se possível, para a chave da cadeia de auditoria ficar fora da pasta de dados.
+4. Rodar com PHP real: `python testes/servidor.e2e.py` e os outros `testes/*.e2e.py`. O PHP alterado nas últimas blindagens nunca foi executado: tolerância até 180 min, rota `evento` com teto por hora, sessão só com cookie, janela de São Paulo, trava de orçamento pago, regra de senha com sequência.
+5. Conferir no ar com `curl -I`: `/catalogo.php` (de IP autorizado: `Content-Security-Policy` com `sandbox`), `/catalogo/dist/catalogo-modelo.js` (404), `/admin/js/app.js` (`Cache-Control: no-store`), `/chaveiro-dados/`, `/api/ip.php`, `/codigo-recuperacao.txt`, `/registro-ancora.txt`, `/_headers`, `/netlify.toml`, `/SEGURANCA.md` (todos 403 ou 404).
+6. Ligar o 2FA do administrador, anotar os códigos reserva, gravar `email-alerta.txt` e provocar um `LOGIN_BLOQUEADO` para ver o e-mail chegar.
+7. Tela Segurança: "Histórico íntegro" depois do primeiro registro novo; baixar um backup e restaurar num ambiente de teste.
+8. Repositório do GitHub privado. Publicar `orcamento.html` (e ligar `PAGINA_PUBLICA_PRONTA`) ou deixar o QR de orçamento desligado como está.
+9. Decidir a checagem de senha vazada (HIBP): liberar `connect-src` para `api.pwnedpasswords.com` no `admin/.htaccess` ou remover a checagem.
+10. Limites conhecidos, aceitos: no modo local (sem PHP) quem abre o DevTools do próprio navegador consegue apagar a auditoria e os bloqueios; a isenção do limite de 30 acessos por usuário vale por IP conhecido (CGNAT pode compartilhar IP).

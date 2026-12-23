@@ -1,3 +1,4 @@
+// Busca de bairros atendidos: mostra os principais e deixa a pessoa filtrar ou ver todos.
 (function () {
   var box = document.querySelector('.areas-busca');
   if (!box) return;
