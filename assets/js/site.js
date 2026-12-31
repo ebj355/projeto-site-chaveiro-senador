@@ -235,9 +235,20 @@
                 });
             }
 
+            // quando a pessoa corrige o campo, o aviso embaixo dele some (o que ela digitou nunca é apagado)
+            form.addEventListener('input', function (e) { self.limparErro(e.target); });
+            form.addEventListener('change', function (e) { self.limparErro(e.target); });
+
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                if (self.enviando) return; // clique duplo: o segundo é ignorado
                 var dados = new FormData(form);
+                // armadilha contra robôs: o campo escondido só é preenchido por robô; finge que deu certo e não envia nada
+                if (self.limpar(dados.get('apelido_extra'), 50, false) !== '') {
+                    Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
+                    form.reset();
+                    return;
+                }
                 var campos = {
                     nome: self.limpar(dados.get('name'), 80, false),
                     telefone: self.limpar(dados.get('phone'), 20, false),
@@ -248,12 +259,14 @@
 
                 var erro = self.validar(campos);
                 if (erro) {
-                    Notificacao.mostrar(erro, 'error');
+                    self.mostrarErro(erro);
                     return;
                 }
 
                 var botao = form.querySelector('[type="submit"]');
+                self.enviando = true;
                 if (botao) botao.disabled = true;
+                form.setAttribute('aria-busy', 'true');
                 self.enviarPorEmail(campos).then(function () {
                     Notificacao.mostrar('Abrimos seu e-mail com a mensagem pronta. É só tocar em Enviar.', 'success');
                     form.reset();
@@ -261,9 +274,41 @@
                 }).catch(function () {
                     Notificacao.mostrar('Não foi possível abrir o e-mail agora. Tente de novo em instantes.', 'error');
                 }).then(function () {
-                    if (botao) botao.disabled = false;
+                    // mantém o botão travado por mais um instante, para um segundo toque não mandar de novo
+                    setTimeout(function () {
+                        self.enviando = false;
+                        form.removeAttribute('aria-busy');
+                        if (botao) botao.disabled = false;
+                    }, 2000);
                 });
             });
+        },
+
+        // Mostra o aviso embaixo do campo com problema, deixa o campo vermelho e leva o foco até ele.
+        mostrarErro: function (erro) {
+            var campo = document.getElementById(erro.campo);
+            if (!campo) return;
+            var aviso = document.getElementById(erro.campo + '-erro');
+            if (!aviso) {
+                aviso = document.createElement('p');
+                aviso.id = erro.campo + '-erro';
+                aviso.setAttribute('role', 'alert');
+                aviso.style.cssText = 'margin-top:6px;font-size:0.95rem;font-weight:600;line-height:1.35;color:#b91c1c';
+                campo.parentNode.appendChild(aviso);
+            }
+            aviso.textContent = erro.msg;
+            campo.setAttribute('aria-invalid', 'true');
+            campo.setAttribute('aria-describedby', aviso.id);
+            campo.style.borderColor = '#dc2626';
+            try { campo.focus(); campo.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* sem rolagem suave */ }
+        },
+
+        limparErro: function (campo) {
+            if (!campo || !campo.id) return;
+            var aviso = document.getElementById(campo.id + '-erro');
+            if (aviso) aviso.textContent = '';
+            campo.removeAttribute('aria-invalid');
+            campo.style.borderColor = '';
         },
 
         limpar: function (valor, max, aceitaLinhas) {
@@ -289,12 +334,14 @@
         },
 
         validar: function (c) {
-            if (c.nome.length < 3 || !/[A-Za-zÀ-ÿ]/.test(c.nome)) return 'Informe seu nome completo.';
-            if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return 'Informe um e-mail válido.';
-            if (c.telefone.replace(/\D/g, '').length < 10) return 'Informe um telefone com DDD.';
-            if (!c.servico || !this.servicoValido(c.servico)) return 'Selecione o serviço desejado.';
-            if (c.mensagem.length < 5) return 'Escreva uma mensagem.';
-            return '';
+            if (c.nome.length < 3 || !/[A-Za-zÀ-ÿ]/.test(c.nome)) return { campo: 'cta-name', msg: 'Informe seu nome completo.' };
+            if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) {
+                return { campo: 'cta-email', msg: c.email.indexOf('@') < 0 ? 'Falta o @ no e-mail. Exemplo: nome@email.com' : 'Confira o e-mail. Exemplo: nome@email.com' };
+            }
+            if (c.telefone.replace(/\D/g, '').length < 10) return { campo: 'cta-phone', msg: 'Informe um telefone com DDD.' };
+            if (!c.servico || !this.servicoValido(c.servico)) return { campo: 'cta-service', msg: 'Selecione o serviço desejado.' };
+            if (c.mensagem.length < 5) return { campo: 'cta-message', msg: 'Escreva uma mensagem.' };
+            return null;
         },
 
         servicoValido: function (valor) {

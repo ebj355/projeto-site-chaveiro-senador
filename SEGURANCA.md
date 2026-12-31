@@ -67,3 +67,32 @@ Pendências de teste com o site no ar: ver [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-
 8. Repositório do GitHub privado. Publicar `orcamento.html` (e ligar `PAGINA_PUBLICA_PRONTA`) ou deixar o QR de orçamento desligado como está.
 9. Decidir a checagem de senha vazada (HIBP): liberar `connect-src` para `api.pwnedpasswords.com` no `admin/.htaccess` ou remover a checagem.
 10. Limites conhecidos, aceitos: no modo local (sem PHP) quem abre o DevTools do próprio navegador consegue apagar a auditoria e os bloqueios; a isenção do limite de 30 acessos por usuário vale por IP conhecido (CGNAT pode compartilhar IP).
+- Hash de senha no servidor: Argon2id quando o PHP tem (`hash_senha` em `painel.php`), senão bcrypt. Hash antigo é trocado sozinho no próximo login certo (`hash_desatualizado`). Nunca chamar `password_hash` direto: use `hash_senha`.
+- Pós-quântico: cifra do backup AES-GCM 256 e PBKDF2-SHA256 (600.000 voltas) já servem; não adicionar RSA/ECC próprio. Troca de chaves (TLS/SSH) é da hospedagem e do OpenSSH, não do código.
+- Banco do servidor: tem versão (`VERSAO_BANCO`, `migrar_banco()` em `painel.php`); toda mudança de tabela vira um passo novo ali, nunca um `ALTER` solto. A cópia `.vN.bak` antes da mudança é o rollback.
+- Formulários do painel (`admin/js/nucleo/formulario-inteligente.js`): e-mail sem @ (ou sem domínio) não envia, o aviso aparece embaixo do campo e o digitado fica; envio repetido em menos de 2 s é ignorado; teclado e preenchimento automático completados onde faltam. Campo novo de e-mail só precisa de `type="email"` ou "email" no id. Botão que não é formulário e grava (Salvar, Enviar, Lançar…) também é conferido; marque `data-sem-trava` num botão que precise de clique repetido. Teste: `testes/formulario-inteligente.e2e.js`. O envio repetido ainda não é barrado no servidor.
+- Armadilhas contra robôs em `painel.php` (`armadilha()`): o campo escondido `apelido_extra` do login (`hp-apelido`) e as rotas isca (`ROTAS_ISCA`: wp-login, phpmyadmin, env…) barram o IP por 24 h e registram `ARMADILHA` na auditoria. Não usar esses nomes em rota real.
+
+## Formulário de contato do site (telefone-whatsapp-chaveiro-santo-andre.html)
+- O e-mail, quando preenchido, precisa ter @ e domínio: sem isso o formulário não envia, o aviso aparece embaixo do campo e nada do que foi digitado é apagado.
+- Clique duplo não envia duas vezes (trava até 2 s depois do envio).
+- Campo escondido `apelido_extra` (armadilha para robôs): se vier preenchido, nada é enviado e o robô recebe a mesma mensagem de sucesso.
+- A lógica fica em `assets/js/site.js`; depois de mexer, rodar `npm run build` para atualizar `site.min.js` (e subir o `?v=` da página).
+
+## Login: teto global e custo do hash
+- `MAX_LOGINS_MIN` (60): teto de tentativas de login por minuto no servidor todo, só para aparelho desconhecido. Passou do teto, responde 429 sem calcular o hash (protege processador e memória contra ataque com muitos IPs). Quem entra de aparelho já conhecido não é afetado. O evento `LOGIN_LIMITE_GLOBAL` aparece na Auditoria como ruído.
+- `ARGON_OPCOES` (32 MB, 3 passadas, 1 thread): custo do Argon2id fixado no código. Se a hospedagem for fraca, baixe a memória; hashes antigos são refeitos no próximo login.
+- Ordem do login (não mudar): IP barrado, limite por IP, limite por usuário+IP, teto global, e só então o hash.
+
+## Nota de risco no login (decide antes do hash)
+- `pontuar_risco()` soma sinais baratos, só para aparelho desconhecido: base 30; muitas falhas recentes do mesmo IP (+20 a partir de 3, +40 a partir de 10); navegador vazio ou de ferramenta (curl, python, sqlmap, hydra, nikto, burp...) +40; sem idioma (`Accept-Language`) +10; IP autorizado -50. Nada disso revela se o usuário existe.
+- Nota >= `RISCO_NEGAR` (80): 403 antes de calcular o hash, e o pedido conta para o banimento do IP (evento `LOGIN_RISCO_ALTO`).
+- Nota >= `RISCO_DOBRAR` (40): cada tentativa conta em dobro no limite de erros.
+- Aparelho conhecido e endereço local (127.0.0.1, ::1) ficam de fora. Para testar com Kali: o `curl`/`sqlmap`/`hydra` serão negados de propósito; para testar o resto, use navegador ou autorize o IP do Kali na tela de IPs autorizados.
+- Pendente: CAPTCHA para a faixa do meio (precisa de conta externa).
+
+## Link próprio de cada catálogo
+
+- `catalogo.php?c=<id>` entrega só o arquivo `catalogo-publicado-<id>.html` da pasta de dados (id validado por `^[a-z0-9_]{1,60}$`; nunca cai no catálogo do site; 404 se não existir). Passa pela mesma checagem de IP autorizado e pelos mesmos cabeçalhos (`sandbox`, CSP).
+- `publicar-catalogo` (só administrador) aceita `id` (mesma validação) e `remover`; o catálogo principal não pode ser retirado. Mesmos filtros de conteúdo (sem script/estilo externo, quadro ou formulário). Eventos: `CATALOGO_PUBLICADO` (com o id) e `CATALOGO_RETIRADO`.
+- Ainda não testado com PHP real: conferir no XAMPP `?c=../x` (deve dar 404), `?c=` inexistente (404), publicar com id inválido (422) e remover o principal (422).

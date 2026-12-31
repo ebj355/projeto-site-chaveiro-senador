@@ -53,6 +53,7 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 - HTML, CSS próprio e JavaScript modular.
 - PHP 8 no servidor.
 - SQLite/PDO.
+- Senhas no servidor: Argon2id (`hash_senha` em `api/painel.php`); se o PHP não tiver Argon2id, usa bcrypt. Hash antigo é trocado no próximo login certo.
 - Tesseract.js e arquivos WebAssembly para OCR.
 - QR Code gerado no navegador.
 - CSS separado de `admin/css/admin.css`.
@@ -65,6 +66,11 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 - HTML/CSS/JavaScript sem dependências em tempo de execução.
 - Node.js 18 ou superior para build e importação.
 - Playwright para testes end-to-end.
+- **Vários catálogos no painel** (tela Catálogo de produtos): o catálogo atual é o "principal" (site, QR Code e publicação) e dá para criar outros, em branco ou copiando o aberto, renomear e excluir. Cada um guarda os próprios dados no navegador (`dados:<id>` e `modelo:<id>`; o principal segue em `dados` e `modelo`) e todos entram no backup. Com o servidor do painel ligado, cada outro catálogo é publicado em `catalogo.php?c=<id>` (link e QR Code próprios, mesma regra de IP autorizado do principal; arquivo `catalogo-publicado-<id>.html` na pasta de dados; ao excluir o catálogo o arquivo é retirado). Sem servidor, use Baixar catálogo. Os produtos deles aparecem na hora de montar orçamentos, com o nome do catálogo na categoria. Teste: `testes/catalogos-multiplos.e2e.js`.
+
+- **Mensalistas, imprimir caderno**: botão "Imprimir caderno" na tela Mensalistas gera folhas A4 com espiral e pauta (nome, carro, cor, placa, mensalidade do mês paga ou não, venceu ou não e dia de vencimento; 14 por folha), respeitando o filtro e a busca da tela. Teste: `testes/mensalistas-caderno.e2e.js`.
+
+- **Mensalistas, contrato**: "Contrato em branco" (topo da tela) e "Emitir contrato" (em cada mensalista, preenchendo nome, carro, cor, placa, valor, vencimento e período) abrem 1 folha A4 no estilo do orçamento, com espaços para RG, CPF, endereço, CNPJ, dias e horários, forma de pagamento, prazos e duas testemunhas. Texto de modelo: confirmar com advogado antes de usar. Teste: `testes/mensalistas-contrato.e2e.js`.
 
 ### Automacao
 
@@ -560,6 +566,7 @@ Resumo obrigatório:
 - manter senha com 12 caracteres ou mais;
 - não aceitar um fallback com `Math.random()` para tokens;
 - não usar formatos de senha antigos fracos no login;
+- não chamar `password_hash` direto no servidor: usar `hash_senha` (Argon2id);
 - não contar tentativas de login em dois limitadores diferentes;
 - não informar ao usuário quantas tentativas restam;
 - ativar 2FA no servidor;

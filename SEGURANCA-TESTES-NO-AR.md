@@ -37,6 +37,10 @@ Lista criada em 15/12/2026, depois da auditoria. Tudo aqui depende do servidor (
 - [ ] No primeiro acesso, criar o administrador logo (o código de instalação fica em `codigo-instalacao.txt`) e conferir que o arquivo foi apagado
 - [ ] Ligar o autenticador (TOTP) em **todos** os administradores
 - [ ] Cookie `chaveiro_painel` com Secure, HttpOnly e SameSite=Strict (F12 > Aplicativo > Cookies)
+- [ ] Conferir no PHP da hospedagem: `php -r "echo defined('PASSWORD_ARGON2ID') ? 'argon2id ok' : 'sem argon2id (usa bcrypt)';"`; entrar com um usuário antigo e depois com um novo, e sair e entrar de novo (o hash antigo é trocado sozinho no primeiro login)
+- [ ] Conferir que `painel.sqlite` tem versão: depois do primeiro acesso, `PRAGMA user_version;` deve dar 1
+- [ ] Criar o `email-alerta.txt` e o monitor externo (docs/RECUPERACAO-E-ATAQUES.md, itens 6 e 7) e provar que um alerta chega
+- [ ] Armadilha: abrir `/api/painel.php?acao=wp-login` e ver "Ação inexistente"; o seu IP fica barrado por 24 h (libere na tela Segurança) e a linha ARMADILHA aparece na auditoria
 - [ ] Errar a senha 5 vezes e ver o bloqueio; testar também "Esqueci a senha"
 - [ ] Sem login, abrir `/api/painel.php?acao=usuarios` e ver erro 401
 - [ ] Clicar em **Sair** e ver que clientes e orçamentos somem do navegador (F12 > Aplicativo > Armazenamento local)
@@ -75,3 +79,15 @@ Lista criada em 15/12/2026, depois da auditoria. Tudo aqui depende do servidor (
 - [ ] Repetir esta lista depois de qualquer mudança em login, permissões ou hospedagem
 
 Lista de pendências mantida em [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md).
+
+## Teto global de login e custo do hash (conferir depois de publicar)
+- [ ] Mais de 60 logins errados em 1 minuto de aparelhos diferentes: a resposta passa a ser 429 "Muitas tentativas no momento" e a Auditoria mostra `LOGIN_LIMITE_GLOBAL`.
+- [ ] Dono entrando de aparelho conhecido durante esse teste continua entrando.
+- [ ] Um login depois da mudança leva menos de 1 segundo na hospedagem (se passar, baixar `ARGON_OPCOES` em `api/painel.php`).
+- [ ] Rodar `php -l api/painel.php` antes de subir (esta mudança ainda não foi testada com PHP).
+
+## Nota de risco do login (conferir com PHP, ainda não testada)
+- [ ] `curl -X POST ".../api/painel.php?acao=entrar"` com senha errada, de outro computador: resposta 403 e evento `LOGIN_RISCO_ALTO` na Auditoria.
+- [ ] Login normal pelo navegador num aparelho novo, com a senha certa: entra (nota 30).
+- [ ] Aparelho conhecido do dono: entra mesmo com a nota alta.
+- [ ] Testes Python locais (127.0.0.1) continuam passando.

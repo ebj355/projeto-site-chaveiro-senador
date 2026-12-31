@@ -274,14 +274,15 @@
                             </div>
                             <div class="bg-white rounded-2xl shadow-2xl p-5 sm:p-8">
                                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 text-center">Entre em Contato</h3>
-                                <form id="cta-contact-form">
+                                <form id="cta-contact-form" novalidate>
+                                    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="cta-apelido">Não preencha este campo</label><input id="cta-apelido" name="apelido_extra" type="text" tabindex="-1" autocomplete="off" /></div>
                                     <div class="space-y-6">
                                         <div>
                                             <label for="cta-name" class="block text-sm font-semibold text-gray-700 mb-2"
                                                 >Nome Completo *</label
                                             >
                                             <input
-                                                id="cta-name" maxlength="80" autocomplete="name"
+                                                id="cta-name" maxlength="80" autocomplete="name" autocapitalize="words"
                                                 required
                                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                                                 placeholder="Seu nome"
@@ -453,7 +454,7 @@
         </aside>
 
 
-        <script src="assets/js/site.min.js?v=20261214j" defer></script>
+        <script src="assets/js/site.min.js?v=20261223a" defer></script>
 <script src="assets/js/ler-mais.js?v=20261217d" defer></script>
             <nav class="barra-contato" aria-label="Contato rápido">
             <a class="barra-ligar" href="#" data-c="ligar"><i class="ri-phone-fill" aria-hidden="true"></i> Ligar</a>

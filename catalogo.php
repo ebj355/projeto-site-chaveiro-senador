@@ -29,7 +29,14 @@ if (!ip_aprovado($dados)) {
     exit('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogo restrito</title><body style="font-family:sans-serif;max-width:28rem;margin:3rem auto;padding:0 1rem;line-height:1.5"><h1>Catálogo restrito</h1><p>Este catálogo só abre nos aparelhos autorizados pelo Chaveiro Senador. Peça ao atendente para liberar o seu acesso.</p></body>');
 }
 // Escolhe o catálogo mais novo entre o publicado pelo painel e o que vem junto do site.
-$candidatos = array_filter([$dados . '/catalogo-publicado.html', __DIR__ . '/catalogo/dist/catalogo-chaveiro-senador-corrigido.html'], 'is_file');
+// ?c=id abre um dos outros catálogos (só o arquivo publicado dele; nunca cai no catálogo do site)
+$qual = (string) ($_GET['c'] ?? '');
+if ($qual !== '' && $qual !== 'principal') {
+    if (!preg_match('/^[a-z0-9_]{1,60}$/', $qual)) { http_response_code(404); exit('Catálogo indisponível.'); }
+    $candidatos = array_filter([$dados . '/catalogo-publicado-' . $qual . '.html'], 'is_file');
+} else {
+    $candidatos = array_filter([$dados . '/catalogo-publicado.html', __DIR__ . '/catalogo/dist/catalogo-chaveiro-senador-corrigido.html'], 'is_file');
+}
 if (!$candidatos) { http_response_code(404); exit('Catálogo indisponível.'); }
 usort($candidatos, static fn ($a, $b) => filemtime($b) <=> filemtime($a));
 header('Content-Type: text/html; charset=utf-8');

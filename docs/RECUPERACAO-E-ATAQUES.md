@@ -43,3 +43,24 @@ Os dados ficam no navegador. A recuperação usa o código de recuperação most
 - Aplicar o roteiro `docs/CLOUDFLARE-BLINDAGEM.md`.
 - Testar tudo no ar: `docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md`.
 - Remover o atalho `admin/admin` do desenvolvimento antes de publicar o painel.
+
+## 6. Ligar o aviso por e-mail e o 2FA (uma vez, antes de publicar)
+- E-mail de alerta: crie o arquivo `email-alerta.txt` na pasta de dados do servidor (`chaveiro-dados/`) com só o seu e-mail numa linha, ou defina a variável `CHAVEIRO_ALERTA_EMAIL`. O painel avisa nas ações sensíveis (login de administrador, troca de senha, bloqueios).
+- 2FA: no painel, em Segurança, ligue o autenticador (TOTP) em cada administrador e guarde os códigos de recuperação fora do computador.
+
+## 7. Saber se o site caiu (monitor externo)
+O painel não consegue avisar que ele mesmo saiu do ar. Use um monitor gratuito de fora (UptimeRobot ou parecido):
+1. Crie uma conta com 2FA e um monitor do tipo HTTPS para a página inicial do site, a cada 5 minutos.
+2. Crie um segundo monitor para `/api/painel.php?acao=estado`, que deve responder sem login.
+3. Ponha o seu e-mail e o WhatsApp como destino do alerta.
+4. Se avisar: abra o site; se não abrir, veja a hospedagem e o Cloudflare; se abrir mas o painel falhar, veja o item 8.
+
+## 8. Plano de recuperação (ordem)
+1. **Painel não entra:** item 1 (senha) deste arquivo; se for o código novo, devolva a cópia do `painel.php` anterior (Git).
+2. **Banco com problema depois de uma atualização:** na pasta de dados há cópias `painel.sqlite.vN.bak`, feitas antes de cada mudança do esquema. Pare o site, troque `painel.sqlite` pela cópia mais recente e reabra.
+3. **Hospedagem perdida ou computador novo:** item 2 deste arquivo. Ordem: subir os arquivos do Git, recolocar a pasta de dados e a `chave-backup.bin`, e restaurar o último backup criptografado pelo painel.
+4. **Suspeita de invasão:** item 3 e o roteiro de vazamento do `README.md`. Troque todas as senhas e confira a tela Segurança (cadeia de auditoria).
+5. **Cópia externa:** a cada mês, baixe um backup pelo painel e guarde fora do computador e da hospedagem (nuvem pessoal com 2FA ou pen drive). Teste a restauração uma vez por ano.
+
+## 9. Versão do banco
+O banco guarda a própria versão (`PRAGMA user_version`; constante `VERSAO_BANCO` em `api/painel.php`). Para mudar uma tabela: some 1 em `VERSAO_BANCO`, escreva os comandos no novo passo de `migrar_banco()` e teste num PHP local. A cópia de segurança antes da mudança é automática.
