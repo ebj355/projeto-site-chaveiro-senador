@@ -11,7 +11,7 @@
         const codigo = new URLSearchParams(location.search).get('c');
         if (!codigo) throw new Error('código ausente');
         const r = await fetch('api/painel.php?acao=orcamento-publico&c=' + encodeURIComponent(codigo), { cache: 'no-store' });
-        if (!r.ok) throw new Error(r.status === 410 ? 'venceu' : 'não encontrado');
+        if (!r.ok) throw new Error(r.status === 410 ? 'venceu' : (r.status === 404 ? 'não encontrado' : 'falha'));
         return (await r.json()).orcamento;
     }
 
@@ -34,9 +34,11 @@
         }
         $('total').textContent = 'Total: ' + reais.format(Number(o.total));
         $('obs').textContent = o.observacoes || '';
+        $('whats').setAttribute('data-t', encodeURIComponent('Olá! Quero falar sobre o orçamento nº ' + Number(o.numero) + '.'));
         $('orcamento').hidden = false;
         $('estado').hidden = true;
     } catch (e) {
-        $('estado').textContent = (e.message === 'venceu' ? 'Este orçamento venceu.' : 'Orçamento não encontrado.') + ' Peça um novo link ao Chaveiro e Carimbos Senador.';
+        const motivos = { 'venceu': 'Este orçamento venceu.', 'não encontrado': 'Orçamento não encontrado.', 'código ausente': 'Orçamento não encontrado.' };
+        $('estado').textContent = motivos[e.message] ? motivos[e.message] + ' Peça um novo link ao Chaveiro e Carimbos Senador.' : 'Não foi possível abrir o orçamento agora. Tente de novo em alguns instantes.';
     }
 })();

@@ -42,7 +42,7 @@ Os dados ficam no navegador. A recuperação usa o código de recuperação most
 - Guardar `chave-backup.bin` fora da hospedagem.
 - Aplicar o roteiro `docs/CLOUDFLARE-BLINDAGEM.md`.
 - Testar tudo no ar: `docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md`.
-- Remover o atalho `admin/admin` do desenvolvimento antes de publicar o painel.
+- (feito em 31/12/2026) Atalho `admin/admin` do desenvolvimento removido.
 
 ## 6. Ligar o aviso por e-mail e o 2FA (uma vez, antes de publicar)
 - E-mail de alerta: crie o arquivo `email-alerta.txt` na pasta de dados do servidor (`chaveiro-dados/`) com só o seu e-mail numa linha, ou defina a variável `CHAVEIRO_ALERTA_EMAIL`. O painel avisa nas ações sensíveis (login de administrador, troca de senha, bloqueios).

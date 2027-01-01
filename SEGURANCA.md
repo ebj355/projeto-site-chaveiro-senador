@@ -15,7 +15,7 @@
 - Não criar sessão nas leituras públicas de FAQ, orçamento público e estado. Orçamento público usa somente `?c=` com código salvo no servidor; fragmentos `#d=` não são aceitos.
 - O operador vê somente o histórico de ontem e hoje, pelo dia de São Paulo (fuso `America/Sao_Paulo`, não UTC). A resposta de conflito de gravação aplica o mesmo filtro. Clientes e orçamentos continuam disponíveis por serem necessários à permissão explícita de gerenciamento.
 - Dinheiro e contas (duas áreas): vendas do chaveiro ficam em `chaveiro_vendas_v1` (o operador registra; lê só ontem e hoje; só o administrador estorna). O servidor confere cada venda nova ou alterada (campos permitidos, valor 0,01 a 100.000 com 2 casas, forma Dinheiro/Cartão/Pix, data válida, itens somando o total, troco, orçamento existente com o mesmo total, uma venda ativa por orçamento, estorno nunca desfeito) e confere o objeto `chaveiro_despesas_v1` (listas, valores, datas, áreas, tamanhos). Venda não é apagada: é estornada. Auditoria desses eventos grava só código, área e valor, nunca nome de cliente, placa ou telefone.
-- Orçamento já pago, com venda ativa, não pode ser editado nem apagado pelo operador (o servidor recusa); só o administrador, depois de estornar o pagamento. O QR/link público de orçamento fica desativado na tela enquanto a página `orcamento.html` não existir no site (a constante `PAGINA_PUBLICA_PRONTA` em `orcamentos.js` liga de novo).
+- Orçamento já pago, com venda ativa, não pode ser editado nem apagado pelo operador (o servidor recusa); só o administrador, depois de estornar o pagamento. O QR/link do orçamento abre `orcamento.html?c=código` (só no modo servidor, vale até a validade) e mostra itens, total e observação, nunca o cliente.
 - Rota `evento` do servidor: no máximo 8 eventos a cada 10 s e 60 por hora por usuário; o texto livre é limpo e limitado a 120 caracteres. Sessão do PHP só é aberta quando o navegador já traz o cookie (ou no login, depois da senha conferida).
 - Envio ao servidor que falhou (rede caiu): a cópia local NÃO é apagada ao fechar a aba (`adm_pendente`); no próximo login o painel guarda uma cópia (`adm_pendente_copia`, não vai para o backup) e avisa para conferir. O bloqueio de tentativas de login também fica na sessão do navegador (`adm_bloq_mem`), então vale mesmo com o armazenamento cheio.
 - Pagamento no histórico aceita apenas Dinheiro, Cartão ou Pix; recebimento e troco são conferidos, e a tabela de preços é limitada e validada no servidor.
@@ -25,7 +25,7 @@
 - Backup: o painel baixa sempre criptografado (AES-GCM 256, chave derivada da senha por PBKDF2 com 200.000 iterações; as senhas de login usam 600.000). Sem a senha não há como restaurar. O `manifesto.txt` dentro do zip fica em texto (login de quem gerou e contagens, sem dado de cliente). Ao restaurar, as vendas são conferidas pelas mesmas regras do servidor e um backup que traga administrador que não existe hoje só é aceito com a senha de quem restaura. Um zip não criptografado só vale se alguém o forjar ou for de versão antiga: trate com desconfiança.
 - Log nunca leva senha nem dado pessoal (nome, placa, CPF, telefone).
 - Auditoria: o registro que vale é o do servidor (cadeia com HMAC + âncora `registro-ancora.txt`, tela Segurança). O registro da tela Auditoria é do navegador: quem usa o computador pode apagá-lo. No modo local (sem PHP) não existe proteção de servidor; usar só para desenvolvimento.
-- O atalho `admin/admin` só existe em localhost e está marcado "ATALHO DE DESENVOLVIMENTO" em `admin/js/nucleo/sessao.js`: remover antes de publicar.
+- Não existe senha padrão nem atalho `admin/admin` (retirado em 31/12/2026). No primeiro acesso local, usuário `admin` e a senha forte que você criar. Conta antiga com `senhaDev` entra uma vez e é obrigada a trocar a senha.
 - Criar ou promover administrador exige a senha de quem faz a mudança (servidor e tela).
 - Câmera do Pátio e Modo 24 h (`?camera=1`): a câmera desliga ao sair, ao expirar a sessão e ao sair do Pátio, e não religa atrás da tela de login. No Modo 24 h a inatividade só é renovada enquanto a câmera está lendo e o usuário pode cadastrar entradas; o limite máximo de 8 h da sessão nunca é estendido (a tela mostra até que horas a sessão vale). Use um usuário próprio para o computador da câmera.
 - Conferir pacote antes de instalar (data, autor, downloads) e manter o lockfile.
@@ -57,15 +57,15 @@ Testes para fazer com o site no ar: ver [SEGURANCA-TESTES-NO-AR.md](SEGURANCA-TE
 Pendências de teste com o site no ar: ver [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md) e [docs/CLOUDFLARE-BLINDAGEM.md](docs/CLOUDFLARE-BLINDAGEM.md).
 
 ## Antes de publicar (checklist)
-1. Remover o atalho `admin/admin` (3 trechos marcados "ATALHO DE DESENVOLVIMENTO" em `admin/js/nucleo/sessao.js`).
+1. ~~Remover o atalho `admin/admin`~~ feito em 31/12/2026.
 2. Pasta de dados fora da raiz pública (`chaveiro-dados/` ao lado de `public_html`, ou `CHAVEIRO_DADOS`). Mover `contato-config.php` para lá; `contato.php` já procura primeiro a pasta de fora.
 3. Definir `CHAVEIRO_CHAVE_REGISTRO` (32+ caracteres) no servidor, se possível, para a chave da cadeia de auditoria ficar fora da pasta de dados.
-4. Rodar com PHP real: `python testes/servidor.e2e.py` e os outros `testes/*.e2e.py`. O PHP alterado nas últimas blindagens nunca foi executado: tolerância até 180 min, rota `evento` com teto por hora, sessão só com cookie, janela de São Paulo, trava de orçamento pago, regra de senha com sequência.
+4. Rodar com PHP real: `python testes/servidor.e2e.py` e os outros `testes/*.e2e.py`. Em 31/12/2026 todos passaram com PHP 8.3 numa cópia local; repetir na versão de PHP da hospedagem.
 5. Conferir no ar com `curl -I`: `/catalogo.php` (de IP autorizado: `Content-Security-Policy` com `sandbox`), `/catalogo/dist/catalogo-modelo.js` (404), `/admin/js/app.js` (`Cache-Control: no-store`), `/chaveiro-dados/`, `/api/ip.php`, `/codigo-recuperacao.txt`, `/registro-ancora.txt`, `/_headers`, `/netlify.toml`, `/SEGURANCA.md` (todos 403 ou 404).
 6. Ligar o 2FA do administrador, anotar os códigos reserva, gravar `email-alerta.txt` e provocar um `LOGIN_BLOQUEADO` para ver o e-mail chegar.
 7. Tela Segurança: "Histórico íntegro" depois do primeiro registro novo; baixar um backup e restaurar num ambiente de teste.
-8. Repositório do GitHub privado. Publicar `orcamento.html` (e ligar `PAGINA_PUBLICA_PRONTA`) ou deixar o QR de orçamento desligado como está.
-9. Decidir a checagem de senha vazada (HIBP): liberar `connect-src` para `api.pwnedpasswords.com` no `admin/.htaccess` ou remover a checagem.
+8. Repositório do GitHub privado (hoje está público). `orcamento.html` já existe: conferir o QR com o site no ar.
+9. ~~Checagem de senha vazada (HIBP)~~ retirada em 31/12/2026: a CSP já a bloqueava e o painel não chama nenhum site de fora.
 10. Limites conhecidos, aceitos: no modo local (sem PHP) quem abre o DevTools do próprio navegador consegue apagar a auditoria e os bloqueios; a isenção do limite de 30 acessos por usuário vale por IP conhecido (CGNAT pode compartilhar IP).
 - Hash de senha no servidor: Argon2id quando o PHP tem (`hash_senha` em `painel.php`), senão bcrypt. Hash antigo é trocado sozinho no próximo login certo (`hash_desatualizado`). Nunca chamar `password_hash` direto: use `hash_senha`.
 - Pós-quântico: cifra do backup AES-GCM 256 e PBKDF2-SHA256 (600.000 voltas) já servem; não adicionar RSA/ECC próprio. Troca de chaves (TLS/SSH) é da hospedagem e do OpenSSH, não do código.
@@ -95,4 +95,15 @@ Pendências de teste com o site no ar: ver [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-
 
 - `catalogo.php?c=<id>` entrega só o arquivo `catalogo-publicado-<id>.html` da pasta de dados (id validado por `^[a-z0-9_]{1,60}$`; nunca cai no catálogo do site; 404 se não existir). Passa pela mesma checagem de IP autorizado e pelos mesmos cabeçalhos (`sandbox`, CSP).
 - `publicar-catalogo` (só administrador) aceita `id` (mesma validação) e `remover`; o catálogo principal não pode ser retirado. Mesmos filtros de conteúdo (sem script/estilo externo, quadro ou formulário). Eventos: `CATALOGO_PUBLICADO` (com o id) e `CATALOGO_RETIRADO`.
-- Ainda não testado com PHP real: conferir no XAMPP `?c=../x` (deve dar 404), `?c=` inexistente (404), publicar com id inválido (422) e remover o principal (422).
+- Testado com PHP real em 31/12/2026 (`testes/invasao.e2e.py`).
+
+## Regras novas do servidor (31/12/2026)
+- Hora de entrada e de saída só no formato do painel (`hora_iso`). O `strtotime` sozinho aceita "now": a saída era gravada e sumia do histórico e dos relatórios.
+- Lista é sempre lista (`por_id` recusa objeto): um `{}` gravado por um operador derrubava o Pátio e o Início de todos.
+- Categoria e "Acessos" do funcionário valem no servidor (`permissoes_operador`). Podem tirar acessos ou somar os extras de `PERMISSOES_EXTRAS` (Mensalistas, Catálogo, Dicas, Relatórios, Dinheiro, excluir/corrigir no pátio, histórico). Cada extra abre só as chaves de `LIBERA_EXTRA`. Usuários, Configurações, Backup, Segurança e 2FA são sempre do administrador. Funcionário apaga um registro por vez, com limite por hora, e corrigir placa pede a senha dele.
+- Termos de cofre e contato da empresa são guardados no servidor, com campos conferidos. Auditoria de cofre e de mensalista grava só o código, nunca nome ou placa.
+- Armadilha de robô não barra pedido GET vindo de outro site (uma imagem em site alheio trancava o dono por 24 h).
+- Banco na versão 2 (colunas `categoria` e `permissoes` em `usuarios`). Os arquivos de dados nascem com permissão 0600.
+- Impressão: nunca `<script>` dentro da folha (a CSP bloqueia); usar `UI.imprimirAba(aba)`.
+- `password.txt` é isca: fora do Git, bloqueado no `.htaccess` e no `servidor-local.py`.
+- Teste de invasão: `python testes/invasao.e2e.py` (só contra a cópia local que ele mesmo sobe).

@@ -21,7 +21,8 @@
     RewriteCond %{HTTP_REFERER} !^https?://(www\.)?chaveirosenador\.com\.br/admin/ [NC]
     RewriteRule ^chaveiro-diadema\.html$ https://chaveirosenador.com.br/chave-quebrou-porta-travou-santo-andre.html [R=301,L]
     # Não use cabeçalhos do cliente como destino ou prova de HTTPS.
-    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
     RewriteRule ^ https://chaveirosenador.com.br%{REQUEST_URI} [L,R=301]
     RewriteRule ^(index\.html)?$ https://chaveirosenador.com.br/chaveiro-em-santo-andre.html [R=301,L]
     RewriteCond %{REQUEST_FILENAME} !-f
@@ -63,10 +64,14 @@ ServerSignature Off
 </IfModule>
 
 # 3. Arquivos que não devem ser baixados por ninguém
-<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py|bin|cifrado)$|\.(sqlite|sqlite3|db)-(journal|wal|shm)$|^(codigo-instalacao|codigo-recuperacao|liberar-acesso|email-alerta|registro-ancora)\.txt$|^package)">
+<FilesMatch "(^\.|\.(md|mjs|json|lock|log|env|bak|sql|db|sqlite|zip|tgz|ps1|bat|py|bin|cifrado|toml)$|\.(sqlite|sqlite3|db)-(journal|wal|shm)$|^(password|codigo-instalacao|codigo-recuperacao|liberar-acesso|email-alerta|registro-ancora)\.txt$|^package|^_headers$|^tailwind\..*config\.js$)">
     Require all denied
 </FilesMatch>
-RedirectMatch 404 /(Claude[^/]*outputs|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git[^/]*|\.trail|chaveiro-dados|servidor|scripts|docs)(/|$)
+# único .json público: as dicas publicadas, que o site lê quando não há servidor PHP
+<Files "faq-dicas-publicado.json">
+    Require all granted
+</Files>
+RedirectMatch 404 /(Claude[^/]*outputs|seguranca-armadilha|graft|ferramentas|node_modules|testes|_backup[^/]*|\.git[^/]*|\.trail|chaveiro-dados|servidor|scripts|docs)(/|$)
 Options -Indexes
 
 # 4. Velocidade: compressão e cache no navegador

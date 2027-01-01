@@ -37,6 +37,8 @@ echo.
 
 rem Prepara tudo, menos segredos, bancos, backups e pastas temporarias.
 rem As exclusoes (segredos, bancos, backups) ficam no .gitignore
+rem A isca de senha e os scripts dela saem do repositorio (os arquivos continuam neste computador)
+git rm -r --cached -q --ignore-unmatch -- password.txt seguranca-armadilha >nul 2>nul
 git add -A -- . > "%LOG%" 2>&1
 if errorlevel 1 goto ERRO_ADD
 

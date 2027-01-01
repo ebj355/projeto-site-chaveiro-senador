@@ -16,7 +16,7 @@ Este documento lista **todas** as medidas de segurança aplicadas no código do 
 | Hash de senha forte | **PBKDF2-SHA256, 600.000 iterações, sal aleatório de 16 bytes** por usuário (Web Crypto). Formato gravado: `pbkdf2$600000$<sal>$<hash>`. A senha nunca é gravada. | `nucleo/seguranca.js` → `hashSenha` |
 | Comparação em tempo constante | A conferência do hash não "sai mais cedo" no primeiro caractere diferente. | `seguranca.js` → `iguais` |
 | Migração automática | Hashes PBKDF2 antigos ainda válidos são aceitos e atualizados no próximo login. SHA-256 iterado antigo não autentica e exige redefinição de senha. | `seguranca.js` → `verificarSenha`, `sessao.js` → `entrar` |
-| Política de senha | Mínimo 12 caracteres, letras **e** números, não pode conter o login, recusa senhas comuns (`12345678`, `senha123`…). | `seguranca.js` → `validarSenhaForte` |
+| Política de senha | Mínimo 15 caracteres, letras **e** números, não pode conter o login, recusa senhas comuns (`12345678`, `senha123`…). | `seguranca.js` → `validarSenhaForte` |
 | Troca obrigatória | Senha criada ou redefinida pelo Administrador obriga o funcionário a criar a própria senha no próximo login. | `telas/acesso.js` → `form-troca` |
 | Trocar a própria senha | Exige a senha atual; a nova deve ser diferente. Mostra a data do login anterior (ajuda a perceber uso indevido). | `telas/acesso.js` → `form-conta` |
 

@@ -7,6 +7,10 @@ node_modules/
 *.pem
 *.key
 
+# Isca da armadilha de senha (só vale neste computador)
+/password.txt
+/seguranca-armadilha/
+
 # Bancos de dados e cópias de segurança locais
 *.db
 *.sqlite

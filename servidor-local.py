@@ -11,9 +11,9 @@ from urllib.parse import unquote, urlsplit
 
 HOSTS_PERMITIDOS = re.compile(r'^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$', re.I)
 # pastas que nunca saem pelo servidor local
-PASTAS_BLOQUEADAS = {'chaveiro-dados', 'servidor', 'testes', 'node_modules', 'scripts', 'ferramentas', 'graft', 'docs', 'claude outputs', '.git', '.trail'}
+PASTAS_BLOQUEADAS = {'chaveiro-dados', 'servidor', 'testes', 'node_modules', 'scripts', 'ferramentas', 'graft', 'docs', 'claude outputs', 'seguranca-armadilha', '.git', '.trail'}
 # arquivos de projeto que não precisam sair (o site e o painel não os pedem)
-ARQUIVOS_BLOQUEADOS = {'seguranca.md', 'seguranca-testes-no-ar.md', 'claude.md', 'readme.md', 'package.json', 'package-lock.json', '_headers', 'netlify.toml'}
+ARQUIVOS_BLOQUEADOS = {'seguranca.md', 'seguranca-testes-no-ar.md', 'claude.md', 'readme.md', 'package.json', 'package-lock.json', '_headers', 'netlify.toml', 'password.txt'}
 # catalogo/dist guarda arquivos de 3 MB: só os dois que a tela Catálogo do painel local abre
 DIST_LIBERADOS = {'catalogo-chaveiro-senador-corrigido.html', 'catalogo-modelo.js'}
 EXTENSOES_BLOQUEADAS = ('.php', '.py', '.bat', '.ps1', '.sqlite', '.sqlite3', '.db', '.bin', '.cifrado', '.log', '.env', '.bak', '.sql', '.lock')

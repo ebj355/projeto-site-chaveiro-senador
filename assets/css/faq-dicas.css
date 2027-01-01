@@ -25,7 +25,7 @@
     .pg .pg-layout { grid-template-columns: 19rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
     .pg .pg-lateral { position: sticky; top: 5rem; }
 }
-.pg .pg-rotulo { margin: 0 0 .625rem; font-size: .8125rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); text-align: left; }
+.pg .pg-rotulo { margin: 0 0 .625rem; font-size: .8125rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5b6472; text-align: left; }
 
 .pg .pg-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
 @media (min-width: 1024px) { .pg .pg-cats { grid-template-columns: 1fr; gap: .5rem; } }
@@ -45,7 +45,7 @@
 .pg .pg-busca input::placeholder { color: #9ca3af; }
 .pg .pg-busca input:focus { outline: none; border-color: var(--tinta); box-shadow: 0 0 0 3px rgba(250, 204, 21, .45); }
 .pg .pg-contagem-linha { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2rem; margin-top: .5rem; }
-.pg .pg-contagem { margin: 0; font-size: .875rem; color: var(--suave); text-align: left; }
+.pg .pg-contagem { margin: 0; font-size: .875rem; color: #5b6472; text-align: left; }
 .pg .pg-link { padding: .25rem 0; border: 0; background: none; color: #111827; font-family: inherit; font-size: .875rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .pg .pg-busca input:focus-visible, .pg .pg-cat:focus-visible, .pg .pg-link:focus-visible, .pg .pg-cta:focus-visible, .pg .pg-q > summary:focus-visible, .pg .pg-mais > summary:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
 

@@ -38,7 +38,7 @@ Lista criada em 15/12/2026, depois da auditoria. Tudo aqui depende do servidor (
 - [ ] Ligar o autenticador (TOTP) em **todos** os administradores
 - [ ] Cookie `chaveiro_painel` com Secure, HttpOnly e SameSite=Strict (F12 > Aplicativo > Cookies)
 - [ ] Conferir no PHP da hospedagem: `php -r "echo defined('PASSWORD_ARGON2ID') ? 'argon2id ok' : 'sem argon2id (usa bcrypt)';"`; entrar com um usuário antigo e depois com um novo, e sair e entrar de novo (o hash antigo é trocado sozinho no primeiro login)
-- [ ] Conferir que `painel.sqlite` tem versão: depois do primeiro acesso, `PRAGMA user_version;` deve dar 1
+- [ ] Conferir que `painel.sqlite` tem versão: depois do primeiro acesso, `PRAGMA user_version;` deve dar 2
 - [ ] Criar o `email-alerta.txt` e o monitor externo (docs/RECUPERACAO-E-ATAQUES.md, itens 6 e 7) e provar que um alerta chega
 - [ ] Armadilha: abrir `/api/painel.php?acao=wp-login` e ver "Ação inexistente"; o seu IP fica barrado por 24 h (libere na tela Segurança) e a linha ARMADILHA aparece na auditoria
 - [ ] Errar a senha 5 vezes e ver o bloqueio; testar também "Esqueci a senha"
@@ -68,14 +68,14 @@ Lista criada em 15/12/2026, depois da auditoria. Tudo aqui depende do servidor (
 - [ ] Repositório do GitHub é **público**: ligar o "secret scanning" e pensar em deixá-lo privado
 
 ## 7. Ainda para auditar no código (não depende do servidor)
-- [ ] Ler os mais de 40 `innerHTML` de `admin/js/telas/` e ver se todo dado de cliente passa por `esc()`
-- [ ] Ler as rotas de dados do painel para IDOR (um usuário ver dado que não é dele) e conferir a exclusão de dados do cliente (LGPD)
+- [x] (31/12/2026) `innerHTML` do painel revisados e testados com dados maliciosos; datas de orçamento e mensalista corrigidas
+- [x] (31/12/2026) Rotas do painel testadas para IDOR em `testes/invasao.e2e.py`. Falta só o lado LGPD e conferir a exclusão de dados do cliente (LGPD)
 - [ ] Rodar `npm audit` de novo a cada atualização de pacote
 
 ## 8. Antes de divulgar
 - [ ] Confirmar com a loja o texto da política de privacidade (placa e modelo do carro, exclusão dos dados)
 - [ ] `og-image.jpg` não existe (aparece nas redes sociais sem imagem)
-- [ ] O painel ainda aponta para `orcamento.html`, que foi apagado
+- [ ] QR do orçamento: gerar um no painel, abrir no celular, conferir itens e total; depois da validade deve avisar que venceu
 - [ ] Repetir esta lista depois de qualquer mudança em login, permissões ou hospedagem
 
 Lista de pendências mantida em [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md).
@@ -84,7 +84,7 @@ Lista de pendências mantida em [docs/PENDENTE-QUANDO-O-SITE-ESTIVER-NO-AR.md](d
 - [ ] Mais de 60 logins errados em 1 minuto de aparelhos diferentes: a resposta passa a ser 429 "Muitas tentativas no momento" e a Auditoria mostra `LOGIN_LIMITE_GLOBAL`.
 - [ ] Dono entrando de aparelho conhecido durante esse teste continua entrando.
 - [ ] Um login depois da mudança leva menos de 1 segundo na hospedagem (se passar, baixar `ARGON_OPCOES` em `api/painel.php`).
-- [ ] Rodar `php -l api/painel.php` antes de subir (esta mudança ainda não foi testada com PHP).
+- [x] (31/12/2026) `api/painel.php` executado com PHP 8.3 e Apache locais.
 
 ## Nota de risco do login (conferir com PHP, ainda não testada)
 - [ ] `curl -X POST ".../api/painel.php?acao=entrar"` com senha errada, de outro computador: resposta 403 e evento `LOGIN_RISCO_ALTO` na Auditoria.

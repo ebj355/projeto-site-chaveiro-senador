@@ -1,7 +1,7 @@
 /* Página pública do orçamento (orcamento.html). */
 body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f4; color: #16221a; }
 main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
-header { background: #14532d; color: #fff; border-radius: 14px; padding: 1rem 1.25rem; border-bottom: 5px solid #facc15; }
+header { background: #14532d; color: #fff; border-radius: 14px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; border-bottom: 5px solid #facc15; }
 h1 { margin: 0; font-size: 1.4rem; } header p { margin: .25rem 0 0; }
 ul { list-style: none; padding: 0; }
 li { display: flex; justify-content: space-between; gap: 1rem; background: #f7f8f8; border-radius: 10px; padding: .75rem 1rem; margin-bottom: .5rem; }
@@ -11,3 +11,13 @@ li b, #total { font-variant-numeric: tabular-nums; white-space: nowrap; }
 #obs { white-space: pre-line; }
 .botao { display: block; text-align: center; padding: .9rem; margin-top: .5rem; border-radius: 10px; background: #15803d; color: #fff; font-weight: 700; text-decoration: none; }
 .botao.claro { background: #facc15; color: #16221a; }
+header img { flex: none; }
+h2 { font-size: 1.25rem; margin: 1.25rem 0 .25rem; }
+#datas { margin: 0; color: #526156; }
+#estado { padding: 1rem; background: #fff; border-radius: 10px; }
+#estado[hidden] { display: none; }
+li { background: #fff; }
+li span { min-width: 0; overflow-wrap: anywhere; }
+#obs { overflow-wrap: anywhere; }
+.simples { display: block; text-align: center; padding: .9rem; color: #14532d; }
+a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }

@@ -68,9 +68,9 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 - Playwright para testes end-to-end.
 - **Vários catálogos no painel** (tela Catálogo de produtos): o catálogo atual é o "principal" (site, QR Code e publicação) e dá para criar outros, em branco ou copiando o aberto, renomear e excluir. Cada um guarda os próprios dados no navegador (`dados:<id>` e `modelo:<id>`; o principal segue em `dados` e `modelo`) e todos entram no backup. Com o servidor do painel ligado, cada outro catálogo é publicado em `catalogo.php?c=<id>` (link e QR Code próprios, mesma regra de IP autorizado do principal; arquivo `catalogo-publicado-<id>.html` na pasta de dados; ao excluir o catálogo o arquivo é retirado). Sem servidor, use Baixar catálogo. Os produtos deles aparecem na hora de montar orçamentos, com o nome do catálogo na categoria. Teste: `testes/catalogos-multiplos.e2e.js`.
 
-- **Mensalistas, imprimir caderno**: botão "Imprimir caderno" na tela Mensalistas gera folhas A4 com espiral e pauta (nome, carro, cor, placa, mensalidade do mês paga ou não, venceu ou não e dia de vencimento; 14 por folha), respeitando o filtro e a busca da tela. Teste: `testes/mensalistas-caderno.e2e.js`.
+- **Mensalistas, imprimir caderno**: botão "Imprimir caderno" na tela Mensalistas gera folhas A4 com espiral e pauta (nome, carro, cor, placa, mensalidade do mês paga ou não, venceu ou não e dia de vencimento; 15 por folha), respeitando o filtro e a busca da tela. Teste: `testes/mensalistas-caderno.e2e.js`.
 
-- **Mensalistas, contrato**: "Contrato em branco" (topo da tela) e "Emitir contrato" (em cada mensalista, preenchendo nome, carro, cor, placa, valor, vencimento e período) abrem 1 folha A4 no estilo do orçamento, com espaços para RG, CPF, endereço, CNPJ, dias e horários, forma de pagamento, prazos e duas testemunhas. Texto de modelo: confirmar com advogado antes de usar. Teste: `testes/mensalistas-contrato.e2e.js`.
+- **Mensalistas, contrato**: "Contrato avulso" (topo da tela) e "Emitir contrato" (em cada mensalista, preenchendo nome, carro, cor, placa, valor, vencimento e período) abrem 1 folha A4 no estilo do orçamento, com espaços para RG, CPF, endereço, CNPJ, dias e horários, forma de pagamento, prazos e duas testemunhas. Texto de modelo: confirmar com advogado antes de usar. Teste: `testes/mensalistas-contrato.e2e.js`.
 
 ### Automacao
 
@@ -117,13 +117,8 @@ O site pode ser hospedado em servidores estáticos simples. O painel publicado e
 │   ├── ocr-browser.js             Servico do teste no navegador
 │   └── fixtures/                  Imagens sinteticas para OCR
 ├── imagens/
-│   ├── banner/                    Banner principal
-│   ├── galeria/                   Fotos da empresa e dos serviços
-│   ├── logo-site/                 Logos em formatos responsivos
-│   ├── logos-carros/              Marcas atendidas
-│   └── marcas/fontes-veiculos.json
+│   └── *.webp                     Fotos, logos e marcas (todas na mesma pasta)
 ├── catalogo.php                   Entrada pública do catálogo
-├── orcamento.html                 Visualizacao pública de orçamento
 ├── sitemap.xml                    Mapa de URLs para buscadores
 ├── robots.txt                     Instrucoes para crawlers
 ├── package.json                   Build e dependencias do site
@@ -146,10 +141,9 @@ Arquivos `node_modules/`, backups, bancos locais, pasta `chaveiro-dados/`, `graf
 | `servicos-de-chaveiro-santo-andre.html` | Serviços e busca de modelos de veículos. |
 | `chave-quebrou-porta-travou-santo-andre.html` | Artigos, respostas, busca e filtros por assunto. |
 | `telefone-whatsapp-chaveiro-santo-andre.html` | Contato, formulário e localização. |
-| `orcamento.html` | Página pública de visualização de orçamento. |
 | `catalogo.php` | Entrega/roteamento público do catálogo. |
 
-`chaveiro-maua.html` e `chaveiro-diadema.html` permanecem como fontes para a importação de conteúdo do painel. O `.htaccess` redireciona acessos públicos para a página unificada; as duas fontes não aparecem no sitemap.
+`chaveiro-maua.html` e `chaveiro-diadema.html` não existem mais: o `.htaccess` só redireciona esses endereços antigos para a página unificada.
 
 O arquivo principal mantém o título público **Chaveiro em Santo André** e os textos institucionais existentes. Ajustes visuais devem continuar a partir da implementação atual, sem substituir o design inteiro.
 
@@ -169,7 +163,7 @@ Alternativamente:
 
 ```powershell
 cd "D:\Copia de Arquivos importantes\Projetos Ti\Chaveiro em Santo André _ Chaveiro Senador - Serviços Residenciais e Automotivos"
-python -m http.server 4177 --bind 127.0.0.1
+python servidor-local.py 4177
 ```
 
 URLs locais:
@@ -281,10 +275,10 @@ O painel possui rotas por hash:
 
 Não existe senha padrão no código.
 
-- Ambiente local: usuário `admin`; a senha é criada no primeiro login.
+- Ambiente local: usuário `admin` e a senha que você criar no primeiro login (mínimo de 15 caracteres, com letras e números).
 - Ambiente publicado: o painel solicita o código de instalação encontrado em `chaveiro-dados/codigo-instalacao.txt`, uma pasta acima da raiz pública. Depois é necessário criar uma senha nova.
 
-Em ambos os casos, a senha deve ter pelo menos 12 caracteres com letras e números.
+Em ambos os casos, a senha deve ter pelo menos 15 caracteres com letras e números.
 
 ### Sessão
 
@@ -434,16 +428,16 @@ Arquivos principais: `admin/js/nucleo/ocr-placa.js`, `ocr-localizar.js`, `ocr-qu
 
 - **Linguagem simples**: menus renomeados (Início, Carros no pátio, Carros que já saíram, Dinheiro e contas, Funcionários e acessos, Auditoria, Configurações, Catálogo de produtos, Dicas e Dúvidas do site) e botão "Letras maiores".
 - **Login**: a tela de login não "pisca" mais ao recarregar (fica oculta até a sessão ser conferida).
-- **Usuários**: só o administrador cria cargos e outros administradores; ninguém se remove sozinho; remover ou rebaixar outro administrador exige a senha de quem faz a ação (também validado no servidor). Escolher telas por operador ainda está pendente.
+- **Usuários**: só o administrador cria cargos e outros administradores; ninguém se remove sozinho; remover ou rebaixar outro administrador exige a senha de quem faz a ação (também validado no servidor). As telas de cada operador são escolhidas em Funcionários e acessos e valem também no servidor.
 - **Pátio**: só o administrador corrige uma placa, com senha. Saída por busca da placa (ou do final) + Enter.
-- **Dinheiro e contas**: gráficos de linha e barra comparando meses; contas fixas (água, luz, telefone...) lançáveis para calcular a "sobra real". Contabilidade completa e leitura de cupom fiscal ainda estão pendentes.
+- **Dinheiro e contas**: gráficos de linha e barra comparando meses; contas fixas (água, luz, telefone...) lançáveis para calcular a "sobra real". Não substitui a contabilidade completa.
 - **Dinheiro e contas**: além das contas fixas, dá para lançar uma conta avulsa (tipo de gasto, valor, data) e ler o total/data de um cupom fiscal pela foto (leitura feita no próprio aparelho); gráfico "Para onde foi o dinheiro" e exportação CSV. Regras testadas em `testes/contas.test.js`.
 - **Dois ou mais pátios**: os locais definidos em Configurações > Vagas aparecem como "Em qual pátio ele ficou" na entrada, no filtro da lista e no resumo (vagas ocupadas por pátio). Com um só local, nada muda.
 - **Carro e moto**: em Configurações > Vagas, "Aceitar também motos" liga a escolha Carro/Moto na entrada do pátio (a lista de modelos muda). Modelo e cor são campos separados, com busca em lista fixa (cor só aceita as da lista).
 - **Publicar Dicas e Dúvidas**: com servidor, salvar já publica. Sem servidor, o botão "Publicar no site" baixa `faq-dicas-publicado.json`; enviar para `assets/js/` do site (o site lê esse arquivo quando não há servidor).
 - **Configurações**: "Restaurar padrão" exige a senha; o backup inclui Dicas e Dúvidas, catálogo e despesas.
 - **Catálogo**: fotos sem corte (`contain`), imagem "Sem foto" quando falta, criar/excluir categorias e produtos com confirmação e desfazer, busca de produto em todo o catálogo (barra no topo, com foto e preço). O catálogo do QR Code (`catalogo.php`) entrega sempre a versão publicada mais recente, sem cache, e recarrega ao voltar à aba; em modo servidor, cada alteração no painel é publicada automaticamente.
-- **Dicas e Dúvidas**: tudo num só lugar, separado por categorias (com ícone e cor, lista de categorias prontas, subir/descer, editar, excluir). Posts com foto (envio com redução automática), busca e páginas 1, 2, 3. Importa sozinho os 30 posts da página pública e recupera as fotos. **Ainda falta** o botão "Publicar no site": hoje as edições ficam no painel e não alteram a página pública (`chave-quebrou-porta-travou-santo-andre.html`, que é HTML estático).
+- **Dicas e Dúvidas**: tudo num só lugar, separado por categorias (com ícone e cor, lista de categorias prontas, subir/descer, editar, excluir). Posts com foto (envio com redução automática), busca e páginas 1, 2, 3. Importa sozinho os 30 posts da página pública e recupera as fotos. Como as edições chegam ao site: ver "Publicar Dicas e Dúvidas" acima.
 - **Segurança**: senha mínima de 15 caracteres (sem regra de letras/números, com lista de senhas comuns); reconhecimento de aparelho novo no login (aviso ao administrador, com opção de bloquear); código de recuperação pode ser baixado como arquivo; documento `docs/RECUPERACAO-E-ATAQUES.md`.
 - **Backup**: sempre criptografado (AES-256, senha forte digitada duas vezes); arquivo `.zip` com conferência de integridade; agendamento automático (sempre com senha); a cópia feita antes de restaurar também é criptografada. No modo servidor, os backups usam `chave-backup.bin` (guarde uma cópia fora da hospedagem).
 - **Vagas e mensalistas**: vários locais de estacionamento, cada um com vagas totais e vagas reservadas a mensalistas (`config.locais`); o mensalista escolhe o pátio e o limite é conferido por pátio.
@@ -453,7 +447,7 @@ Arquivos principais: `admin/js/nucleo/ocr-placa.js`, `ocr-localizar.js`, `ocr-qu
 - **Relatórios**: "Análise dos carros" (tempo de permanência, quem pagou o mínimo, quem passou de 1 h, cancelamentos, dias da semana e horas de pico). Cancelamentos só são registrados a partir de dezembro/2026.
 - **Aparência**: tema claro/escuro/automático (Minhas preferências), letras maiores, ícones próprios de Dicas e Dúvidas (`assets/css/icones-cs.css`, gerados por `scripts/gerar-icones-cs.py`).
 - **Modo câmera 24 h**: `admin/index.html?camera=1#patio` abre o pátio em tela cheia, liga a leitura automática e mantém a tela acordada. Exige login normal (a sessão cai a cada 8 h).
-- **Pendências**: página isolada da câmera com perfil restrito; captura por foto com zoom dentro do painel; medir a leitura de placa em pouca luz; contabilidade completa e leitura de cupom fiscal; refazer Catálogo e Orçamento para quem tem pouca prática; remover o login de desenvolvimento `admin/admin` antes de publicar o painel.
+- **Pendências**: página isolada da câmera com perfil restrito; captura por foto com zoom dentro do painel; medir a leitura de placa em pouca luz; contabilidade completa; refazer Catálogo e Orçamento para quem tem pouca prática; remover o login de desenvolvimento `admin/admin` antes de publicar o painel.
 
 
 ## SEO e publicação
@@ -563,7 +557,7 @@ Resumo obrigatório:
 - escapar saída externa;
 - usar CSRF em ações que alteram dados;
 - impedir login por tentativa excessiva;
-- manter senha com 12 caracteres ou mais;
+- manter senha com 15 caracteres ou mais;
 - não aceitar um fallback com `Math.random()` para tokens;
 - não usar formatos de senha antigos fracos no login;
 - não chamar `password_hash` direto no servidor: usar `hash_senha` (Argon2id);
@@ -655,7 +649,7 @@ Edite a fonte e execute o build correspondente.
 
 - confirme Python instalado;
 - confira se a porta `4177` está livre;
-- execute `python -m http.server 4177 --bind 127.0.0.1`;
+- execute `python servidor-local.py 4177`;
 - tente abrir o endereço completo do HTML.
 
 ### Tailwind não mostra uma classe nova
@@ -694,7 +688,7 @@ Atualize a versão de cache do `<link>` correspondente em `assets/css/site.min.c
 ## Estado do repositório
 
 - `node_modules/` é uma instalação local e pode ser recriada.
-- arquivos em `_backup*/` e `backup-*.zip` são cópias históricas, não fonte ativa.
+- não guardar pastas de backup dentro do projeto; se surgir alguma `_backup*/`, ela não vai para o Git nem para o site.
+- páginas de bairro: o texto próprio sai de `ferramentas/bairros/textos.txt` e o mapa de `mapa.json`. Mudou algo, rode `python ferramentas/bairros/gerar.py`. Só pôr fato verdadeiro e com fonte.
 - `graft/` é o mapa técnico gerado e ignorado pelo Git.
-- `Claude outputs/` contém arquivos auxiliares temporários e está ignorado.
 - o diretório `chaveiro-dados/` deve existir fora da raiz pública em produção.
