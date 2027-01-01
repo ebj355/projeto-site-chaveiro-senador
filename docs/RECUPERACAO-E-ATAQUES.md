@@ -59,7 +59,7 @@ O painel não consegue avisar que ele mesmo saiu do ar. Use um monitor gratuito 
 1. **Painel não entra:** item 1 (senha) deste arquivo; se for o código novo, devolva a cópia do `painel.php` anterior (Git).
 2. **Banco com problema depois de uma atualização:** na pasta de dados há cópias `painel.sqlite.vN.bak`, feitas antes de cada mudança do esquema. Pare o site, troque `painel.sqlite` pela cópia mais recente e reabra.
 3. **Hospedagem perdida ou computador novo:** item 2 deste arquivo. Ordem: subir os arquivos do Git, recolocar a pasta de dados e a `chave-backup.bin`, e restaurar o último backup criptografado pelo painel.
-4. **Suspeita de invasão:** item 3 e o roteiro de vazamento do `README.md`. Troque todas as senhas e confira a tela Segurança (cadeia de auditoria).
+4. **Suspeita de invasão:** item 3 e o roteiro de vazamento do `PARA-DESENVOLVER.md`. Troque todas as senhas e confira a tela Segurança (cadeia de auditoria).
 5. **Cópia externa:** a cada mês, baixe um backup pelo painel e guarde fora do computador e da hospedagem (nuvem pessoal com 2FA ou pen drive). Teste a restauração uma vez por ano.
 
 ## 9. Versão do banco

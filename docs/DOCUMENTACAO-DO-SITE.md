@@ -1,6 +1,6 @@
 # Documentação do site (chaveirosenador.com.br)
 
-Atualizada em 17/12/2026. Detalhes do painel, banco e testes: `../README.md`.
+Atualizada em 17/12/2026. Detalhes do painel, banco e testes: `PARA-DESENVOLVER.md`.
 
 ## Onde está cada coisa
 | Item | Local |

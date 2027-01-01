@@ -1,5 +1,5 @@
 # Regras do projeto (Chaveiro Senador)
-- Antes de mexer, leia SEGURANCA.md e a seção "Convenções de manutenção" do README.md.
+- Antes de mexer, leia SEGURANCA.md e a seção "Convenções de manutenção" de docs/PARA-DESENVOLVER.md.
 - O visual já foi redesenhado e está bom: continue a partir dele, nunca refaça do zero.
 - Visual: assets/css/nova.css e assets/css/site.css. Animações: assets/js/nova.js.
 - Não use nada de fora: sem CDN, bibliotecas, fontes, ícones ou imagens externas.
